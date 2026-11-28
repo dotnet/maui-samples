@@ -27,15 +27,15 @@ public class GroceriesViewModel : INotifyPropertyChanged
             () => TotalCount > 0);
     }
 
-    public IReadOnlyList<GroceryItem> Items { get; } =
-    [
+    public IReadOnlyList<GroceryItem> Items { get; } = new GroceryItem[]
+    {
         new("Apples", "red_apple.png"),
         new("Avocados", "avocado.png"),
         new("Baguettes", "baguette_bread.png"),
         new("Carrots", "carrot.png"),
         new("Cheese", "cheese_wedge.png"),
         new("Coffee", "hot_beverage.png"),
-    ];
+    };
 
     public int TotalCount => Items.Sum(item => item.Count);
 

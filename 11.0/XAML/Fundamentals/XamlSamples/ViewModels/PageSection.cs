@@ -34,8 +34,8 @@ namespace XamlSamples
 
         const string TutorialUrl = "https://learn.microsoft.com/dotnet/maui/xaml/fundamentals/";
 
-        public static IReadOnlyList<PageSection> All { get; } =
-        [
+        public static IReadOnlyList<PageSection> All { get; } = new PageSection[]
+        {
             new PageSection("Get started", TutorialUrl + "get-started", Color.FromArgb("#7C5CFF"), null,
                 new PageDataViewModel(typeof(HelloXamlPage), "Hello, XAML",
                     "Display a Label with many properties set",
@@ -120,6 +120,6 @@ namespace XamlSamples
                     "Every row binds to the same values with the same converter. Each binding's ConverterCulture sets the culture that the converter formats them in. Drag the slider.",
                     MaterialIcons.Language,
                     "https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/converters")),
-        ];
+        };
     }
 }
