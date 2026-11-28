@@ -98,8 +98,8 @@
                                         <local:BoolToObjectConverter.TrueObject>
                                             <Style TargetType="Label">
                                                 <Setter Property="Text" Value="Indubitably!" />
-                                                <Setter Property="FontFamily" Value="InterBold" />
-                                                <Setter Property="FontAttributes" Value="Italic" />
+                                                <Setter Property="FontFamily" Value="InterBoldItalic" />
+                                                <Setter Property="FontAttributes" Value="Italic, Bold" />
                                                 <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource YesText}, Dark={StaticResource Green}}" />
                                             </Style>
                                         </local:BoolToObjectConverter.TrueObject>

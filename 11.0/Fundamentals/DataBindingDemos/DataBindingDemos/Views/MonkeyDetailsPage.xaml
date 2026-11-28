@@ -27,6 +27,7 @@
                            HorizontalOptions="Center" />
                     <Label Text="{Binding Location, TargetNullValue={StaticResource locationUnknown}}"
                            FontAttributes="Italic"
+                           FontFamily="InterItalic"
                            Style="{StaticResource BodySecondary}"
                            HorizontalOptions="Center" />
                     <!-- Binding below deliberately doesn't compile, to use the fallback value -->
