@@ -123,10 +123,14 @@ jobs:
         # PackageConsumerApp restores SamplePackage from this local feed, so produce it before any project builds.
         $sampleSource = "./11.0/Packaging/NuGetWithMSBuildFiles/src"
         New-Item -ItemType Directory -Force -Path "$sampleSource/artifacts" | Out-Null
-        dotnet build "$sampleSource/SamplePackage/SamplePackage.csproj"
-        if ($LASTEXITCODE -ne 0) {
+        # Build from the project folder so 11.0/global.json selects the SDK that has the MAUI workload installed.
+        Push-Location "$sampleSource/SamplePackage"
+        dotnet build SamplePackage.csproj
+        $buildExitCode = $LASTEXITCODE
+        Pop-Location
+        if ($buildExitCode -ne 0) {
           Write-Output "::error:: Failed to produce SamplePackage for PackageConsumerApp"
-          exit $LASTEXITCODE
+          exit $buildExitCode
         }
       shell: pwsh
 
