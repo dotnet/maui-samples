@@ -40,12 +40,10 @@
                                 HeightRequest="56"
                                 StrokeShape="RoundRectangle 16"
                                 Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
-                            <Image x:Name="TabIcon"
-                                   WidthRequest="24"
-                                   HeightRequest="24"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   SemanticProperties.Description="The icon of this tab" />
+                            <Label x:Name="TabGlyph"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="28"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
                         </Border>
                         <VerticalStackLayout Grid.Column="1"
                                              Spacing="2"

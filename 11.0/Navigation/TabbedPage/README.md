@@ -13,7 +13,7 @@ urlFragment: navigation-tabbedpage
 
 This sample demonstrates how to use a `TabbedPage` to navigate through a collection of pages. The `TabbedPage` declares its child pages directly in XAML: `AppTabbedPage` has four `NavigationPage` children, and each one hosts its own `MainPage`.
 
-The tab icons are Material Icons glyphs set as `FontImageSource` resources. On Android, the tabs move to the bottom of the screen with the `ToolbarPlacement` platform-specific. Each page shows which tab it's on, the page hierarchy behind it, and a counter that each tab keeps separately.
+The tab icons are single-color SVG images, so the tab bar tints them to show the selected tab. On Android, the tabs move to the bottom of the screen with the `ToolbarPlacement` platform-specific. Each page shows which tab it's on, the page hierarchy behind it, and a counter that each tab keeps separately.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tabbedpage-dark.png">
@@ -30,4 +30,4 @@ All styling lives in resource dictionaries, so each page contains little more th
 - `Resources/Styles/Colors.xaml` defines the color tokens. Most come in `Light` and `Dark` pairs, plus a shared accent palette.
 - `Resources/Styles/Styles.xaml` defines implicit styles that theme every control and the navigation chrome, and explicit styles such as `Title1`, `Lead`, and `DemoSurface` that pages opt into.
 - The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
-- The tab icons are the `looks_one` to `looks_4` glyphs of Material Icons Round, defined as `FontImageSource` resources in `App.xaml`.
+- The tab icons, `tab_one.svg` to `tab_four.svg` in `Resources/Images`, are the `looks_one` to `looks_4` icons of Material Icons Round. .NET MAUI converts them to PNG at build time, and `App.xaml` references them as `FileImageSource` resources.

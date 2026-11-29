@@ -2,6 +2,9 @@ namespace TabbedPageSample;
 
 public partial class MainPage : ContentPage
 {
+	// The same Material Icons glyphs as the tab icons (tab_one.svg to tab_four.svg).
+	static readonly string[] TabGlyphs = [MaterialIcons.LooksOne, MaterialIcons.LooksTwo, MaterialIcons.LooksThree, MaterialIcons.LooksFour];
+
 	int count = 0;
 
 	public MainPage()
@@ -19,8 +22,9 @@ public partial class MainPage : ContentPage
 		// This page is the root page of a NavigationPage, and that NavigationPage is a tab of AppTabbedPage.
 		if (Parent is NavigationPage tab && tab.Parent is TabbedPage tabbedPage)
 		{
-			TabIcon.Source = tab.IconImageSource;
-			PositionLabel.Text = $"Tab {tabbedPage.Children.IndexOf(tab) + 1} of {tabbedPage.Children.Count}";
+			int index = tabbedPage.Children.IndexOf(tab);
+			TabGlyph.Text = TabGlyphs[index % TabGlyphs.Length];
+			PositionLabel.Text = $"Tab {index + 1} of {tabbedPage.Children.Count}";
 			NavigationPageLabel.Text = $"Title=\"{tab.Title}\", a tab of AppTabbedPage";
 		}
 	}
