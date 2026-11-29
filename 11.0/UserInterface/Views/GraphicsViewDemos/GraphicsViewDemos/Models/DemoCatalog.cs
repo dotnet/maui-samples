@@ -5,7 +5,7 @@ namespace GraphicsViewDemos.Models;
 // The demo pages shown on the home page, grouped by category.
 public static class DemoCatalog
 {
-    public static IReadOnlyList<DemoGroup> Groups { get; }
+    public static List<DemoGroup> Groups { get; }
 
     static DemoCatalog()
     {
@@ -86,12 +86,12 @@ public class DemoInfo
 
 public class DemoGroup
 {
-    public DemoGroup(DemoCategory category, IReadOnlyList<DemoInfo> demos)
+    public DemoGroup(DemoCategory category, List<DemoInfo> demos)
     {
         Category = category;
         Demos = demos;
     }
 
     public DemoCategory Category { get; }
-    public IReadOnlyList<DemoInfo> Demos { get; }
+    public List<DemoInfo> Demos { get; }
 }
