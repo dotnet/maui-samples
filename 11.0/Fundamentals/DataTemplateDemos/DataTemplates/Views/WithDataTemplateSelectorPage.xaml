@@ -3,46 +3,69 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:DataTemplates"
              x:Class="DataTemplates.WithDataTemplateSelectorPage"
-             Title="WithDataTemplateSelectorPage">
+             Title="Template selector">
     <ContentPage.Resources>
+        <!-- A darker green for text on light backgrounds. -->
+        <Color x:Key="DeepGreen">#15803D</Color>
+
         <DataTemplate x:Key="validPersonTemplate"
                       x:DataType="local:Person">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="0.4*" />
-                    <ColumnDefinition Width="0.3*" />
-                    <ColumnDefinition Width="0.3*" />
-                </Grid.ColumnDefinitions>
-                <Label Text="{Binding Name}"
-                       TextColor="Green"
-                       FontAttributes="Bold" />
+            <Grid Padding="16,10"
+                  ColumnSpacing="12"
+                  ColumnDefinitions="Auto,*,Auto"
+                  RowDefinitions="Auto,Auto">
+                <Border Grid.RowSpan="2"
+                        Style="{StaticResource IconTile}"
+                        StrokeShape="RoundRectangle 22"
+                        Background="{StaticResource Green}">
+                    <Label Text="{x:Static local:MaterialIcons.Check}"
+                           Style="{StaticResource Icon}"
+                           TextColor="White" />
+                </Border>
                 <Label Grid.Column="1"
-                       Text="{Binding DateOfBirth, StringFormat='{0:d}'}"
-                       TextColor="Green" />
-                <Label Grid.Column="2"
+                       Text="{Binding Name}"
+                       TextColor="{AppThemeBinding Light={StaticResource DeepGreen}, Dark={StaticResource Green}}"
+                       FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
                        Text="{Binding Location}"
-                       TextColor="Green"
-                       HorizontalTextAlignment="End" />
+                       TextColor="{AppThemeBinding Light={StaticResource DeepGreen}, Dark={StaticResource Green}}"
+                       FontSize="14" />
+                <Label Grid.Column="2"
+                       Grid.RowSpan="2"
+                       Text="{Binding DateOfBirth, StringFormat='{0:d}'}"
+                       TextColor="{AppThemeBinding Light={StaticResource DeepGreen}, Dark={StaticResource Green}}"
+                       VerticalOptions="Center" />
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="invalidPersonTemplate"
                       x:DataType="local:Person">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="0.4*" />
-                    <ColumnDefinition Width="0.3*" />
-                    <ColumnDefinition Width="0.3*" />
-                </Grid.ColumnDefinitions>
-                <Label Text="{Binding Name}"
-                       TextColor="Red"
-                       FontAttributes="Bold" />
+            <Grid Padding="16,10"
+                  ColumnSpacing="12"
+                  ColumnDefinitions="Auto,*,Auto"
+                  RowDefinitions="Auto,Auto">
+                <Border Grid.RowSpan="2"
+                        Style="{StaticResource IconTile}"
+                        StrokeShape="RoundRectangle 22"
+                        Background="{StaticResource Rose}">
+                    <Label Text="{x:Static local:MaterialIcons.Close}"
+                           Style="{StaticResource Icon}"
+                           TextColor="White" />
+                </Border>
                 <Label Grid.Column="1"
-                       Text="{Binding DateOfBirth, StringFormat='{0:d}'}"
-                       TextColor="Red" />
-                <Label Grid.Column="2"
+                       Text="{Binding Name}"
+                       TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                       FontAttributes="Bold" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
                        Text="{Binding Location}"
-                       TextColor="Red"
-                       HorizontalTextAlignment="End" />
+                       TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                       FontSize="14" />
+                <Label Grid.Column="2"
+                       Grid.RowSpan="2"
+                       Text="{Binding DateOfBirth, StringFormat='{0:d}'}"
+                       TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                       VerticalOptions="Center" />
             </Grid>
         </DataTemplate>
         <local:PersonDataTemplateSelector x:Key="personDataTemplateSelector"
@@ -50,12 +73,19 @@
                                           InvalidTemplate="{StaticResource invalidPersonTemplate}" />
     </ContentPage.Resources>
 
-    <StackLayout Margin="20">
-        <Label Text="CollectionView with a DataTemplateSelector"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
-        <CollectionView x:Name="collectionView"
-                        Margin="0,20,0,0"
-                        ItemTemplate="{StaticResource personDataTemplateSelector}" />
-    </StackLayout>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="DataTemplateSelector" Style="{StaticResource Eyebrow}" />
+            <Label Text="Template selector" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="PersonDataTemplateSelector picks ValidTemplate (green) for people born in 1980 or later, and InvalidTemplate (red) for everyone else." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView x:Name="collectionView"
+                            Margin="0,8"
+                            ItemTemplate="{StaticResource personDataTemplateSelector}" />
+        </Border>
+    </Grid>
 </ContentPage>
