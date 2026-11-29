@@ -1,4 +1,4 @@
-﻿using Microsoft.Maui.Controls.Shapes;
+using Microsoft.Maui.Controls.Shapes;
 
 namespace ShapesDemos.Views
 {
@@ -15,27 +15,37 @@ namespace ShapesDemos.Views
                 Stroke = Brush.Blue,
                 StrokeThickness = 3
             };
-            Content = polyline;
+            canvas.Add(polyline);
 
-            SizeChanged += OnPageSizeChanged;
+            canvas.SizeChanged += OnCanvasSizeChanged;
         }
 
-        void OnPageSizeChanged(object sender, EventArgs e)
+        // Lets a derived page, such as SpiralRunnerDemoPage, describe itself.
+        protected void SetHeader(string title, string lead)
         {
-            if (Width <= 0 || Height <= 0)
+            Title = titleLabel.Text = title;
+            leadLabel.Text = lead;
+        }
+
+        void OnCanvasSizeChanged(object sender, EventArgs e)
+        {
+            double width = canvas.Width;
+            double height = canvas.Height;
+
+            if (width <= 0 || height <= 0)
             {
                 return;
             }
 
-            polyline.Points.Clear();
-
-            double radius = Math.Min(Width / 2, Height / 2);
-            Point center = new Point(Width / 2, Height / 2);
+            // Keep the outer turn inside the canvas.
+            double radius = Math.Min(width / 2, height / 2) - polyline.StrokeThickness;
+            Point center = new Point(width / 2, height / 2);
 
             PointCollection points = polyline.Points;
             polyline.Points = null;
+            points.Clear();
 
-            for (double angle = 0; angle < 3600; angle +=1)
+            for (double angle = 0; angle < 3600; angle += 1)
             {
                 double scaledRadius = radius * angle / 3600;
                 double radians = Math.PI * angle / 180;
