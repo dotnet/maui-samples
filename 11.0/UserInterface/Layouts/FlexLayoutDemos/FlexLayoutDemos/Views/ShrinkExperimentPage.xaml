@@ -69,7 +69,8 @@
 
         <!-- FlexLayout -->
         <Border Grid.Row="2"
-                Style="{StaticResource LayoutSurface}">
+                Style="{StaticResource LayoutSurface}"
+                Padding="12">
             <FlexLayout>
 
                 <FlexLayout.Resources>

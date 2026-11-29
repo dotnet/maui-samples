@@ -18,7 +18,7 @@
                         JustifyContent="SpaceEvenly">
                 <Label Text="FlexLayout in Action"
                        FontSize="20" />
-                <Image Source="dotnet_bot.png"
+                <Image Source="dotnet_bot_square.png"
                        HeightRequest="300" />
                 <Button Text="Do-Nothing Button" />
                 <Label Text="Another Label" />

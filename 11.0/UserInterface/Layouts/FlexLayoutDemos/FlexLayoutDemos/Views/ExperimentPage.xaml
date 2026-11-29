@@ -104,7 +104,8 @@
         </Border>
 
         <Border Grid.Row="2"
-                Style="{StaticResource LayoutSurface}">
+                Style="{StaticResource LayoutSurface}"
+                Padding="12">
             <FlexLayout x:Name="flexLayout" />
         </Border>
     </Grid>
