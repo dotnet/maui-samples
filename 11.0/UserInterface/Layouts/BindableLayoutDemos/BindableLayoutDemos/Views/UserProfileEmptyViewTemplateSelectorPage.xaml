@@ -39,31 +39,24 @@
             <Label Text="{Binding}"
                    FontFamily="InterMedium"
                    FontSize="{StaticResource smallTextSize}"
-                   VerticalTextAlignment="Center"
                    Margin="0,0,7,0" />
         </DataTemplate>
 
         <DataTemplate x:Key="mauiTemplate"
                       x:DataType="sys:String">
-            <Border Background="{StaticResource DeepRose}"
-                    StrokeThickness="0"
-                    StrokeShape="RoundRectangle 13"
-                    Padding="10,4"
-                    Margin="0,0,7,0">
-                <Label FontSize="{StaticResource smallTextSize}"
-                       VerticalTextAlignment="Center">
-                    <Label.FormattedText>
-                        <FormattedString>
-                            <Span Text="{Binding}"
-                                  TextColor="{StaticResource White}"
-                                  FontFamily="InterSemiBold" />
-                            <Span Text="{x:Static local:MaterialIcons.Favorite}"
-                                  TextColor="{StaticResource White}"
-                                  FontFamily="MaterialIcons" />
-                        </FormattedString>
-                    </Label.FormattedText>
-                </Label>
-            </Border>
+            <Label FontSize="{StaticResource smallTextSize}"
+                   Margin="0,0,7,0">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="{Binding}"
+                              TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                              FontFamily="InterSemiBold" />
+                        <Span Text="{x:Static local:MaterialIcons.Favorite}"
+                              TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                              FontFamily="MaterialIcons" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
         </DataTemplate>
 
         <templates:TechItemTemplateSelector x:Key="TechItemTemplateSelector"
@@ -218,11 +211,12 @@
                             <DataTemplate x:DataType="sys:String">
                                 <Border Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
                                         StrokeThickness="0"
-                                        StrokeShape="RoundRectangle 14"
-                                        Padding="8">
+                                        StrokeShape="RoundRectangle 12"
+                                        WidthRequest="44"
+                                        HeightRequest="44">
                                     <Image Source="{Binding}"
-                                           WidthRequest="40"
-                                           HeightRequest="40" />
+                                           WidthRequest="32"
+                                           HeightRequest="32" />
                                 </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
