@@ -134,6 +134,7 @@
                 <Switch Grid.Row="1"
                         Grid.Column="2"
                         IsToggled="{Binding CanRefresh}"
+                        SemanticProperties.Description="Pull to refresh"
                         VerticalOptions="Center" />
             </Grid>
         </Border>
