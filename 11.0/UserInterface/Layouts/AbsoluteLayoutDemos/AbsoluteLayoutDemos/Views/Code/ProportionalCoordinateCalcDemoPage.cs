@@ -10,7 +10,7 @@ namespace AbsoluteLayoutDemos.Views.Code
         {
             absoluteLayout = new AbsoluteLayout
             {
-                BackgroundColor = Colors.LightCoral,
+                Style = AppResources.Style("TintedLayout"),
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
             };
@@ -48,12 +48,16 @@ namespace AbsoluteLayoutDemos.Views.Code
 
                 absoluteLayout.Add(new BoxView
                 {
-                    Color = Colors.DarkBlue
+                    Color = AppResources.Color("Blue")
                 }, layoutBounds, AbsoluteLayoutFlags.All);
             }
 
-            Title = "Proportional coordinate calculations demo";
-            Content = contentView;
+            Title = "Proportional coordinates";
+            Content = DemoChrome.Create(
+                "Proportional coordinates",
+                "The code converts each fractional rectangle to proportional layout bounds with X = x / (1 - width) and Y = y / (1 - height).",
+                contentView,
+                cardBehind: true);
         }
 
         void OnContentViewSizeChanged(object sender, EventArgs args)

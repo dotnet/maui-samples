@@ -1,23 +1,35 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AbsoluteLayoutDemos.Views.XAML.ProportionalDemoPage"
-             Title="Proportional demo">
-    <AbsoluteLayout>
-        <BoxView Color="Blue"
-                 AbsoluteLayout.LayoutBounds="0.5,0,100,25"
-                 AbsoluteLayout.LayoutFlags="PositionProportional" />
-        <BoxView Color="Green"
-                 AbsoluteLayout.LayoutBounds="0,0.5,25,100"
-                 AbsoluteLayout.LayoutFlags="PositionProportional" />
-        <BoxView Color="Red"
-                 AbsoluteLayout.LayoutBounds="1,0.5,25,100"
-                 AbsoluteLayout.LayoutFlags="PositionProportional" />
-        <BoxView Color="Black"
-                 AbsoluteLayout.LayoutBounds="0.5,1,100,25"
-                 AbsoluteLayout.LayoutFlags="PositionProportional" />
-        <Label Text="Centered text"
-               AbsoluteLayout.LayoutBounds="0.5,0.5,110,25"
-               AbsoluteLayout.LayoutFlags="PositionProportional" />
-    </AbsoluteLayout>
+             Title="Proportional position">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="AbsoluteLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Proportional position" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="LayoutFlags=&quot;PositionProportional&quot; makes X and Y proportional (0 to 1) while width and height stay absolute, so the children sit at the edges and the center." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <AbsoluteLayout>
+                <BoxView Color="{StaticResource Blue}"
+                         AbsoluteLayout.LayoutBounds="0.5,0,100,25"
+                         AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <BoxView Color="{StaticResource Green}"
+                         AbsoluteLayout.LayoutBounds="0,0.5,25,100"
+                         AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <BoxView Color="{StaticResource Rose}"
+                         AbsoluteLayout.LayoutBounds="1,0.5,25,100"
+                         AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <BoxView Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                         AbsoluteLayout.LayoutBounds="0.5,1,100,25"
+                         AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <Label Text="Centered text"
+                       AbsoluteLayout.LayoutBounds="0.5,0.5,110,25"
+                       AbsoluteLayout.LayoutFlags="PositionProportional" />
+            </AbsoluteLayout>
+        </Border>
+    </Grid>
 </ContentPage>
