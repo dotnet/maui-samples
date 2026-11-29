@@ -1,27 +1,36 @@
-﻿using GradientStop = Microsoft.Maui.Controls.GradientStop;
+using GradientStop = Microsoft.Maui.Controls.GradientStop;
 
 namespace BrushesDemos.Views
 {
     public partial class UpdateBrushDemoPage : ContentPage
     {
         readonly Random random;
-        Timer timer;
+        readonly IDispatcherTimer timer;
 
         public UpdateBrushDemoPage()
         {
             InitializeComponent();
-            random = new Random();
 
+            random = new Random();
             UpdateBrushes();
 
-            timer = new Timer(new TimerCallback((s) =>
-                MainThread.BeginInvokeOnMainThread(() => UpdateBrushes())),
-                null,
-                TimeSpan.Zero,
-                TimeSpan.FromSeconds(1));
+            timer = Dispatcher.CreateTimer();
+            timer.Interval = TimeSpan.FromSeconds(1);
+            timer.Tick += (s, e) => UpdateBrushes();
         }
 
-        ~UpdateBrushDemoPage() => timer.Dispose();
+        // Run the timer only while the page is visible.
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            timer.Start();
+        }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+            timer.Stop();
+        }
 
         void UpdateBrushes()
         {
@@ -45,7 +54,7 @@ namespace BrushesDemos.Views
 
             RadialGradientBrush radialGradientBrush = new RadialGradientBrush
             {
-                // Center defaults to (0.5,0,5).
+                // Center defaults to (0.5,0.5).
                 Radius = 0.75,
                 GradientStops =
                 {
@@ -65,6 +74,3 @@ namespace BrushesDemos.Views
         }
     }
 }
-
-
- 

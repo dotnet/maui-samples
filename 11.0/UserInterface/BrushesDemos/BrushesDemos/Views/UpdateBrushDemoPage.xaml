@@ -1,37 +1,83 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BrushesDemos.Views.UpdateBrushDemoPage"
-             Title="Update Brush demo">
-    <StackLayout Margin="20">
-        <Label Text="SolidColorBrush"
-               FontAttributes="Bold" />
-        <Border x:Name="solidColorBorder"
-                Margin="0,20,0,0"
-                Stroke="LightGray"
-                StrokeShape="RoundRectangle 12"
-                HeightRequest="120"
-                WidthRequest="120" />
-        <Label Margin="0,20,0,0"
-               Text="LinearGradientBrush"
-               FontAttributes="Bold" />
-        <Border x:Name="linearGradientBorder"
-                Margin="0,20,0,0"
-                Stroke="LightGray"
-                StrokeShape="RoundRectangle 12"
-                HeightRequest="120"
-                WidthRequest="120" />
-        <Label Margin="0,20,0,0"
-               Text="RadialGradientBrush"
-               FontAttributes="Bold" />
-        <Border x:Name="radialGradientBorder"
-                Margin="0,20,0,0"
-                Stroke="LightGray"
-                StrokeShape="RoundRectangle 12"
-                HeightRequest="120"
-                WidthRequest="120" />
-        <Label Margin="0,40,0,0"
-               Text="Brushes are updated every second."
-               HorizontalOptions="Center" />
-    </StackLayout>
+             Title="Update brushes">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource DemoStack}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Techniques" Style="{StaticResource Eyebrow}" />
+                <Label Text="Update brushes at runtime" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The code-behind creates new brushes with random colors and assigns them to each Border's Background." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Hint}">
+                <Label Text="The brushes are updated every second."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border x:Name="solidColorBorder"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120" />
+                    <Label Grid.Column="1"
+                           Text="Solid color"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="SolidColorBrush with one random color"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border x:Name="linearGradientBorder"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120" />
+                    <Label Grid.Column="1"
+                           Text="Linear gradient"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="LinearGradientBrush with two random colors"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border x:Name="radialGradientBorder"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120" />
+                    <Label Grid.Column="1"
+                           Text="Radial gradient"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="RadialGradientBrush with Radius 0.75"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
