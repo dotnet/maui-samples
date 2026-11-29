@@ -11,9 +11,9 @@ urlFragment: navigation-tabbedpage
 ---
 # TabbedPage
 
-This sample demonstrates how to use a `TabbedPage` to navigate through a collection of pages. The `TabbedPage` is constructed by assigning a collection to the `ItemsSource` property and assigning a `DataTemplate` to the `ItemTemplate` property to return pages for objects in the collection.
+This sample demonstrates how to use a `TabbedPage` to navigate through a collection of pages. The `TabbedPage` declares its child pages directly in XAML: `AppTabbedPage` has four `NavigationPage` children, and each one hosts its own `MainPage`.
 
-The app's root page, `AppTabbedPage`, has four tabs. Each tab is a `NavigationPage` that hosts its own `MainPage`, and the tab icons are Material Icons glyphs set as `FontImageSource` resources. On Android, the tabs move to the bottom of the screen with the `ToolbarPlacement` platform-specific. Each page shows which tab it's on, the page hierarchy behind it, and a counter that each tab keeps separately.
+The tab icons are Material Icons glyphs set as `FontImageSource` resources. On Android, the tabs move to the bottom of the screen with the `ToolbarPlacement` platform-specific. Each page shows which tab it's on, the page hierarchy behind it, and a counter that each tab keeps separately.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tabbedpage-dark.png">
@@ -21,7 +21,7 @@ The app's root page, `AppTabbedPage`, has four tabs. Each tab is a `NavigationPa
   <img alt="A tab of the TabbedPage sample, showing the selected tab, its page hierarchy, and the tab bar, on iOS and Android" src="images/tabbedpage-light.png">
 </picture>
 
-For more information about the sample see [Tabbed Page](https://docs.microsoft.com/dotnet/maui/user-interface/pages/tabbedpage).
+For more information about the sample see [Tabbed Page](https://learn.microsoft.com/dotnet/maui/user-interface/pages/tabbedpage).
 
 ## Styling and assets
 
