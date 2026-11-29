@@ -268,7 +268,7 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource fillAndStrokeDrawable}"
-                                  HeightRequest="120" />
+                                  HeightRequest="200" />
                 </Border>
             </VerticalStackLayout>
 
@@ -280,7 +280,7 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource shadowDrawable}"
-                                  HeightRequest="120" />
+                                  HeightRequest="140" />
                 </Border>
             </VerticalStackLayout>
 

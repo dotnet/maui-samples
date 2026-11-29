@@ -27,7 +27,7 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource horizontalLinearGradientDrawable}"
-                                  HeightRequest="120" />
+                                  HeightRequest="140" />
                 </Border>
             </VerticalStackLayout>
 
@@ -39,7 +39,7 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource verticalLinearGradientDrawable}"
-                                  HeightRequest="120" />
+                                  HeightRequest="140" />
                 </Border>
             </VerticalStackLayout>
 
@@ -51,7 +51,7 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource diagonalLinearGradientDrawable}"
-                                  HeightRequest="120" />
+                                  HeightRequest="140" />
                 </Border>
             </VerticalStackLayout>
 
@@ -63,7 +63,7 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource fourColorLinearGradientDrawable}"
-                                  HeightRequest="120" />
+                                  HeightRequest="140" />
                 </Border>
             </VerticalStackLayout>
         </VerticalStackLayout>
