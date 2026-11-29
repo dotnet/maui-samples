@@ -94,6 +94,7 @@ public class TabbedPageDemoPageCS : TabbedPage
             var grid = new Grid
             {
                 Style = AppResources.Style("DemoLayout"),
+                Padding = new Thickness(20, 20, 20, 24),
                 RowDefinitions =
                 {
                     new RowDefinition(GridLength.Auto),
