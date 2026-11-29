@@ -2,37 +2,55 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SwitchDemos.SwitchBindingsPage"
-             Title="Switch Bindings">
-        <Grid Margin="20,35,20,20">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="0.5*" />
-                <ColumnDefinition Width="0.5*" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Label Text="Style text:"
-                   VerticalOptions="Center" />
-            <Switch x:Name="styleSwitch"
-                    Grid.Column="1"
-                    VerticalOptions="Center" />
-            <ScrollView Grid.Row="1"
-                        Grid.ColumnSpan="2">
-                <Label FontSize="17"
-                       Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam, felis iaculis auctor amet curabitur justo faucibus, voluptate mollis, ipsum arcu in fusce. Felis per commodo tempus, in velit lacinia duis lacinia porttitor volutpat. Praesent eros incidunt. Eros purus arcu in suscipit urna. Condimentum eu, mauris sagittis mauris, augue nulla morbi, vehicula mattis cras vulputate sed. Metus amet, bibendum eget nulla consectetuer. Ipsum eget fusce, sapien aenean a. Sit id pellentesque tincidunt pulvinar ac, justo lacus enim. Consectetuer libero, mi aenean dui rhoncus, rutrum dolor lectus amet, praesent porttitor a varius tempor lorem et. Velit at auctor dolore, purus tellus mauris, magna eu ac erat orci ridiculus, leo luctus ultricies sapien in purus ipsum.">
-                    <Label.Triggers>
-                        <DataTrigger x:DataType="Switch"
-                                     TargetType="Label"
-                                     Binding="{Binding Source={x:Reference styleSwitch}, Path=IsToggled}"
-                                     Value="true">
-                            <Setter Property="FontAttributes" 
-                                    Value="Italic, Bold" />
-                            <Setter Property="FontSize"
-                                    Value="22" />
-                        </DataTrigger>
-                    </Label.Triggers>
-                </Label>
-            </ScrollView>
+             Title="Data binding">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Visual states and triggers" Style="{StaticResource Eyebrow}" />
+                <Label Text="Data binding" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A DataTrigger binds to the IsToggled property of the Switch named styleSwitch. When it's on, the text below turns bold and italic, with no event handler." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Style text"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="FontAttributes Italic, Bold and FontSize 18"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Switch x:Name="styleSwitch"
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="Style text" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}"
+                    Padding="20,16,20,20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Preview"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label LineHeight="1.25"
+                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede.">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding x:DataType='Switch', Source={x:Reference styleSwitch}, Path=IsToggled}"
+                                         Value="true">
+                                <Setter Property="FontAttributes"
+                                        Value="Italic, Bold" />
+                                <Setter Property="FontSize"
+                                        Value="18" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
         </Grid>
+    </ScrollView>
 </ContentPage>
