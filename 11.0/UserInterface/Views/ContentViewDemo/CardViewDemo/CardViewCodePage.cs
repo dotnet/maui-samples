@@ -1,4 +1,4 @@
-﻿using CardViewDemo.Controls;
+using CardViewDemo.Controls;
 
 namespace CardViewDemo
 {
@@ -6,14 +6,11 @@ namespace CardViewDemo
     {
         public CardViewCodePage()
         {
-            Title = "CardView Code Demo";
-            Padding = 10;
+            Title = "CardView in code";
 
-            StackLayout layout = new StackLayout
+            VerticalStackLayout cards = new VerticalStackLayout
             {
-                Spacing = 6,
-                HorizontalOptions = LayoutOptions.Fill,
-                VerticalOptions = LayoutOptions.Fill,
+                Spacing = 12,
                 Children =
                 {
                     new CardView
@@ -51,14 +48,36 @@ namespace CardViewDemo
                 }
             };
 
-            ScrollView scroll = new ScrollView
+            // The header uses styles from Resources/Styles/Styles.xaml.
+            Label title = new Label { Text = "CardView in code", Style = AppStyle("Title1") };
+            SemanticProperties.SetHeadingLevel(title, SemanticHeadingLevel.Level1);
+
+            VerticalStackLayout header = new VerticalStackLayout
             {
-                HorizontalOptions = LayoutOptions.Fill,
-                VerticalOptions = LayoutOptions.Fill,
-                Content = layout
+                Style = AppStyle("DemoHeader"),
+                Children =
+                {
+                    new Label { Text = "Create a custom control", Style = AppStyle("Eyebrow") },
+                    title,
+                    new Label { Text = "The same cards as CardView in XAML, created in C# by setting the properties of each CardView object.", Style = AppStyle("Lead") }
+                }
             };
 
-            Content = scroll;
+            Grid grid = new Grid
+            {
+                Style = AppStyle("DemoLayout"),
+                RowDefinitions =
+                {
+                    new RowDefinition(GridLength.Auto),
+                    new RowDefinition(GridLength.Auto)
+                }
+            };
+            grid.Add(header, 0, 0);
+            grid.Add(cards, 0, 1);
+
+            Content = new ScrollView { Content = grid };
         }
+
+        static Style AppStyle(string key) => (Style)Application.Current!.Resources[key];
     }
 }

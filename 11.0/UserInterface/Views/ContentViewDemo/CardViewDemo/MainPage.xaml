@@ -1,22 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-			 xmlns:local="clr-namespace:CardViewDemo"
+             xmlns:local="clr-namespace:CardViewDemo"
+             xmlns:models="clr-namespace:CardViewDemo.Models"
              x:Class="CardViewDemo.MainPage"
-			 Title="CardView demos"
-             x:DataType="local:MainPage">
+             x:Name="page"
+             x:DataType="local:MainPage"
+             Title="ContentView"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
     <ScrollView>
-        <StackLayout Padding="10">
-            <!-- CardView Section -->
-            <Label Text="CardView Options" FontAttributes="Bold" FontSize="17" Margin="0,10,0,5" />
-            <Button Text="CardView XAML - Create CardView items with XAML."
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type local:CardViewXamlPage}" />
-            <Button Text="CardView Code - Create CardView items with code."
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type local:CardViewCodePage}" />
-            <Button Text="CardView ControlTemplate - Use a ControlTemplate to change control appearance."
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type local:ControlTemplatePage}" />
-        </StackLayout>
+        <VerticalStackLayout Padding="20,12,20,24">
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <!-- Decorative circles -->
+                    <Ellipse Fill="#1AFFFFFF"
+                             WidthRequest="240"
+                             HeightRequest="240"
+                             HorizontalOptions="End"
+                             VerticalOptions="Start"
+                             Margin="0,-110,-80,0" />
+                    <Ellipse Fill="#12FFFFFF"
+                             WidthRequest="160"
+                             HeightRequest="160"
+                             HorizontalOptions="Start"
+                             VerticalOptions="End"
+                             Margin="-60,0,0,-90" />
+
+                    <Grid Padding="22,16,18,18"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="4">
+                        <Border Background="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,4"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center">
+                            <Label Text=".NET MAUI"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="12"
+                                   CharacterSpacing="0.6"
+                                   TextColor="White" />
+                        </Border>
+                        <Image Grid.Column="1"
+                               Source="dotnet_bot.png"
+                               HeightRequest="64"
+                               Aspect="AspectFit"
+                               SemanticProperties.Description="The .NET bots riding a rocket" />
+                        <Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="ContentView"
+                               Style="{StaticResource Title1}"
+                               TextColor="White"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Grid.Row="2"
+                               Grid.ColumnSpan="2"
+                               Text="{Binding DemoCount, StringFormat='{0} demos of building a reusable CardView control.'}"
+                               Style="{StaticResource Body}"
+                               TextColor="#E6FFFFFF" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Groups}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:DemoGroup">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid Padding="4,24,4,0"
+                                  ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="10">
+                                <Ellipse Fill="{Binding Category.AccentBrush}"
+                                         WidthRequest="8"
+                                         HeightRequest="8"
+                                         VerticalOptions="Center" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding Category.Name}"
+                                       Style="{StaticResource SectionHeader}"
+                                       SemanticProperties.HeadingLevel="Level2" />
+                                <Label Grid.Column="2"
+                                       Text="{Binding Demos.Count}"
+                                       Style="{StaticResource Caption}" />
+                            </Grid>
+
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Demos}"
+                                                 Spacing="10">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:DemoInfo">
+                                        <Border Style="{StaticResource Card}"
+                                                SemanticProperties.Description="{Binding Title}"
+                                                SemanticProperties.Hint="{Binding Description}">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding NavigateCommand, Source={x:Reference page}, x:DataType=local:MainPage}"
+                                                                      CommandParameter="{Binding PageType}" />
+                                            </Border.GestureRecognizers>
+                                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                                  ColumnSpacing="14">
+                                                <Border Style="{StaticResource IconTile}"
+                                                        Background="{Binding Category.AccentBrush}">
+                                                    <Label Text="{Binding Glyph}"
+                                                           Style="{StaticResource Icon}"
+                                                           FontSize="22"
+                                                           TextColor="White" />
+                                                </Border>
+                                                <VerticalStackLayout Grid.Column="1"
+                                                                     Spacing="2"
+                                                                     VerticalOptions="Center">
+                                                    <Label Text="{Binding Title}"
+                                                           Style="{StaticResource Headline}"
+                                                           LineBreakMode="TailTruncation" />
+                                                    <Label Text="{Binding Description}"
+                                                           Style="{StaticResource Caption}"
+                                                           MaxLines="2"
+                                                           LineBreakMode="TailTruncation" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="2"
+                                                       Text="{x:Static local:MaterialIcons.ChevronRight}"
+                                                       Style="{StaticResource Icon}"
+                                                       FontSize="22"
+                                                       TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
