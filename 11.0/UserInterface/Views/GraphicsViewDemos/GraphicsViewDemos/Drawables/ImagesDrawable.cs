@@ -26,18 +26,18 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            //IImage image;
-            //Assembly assembly = GetType().GetTypeInfo().Assembly;
-            //using (Stream stream = assembly.GetManifestResourceStream("GraphicsViewDemos.Resources.Images.dotnet_bot.png"))
-            //{
-            //    image = PlatformImage.FromStream(stream);
-            //}
+            IImage image;
+            Assembly assembly = GetType().GetTypeInfo().Assembly;
+            using (Stream stream = assembly.GetManifestResourceStream("GraphicsViewDemos.Resources.Images.dotnet_bot.png"))
+            {
+                image = PlatformImage.FromStream(stream);
+            }
 
-            //if (image != null)
-            //{
-            //    IImage newImage = image.Resize(100, 60, ResizeMode.Stretch, true);
-            //    canvas.DrawImage(newImage, 10, 10, newImage.Width, newImage.Height);
-            //}
+            if (image != null)
+            {
+                IImage newImage = image.Resize(100, 60, ResizeMode.Stretch, true);
+                canvas.DrawImage(newImage, 10, 10, newImage.Width, newImage.Height);
+            }
         }
     }
 

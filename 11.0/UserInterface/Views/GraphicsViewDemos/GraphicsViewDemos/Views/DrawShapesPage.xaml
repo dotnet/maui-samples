@@ -1,11 +1,12 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
              x:Class="GraphicsViewDemos.Views.DrawShapesPage"
-             Title="Draw shapes demo">
+             Title="Draw shapes">
     <ContentPage.Resources>
         <drawables:LineDrawable x:Key="lineDrawable" />
+        <drawables:DashedLineDrawable x:Key="dashedLineDrawable" />
         <drawables:EllipseDrawable x:Key="ellipseDrawable" />
         <drawables:FilledEllipseDrawable x:Key="filledEllipseDrawable" />
         <drawables:CircleDrawable x:Key="circleDrawable" />
@@ -30,105 +31,332 @@
         <drawables:ClippingDrawable x:Key="clippingDrawable" />
         <drawables:SubtractClippingDrawable x:Key="subtractClippingDrawable" />
     </ContentPage.Resources>
-    
     <ScrollView>
-        <VerticalStackLayout Margin="15">
-            <Label Text="Line" />
-            <GraphicsView Drawable="{StaticResource lineDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Ellipse" />
-            <GraphicsView Drawable="{StaticResource ellipseDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Filled ellipse" />
-            <GraphicsView Drawable="{StaticResource filledEllipseDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Circle" />
-            <GraphicsView Drawable="{StaticResource circleDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Rectangle" />
-            <GraphicsView Drawable="{StaticResource rectangleDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Square" />
-            <GraphicsView Drawable="{StaticResource squareDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Filled rectangle" />
-            <GraphicsView Drawable="{StaticResource filledRectangleDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Rounded rectangle" />
-            <GraphicsView Drawable="{StaticResource roundedRectangleDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Filled rounded rectangle" />
-            <GraphicsView Drawable="{StaticResource filledRoundedRectangleDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Arc" />
-            <GraphicsView Drawable="{StaticResource arcDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Filled arc" />
-            <GraphicsView Drawable="{StaticResource filledArcDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Path" />
-            <GraphicsView Drawable="{StaticResource pathDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Filled path" />
-            <GraphicsView Drawable="{StaticResource filledPathDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Image" />
-            <GraphicsView Drawable="{StaticResource imageDrawable}"
-                          HeightRequest="270"
-                          WidthRequest="400" />
-            <Label Text="String" />
-            <GraphicsView Drawable="{StaticResource stringDrawable}"
-                          HeightRequest="250"
-                          WidthRequest="400" />
-            <Label Text="Attributed text" />
-            <GraphicsView Drawable="{StaticResource attributedTextDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Fill and stroke" />
-            <GraphicsView Drawable="{StaticResource fillAndStrokeDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Shadow" />
-            <GraphicsView Drawable="{StaticResource shadowDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Regular dashed object" />
-            <GraphicsView Drawable="{StaticResource regularDashedObjectDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Irregular dashed object" />
-            <GraphicsView Drawable="{StaticResource irregularDashedObjectDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Line ends" />
-            <GraphicsView Drawable="{StaticResource lineEndsDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Line joins" />
-            <GraphicsView Drawable="{StaticResource lineJoinsDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Clipping" />
-            <GraphicsView Drawable="{StaticResource clippingDrawable}"
-                          HeightRequest="300"
-                          WidthRequest="400" />
-            <Label Text="Subtract clipping" />
-            <GraphicsView Drawable="{StaticResource subtractClippingDrawable}"
-                          HeightRequest="300"
-                          WidthRequest="400" />
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="24">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Drawing" Style="{StaticResource Eyebrow}" />
+                <Label Text="Draw shapes" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Each drawing is an IDrawable class. Its Draw method draws on an ICanvas, and a GraphicsView displays it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Label Text="Lines and shapes" Style="{StaticResource SectionHeader}" Margin="4,8,4,-8" SemanticProperties.HeadingLevel="Level2" />
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Line" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawLine" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource lineDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Dashed line" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="StrokeDashPattern" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource dashedLineDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Ellipse" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawEllipse" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource ellipseDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Filled ellipse" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="FillEllipse" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource filledEllipseDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Circle" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawEllipse" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource circleDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Rectangle" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawRectangle" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource rectangleDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Square" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawRectangle" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource squareDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Filled rectangle" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="FillRectangle" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource filledRectangleDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Rounded rectangle" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawRoundedRectangle" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource roundedRectangleDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Filled rounded rectangle" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="FillRoundedRectangle" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource filledRoundedRectangleDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Arc" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawArc" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource arcDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Filled arc" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="FillArc" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource filledArcDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="Paths" Style="{StaticResource SectionHeader}" Margin="4,8,4,-8" SemanticProperties.HeadingLevel="Level2" />
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Path" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawPath" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource pathDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Filled path" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="FillPath" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource filledPathDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="Images and text" Style="{StaticResource SectionHeader}" Margin="4,8,4,-8" SemanticProperties.HeadingLevel="Level2" />
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Image" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawImage" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource imageDrawable}"
+                                  HeightRequest="270" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="String" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawString" Style="{StaticResource ApiName}" />
+                </Grid>
+                <!-- StringDrawable draws text into a 400-wide area, so scroll sideways on narrow screens. -->
+                <Border Style="{StaticResource Artboard}">
+                    <ScrollView Orientation="Horizontal">
+                        <GraphicsView Drawable="{StaticResource stringDrawable}"
+                                      HeightRequest="250"
+                                      WidthRequest="400" />
+                    </ScrollView>
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Attributed text" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="DrawText" Style="{StaticResource ApiName}" />
+                </Grid>
+                <!-- AttributedTextDrawable draws text into a 400-wide area, so scroll sideways on narrow screens. -->
+                <Border Style="{StaticResource Artboard}">
+                    <ScrollView Orientation="Horizontal">
+                        <GraphicsView Drawable="{StaticResource attributedTextDrawable}"
+                                      HeightRequest="120"
+                                      WidthRequest="400" />
+                    </ScrollView>
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="Fill, stroke, and shadow" Style="{StaticResource SectionHeader}" Margin="4,8,4,-8" SemanticProperties.HeadingLevel="Level2" />
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Fill and stroke" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="FillPath + DrawPath" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource fillAndStrokeDrawable}"
+                                  HeightRequest="200" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Shadow" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="SetShadow" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource shadowDrawable}"
+                                  HeightRequest="140" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Regular dashed object" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="StrokeDashPattern" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource regularDashedObjectDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Irregular dashed object" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="StrokeDashPattern" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource irregularDashedObjectDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Line ends" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="StrokeLineCap" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource lineEndsDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Line joins" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="StrokeLineJoin" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource lineJoinsDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="Clipping" Style="{StaticResource SectionHeader}" Margin="4,8,4,-8" SemanticProperties.HeadingLevel="Level2" />
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Clipping" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="ClipPath" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource clippingDrawable}"
+                                  HeightRequest="300" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Subtract clipping" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="SubtractFromClip" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource subtractClippingDrawable}"
+                                  HeightRequest="300" />
+                </Border>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

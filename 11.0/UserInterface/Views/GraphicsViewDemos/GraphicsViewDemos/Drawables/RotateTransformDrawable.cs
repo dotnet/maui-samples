@@ -4,7 +4,7 @@
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.FontColor = App.SecondaryColor;
+            canvas.FontColor = Colors.Blue;
             canvas.FontSize = 18;
 
             canvas.Rotate(45);
