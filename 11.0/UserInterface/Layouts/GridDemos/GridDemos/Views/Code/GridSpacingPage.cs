@@ -24,10 +24,11 @@
             // Row 0
             grid.Add(new BoxView
             {
-                Color = Colors.Green
+                Color = AppResources.Color("DeepGreen")
             });
             grid.Add(new Label
             {
+                Style = AppResources.Style("CellLabel"),
                 Text = "Row 0, Column 0",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -35,10 +36,11 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.Blue
+                Color = AppResources.Color("DeepBlue")
             }, 1, 0);
             grid.Add(new Label
             {
+                Style = AppResources.Style("CellLabel"),
                 Text = "Row 0, Column 1",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -47,10 +49,11 @@
             // Row 1
             grid.Add(new BoxView
             {
-                Color = Colors.Teal
+                Color = AppResources.Color("DeepTeal")
             }, 0, 1);
             grid.Add(new Label
             {
+                Style = AppResources.Style("CellLabel"),
                 Text = "Row 1, Column 0",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -58,22 +61,24 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.Purple
+                Color = AppResources.Color("DeepViolet")
             }, 1, 1);
             grid.Add(new Label
             {
-                Text = "Row1, Column 1",
+                Style = AppResources.Style("CellLabel"),
+                Text = "Row 1, Column 1",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
             }, 1, 1);
 
             // Row 2
-            BoxView boxView = new BoxView { Color = Colors.Red };
+            BoxView boxView = new BoxView { Color = AppResources.Color("DeepRose") };
             Grid.SetRow(boxView, 2);
             Grid.SetColumnSpan(boxView, 2);
             Label label = new Label
             {
-                Text = "Row 2, Column 0 and 1",
+                Style = AppResources.Style("CellLabel"),
+                Text = "Row 2, Columns 0 and 1",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
             };
@@ -83,8 +88,11 @@
             grid.Add(boxView);
             grid.Add(label);
 
-            Title = "Grid spacing demo";
-            Content = grid;
+            Title = "Grid spacing";
+            Content = DemoChrome.Create(
+                "Grid spacing",
+                "RowSpacing = 6 and ColumnSpacing = 6 add a gap between the rows and between the columns.",
+                grid);
         }
     }
 }

@@ -24,10 +24,11 @@
             // Grid to obtain the default row and column settings.
             grid.Add(new BoxView
             {
-                Color = Colors.Green
+                Color = AppResources.Color("DeepGreen")
             });
             grid.Add(new Label
             {
+                Style = AppResources.Style("CellLabel"),
                 Text = "Row 0, Column 0",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -37,10 +38,11 @@
             // to the Add method. 
             grid.Add(new BoxView
             {
-                Color = Colors.Blue
+                Color = AppResources.Color("DeepBlue")
             }, 1, 0);
             grid.Add(new Label
             {
+                Style = AppResources.Style("CellLabel"),
                 Text = "Row 0, Column 1",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -51,10 +53,11 @@
             // to the Add method overload.
             grid.Add(new BoxView
             {
-                Color = Colors.Teal
+                Color = AppResources.Color("DeepTeal")
             }, 0, 1);
             grid.Add(new Label
             {
+                Style = AppResources.Style("CellLabel"),
                 Text = "Row 1, Column 0",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -64,11 +67,12 @@
             // to the Add method overload.
             grid.Add(new BoxView
             {
-                Color = Colors.Purple
+                Color = AppResources.Color("DeepViolet")
             }, 1, 1);
             grid.Add(new Label
             {
-                Text = "Row1, Column 1",
+                Style = AppResources.Style("CellLabel"),
+                Text = "Row 1, Column 1",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
             }, 1, 1);
@@ -76,12 +80,13 @@
             // Row 2
             // Alternatively, the BoxView and Label can be positioned in cells with the Grid.SetRow
             // and Grid.SetColumn methods.
-            BoxView boxView = new BoxView { Color = Colors.Red };
+            BoxView boxView = new BoxView { Color = AppResources.Color("DeepRose") };
             Grid.SetRow(boxView, 2);
             Grid.SetColumnSpan(boxView, 2);
             Label label = new Label
             {
-                Text = "Row 2, Column 0 and 1",
+                Style = AppResources.Style("CellLabel"),
+                Text = "Row 2, Columns 0 and 1",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
             };
@@ -91,8 +96,11 @@
             grid.Add(boxView);
             grid.Add(label);
 
-            Title = "Basic Grid demo";
-            Content = grid;
+            Title = "Rows and columns";
+            Content = DemoChrome.Create(
+                "Rows and columns",
+                "new GridLength(2, GridUnitType.Star) makes the first row twice as tall as the second, the last row is 100 tall, and Grid.SetColumnSpan spans both columns.",
+                grid);
         }
     }
 }
