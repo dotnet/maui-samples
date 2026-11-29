@@ -1,11 +1,17 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ControlTemplateDemos.Controls"
              x:Class="ControlTemplateDemos.Controls.HeaderFooterPage"
              x:DataType="controls:HeaderFooterPage">
     <ContentPage.Resources>
+        <!-- Replaces the app's implicit Entry style on these pages, so it repeats its colors and font. -->
         <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource FieldLight}, Dark={StaticResource FieldDark}}" />
+            <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+            <Setter Property="FontFamily" Value="InterRegular" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
             <Setter Property="VisualStateManager.VisualStateGroups">
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CommonStates">
@@ -26,67 +32,91 @@
             </Setter>
         </Style>
 
+        <!-- A soft violet header and footer -->
         <ControlTemplate x:Key="SecondaryColorTemplate">
-            <Grid RowDefinitions="0.1*,0.8*,0.1*">
-                <BoxView Color="{StaticResource Secondary}" />
+            <!-- The bottom edge ignores the safe area, so the footer color reaches the bottom of the screen. -->
+            <Grid RowDefinitions="0.1*,0.8*,0.1*"
+                  SafeAreaEdges="Container,Container,Container,None">
+                <BoxView Color="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
                 <Label Margin="20,0,0,0"
                        Text="{TemplateBinding HeaderText}"
-                       TextColor="{StaticResource Primary}"
+                       TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                       FontFamily="InterBold"
                        FontSize="24"
                        VerticalOptions="Center" />
                 <ContentPresenter Grid.Row="1" />
                 <BoxView Grid.Row="2"
-                         Color="{StaticResource Secondary}" />
-                <Label x:Name="changeThemeLabel"
-                       Grid.Row="2"
-                       Margin="20,0,0,0"
-                       Text="Change Theme"
-                       TextColor="{StaticResource Primary}"
-                       HorizontalOptions="Start"
-                       VerticalOptions="Center">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnChangeThemeLabelTapped" />
-                    </Label.GestureRecognizers>
-                </Label>
-                <controls:HyperlinkLabel Grid.Row="2"
-                                         Margin="0,0,20,0"
-                                         Text="Help"
-                                         TextColor="{StaticResource Primary}"
-                                         Url="https://docs.microsoft.com/dotnet/maui"
-                                         HorizontalOptions="End"
-                                         VerticalOptions="Center" />
+                         Color="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                <!-- Layouts respect the safe area by default, so the footer content stays above the home indicator. -->
+                <Grid Grid.Row="2"
+                      Padding="20,0">
+                    <Border Background="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Center">
+                        <Label x:Name="changeThemeLabel"
+                               Padding="14,8"
+                               Text="Change Theme"
+                               TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                               FontFamily="InterSemiBold"
+                               FontSize="15">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangeThemeLabelTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+                    <controls:HyperlinkLabel Text="Help"
+                                             TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                             TextDecorations="Underline"
+                                             Url="https://learn.microsoft.com/dotnet/maui/"
+                                             HorizontalOptions="End"
+                                             VerticalOptions="Center" />
+                </Grid>
             </Grid>
         </ControlTemplate>
 
+        <!-- A deep teal header and footer -->
         <ControlTemplate x:Key="TertiaryColorTemplate">
-            <Grid RowDefinitions="0.1*,0.8*,0.1*">
-                <BoxView Color="{StaticResource Tertiary}" />
+            <!-- The bottom edge ignores the safe area, so the footer color reaches the bottom of the screen. -->
+            <Grid RowDefinitions="0.1*,0.8*,0.1*"
+                  SafeAreaEdges="Container,Container,Container,None">
+                <BoxView Color="{StaticResource DeepTeal}" />
                 <Label Margin="20,0,0,0"
                        Text="{TemplateBinding HeaderText}"
-                       TextColor="Black"
+                       TextColor="{StaticResource White}"
+                       FontFamily="InterBold"
                        FontSize="24"
                        VerticalOptions="Center" />
                 <ContentPresenter Grid.Row="1" />
                 <BoxView Grid.Row="2"
-                         Color="{StaticResource Tertiary}" />
-                <Label x:Name="changeThemeLabel"
-                       Grid.Row="2" 
-                       Margin="20,0,0,0"
-                       Text="Change Theme"
-                       TextColor="Black"
-                       HorizontalOptions="Start"
-                       VerticalOptions="Center">
-                    <Label.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnChangeThemeLabelTapped" />
-                    </Label.GestureRecognizers>
-                </Label>
-                <controls:HyperlinkLabel Grid.Row="2"
-                                         Margin="0,0,20,0"
-                                         Text="Help"
-                                         TextColor="Black"
-                                         Url="https://docs.microsoft.com/dotnet/maui"
-                                         HorizontalOptions="End"
-                                         VerticalOptions="Center" />
+                         Color="{StaticResource DeepTeal}" />
+                <!-- Layouts respect the safe area by default, so the footer content stays above the home indicator. -->
+                <Grid Grid.Row="2"
+                      Padding="20,0">
+                    <Border Background="{StaticResource White}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 18"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Center">
+                        <Label x:Name="changeThemeLabel"
+                               Padding="14,8"
+                               Text="Change Theme"
+                               TextColor="{StaticResource DeepTeal}"
+                               FontFamily="InterSemiBold"
+                               FontSize="15">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangeThemeLabelTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+                    <controls:HyperlinkLabel Text="Help"
+                                             TextColor="{StaticResource White}"
+                                             TextDecorations="Underline"
+                                             Url="https://learn.microsoft.com/dotnet/maui/"
+                                             HorizontalOptions="End"
+                                             VerticalOptions="Center" />
+                </Grid>
             </Grid>
         </ControlTemplate>
 
