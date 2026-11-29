@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using Microsoft.Maui.Controls.Shapes;
 
 namespace ClassHierarchy;
 
@@ -87,19 +88,106 @@ class ClassHierarchyPage : ContentPage
         // Create the StackLayout for displaying the list.
         stackLayout = new StackLayout
         {
-            Spacing = 0
+            Spacing = 6,
+            Padding = new Thickness(20, 16)
         };
 
         // Recursive method for adding items to StackLayout.
         AddItemToStackLayout(rootClass, 0);
 
         // Put the StackLayout in a ScrollView.
-        this.Content = new ScrollView
+        ScrollView scrollView = new ScrollView
         {
-            Content = stackLayout,
-            Padding = new Thickness(16,
-                DeviceInfo.Platform == DevicePlatform.iOS ? 20 : 6, 0, 0)
+            Content = stackLayout
         };
+
+        // Show a header above the list, and the list in a rounded surface.
+        Title = "Class hierarchy";
+
+        Grid grid = new Grid
+        {
+            Style = AppResources.Style("DemoLayout"),
+            // Keep the header out of the status bar and notch area.
+            SafeAreaEdges = SafeAreaEdges.Container,
+            Padding = new Thickness(20, 16, 20, 24),
+            RowDefinitions = { new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Star) }
+        };
+        grid.Add(CreateHeader(stackLayout.Children.Count));
+        grid.Add(new Border
+        {
+            Style = AppResources.Style("ListSurface"),
+            Content = scrollView
+        }, 0, 1);
+
+        this.Content = grid;
+    }
+
+    View CreateHeader(int typeCount)
+    {
+        Label titleLabel = new Label { Text = "Class hierarchy", Style = AppResources.Style("Title1") };
+        SemanticProperties.SetHeadingLevel(titleLabel, SemanticHeadingLevel.Level1);
+
+        // A legend that uses the same colors as the list items.
+        Label abstractLegend = new Label { Text = "Abstract or static classes", FontSize = 13 };
+        SetAbstractStyle(abstractLegend);
+
+        // FlexLayout wraps the type count to a new line on narrow screens.
+        FlexLayout legend = new FlexLayout
+        {
+            Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap,
+            AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Center,
+            Margin = new Thickness(0, 6, 0, 0)
+        };
+        legend.Add(CreateLegendPill(abstractLegend));
+        legend.Add(CreateLegendPill(new Label { Text = "Other types", FontSize = 13 }));
+        legend.Add(new Label
+        {
+            Text = $"{typeCount} types",
+            Style = AppResources.Style("Caption"),
+            Margin = new Thickness(4, 4, 0, 4)
+        });
+
+        return new VerticalStackLayout
+        {
+            Style = AppResources.Style("DemoHeader"),
+            Children =
+            {
+                new Label { Text = ".NET MAUI · Reflection", Style = AppResources.Style("Eyebrow") },
+                titleLabel,
+                new Label
+                {
+                    Text = "The public top-level types in Microsoft.Maui.Controls, each indented under its base class. Abstract and static classes, which you can't create, are highlighted.",
+                    Style = AppResources.Style("Lead")
+                },
+                legend
+            }
+        };
+    }
+
+    static Border CreateLegendPill(Label label)
+    {
+        Border pill = new Border
+        {
+            Padding = new Thickness(12, 5),
+            Margin = new Thickness(0, 4, 8, 4),
+            StrokeThickness = 1,
+            StrokeShape = new RoundRectangle { CornerRadius = 14 },
+            Content = label
+        };
+        pill.SetAppTheme<Brush>(Border.StrokeProperty,
+            new SolidColorBrush(AppResources.Color("OutlineLight")),
+            new SolidColorBrush(AppResources.Color("OutlineDark")));
+        pill.SetAppTheme<Brush>(Border.BackgroundProperty,
+            new SolidColorBrush(AppResources.Color("SurfaceLight")),
+            new SolidColorBrush(AppResources.Color("SurfaceDark")));
+        return pill;
+    }
+
+    static void SetAbstractStyle(Label label)
+    {
+        label.FontFamily = "InterSemiBold";
+        label.SetAppThemeColor(Label.TextColorProperty,
+            AppResources.Color("PrimaryLight"), AppResources.Color("PrimaryDark"));
     }
 
     void AddChildrenToParent(ClassAndSubclasses parentClass,
@@ -123,14 +211,18 @@ class ClassHierarchyPage : ContentPage
         // Use GetDisplayName method for consistent naming
         string name = GetDisplayName(parentClass.Type);
 
-        // Create Label and add to StackLayout
+        // Create Label and add to StackLayout.
+        // The Margin indents each class under its base class.
         Label label = new Label
         {
-            Text = string.Format("{0}{1}", new string(' ', 4 * level),
-                                            name),
-            TextColor = parentClass.Type.GetTypeInfo().IsAbstract ?
-                (Color)Application.Current.Resources["Primary"] : null
+            Text = name,
+            FontSize = 15,
+            Margin = new Thickness(20 * level, 0, 0, 0)
         };
+
+        // Abstract classes (including static classes, which are abstract and sealed) are shown in the app's primary color.
+        if (parentClass.Type.GetTypeInfo().IsAbstract)
+            SetAbstractStyle(label);
 
         stackLayout.Children.Add(label);
 
