@@ -25,18 +25,19 @@
         <Border Grid.Row="1"
                 Style="{StaticResource DemoSurface}"
                 Padding="20,4">
-            <Grid ColumnDefinitions="*,Auto"
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="16"
                   RowDefinitions="52,1,52,1,52">
-                <Label Text="Age" Style="{StaticResource BodySecondary}" VerticalOptions="Center" />
-                <Label Grid.Column="1" Text="{Binding Age}" FontFamily="InterSemiBold" VerticalOptions="Center" />
+                <Label Text="Age" Style="{StaticResource BodySecondary}" LineHeight="1" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Age}" FontFamily="InterSemiBold" HorizontalTextAlignment="End" VerticalOptions="Center" />
                 <BoxView Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
 
-                <Label Grid.Row="2" Text="Occupation" Style="{StaticResource BodySecondary}" VerticalOptions="Center" />
-                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Occupation}" FontFamily="InterSemiBold" VerticalOptions="Center" />
+                <Label Grid.Row="2" Text="Occupation" Style="{StaticResource BodySecondary}" LineHeight="1" VerticalOptions="Center" />
+                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Occupation}" FontFamily="InterSemiBold" HorizontalTextAlignment="End" VerticalOptions="Center" />
                 <BoxView Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
 
-                <Label Grid.Row="4" Text="Country" Style="{StaticResource BodySecondary}" VerticalOptions="Center" />
-                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Country}" FontFamily="InterSemiBold" VerticalOptions="Center" />
+                <Label Grid.Row="4" Text="Country" Style="{StaticResource BodySecondary}" LineHeight="1" VerticalOptions="Center" />
+                <Label Grid.Row="4" Grid.Column="1" Text="{Binding Country}" FontFamily="InterSemiBold" HorizontalTextAlignment="End" VerticalOptions="Center" />
             </Grid>
         </Border>
 
