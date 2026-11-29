@@ -48,7 +48,8 @@
                         <Label Text="What's your favorite animal?"
                                Style="{StaticResource Headline}" />
                         <RadioButton Value="Cat"
-                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Cat">
                             <RadioButton.Content>
                                 <Image Source="cat.png"
                                        HorizontalOptions="Start"
@@ -56,7 +57,8 @@
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton Value="Dog"
-                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Dog">
                             <RadioButton.Content>
                                 <Image Source="dog.png"
                                        HorizontalOptions="Start"
@@ -64,7 +66,8 @@
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton Value="Elephant"
-                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Elephant">
                             <RadioButton.Content>
                                 <Image Source="elephant.png"
                                        HorizontalOptions="Start"
@@ -72,7 +75,8 @@
                             </RadioButton.Content>
                         </RadioButton>
                         <RadioButton Value="Monkey"
-                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Monkey">
                             <RadioButton.Content>
                                 <Image Source="monkey.png"
                                        HorizontalOptions="Start"

@@ -95,7 +95,8 @@
                           ColumnSpacing="8">
                         <RadioButton Grid.Column="0"
                                      Value="Cat"
-                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Cat">
                             <RadioButton.Content>
                                 <VerticalStackLayout Spacing="6">
                                     <Image Source="cat.png"
@@ -110,7 +111,8 @@
                         </RadioButton>
                         <RadioButton Grid.Column="1"
                                      Value="Dog"
-                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Dog">
                             <RadioButton.Content>
                                 <VerticalStackLayout Spacing="6">
                                     <Image Source="dog.png"
@@ -125,7 +127,8 @@
                         </RadioButton>
                         <RadioButton Grid.Column="2"
                                      Value="Elephant"
-                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Elephant">
                             <RadioButton.Content>
                                 <VerticalStackLayout Spacing="6">
                                     <Image Source="elephant.png"
@@ -140,7 +143,8 @@
                         </RadioButton>
                         <RadioButton Grid.Column="3"
                                      Value="Monkey"
-                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged">
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Monkey">
                             <RadioButton.Content>
                                 <VerticalStackLayout Spacing="6">
                                     <Image Source="monkey.png"

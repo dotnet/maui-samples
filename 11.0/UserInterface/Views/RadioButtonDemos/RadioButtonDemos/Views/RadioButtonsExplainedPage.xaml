@@ -30,7 +30,7 @@
                     <OnPlatform x:TypeArguments="View">
                         <On Platform="iOS, MacCatalyst, WinUI">
                             <!-- iOS, Mac Catalyst, and Windows can assign a View to RadioButton.Content. -->
-                            <RadioButton>
+                            <RadioButton SemanticProperties.Description="Monkey">
                                 <RadioButton.Content>
                                     <HorizontalStackLayout Spacing="8">
                                         <Image Source="monkey.png" />
@@ -50,7 +50,7 @@
                            Style="{StaticResource SectionHeader}" />
                     <Label Text="When RadioButton.Content is a View, it will be displayed on supported platforms and will otherwise fallback to a string representation:"
                            Style="{StaticResource Caption}" />
-                    <RadioButton>
+                    <RadioButton SemanticProperties.Description="Elephant">
                         <RadioButton.Content>
                             <Image Source="elephant.png"
                                    HorizontalOptions="Start" />
@@ -62,7 +62,8 @@
                            Style="{StaticResource SectionHeader}" />
                     <Label Text="When a ControlTemplate is applied, a View can be assigned to RadioButton.Content on every platform:"
                            Style="{StaticResource Caption}" />
-                    <RadioButton ControlTemplate="{x:Static RadioButton.DefaultTemplate}">
+                    <RadioButton ControlTemplate="{x:Static RadioButton.DefaultTemplate}"
+                                 SemanticProperties.Description="Cat">
                         <RadioButton.Content>
                             <Image Source="cat.png"
                                    HorizontalOptions="Start" />
