@@ -4,7 +4,23 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ShellFlyoutSample"
-    Shell.FlyoutBehavior="Flyout">
+    xmlns:controls="clr-namespace:ShellFlyoutSample.Controls"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+    FlyoutBackdrop="#66000000">
+
+    <Shell.FlyoutHeader>
+        <controls:FlyoutHeader />
+    </Shell.FlyoutHeader>
+
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="24,*" Style="{StaticResource FlyoutItemLayout}">
+                <Label Text="{Binding FlyoutIcon, Converter={StaticResource FontImageSourceGlyph}}" Style="{StaticResource FlyoutItemIcon}" />
+                <Label Grid.Column="1" Text="{Binding Title}" Style="{StaticResource FlyoutItemLabel}" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
 
     <FlyoutItem Title="One" FlyoutIcon="{StaticResource IconOne}">
         <ShellContent
