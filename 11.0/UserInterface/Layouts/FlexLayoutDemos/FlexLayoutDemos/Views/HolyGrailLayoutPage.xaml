@@ -1,43 +1,59 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FlexLayoutDemos.Views.HolyGrailLayoutPage"
-             Title="Holy Grail Layout">
+             Title="Holy grail layout">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FlexLayout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Holy grail layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="A column FlexLayout holds a header, a footer, and a row FlexLayout with FlexLayout.Grow=&quot;1&quot;. FlexLayout.Order=&quot;-1&quot; moves the navigation bar first." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
-    <FlexLayout Direction="Column">
-        
-        <!-- Header -->
-        <Label Text="HEADER"
-               FontSize="20"
-               BackgroundColor="Aqua"
-               HorizontalTextAlignment="Center" />
-        
-        <!-- Body -->
-        <FlexLayout FlexLayout.Grow="1">
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <FlexLayout Direction="Column">
 
-            <!-- Content -->
-            <Label Text="CONTENT"
-                   FontSize="20"
-                   BackgroundColor="Gray"
-                   HorizontalTextAlignment="Center"
-                   VerticalTextAlignment="Center"
-                   FlexLayout.Grow="1" />
+                <!-- Header -->
+                <Label Text="HEADER"
+                       FontSize="20"
+                       FontFamily="InterSemiBold"
+                       TextColor="White"
+                       Background="{StaticResource Sky}"
+                       HorizontalTextAlignment="Center" />
 
-            <!-- Navigation items-->
-            <BoxView FlexLayout.Basis="50"
-                     FlexLayout.Order="-1"
-                     Color="Blue" />
-            
-            <!-- Aside items -->
-            <BoxView FlexLayout.Basis="50"
-                     Color="Green" />
+                <!-- Body -->
+                <FlexLayout FlexLayout.Grow="1">
 
-        </FlexLayout>
+                    <!-- Content -->
+                    <Label Text="CONTENT"
+                           FontSize="20"
+                           FontFamily="InterSemiBold"
+                           Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"
+                           FlexLayout.Grow="1" />
 
-        <!-- Footer -->
-        <Label Text="FOOTER"
-               FontSize="20"
-               BackgroundColor="Pink"
-               HorizontalTextAlignment="Center" />
-    </FlexLayout>
+                    <!-- Navigation items-->
+                    <BoxView FlexLayout.Basis="50"
+                             FlexLayout.Order="-1"
+                             Color="{StaticResource Blue}" />
+
+                    <!-- Aside items -->
+                    <BoxView FlexLayout.Basis="50"
+                             Color="{StaticResource Green}" />
+
+                </FlexLayout>
+
+                <!-- Footer -->
+                <Label Text="FOOTER"
+                       FontSize="20"
+                       FontFamily="InterSemiBold"
+                       TextColor="White"
+                       Background="{StaticResource DeepPink}"
+                       HorizontalTextAlignment="Center" />
+            </FlexLayout>
+        </Border>
+    </Grid>
 </ContentPage>

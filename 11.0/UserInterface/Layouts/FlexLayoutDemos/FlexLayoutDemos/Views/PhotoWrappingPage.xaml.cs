@@ -1,64 +1,33 @@
-﻿using System.Text.Json;
-
 namespace FlexLayoutDemos.Views
 {
-    class ImageList
-    {
-        public List<string> Photos { get; set; }
-    }
-
     public partial class PhotoWrappingPage : ContentPage
     {
-        HttpClient httpClient;
-        JsonSerializerOptions serializerOptions;
-
-        public PhotoWrappingPage ()
+        // 3D Fluent Emoji images in Resources/Images/Emoji
+        static readonly string[] photos =
         {
-            InitializeComponent ();
+            "sunrise_over_mountains.png", "snow_capped_mountain.png", "mount_fuji.png", "volcano.png",
+            "desert.png", "desert_island.png", "beach_with_umbrella.png", "national_park.png",
+            "camping.png", "sunset.png", "cityscape.png", "cityscape_at_dusk.png",
+            "bridge_at_night.png", "night_with_stars.png", "milky_way.png", "rainbow.png",
+            "water_wave.png", "cactus.png", "evergreen_tree.png", "sunflower.png",
+            "tulip.png", "cherry_blossom.png", "hot_beverage.png", "cow.png"
+        };
 
-            httpClient = new HttpClient();
-            serializerOptions = new JsonSerializerOptions
-            {
-                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-            };
-
-            LoadBitmapCollection();
-        }
-
-        async void LoadBitmapCollection()
+        public PhotoWrappingPage()
         {
-            try
-            {
-                Uri uri = new Uri("https://raw.githubusercontent.com/xamarin/docs-archive/master/Images/stock/small/stock.json");
-                HttpResponseMessage response = await httpClient.GetAsync(uri);
-                if (response.IsSuccessStatusCode)
-                {
-                    string content = await response.Content.ReadAsStringAsync();
-                    ImageList photos = JsonSerializer.Deserialize<ImageList>(content, serializerOptions);
+            InitializeComponent();
 
-                    // Create an Image object for each bitmap
-                    foreach (string photoUri in photos.Photos)
-                    {
-                        Image image = new Image
-                        {
-                            Source = ImageSource.FromUri(new Uri(photoUri)),
-                            HeightRequest = 100,
-                            WidthRequest = 100
-                        };
-                        flexLayout.Children.Add(image);
-                    }
-                }
-            }
-            catch
+            // Create an Image object for each bitmap
+            foreach (string photo in photos)
             {
-                flexLayout.Children.Add(new Label
+                Image image = new Image
                 {
-                    Text = "Cannot access list of bitmap files"
-                });
+                    Source = photo,
+                    HeightRequest = 100,
+                    WidthRequest = 100
+                };
+                flexLayout.Children.Add(image);
             }
-
-            activityIndicator.IsRunning = false;
-            activityIndicator.IsVisible = false;
         }
     }
 }
