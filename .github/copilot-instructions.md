@@ -123,4 +123,5 @@ Keep migration decisions, package/advisory tables, validation/coverage reports, 
 - **iOS code signing**: Projects requiring signing certs fail on macOS CI. Exclude in `eng/excluded_projects_macos.txt`
 - **Third-party Windows native assets**: Some packages lack native DLLs for new TFMs. Exclude in `eng/excluded_projects_windows.txt`
 - **Source generator analyzer errors**: MAUI source gen may use preview APIs. Suppress with `<NoWarn>` in `Directory.Build.props`, not individual projects
+- **Per-folder SDKs**: CI builds each project from its own folder so the nearest `global.json` selects its SDK, and installs the MAUI workload once per resolved SDK. Keep a `global.json` in every version folder and its SDK in the workflows' `dotnet-version` list. On macOS, `10.0/` builds pass `-p:ValidateSceneManifest=false` because those samples predate the iOS 27 UIScene requirement (MT7199)
 - **Workload mode**: Preview SDKs default to workload-set mode but may lack published workload sets. Use `dotnet workload config --update-mode manifests`
