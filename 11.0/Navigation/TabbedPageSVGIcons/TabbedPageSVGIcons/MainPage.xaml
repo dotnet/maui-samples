@@ -32,6 +32,7 @@
                  IconImageSource="apple.png">
         <ScrollView>
             <Grid Style="{StaticResource DemoLayout}"
+                  Padding="20,20,20,24"
                   RowDefinitions="Auto,Auto,Auto">
                 <VerticalStackLayout Style="{StaticResource DemoHeader}">
                     <Label Text="TabbedPage · SVG icon"
@@ -39,7 +40,7 @@
                     <Label Text="Tab 1"
                            Style="{StaticResource Title1}"
                            SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="This tab's icon is apple.svg. .NET MAUI converts SVG images to PNG at build time, so the page sets IconImageSource to apple.png."
+                    <Label Text="This tab's icon is apple.svg, converted to apple.png at build time."
                            Style="{StaticResource Lead}" />
                 </VerticalStackLayout>
                 <Border Grid.Row="1"
@@ -80,6 +81,7 @@
                  IconImageSource="android.png">
         <ScrollView>
             <Grid Style="{StaticResource DemoLayout}"
+                  Padding="20,20,20,24"
                   RowDefinitions="Auto,Auto,Auto">
                 <VerticalStackLayout Style="{StaticResource DemoHeader}">
                     <Label Text="TabbedPage · SVG icon"
@@ -87,7 +89,7 @@
                     <Label Text="Tab 2"
                            Style="{StaticResource Title1}"
                            SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="This tab's icon is android.svg. .NET MAUI converts SVG images to PNG at build time, so the page sets IconImageSource to android.png."
+                    <Label Text="This tab's icon is android.svg, converted to android.png at build time."
                            Style="{StaticResource Lead}" />
                 </VerticalStackLayout>
                 <Border Grid.Row="1"
@@ -128,6 +130,7 @@
                  IconImageSource="windows.png">
         <ScrollView>
             <Grid Style="{StaticResource DemoLayout}"
+                  Padding="20,20,20,24"
                   RowDefinitions="Auto,Auto,Auto">
                 <VerticalStackLayout Style="{StaticResource DemoHeader}">
                     <Label Text="TabbedPage · SVG icon"
@@ -135,7 +138,7 @@
                     <Label Text="Tab 3"
                            Style="{StaticResource Title1}"
                            SemanticProperties.HeadingLevel="Level1" />
-                    <Label Text="This tab's icon is windows.svg. .NET MAUI converts SVG images to PNG at build time, so the page sets IconImageSource to windows.png."
+                    <Label Text="This tab's icon is windows.svg, converted to windows.png at build time."
                            Style="{StaticResource Lead}" />
                 </VerticalStackLayout>
                 <Border Grid.Row="1"
