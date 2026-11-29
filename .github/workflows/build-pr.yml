@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         # Keep the macos-26 matrix value so the check context stays `build (macos-26)`,
-        # which main requires. The .NET 11 Apple builds need Xcode 27.2, so that entry runs on the xcode-27 runner.
+        # which main requires. The current .NET 10 and .NET 11 Apple packs need Xcode 27.2, so that entry runs on the xcode-27 runner.
         os: [windows-latest, macos-26]
 
     # Always run so a change-detection failure fails the required checks instead of skipping them.
@@ -147,7 +147,13 @@ jobs:
           # Build from the project folder so the nearest global.json selects the matching .NET SDK.
           Push-Location ([System.IO.Path]::GetDirectoryName($projectToBuild))
           Write-Output "Using .NET SDK $(dotnet --version)"
-          dotnet build ([System.IO.Path]::GetFileName($projectToBuild))
+          $buildArgs = @()
+          if ($IsMacOS -and $projectToBuild -like './10.0/*') {
+            # The .NET 10 Apple packs build against the runner's iOS 27 SDK, which rejects apps without a UIScene manifest (MT7199).
+            # The 10.0 samples predate that requirement, so skip only this validation to keep compile coverage.
+            $buildArgs += '-p:ValidateSceneManifest=false'
+          }
+          dotnet build ([System.IO.Path]::GetFileName($projectToBuild)) @buildArgs
           $buildExitCode = $LASTEXITCODE
           Pop-Location
 
