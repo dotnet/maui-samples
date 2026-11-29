@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lists the pages on the navigation stack, top page first.
+     It isn't part of the navigation API: it only makes the stack visible. -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithNavigation"
+             x:Class="WorkingWithNavigation.NavigationStackView">
+    <Border Style="{StaticResource Card}"
+            Padding="16,14">
+        <VerticalStackLayout Spacing="10">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="8">
+                <Label Text="{x:Static local:MaterialIcons.Layers}"
+                       Style="{StaticResource Icon}"
+                       FontSize="18"
+                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Label Grid.Column="1"
+                       Text="Navigation stack"
+                       Style="{StaticResource SectionHeader}"
+                       VerticalOptions="Center"
+                       SemanticProperties.HeadingLevel="Level2" />
+                <Label x:Name="countLabel"
+                       Grid.Column="2"
+                       Style="{StaticResource Caption}"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout x:Name="pagesLayout"
+                                 Spacing="4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:StackEntry">
+                        <Border Padding="10,8"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Background="Transparent">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding IsCurrent}"
+                                             Value="True">
+                                    <Setter Property="Background"
+                                            Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="12">
+                                <Border WidthRequest="30"
+                                        HeightRequest="30"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 9"
+                                        Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}">
+                                    <Label Text="{Binding Position}"
+                                           FontFamily="InterSemiBold"
+                                           FontSize="14"
+                                           HorizontalTextAlignment="Center"
+                                           VerticalTextAlignment="Center"
+                                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                </Border>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Title}"
+                                       Style="{StaticResource Headline}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2"
+                                       Text="{Binding Role}"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>
