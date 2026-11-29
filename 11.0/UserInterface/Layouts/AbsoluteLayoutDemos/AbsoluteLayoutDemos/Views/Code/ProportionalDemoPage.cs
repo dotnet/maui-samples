@@ -28,20 +28,21 @@ namespace AbsoluteLayoutDemos.Views.Code
             AbsoluteLayout.SetLayoutFlags(label, AbsoluteLayoutFlags.PositionProportional);
 
             Title = "Proportional position";
+            AbsoluteLayout absoluteLayout = new AbsoluteLayout
+            {
+                Children =
+                {
+                    blue,
+                    green,
+                    red,
+                    neutral,
+                    label
+                }
+            };
             Content = DemoChrome.Create(
                 "Proportional position",
                 "AbsoluteLayoutFlags.PositionProportional makes X and Y proportional (0 to 1) while width and height stay absolute, so the children sit at the edges and the center.",
-                new AbsoluteLayout
-                {
-                    Children =
-                    {
-                        blue,
-                        green,
-                        red,
-                        neutral,
-                        label
-                    }
-                });
+                absoluteLayout);
         }
     }
 }
