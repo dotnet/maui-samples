@@ -43,7 +43,8 @@
     <!-- Text                                                          -->
     <!-- ============================================================ -->
 
-    <Style TargetType="Label">
+    <!-- Keyed so that scoped Label styles can use BasedOn="{StaticResource DefaultLabel}". -->
+    <Style x:Key="DefaultLabel" TargetType="Label">
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
         <Setter Property="FontFamily" Value="InterRegular" />
         <Setter Property="FontSize" Value="16" />
@@ -67,6 +68,7 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+    <Style TargetType="Label" BasedOn="{StaticResource DefaultLabel}" />
 
     <!-- Type scale -->
     <Style x:Key="Display" TargetType="Label">

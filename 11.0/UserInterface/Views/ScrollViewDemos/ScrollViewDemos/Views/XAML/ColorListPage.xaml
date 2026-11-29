@@ -11,7 +11,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="ScrollView as the root layout" Style="{StaticResource Eyebrow}" />
                 <Label Text="Color list in XAML" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="The page's content is a ScrollView. Its child is a VerticalStackLayout that uses BindableLayout to show every field of the Colors class, so it's as tall as all of its children together." Style="{StaticResource Lead}" />
+                <Label Text="The page's content is a ScrollView, so the whole page scrolls: the header, the hint, and a list that uses BindableLayout to show every field of the Colors class." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
@@ -26,18 +26,20 @@
                                      BindableLayout.ItemsSource="{x:Static local:NamedColor.All}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="local:NamedColor">
-                            <HorizontalStackLayout Spacing="14"
-                                                   Padding="0,6">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="14"
+                                  Padding="0,6">
                                 <Border Style="{StaticResource Swatch}">
                                     <BoxView Color="{Binding Color}"
                                              HeightRequest="32"
                                              WidthRequest="32"
                                              VerticalOptions="Center" />
                                 </Border>
-                                <Label Text="{Binding FriendlyName}"
+                                <Label Grid.Column="1"
+                                       Text="{Binding FriendlyName}"
                                        FontSize="24"
                                        VerticalOptions="Center" />
-                            </HorizontalStackLayout>
+                            </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>

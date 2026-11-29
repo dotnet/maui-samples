@@ -21,15 +21,20 @@ namespace ScrollViewDemos.Views.Code
                 };
                 label.SetBinding(Label.TextProperty, static (NamedColor nc) => nc.FriendlyName);
 
-                HorizontalStackLayout horizontalStackLayout = new HorizontalStackLayout
+                Grid row = new Grid
                 {
-                    Spacing = 14,
-                    Padding = new Thickness(0, 6)
+                    ColumnSpacing = 14,
+                    Padding = new Thickness(0, 6),
+                    ColumnDefinitions =
+                    {
+                        new ColumnDefinition(GridLength.Auto),
+                        new ColumnDefinition(GridLength.Star)
+                    }
                 };
-                horizontalStackLayout.Add(new Border { Style = AppStyle("Swatch"), Content = boxView });
-                horizontalStackLayout.Add(label);
+                row.Add(new Border { Style = AppStyle("Swatch"), Content = boxView }, 0, 0);
+                row.Add(label, 1, 0);
 
-                return horizontalStackLayout;
+                return row;
             });
 
             VerticalStackLayout stackLayout = new VerticalStackLayout { Padding = new Thickness(16, 8) };

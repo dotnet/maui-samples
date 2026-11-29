@@ -8,5 +8,4 @@ public static class MaterialIcons
     public const string DataObject = "\uead3";
     public const string MenuBook = "\uea19";
     public const string Palette = "\ue40a";
-    public const string SwapVert = "\ue8d5";
 }
