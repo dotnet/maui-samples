@@ -29,15 +29,32 @@ public partial class MainPage : ContentPage
 
 #if IOS || MACCATALYST
     // From iOS 26, a swipe to the right that starts anywhere on a pushed page navigates back,
-    // so a SwipeView never sees it and can't reveal its LeftItems. This turns that gesture off,
-    // and keeps the swipe from the left edge of the screen for going back.
+    // so a SwipeView never sees it and can't reveal its LeftItems. This makes that back swipe
+    // wait until the swipe gesture of each SwipeView on a pushed page fails. Anywhere else on
+    // the page, a swipe to the right still navigates back.
     void OnLoaded(object sender, EventArgs e)
+    {
+        if (Parent is NavigationPage navigationPage)
+        {
+            navigationPage.Pushed -= OnPushed;
+            navigationPage.Pushed += OnPushed;
+        }
+    }
+
+    void OnPushed(object sender, NavigationEventArgs e)
     {
         if ((OperatingSystem.IsIOSVersionAtLeast(26) || OperatingSystem.IsMacCatalystVersionAtLeast(26)) &&
             (Parent?.Handler as IPlatformViewHandler)?.ViewController is UIKit.UINavigationController navigationController &&
-            navigationController.InteractiveContentPopGestureRecognizer is { } contentPopGesture)
+            navigationController.InteractiveContentPopGestureRecognizer is { } backSwipe)
         {
-            contentPopGesture.Enabled = false;
+            foreach (SwipeView swipeView in e.Page.GetVisualTreeDescendants().OfType<SwipeView>())
+            {
+                if (swipeView.Handler?.PlatformView is UIKit.UIView platformView && platformView.GestureRecognizers is { } gestures)
+                {
+                    foreach (UIKit.UIPanGestureRecognizer swipeGesture in gestures.OfType<UIKit.UIPanGestureRecognizer>())
+                        backSwipe.RequireGestureRecognizerToFail(swipeGesture);
+                }
+            }
         }
     }
 #endif

@@ -33,7 +33,4 @@ All styling lives in resource dictionaries, so each page contains little more th
 - `Resources/Styles/Colors.xaml` defines the color tokens. Most come in `Light` and `Dark` pairs, plus a shared accent palette.
 - `Resources/Styles/Styles.xaml` defines implicit styles that theme every control, and explicit styles such as `Title1`, `Lead`, and `DemoSurface` that pages opt into. `SwipeRow` rounds the corners of a `SwipeView` and its swipe items, and `SwipeContent` gives the swipe content an opaque, theme-aware background.
 - The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`. The `favorite`, `delete`, and `share` swipe item icons are Material Icons Round glyphs saved as SVG files, which .NET MAUI converts to the PNG files that the pages reference.
-
-## Swiping right on iOS
-
-From iOS 26, a swipe to the right that starts anywhere on a pushed page navigates back, which stops a `SwipeView` from revealing its `LeftItems`. `MainPage` turns that gesture off when it loads, so every demo works with a swipe. The back button still navigates back.
+- From iOS 26, a swipe to the right anywhere on a pushed page navigates back, so `MainPage` makes that back swipe wait for the swipe gesture of each `SwipeView` to fail: a swipe to the right on a `SwipeView` reveals its `LeftItems`, and anywhere else on the page it still goes back.
