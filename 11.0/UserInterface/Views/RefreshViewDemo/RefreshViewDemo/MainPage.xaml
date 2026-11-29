@@ -12,9 +12,9 @@
     <ContentPage.Resources>
         <DataTemplate x:Key="ColorItemTemplate"
                       x:DataType="local:Item">
-            <Grid Margin="5"
-                  HeightRequest="104"
-                  WidthRequest="104">
+            <Grid Margin="4"
+                  HeightRequest="96"
+                  WidthRequest="96">
                 <BoxView Color="{Binding Color}"
                          CornerRadius="16" />
                 <Label Text="{Binding Name}"
@@ -29,8 +29,28 @@
     <Grid Padding="20,12,20,0"
           RowDefinitions="Auto,Auto,*"
           RowSpacing="16">
+        <!-- In landscape, hide the hero so the RefreshView keeps enough height. -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="Portrait">
+                    <VisualState.StateTriggers>
+                        <OrientationStateTrigger Orientation="Portrait" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="Landscape">
+                    <VisualState.StateTriggers>
+                        <OrientationStateTrigger Orientation="Landscape" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter TargetName="hero" Property="IsVisible" Value="False" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
         <!-- Hero -->
-        <Border StrokeThickness="0"
+        <Border x:Name="hero"
+                StrokeThickness="0"
                 StrokeShape="RoundRectangle 28"
                 Padding="0">
             <Border.Background>
@@ -105,34 +125,22 @@
             </Grid>
         </Border>
 
-        <!-- Instructions and options -->
+        <!-- Options -->
         <Border Grid.Row="1"
                 Style="{StaticResource Card}">
             <Grid ColumnDefinitions="Auto,*,Auto"
-                  RowDefinitions="Auto,Auto"
-                  ColumnSpacing="12"
-                  RowSpacing="12">
-                <Label Text="{x:Static local:MaterialIcons.SwipeDown}"
+                  ColumnSpacing="12">
+                <Label Text="{x:Static local:MaterialIcons.Refresh}"
                        Style="{StaticResource Icon}"
                        TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
-                <Label Grid.Column="1"
-                       Grid.ColumnSpan="2"
-                       Text="Pull the items down to refresh the ScrollView."
-                       VerticalOptions="Center" />
-                <Label Grid.Row="1"
-                       Text="{x:Static local:MaterialIcons.Refresh}"
-                       Style="{StaticResource Icon}"
-                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
-                <VerticalStackLayout Grid.Row="1"
-                                     Grid.Column="1"
+                <VerticalStackLayout Grid.Column="1"
                                      VerticalOptions="Center">
                     <Label Text="Pull to refresh"
                            FontFamily="InterMedium" />
                     <Label Text="IsRefreshEnabled"
                            Style="{StaticResource Caption}" />
                 </VerticalStackLayout>
-                <Switch Grid.Row="1"
-                        Grid.Column="2"
+                <Switch Grid.Column="2"
                         IsToggled="{Binding CanRefresh}"
                         SemanticProperties.Description="Pull to refresh"
                         VerticalOptions="Center" />
@@ -142,14 +150,16 @@
         <!-- The RefreshView fills the rest of the page. -->
         <Border Grid.Row="2"
                 Style="{StaticResource ListSurface}"
-                Margin="0,0,0,24"
-                Padding="8,0">
+                Margin="0,0,0,24">
             <RefreshView IsRefreshing="{Binding IsRefreshing}"
                          IsRefreshEnabled="{Binding CanRefresh}"
-                         RefreshColor="Teal"
+                         RefreshColor="{AppThemeBinding Light=Teal, Dark=#2DD4BF}"
                          Command="{Binding RefreshCommand}">
                 <ScrollView>
-                    <FlexLayout Direction="Row"
+                    <!-- Three 104-wide columns (96 + margins), centered. -->
+                    <FlexLayout WidthRequest="312"
+                                HorizontalOptions="Center"
+                                Direction="Row"
                                 Wrap="Wrap"
                                 AlignItems="Center"
                                 AlignContent="Start"
