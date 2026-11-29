@@ -2,9 +2,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CheckBoxDemos.BasicCheckBoxVisualStatesPage"
-             Title="Basic CheckBox Visual States">
+             Title="Visual states">
     <ContentPage.Resources>
-        <Style TargetType="CheckBox">
+        <!-- Every CheckBox on this page is red when it's empty and green when it's checked.
+             BasedOn keeps the app's CheckBox style, such as its minimum size. -->
+        <Style TargetType="CheckBox"
+               BasedOn="{StaticResource DefaultCheckBox}">
             <Setter Property="VisualStateManager.VisualStateGroups">
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CommonStates">
@@ -26,49 +29,65 @@
         </Style>
     </ContentPage.Resources>
 
-    <Grid Margin="20,35,20,20">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0.25*" />
-            <ColumnDefinition Width="0.20*" />
-            <ColumnDefinition Width="0.35*" />
-            <ColumnDefinition Width="0.20*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Label Text="Italic:"
-               VerticalOptions="Center" />
-        <CheckBox Grid.Column="1"
-                  CheckedChanged="OnItalicCheckBoxChanged"
-                  VerticalOptions="Center" />
-        <Label Grid.Column="2"
-               Text="Bold:"
-               VerticalOptions="Center" />
-        <CheckBox Grid.Column="3"
-                  CheckedChanged="OnBoldCheckBoxChanged"
-                  VerticalOptions="Center" />
-        <Label Grid.Row="1"
-               Text="Underline:"
-               VerticalOptions="Center" />
-        <CheckBox Grid.Row="1"
-                  Grid.Column="1"
-                  CheckedChanged="OnUnderlineCheckBoxChanged"
-                  VerticalOptions="Center" />
-        <Label Grid.Row="1"
-               Grid.Column="2"
-               Text="Strikethrough:"
-               VerticalOptions="Center" />
-        <CheckBox Grid.Row="1"
-                  Grid.Column="3"
-                  CheckedChanged="OnStrikethroughCheckBoxChanged"
-                  VerticalOptions="Center" />
-        <ScrollView Grid.Row="2"
-                    Grid.ColumnSpan="4">
-            <Label x:Name="label"
-                   FontSize="20"
-                   Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam, felis iaculis auctor amet curabitur justo faucibus, voluptate mollis, ipsum arcu in fusce. Felis per commodo tempus, in velit lacinia duis lacinia porttitor volutpat. Praesent eros incidunt. Eros purus arcu in suscipit urna. Condimentum eu, mauris sagittis mauris, augue nulla morbi, vehicula mattis cras vulputate sed. Metus amet, bibendum eget nulla consectetuer. Ipsum eget fusce, sapien aenean a. Sit id pellentesque tincidunt pulvinar ac, justo lacus enim. Consectetuer libero, mi aenean dui rhoncus, rutrum dolor lectus amet, praesent porttitor a varius tempor lorem et. Velit at auctor dolore, purus tellus mauris, magna eu ac erat orci ridiculus, leo luctus ultricies sapien in purus ipsum." />
-        </ScrollView>
-    </Grid>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Visual states and triggers" Style="{StaticResource Eyebrow}" />
+                <Label Text="Visual states" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A Style sets the Color of each CheckBox in its Normal and IsChecked visual states, so a box turns from red to green when you check it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="12,8">
+                <Grid ColumnDefinitions="Auto,*,Auto,*"
+                      RowDefinitions="Auto,Auto">
+                    <CheckBox CheckedChanged="OnItalicCheckBoxChanged"
+                              VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="Italic"
+                           FontAttributes="Italic"
+                           VerticalOptions="Center" />
+                    <CheckBox Grid.Column="2"
+                              CheckedChanged="OnBoldCheckBoxChanged"
+                              VerticalOptions="Center" />
+                    <Label Grid.Column="3"
+                           Text="Bold"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                    <CheckBox Grid.Row="1"
+                              CheckedChanged="OnUnderlineCheckBoxChanged"
+                              VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.Column="1"
+                           Text="Underline"
+                           TextDecorations="Underline"
+                           VerticalOptions="Center" />
+                    <CheckBox Grid.Row="1"
+                              Grid.Column="2"
+                              CheckedChanged="OnStrikethroughCheckBoxChanged"
+                              VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.Column="3"
+                           Text="Strikethrough"
+                           TextDecorations="Strikethrough"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}"
+                    Padding="20,16,20,20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Preview"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label x:Name="label"
+                           FontSize="18"
+                           LineHeight="1.25"
+                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam." />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
