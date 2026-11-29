@@ -20,7 +20,7 @@ The app sets the `ItemsSource` of a `TabbedPage` to three monkeys, and its `Item
   <img alt="The Chimpanzee, Orangutan, and Tamarin tabs of the TabbedPage, each with a monkey picture and its taxonomy, on iOS and Android" src="images/tabbedpagedemo-light.png">
 </picture>
 
-For more information about the sample see [Tabbed Page](https://docs.microsoft.com/dotnet/maui/user-interface/pages/tabbed-page).
+For more information about the sample see [Tabbed Page](https://learn.microsoft.com/dotnet/maui/user-interface/pages/tabbedpage).
 
 ## Styling and assets
 
