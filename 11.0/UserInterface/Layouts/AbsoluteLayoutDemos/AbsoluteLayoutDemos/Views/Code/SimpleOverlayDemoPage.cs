@@ -34,10 +34,10 @@ namespace AbsoluteLayoutDemos.Views.Code
 
             overlay = new ContentView
             {
-                BackgroundColor = Color.FromArgb("#C0808080"),
                 IsVisible = false,
                 Content = progressBar
             };
+            overlay.SetAppTheme<Brush>(BackgroundProperty, Color.FromArgb("#C0F6F5FA"), Color.FromArgb("#C00F0E14"));
             AbsoluteLayout.SetLayoutBounds(overlay, new Rect(0, 0, 1, 1));
             AbsoluteLayout.SetLayoutFlags(overlay, AbsoluteLayoutFlags.All);
 
@@ -50,8 +50,11 @@ namespace AbsoluteLayoutDemos.Views.Code
                 }
             };
 
-            Title = "Simple overlay demo";
-            Content = absoluteLayout;
+            Title = "Simple overlay";
+            Content = DemoChrome.Create(
+                "Simple overlay",
+                "Both children have layout bounds new Rect(0, 0, 1, 1) and AbsoluteLayoutFlags.All, so the semi-transparent overlay, added last, covers the content.",
+                absoluteLayout);
         }
 
         void OnButtonClicked(object sender, EventArgs e)

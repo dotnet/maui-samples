@@ -13,21 +13,24 @@ namespace AbsoluteLayoutDemos.Views.Code
 
         public BouncingTextDemoPage()
         {
-            label1 = new Label { Text = "Bouncing text", FontSize = 20 };
-            label2 = new Label { Text = "Bouncing text", FontSize = 20 };
+            label1 = new Label { Text = "Bouncing text", FontSize = 20, FontFamily = "InterSemiBold" };
+            label2 = new Label { Text = "Bouncing text", FontSize = 20, FontFamily = "InterSemiBold" };
 
             AbsoluteLayout.SetLayoutFlags(label1, AbsoluteLayoutFlags.PositionProportional);
             AbsoluteLayout.SetLayoutFlags(label2, AbsoluteLayoutFlags.PositionProportional);
 
-            Title = "Bouncing text demo";
-            Content = new AbsoluteLayout
-            {
-                Children =
+            Title = "Bouncing text";
+            Content = DemoChrome.Create(
+                "Bouncing text",
+                "A timer calls AbsoluteLayout.SetLayoutBounds with a proportional X or Y between 0 and 1, so the text bounces between the edges of the layout.",
+                new AbsoluteLayout
                 {
-                    label1,
-                    label2
-                }
-            };
+                    Children =
+                    {
+                        label1,
+                        label2
+                    }
+                });
         }
 
         ~BouncingTextDemoPage() => timer.Tick -= OnTimerTick;

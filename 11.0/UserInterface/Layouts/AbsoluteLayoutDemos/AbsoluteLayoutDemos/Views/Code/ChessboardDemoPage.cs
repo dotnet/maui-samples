@@ -10,7 +10,7 @@ namespace AbsoluteLayoutDemos.Views.Code
         {
             absoluteLayout = new AbsoluteLayout
             {
-                BackgroundColor = Colors.WhiteSmoke,
+                Style = AppResources.Style("TintedLayout"),
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
             };
@@ -25,10 +25,8 @@ namespace AbsoluteLayoutDemos.Views.Code
                         continue;
                     }
 
-                    BoxView boxView = new BoxView
-                    {
-                        Color = Colors.Black
-                    };
+                    BoxView boxView = new BoxView();
+                    boxView.SetAppThemeColor(BoxView.ColorProperty, AppResources.Color("PrimaryLight"), AppResources.Color("PrimaryDark"));
 
                     // x, y, width, height
                     Rect rect = new Rect(col / 7.0, row / 7.0, 1 / 8.0, 1 / 8.0);
@@ -44,8 +42,11 @@ namespace AbsoluteLayoutDemos.Views.Code
             };
             contentView.SizeChanged += OnContentViewSizeChanged;
 
-            Title = "Chessboard demo";
-            Content = contentView;
+            Title = "Chessboard";
+            Content = DemoChrome.Create(
+                "Chessboard",
+                "AbsoluteLayoutFlags.All makes position and size proportional. Each square is 1/8 of the board, and the board stays square as the page resizes.",
+                contentView);
         }
 
         void OnContentViewSizeChanged(object sender, EventArgs e)

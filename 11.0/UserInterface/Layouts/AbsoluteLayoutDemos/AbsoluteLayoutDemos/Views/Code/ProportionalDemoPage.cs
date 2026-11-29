@@ -6,38 +6,42 @@ namespace AbsoluteLayoutDemos.Views.Code
     {
         public ProportionalDemoPage()
         {
-            BoxView blue = new BoxView { Color = Colors.Blue };
+            BoxView blue = new BoxView { Color = AppResources.Color("Blue") };
             AbsoluteLayout.SetLayoutBounds(blue, new Rect(0.5, 0, 100, 25));
             AbsoluteLayout.SetLayoutFlags(blue, AbsoluteLayoutFlags.PositionProportional);
 
-            BoxView green = new BoxView { Color = Colors.Green };
+            BoxView green = new BoxView { Color = AppResources.Color("Green") };
             AbsoluteLayout.SetLayoutBounds(green, new Rect(0, 0.5, 25, 100));
             AbsoluteLayout.SetLayoutFlags(green, AbsoluteLayoutFlags.PositionProportional);
 
-            BoxView red = new BoxView { Color = Colors.Red };
+            BoxView red = new BoxView { Color = AppResources.Color("Rose") };
             AbsoluteLayout.SetLayoutBounds(red, new Rect(1, 0.5, 25, 100));
             AbsoluteLayout.SetLayoutFlags(red, AbsoluteLayoutFlags.PositionProportional);
 
-            BoxView black = new BoxView { Color = Colors.Black };
-            AbsoluteLayout.SetLayoutBounds(black, new Rect(0.5, 1, 100, 25));
-            AbsoluteLayout.SetLayoutFlags(black, AbsoluteLayoutFlags.PositionProportional);
+            BoxView neutral = new BoxView();
+            neutral.SetAppThemeColor(BoxView.ColorProperty, AppResources.Color("TextPrimaryLight"), AppResources.Color("TextPrimaryDark"));
+            AbsoluteLayout.SetLayoutBounds(neutral, new Rect(0.5, 1, 100, 25));
+            AbsoluteLayout.SetLayoutFlags(neutral, AbsoluteLayoutFlags.PositionProportional);
 
             Label label = new Label { Text = "Centered text" };
             AbsoluteLayout.SetLayoutBounds(label, new Rect(0.5, 0.5, 110, 25));
             AbsoluteLayout.SetLayoutFlags(label, AbsoluteLayoutFlags.PositionProportional);
 
-            Title = "Proportional demo";
-            Content = new AbsoluteLayout
-            {
-                Children =
+            Title = "Proportional position";
+            Content = DemoChrome.Create(
+                "Proportional position",
+                "AbsoluteLayoutFlags.PositionProportional makes X and Y proportional (0 to 1) while width and height stay absolute, so the children sit at the edges and the center.",
+                new AbsoluteLayout
                 {
-                    blue,
-                    green,
-                    red,
-                    black,
-                    label
-                }
-            };
+                    Children =
+                    {
+                        blue,
+                        green,
+                        red,
+                        neutral,
+                        label
+                    }
+                });
         }
     }
 }
