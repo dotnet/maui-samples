@@ -51,7 +51,8 @@ public partial class QueryPropertyResultPage : ContentPage
 			DeliveryLabel,
 			ExpectedLabel,
 			ActualLabel,
-			StatusLabel);
+			StatusLabel,
+			StatusPill);
 	}
 
 	async void OnBackToMatrix(object? sender, EventArgs e) =>
