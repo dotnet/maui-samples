@@ -11,15 +11,17 @@
             <Label Text="The code-behind converts each fractional rectangle to proportional LayoutBounds with X = x / (1 - width) and Y = y / (1 - height)." Style="{StaticResource Lead}" />
         </VerticalStackLayout>
 
+        <!-- The card is drawn behind the ContentView rather than around it: on iOS, a layout inside
+             a Border isn't arranged again when SizeChanged changes the figure's size. -->
         <Border Grid.Row="1"
-                Style="{StaticResource LayoutSurface}">
-            <ContentView Margin="20"
-                         SizeChanged="OnContentViewSizeChanged">
-                <AbsoluteLayout x:Name="absoluteLayout"
-                                Style="{StaticResource TintedLayout}"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center" />
-            </ContentView>
-        </Border>
+                Style="{StaticResource LayoutSurface}" />
+        <ContentView Grid.Row="1"
+                     Margin="20"
+                     SizeChanged="OnContentViewSizeChanged">
+            <AbsoluteLayout x:Name="absoluteLayout"
+                            Style="{StaticResource TintedLayout}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+        </ContentView>
     </Grid>
 </ContentPage>

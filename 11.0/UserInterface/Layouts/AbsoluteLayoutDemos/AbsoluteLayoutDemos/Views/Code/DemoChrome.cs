@@ -5,7 +5,7 @@ namespace AbsoluteLayoutDemos.Views.Code;
 // The XAML pages declare the same header and card in markup.
 static class DemoChrome
 {
-    // cardBehind draws the card behind the layout instead of around it. The Chessboard demo needs this:
+    // cardBehind draws the card behind the layout instead of around it. Demos that size their layout in SizeChanged need this:
     // on iOS, a layout inside a Border isn't arranged again when SizeChanged changes its size.
     public static View Create(string title, string description, View layout, bool cardBehind = false)
     {

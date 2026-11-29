@@ -56,7 +56,8 @@ namespace AbsoluteLayoutDemos.Views.Code
             Content = DemoChrome.Create(
                 "Proportional coordinates",
                 "The code converts each fractional rectangle to proportional layout bounds with X = x / (1 - width) and Y = y / (1 - height).",
-                contentView);
+                contentView,
+                cardBehind: true);
         }
 
         void OnContentViewSizeChanged(object sender, EventArgs args)
