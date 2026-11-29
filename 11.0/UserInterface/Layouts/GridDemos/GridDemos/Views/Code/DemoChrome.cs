@@ -5,7 +5,8 @@ namespace GridDemos.Views.Code;
 // The XAML pages declare the same header and card in markup.
 static class DemoChrome
 {
-    public static View Create(string title, string description, View layout)
+    // cardPadding insets the layout from the card's rounded corners, for layouts that fill the card.
+    public static View Create(string title, string description, View layout, double cardPadding = 0)
     {
         var titleLabel = new Label { Text = title, Style = AppResources.Style("Title1") };
         SemanticProperties.SetHeadingLevel(titleLabel, SemanticHeadingLevel.Level1);
@@ -24,6 +25,7 @@ static class DemoChrome
         var surface = new Border
         {
             Style = AppResources.Style("LayoutSurface"),
+            Padding = cardPadding,
             Content = layout
         };
 

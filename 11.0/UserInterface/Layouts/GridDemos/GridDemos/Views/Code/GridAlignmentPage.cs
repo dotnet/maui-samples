@@ -144,7 +144,8 @@
             Content = DemoChrome.Create(
                 "Grid alignment",
                 "HorizontalOptions and VerticalOptions set to LayoutOptions.Start, Center, or End position each label within its cell.",
-                grid);
+                grid,
+                cardPadding: 12);
         }
     }
 }

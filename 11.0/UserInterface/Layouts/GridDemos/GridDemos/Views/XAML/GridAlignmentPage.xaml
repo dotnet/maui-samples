@@ -12,7 +12,8 @@
         </VerticalStackLayout>
 
         <Border Grid.Row="1"
-                Style="{StaticResource LayoutSurface}">
+                Style="{StaticResource LayoutSurface}"
+                Padding="12">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition />
