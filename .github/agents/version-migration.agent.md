@@ -113,6 +113,8 @@ Only suppress in `Directory.Build.props`, never in individual projects.
 
 ### Workload installation failures
 
+The build workflows run `dotnet build` from each project's folder so the nearest `global.json` selects the SDK, and run the workload install from a folder that resolves to each needed SDK. Keep a `global.json` in every version folder; otherwise the newest installed SDK builds that folder's projects without a matching workload.
+
 Preview .NET SDKs may default to "workload-set" mode with no published workload set. Fix:
 ```yaml
 - name: Install .NET MAUI Workload
