@@ -1,23 +1,35 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StackLayoutDemos.Views.XAML.StackLayoutSpacingPage"
-             Title="StackLayout Spacing demo">
-    <StackLayout Margin="20"
-                 Spacing="6">
-        <Label Text="Primary colors" />
-        <BoxView Color="Red"
-                 HeightRequest="40" />
-        <BoxView Color="Yellow"
-                 HeightRequest="40" />
-        <BoxView Color="Blue"
-                 HeightRequest="40" />
-        <Label Text="Secondary colors" />
-        <BoxView Color="Green"
-                 HeightRequest="40" />
-        <BoxView Color="Orange"
-                 HeightRequest="40" />
-        <BoxView Color="Purple"
-                 HeightRequest="40" />
-    </StackLayout>
+             Title="Child spacing">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="StackLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Child spacing" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Spacing=&quot;6&quot; adds 6 device-independent units of space between each child." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <StackLayout Margin="20"
+                         Spacing="6">
+                <Label Text="Primary colors" />
+                <BoxView Color="{StaticResource Rose}"
+                         HeightRequest="40" />
+                <BoxView Color="{StaticResource Yellow}"
+                         HeightRequest="40" />
+                <BoxView Color="{StaticResource Blue}"
+                         HeightRequest="40" />
+                <Label Text="Secondary colors" />
+                <BoxView Color="{StaticResource Green}"
+                         HeightRequest="40" />
+                <BoxView Color="{StaticResource Orange}"
+                         HeightRequest="40" />
+                <BoxView Color="{StaticResource Violet}"
+                         HeightRequest="40" />
+            </StackLayout>
+        </Border>
+    </Grid>
 </ContentPage>
