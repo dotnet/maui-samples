@@ -1,5 +1,3 @@
-﻿
-
 namespace TabbedPageWithNavigationPage
 {
 	public class TodayPageCS : ContentPage
@@ -8,15 +6,11 @@ namespace TabbedPageWithNavigationPage
 		{
 			IconImageSource = "today.png";
 			Title = "Today";
-			Content = new StackLayout {
-				Children = {
-					new Label {
-						Text = "Today's appointments go here",
-						HorizontalOptions = LayoutOptions.Center,
-						VerticalOptions = LayoutOptions.Center
-					}
-				}
-			};
+			Content = DemoChrome.Create (
+				"TabbedPage · ContentPage",
+				"Today",
+				"This tab is a plain ContentPage, so it has no navigation bar. The Schedule tab wraps its page in a NavigationPage.",
+				DemoChrome.AppointmentList ("Today's appointments", SampleData.Today));
 		}
 	}
 }
