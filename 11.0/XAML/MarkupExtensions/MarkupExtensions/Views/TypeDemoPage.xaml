@@ -1,26 +1,41 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:MarkupExtensions"
              x:Class="MarkupExtensions.TypeDemoPage"
-             Title="x:Type Demo"
+             Title="Types"
              x:DataType="local:TypeDemoPage">
-    <StackLayout x:Name="stackLayout"
-                 Padding="10, 0">
-        <Button Text="Create a Slider"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                Command="{Binding CreateCommand}"
-                CommandParameter="{x:Type Slider}" />
-        <Button Text="Create a Stepper"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                Command="{Binding CreateCommand}"
-                CommandParameter="{x:Type Stepper}" />
-        <Button Text="Create a Switch"
-                HorizontalOptions="Center"
-                VerticalOptions="Center"
-                Command="{Binding CreateCommand}"
-                CommandParameter="{x:Type Switch}" />
-    </StackLayout>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="x:Type" Style="{StaticResource Eyebrow}" />
+            <Label Text="Types" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Each button's CommandParameter is an x:Type, such as {x:Type Slider}. Tap a button to create a view of that type and add it below." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <ScrollView>
+                <StackLayout x:Name="stackLayout"
+                             Padding="10, 0"
+                             Spacing="12">
+                    <Button Text="Create a Slider"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Command="{Binding CreateCommand}"
+                            CommandParameter="{x:Type Slider}" />
+                    <Button Text="Create a Stepper"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Command="{Binding CreateCommand}"
+                            CommandParameter="{x:Type Stepper}" />
+                    <Button Text="Create a Switch"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                            Command="{Binding CreateCommand}"
+                            CommandParameter="{x:Type Switch}" />
+                </StackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
 </ContentPage>
