@@ -4,9 +4,12 @@
              xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
              x:Class="CustomLayoutDemos.Views.HorizontalWrapLayoutPage"
              Title="Horizontal wrap layout">
+    <!-- Two 150-wide columns need more width than the other layout demos, so the page has less padding. -->
     <Grid RowDefinitions="Auto,*"
-          Style="{StaticResource DemoLayout}">
-        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
             <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
             <Label Text="Horizontal wrap layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
             <Label Text="HorizontalWrapLayout starts a new row when the next child doesn't fit. Spacing=&quot;20&quot; separates the children." Style="{StaticResource Lead}" />
@@ -14,9 +17,7 @@
 
         <Border Grid.Row="1"
                 Style="{StaticResource LayoutSurface}">
-            <!-- 10 instead of the usual 20, because the card already insets the demo from the screen edges.
-                 This keeps two 150-wide columns (150 + 20 + 150) on a phone. -->
-            <ScrollView Margin="10">
+            <ScrollView Margin="20">
                 <layouts:HorizontalWrapLayout Spacing="20">
                     <Image Source="sunrise_over_mountains.png"
                            WidthRequest="150" />

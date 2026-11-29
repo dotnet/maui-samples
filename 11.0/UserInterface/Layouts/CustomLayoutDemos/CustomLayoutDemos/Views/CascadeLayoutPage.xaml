@@ -4,9 +4,12 @@
              xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
              x:Class="CustomLayoutDemos.Views.CascadeLayoutPage"
              Title="Cascade layout">
+    <!-- The cascade needs more width than the other layout demos, so the page has less padding. -->
     <Grid RowDefinitions="Auto,*"
-          Style="{StaticResource DemoLayout}">
-        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
             <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
             <Label Text="Cascade layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
             <Label Text="CascadeLayout offsets each child from the previous one, right and down, by Spacing=&quot;30&quot;." Style="{StaticResource Lead}" />

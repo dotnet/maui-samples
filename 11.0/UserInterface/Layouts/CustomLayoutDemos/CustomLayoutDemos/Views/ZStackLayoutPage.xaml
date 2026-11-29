@@ -4,9 +4,12 @@
              xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
              x:Class="CustomLayoutDemos.Views.ZStackLayoutPage"
              Title="ZStack layout">
+    <!-- The labels need more width than the other layout demos, so the page has less padding. -->
     <Grid RowDefinitions="Auto,*"
-          Style="{StaticResource DemoLayout}">
-        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
             <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
             <Label Text="ZStack layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
             <Label Text="ZStackLayout gives every child the same bounds, so the labels' VerticalOptions place them over the image." Style="{StaticResource Lead}" />
@@ -22,29 +25,23 @@
                        WidthRequest="300"
                        HeightRequest="372"
                        HorizontalOptions="Center" />
-                <!-- ZStackLayoutManager measures each child at its natural size, so the labels stay on one line.
-                     Dark text reads well on these fills in both light and dark theme. -->
                 <Label Text="Text over the image, aligned to the top."
-                       Background="{StaticResource Orange}"
-                       TextColor="{StaticResource TextPrimaryLight}"
-                       Padding="10,4"
-                       FontSize="13"
+                       TextColor="{StaticResource Orange}"
+                       FontSize="15"
                        FontAttributes="Bold"
                        VerticalOptions="Start"
                        HorizontalOptions="Center" />
+                <!-- The middle label sits on the rocket, so it gets a fill. Dark text reads well on it in both themes. -->
                 <Label Text="Text over the image, in the middle."
                        Background="{StaticResource Green}"
                        TextColor="{StaticResource TextPrimaryLight}"
-                       Padding="10,4"
-                       FontSize="16"
+                       FontSize="20"
                        FontAttributes="Bold"
                        VerticalOptions="Center"
                        HorizontalOptions="Center" />
                 <Label Text="Text over the image, aligned to the bottom."
-                       Background="{StaticResource Rose}"
-                       TextColor="{StaticResource TextPrimaryLight}"
-                       Padding="10,4"
-                       FontSize="13"
+                       TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                       FontSize="15"
                        FontAttributes="Bold"
                        VerticalOptions="End"
                        HorizontalOptions="Center" />
