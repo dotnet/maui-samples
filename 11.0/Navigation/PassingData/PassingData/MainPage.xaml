@@ -17,21 +17,24 @@
                     Style="{StaticResource DemoSurface}">
                 <VerticalStackLayout Spacing="16">
                     <Grid ColumnDefinitions="Auto,*"
-                          ColumnSpacing="14">
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="12">
                         <Border Style="{StaticResource IconTile}"
                                 Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
                             <Label Text="{x:Static local:MaterialIcons.Schedule}"
                                    Style="{StaticResource Icon}"
                                    TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
                         </Border>
-                        <VerticalStackLayout Grid.Column="1"
-                                             Spacing="4"
-                                             VerticalOptions="Center">
-                            <Label Text="Passed to the constructor" Style="{StaticResource Headline}" />
-                            <Border Style="{StaticResource CodeChip}">
-                                <Label Text="new MainPage(string date)" Style="{StaticResource CodeLabel}" />
-                            </Border>
-                        </VerticalStackLayout>
+                        <Label Grid.Column="1"
+                               Text="Passed to the constructor"
+                               Style="{StaticResource Headline}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Style="{StaticResource CodeChip}">
+                            <Label Text="new MainPage(string date)" Style="{StaticResource CodeLabel}" />
+                        </Border>
                     </Grid>
 
                     <BoxView Style="{StaticResource Divider}" />

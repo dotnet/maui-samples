@@ -13,6 +13,7 @@ public class SecondPageCS : ContentPage
         var ageLabel = new Label
         {
             FontFamily = "InterSemiBold",
+            HorizontalTextAlignment = TextAlignment.End,
             VerticalOptions = LayoutOptions.Center
         };
         ageLabel.SetBinding(Label.TextProperty, "Age");
@@ -20,6 +21,7 @@ public class SecondPageCS : ContentPage
         var occupationLabel = new Label
         {
             FontFamily = "InterSemiBold",
+            HorizontalTextAlignment = TextAlignment.End,
             VerticalOptions = LayoutOptions.Center
         };
         occupationLabel.SetBinding(Label.TextProperty, "Occupation");
@@ -27,6 +29,7 @@ public class SecondPageCS : ContentPage
         var countryLabel = new Label
         {
             FontFamily = "InterSemiBold",
+            HorizontalTextAlignment = TextAlignment.End,
             VerticalOptions = LayoutOptions.Center
         };
         countryLabel.SetBinding(Label.TextProperty, "Country");
@@ -67,9 +70,10 @@ public class SecondPageCS : ContentPage
             },
             ColumnDefinitions =
             {
-                new ColumnDefinition { Width = GridLength.Star },
-                new ColumnDefinition { Width = GridLength.Auto }
-            }
+                new ColumnDefinition { Width = GridLength.Auto },
+                new ColumnDefinition { Width = GridLength.Star }
+            },
+            ColumnSpacing = 16
         };
 
         grid.Add(KeyLabel("Age"), 0, 0);
@@ -110,6 +114,7 @@ public class SecondPageCS : ContentPage
     {
         Text = text,
         Style = AppResources.Style("BodySecondary"),
+        LineHeight = 1,
         VerticalOptions = LayoutOptions.Center
     };
 

@@ -41,7 +41,13 @@ static class DemoChrome
                 new ColumnDefinition(GridLength.Auto),
                 new ColumnDefinition(GridLength.Star)
             },
-            ColumnSpacing = 14
+            RowDefinitions =
+            {
+                new RowDefinition(GridLength.Auto),
+                new RowDefinition(GridLength.Auto)
+            },
+            ColumnSpacing = 14,
+            RowSpacing = 12
         };
 
         var tile = new Border
@@ -56,20 +62,15 @@ static class DemoChrome
             AppResources.Color("OnPrimaryContainerLight"), AppResources.Color("OnPrimaryContainerDark"));
 
         grid.Add(tile);
-        grid.Add(new VerticalStackLayout
+        grid.Add(new Label { Text = title, Style = AppResources.Style("Headline"), VerticalOptions = LayoutOptions.Center }, 1, 0);
+
+        var codeChip = new Border
         {
-            Spacing = 4,
-            VerticalOptions = LayoutOptions.Center,
-            Children =
-            {
-                new Label { Text = title, Style = AppResources.Style("Headline") },
-                new Border
-                {
-                    Style = AppResources.Style("CodeChip"),
-                    Content = new Label { Text = code, Style = AppResources.Style("CodeLabel") }
-                }
-            }
-        }, 1, 0);
+            Style = AppResources.Style("CodeChip"),
+            Content = new Label { Text = code, Style = AppResources.Style("CodeLabel") }
+        };
+        grid.Add(codeChip, 0, 1);
+        Grid.SetColumnSpan(codeChip, 2);
         return grid;
     }
 
