@@ -1,20 +1,17 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:WorkingWithTriggers;assembly=WorkingWithTriggers"
              x:Class="WorkingWithTriggers.OnClickEventTriggerXaml"
-             Padding="20, 50, 120, 0">
+             Title="Event trigger in a style">
     <ContentPage.Resources>
         <ResourceDictionary>
-            <Style TargetType="Button">
+            <Style TargetType="Button"
+                   BasedOn="{StaticResource PrimaryButton}">
                 <Setter Property="HorizontalOptions"
                         Value="Center" />
                 <Setter Property="VerticalOptions"
                         Value="Center" />
-                <Setter Property="BorderWidth"
-                        Value="3" />
-                <Setter Property="FontSize"
-                        Value="20" />
                 <Style.Triggers>
                     <EventTrigger Event="Clicked">
                         <local:VisualElementPopTriggerAction />
@@ -24,12 +21,26 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <StackLayout>
-        <Label Text="EventTrigger in Style"
-               FontSize="10" />
-        <Button Text=" Do this! "
-                Clicked="OnDoThisClick" />
-        <Button Text=" Do that! "
-                Clicked="OnDoThatClick" />
-    </StackLayout>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="EventTrigger in a Style" Style="{StaticResource Eyebrow}" />
+                <Label Text="Event trigger in a style" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Tap a button: an EventTrigger in the implicit Button style runs a pop animation on Clicked." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- Extra padding and spacing leave room for the buttons to grow to twice their size -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Padding="0,24"
+                                     Spacing="48">
+                    <Button Text="Do this!"
+                            Clicked="OnDoThisClick" />
+                    <Button Text="Do that!"
+                            Clicked="OnDoThatClick" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
