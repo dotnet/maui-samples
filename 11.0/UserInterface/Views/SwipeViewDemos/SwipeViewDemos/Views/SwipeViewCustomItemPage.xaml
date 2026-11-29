@@ -11,6 +11,13 @@
             <Setter Property="StrokeShape" Value="RoundRectangle 30" />
             <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
         </Style>
+        <Style x:Key="CheckPill" TargetType="Border">
+            <Setter Property="Padding" Value="20,6" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
         <Style x:Key="AnswerLabel" TargetType="Label">
             <Setter Property="FontFamily" Value="InterBold" />
             <Setter Property="FontSize" Value="20" />
@@ -63,7 +70,7 @@
                             </SwipeView.LeftItems>
                             <Grid Style="{StaticResource SwipeContent}">
                                 <Label Text="What's 1+1?"
-                                       HorizontalOptions="Center"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>
@@ -72,27 +79,35 @@
                     <Border Style="{StaticResource SwipeRow}">
                         <SwipeView x:Name="swipeView2">
                             <SwipeView.LeftItems>
-                                <SwipeItems>
+                                <!-- RemainOpen, because a tap on the Entry also invokes the SwipeItemView. -->
+                                <SwipeItems SwipeBehaviorOnInvoked="RemainOpen">
                                     <SwipeItemView x:DataType="views:SwipeViewCustomItemPage"
                                                    Command="{Binding CheckAnswerCommand}"
                                                    CommandParameter="{Binding x:DataType='Entry', Source={x:Reference resultEntry}, Path=Text}">
                                         <VerticalStackLayout Margin="10"
-                                                             WidthRequest="300">
+                                                             WidthRequest="180"
+                                                             Spacing="8">
                                             <Entry x:Name="resultEntry"
                                                    Placeholder="Enter answer"
+                                                   Keyboard="Numeric"
+                                                   WidthRequest="160"
+                                                   HorizontalTextAlignment="Center"
                                                    HorizontalOptions="Center" />
-                                            <Label Text="Check"
-                                                   FontAttributes="Bold"
-                                                   HorizontalOptions="Center" />
+                                            <Border Style="{StaticResource CheckPill}">
+                                                <Label Text="Check"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                                                       HorizontalOptions="Center" />
+                                            </Border>
                                         </VerticalStackLayout>
                                     </SwipeItemView>
                                 </SwipeItems>
                             </SwipeView.LeftItems>
-                            <!-- Tall enough to show the Entry and the Label of the SwipeItemView. -->
+                            <!-- Tall enough to show the Entry and the Check button of the SwipeItemView. -->
                             <Grid Style="{StaticResource SwipeContent}"
-                                  HeightRequest="100">
+                                  HeightRequest="112">
                                 <Label Text="What's 2+2?"
-                                       HorizontalOptions="Center"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>

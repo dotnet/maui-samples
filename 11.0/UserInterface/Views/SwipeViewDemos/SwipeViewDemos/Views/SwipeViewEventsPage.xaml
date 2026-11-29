@@ -9,7 +9,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="Events and methods" Style="{StaticResource Eyebrow}" />
                 <Label Text="Swipe events" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="SwipeView raises SwipeStarted, SwipeChanging, and SwipeEnded as you swipe, and each reports the SwipeDirection. Calling Close raises CloseRequested." Style="{StaticResource Lead}" />
+                <Label Text="SwipeView raises SwipeStarted, SwipeChanging, and SwipeEnded as you swipe, and each reports the SwipeDirection." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
@@ -25,8 +25,7 @@
                         <SwipeView x:Name="swipeView"
                                    SwipeStarted="OnSwipeStarted"
                                    SwipeChanging="OnSwipeChanging"
-                                   SwipeEnded="OnSwipeEnded"
-                                   CloseRequested="OnCloseRequested">
+                                   SwipeEnded="OnSwipeEnded">
                             <SwipeView.LeftItems>
                                 <SwipeItems>
                                     <SwipeItem Text="Favorite"
@@ -41,7 +40,7 @@
                             </SwipeView.LeftItems>
                             <Grid Style="{StaticResource SwipeContent}">
                                 <Label Text="Swipe right"
-                                       HorizontalOptions="Center"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>
@@ -56,7 +55,7 @@
                     Style="{StaticResource Card}"
                     Padding="20,16,20,20">
                 <Grid ColumnDefinitions="Auto,*"
-                      RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
                       ColumnSpacing="16"
                       RowSpacing="10">
                     <Label Grid.ColumnSpan="2"
@@ -86,15 +85,6 @@
                            VerticalOptions="Center" />
                     <Label x:Name="swipeEndedLabel"
                            Grid.Row="3"
-                           Grid.Column="1"
-                           Text="-"
-                           FontFamily="InterMedium" />
-                    <Label Grid.Row="4"
-                           Text="CloseRequested"
-                           Style="{StaticResource Caption}"
-                           VerticalOptions="Center" />
-                    <Label x:Name="closeRequestedLabel"
-                           Grid.Row="4"
                            Grid.Column="1"
                            Text="-"
                            FontFamily="InterMedium" />

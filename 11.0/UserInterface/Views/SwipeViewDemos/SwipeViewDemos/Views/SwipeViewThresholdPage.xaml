@@ -25,6 +25,7 @@
                            Text="{Binding Source={x:Reference slider}, Path=Value, StringFormat='{0:F0}'}"
                            Style="{StaticResource Value}" />
                     <Slider x:Name="slider"
+                            SemanticProperties.Description="Threshold"
                             Grid.Row="1"
                             Grid.ColumnSpan="2"
                             Maximum="200"
@@ -49,7 +50,7 @@
                         </SwipeView.LeftItems>
                         <Grid Style="{StaticResource SwipeContent}">
                             <Label Text="Swipe right"
-                                   HorizontalOptions="Center"
+                                   HorizontalOptions="Start"
                                    VerticalOptions="Center" />
                         </Grid>
                     </SwipeView>

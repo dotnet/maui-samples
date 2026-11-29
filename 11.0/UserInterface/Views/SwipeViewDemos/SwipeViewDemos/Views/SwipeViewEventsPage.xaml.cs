@@ -2,8 +2,6 @@ namespace SwipeViewDemos
 {
     public partial class SwipeViewEventsPage : ContentPage
     {
-        int closeRequestedCount;
-
         public SwipeViewEventsPage()
         {
             InitializeComponent();
@@ -22,12 +20,6 @@ namespace SwipeViewDemos
         void OnSwipeEnded(object sender, SwipeEndedEventArgs e)
         {
             swipeEndedLabel.Text = $"{e.SwipeDirection}, IsOpen {e.IsOpen}";
-        }
-
-        void OnCloseRequested(object sender, EventArgs e)
-        {
-            closeRequestedCount++;
-            closeRequestedLabel.Text = closeRequestedCount == 1 ? "Raised once" : $"Raised {closeRequestedCount} times";
         }
 
         void OnCloseButtonClicked(object sender, EventArgs e)

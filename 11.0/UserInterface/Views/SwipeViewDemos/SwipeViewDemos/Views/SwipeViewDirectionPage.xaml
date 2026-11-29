@@ -16,7 +16,7 @@
 
             <Border Grid.Row="1"
                     Style="{StaticResource Hint}">
-                <Label Text="Swipe each item in the direction it shows. The last item has swipe items on both sides."
+                <Label Text="Swipe each item in the direction it shows. The last item has swipe items on both sides: swipe it right or left."
                        Style="{StaticResource HintLabel}" />
             </Border>
 
@@ -39,11 +39,11 @@
                             </SwipeView.RightItems>
                             <Grid Style="{StaticResource SwipeContent}">
                                 <HorizontalStackLayout Spacing="8"
-                                                       HorizontalOptions="Center">
+                                                       HorizontalOptions="End">
+                                    <Label Text="Left"
+                                           VerticalOptions="Center" />
                                     <Label Text="{x:Static local:MaterialIcons.SwipeLeft}"
                                            Style="{StaticResource Icon}" />
-                                    <Label Text="Swipe left"
-                                           VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                             </Grid>
                         </SwipeView>
@@ -64,10 +64,10 @@
                             </SwipeView.LeftItems>
                             <Grid Style="{StaticResource SwipeContent}">
                                 <HorizontalStackLayout Spacing="8"
-                                                       HorizontalOptions="Center">
+                                                       HorizontalOptions="Start">
                                     <Label Text="{x:Static local:MaterialIcons.SwipeRight}"
                                            Style="{StaticResource Icon}" />
-                                    <Label Text="Swipe right"
+                                    <Label Text="Right"
                                            VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                             </Grid>
@@ -92,7 +92,7 @@
                                                        HorizontalOptions="Center">
                                     <Label Text="{x:Static local:MaterialIcons.SwipeUp}"
                                            Style="{StaticResource Icon}" />
-                                    <Label Text="Swipe up"
+                                    <Label Text="Up"
                                            VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                             </Grid>
@@ -117,7 +117,7 @@
                                                        HorizontalOptions="Center">
                                     <Label Text="{x:Static local:MaterialIcons.SwipeDown}"
                                            Style="{StaticResource Icon}" />
-                                    <Label Text="Swipe down"
+                                    <Label Text="Down"
                                            VerticalOptions="Center" />
                                 </HorizontalStackLayout>
                             </Grid>
@@ -145,13 +145,23 @@
                                                Command="{Binding ShareCommand}" />
                                 </SwipeItems>
                             </SwipeView.RightItems>
-                            <Grid Style="{StaticResource SwipeContent}">
+                            <!-- One label at each end, so the one next to the revealed items stays visible. -->
+                            <Grid Style="{StaticResource SwipeContent}"
+                                  ColumnDefinitions="*,*">
                                 <HorizontalStackLayout Spacing="8"
-                                                       HorizontalOptions="Center">
-                                    <Label Text="{x:Static local:MaterialIcons.Swipe}"
+                                                       HorizontalOptions="Start">
+                                    <Label Text="{x:Static local:MaterialIcons.SwipeRight}"
                                            Style="{StaticResource Icon}" />
-                                    <Label Text="Swipe left or right"
+                                    <Label Text="Right"
                                            VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <HorizontalStackLayout Grid.Column="1"
+                                                       Spacing="8"
+                                                       HorizontalOptions="End">
+                                    <Label Text="Left"
+                                           VerticalOptions="Center" />
+                                    <Label Text="{x:Static local:MaterialIcons.SwipeLeft}"
+                                           Style="{StaticResource Icon}" />
                                 </HorizontalStackLayout>
                             </Grid>
                         </SwipeView>

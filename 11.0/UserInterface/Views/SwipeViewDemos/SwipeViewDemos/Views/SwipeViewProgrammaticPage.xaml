@@ -31,7 +31,7 @@
                             </SwipeView.LeftItems>
                             <Grid Style="{StaticResource SwipeContent}">
                                 <Label Text="SwipeView"
-                                       HorizontalOptions="Center"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>

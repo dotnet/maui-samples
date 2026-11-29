@@ -39,7 +39,7 @@
                                    SwipeStarted="OnSwipeStarted">
                             <Grid Style="{StaticResource SwipeContent}">
                                 <Label Text="Swipe right"
-                                       HorizontalOptions="Center"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>

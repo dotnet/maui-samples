@@ -28,6 +28,8 @@ namespace SwipeViewDemos
             if (string.IsNullOrWhiteSpace(result))
                 return;
 
+            swipeView2.Close();
+
             if (int.TryParse(result, out int number) && number == 4)
                 await DisplayAlertAsync("Correct!", "The answer is 4.", "OK");
             else

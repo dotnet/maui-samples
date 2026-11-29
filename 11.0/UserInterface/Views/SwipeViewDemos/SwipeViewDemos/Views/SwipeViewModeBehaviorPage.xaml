@@ -21,6 +21,7 @@
                     <Label Text="SwipeMode"
                            Style="{StaticResource Caption}" />
                     <controls:EnumPicker x:Name="modeEnumPicker"
+                                         SemanticProperties.Description="SwipeMode"
                                          Grid.Row="1"
                                          EnumType="{x:Type SwipeMode}"
                                          SelectedIndex="0"
@@ -30,6 +31,7 @@
                            Text="SwipeBehaviorOnInvoked"
                            Style="{StaticResource Caption}" />
                     <controls:EnumPicker x:Name="behaviorEnumPicker"
+                                         SemanticProperties.Description="SwipeBehaviorOnInvoked"
                                          Grid.Row="3"
                                          EnumType="{x:Type SwipeBehaviorOnInvoked}"
                                          SelectedIndex="0"
@@ -57,8 +59,8 @@
                                 </SwipeItems>
                             </SwipeView.LeftItems>
                             <Grid Style="{StaticResource SwipeContent}">
-                                <Label Text="Swipe right (1 SwipeItem)"
-                                       HorizontalOptions="Center"
+                                <Label Text="1 SwipeItem"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>
@@ -78,8 +80,8 @@
                                 </SwipeItems>
                             </SwipeView.LeftItems>
                             <Grid Style="{StaticResource SwipeContent}">
-                                <Label Text="Swipe right (2 SwipeItems)"
-                                       HorizontalOptions="Center"
+                                <Label Text="2 SwipeItems"
+                                       HorizontalOptions="Start"
                                        VerticalOptions="Center" />
                             </Grid>
                         </SwipeView>
