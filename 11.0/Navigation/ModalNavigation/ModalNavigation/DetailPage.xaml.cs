@@ -10,7 +10,7 @@ namespace ModalNavigation;
 			InitializeComponent ();
 		}
 
-		async void OnDismissButtonClicked (object sender, EventArgs args)
+		async void OnDismissButtonClicked (object? sender, EventArgs args)
 		{
 			await Navigation.PopModalAsync ();
 		}
