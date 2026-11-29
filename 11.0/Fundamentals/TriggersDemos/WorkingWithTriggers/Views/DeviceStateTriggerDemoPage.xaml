@@ -1,12 +1,42 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorkingWithTriggers.DeviceStateTriggerDemoPage"
-             Title="DeviceStateTrigger demo"
-             Style="{StaticResource DeviceStateTriggerPageStyle}">
-    <Grid Margin="20">
-        <Label Text="The page background color depends upon the OS the app is running on."
-               HorizontalOptions="Center"
-               VerticalOptions="Center" />
-    </Grid>
+             Title="Device state trigger"
+             Style="{StaticResource DeviceStateTriggerPageStyle}"
+             Background="{x:Null}">
+    <!-- The page background is the demo, so the text sits on cards.
+         Background="{x:Null}" clears the Background from the implicit Page style in Styles.xaml,
+         because Background takes precedence over the BackgroundColor that the visual states set. -->
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <Border Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                    <Label Text="DeviceStateTrigger" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Device state trigger" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="DeviceStateTriggerPageStyle (in App.xaml) sets the page BackgroundColor for each platform." Style="{StaticResource Lead}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}"
+                    Margin="0,24"
+                    HorizontalOptions="Center">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="platformLabel"
+                           Style="{StaticResource Headline}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="The page background color depends upon the OS the app is running on."
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="iOS: gray · Android: blue · Windows: teal. Other platforms keep the default background."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

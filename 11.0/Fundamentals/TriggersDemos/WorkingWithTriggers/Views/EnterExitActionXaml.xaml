@@ -1,13 +1,29 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorkingWithTriggers.EnterExitActionXaml"
              xmlns:local="clr-namespace:WorkingWithTriggers;assembly=WorkingWithTriggers"
-             Title="EnterExit"
-             Padding="20, 50, 20, 0">
+             Title="Enter and exit actions">
     <ContentPage.Resources>
         <ResourceDictionary>
+            <!-- FadeTriggerAction fades BackgroundColor between white and pink,
+                 so these fields keep a white fill and dark text and placeholder in both themes.
+                 This page style replaces the app's implicit Entry style (which sets Background,
+                 and Background would hide BackgroundColor). It isn't BasedOn another style,
+                 so no base-style setter can override these values. -->
             <Style TargetType="Entry">
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource White}" />
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextPrimaryLight}" />
+                <Setter Property="PlaceholderColor"
+                        Value="#3F3B4D" />
+                <Setter Property="FontFamily"
+                        Value="InterRegular" />
+                <Setter Property="FontSize"
+                        Value="16" />
+                <Setter Property="MinimumHeightRequest"
+                        Value="44" />
                 <Style.Triggers>
                     <Trigger TargetType="Entry"
                              Property="Entry.IsFocused"
@@ -26,30 +42,42 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <StackLayout Spacing="20">
-        <Label Text="EnterAction and ExitAction"
-               FontSize="20" />
-        <Label Text="FadeTriggerAction is triggered by IsFocused"
-               FontSize="10" />
-        <Entry Placeholder="enter job title"
-               Text="">
-            <Entry.Triggers>
-                <Trigger TargetType="Entry"
-                         Property="Entry.IsFocused"
-                         Value="True">
-                    <Trigger.EnterActions>
-                        <local:FadeTriggerAction StartsFrom="0" />
-                    </Trigger.EnterActions>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="EnterActions · ExitActions" Style="{StaticResource Eyebrow}" />
+                <Label Text="Enter and exit actions" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Tap a field: a FadeTriggerAction fades it to pink when IsFocused becomes true, and back to white when focus leaves." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
 
-                    <Trigger.ExitActions>
-                        <local:FadeTriggerAction StartsFrom="1" />
-                    </Trigger.ExitActions>
-                </Trigger>
-            </Entry.Triggers>
-        </Entry>
-        <Entry Placeholder="enter company"
-               Text="Xamarin" />
-        <Entry Placeholder="enter industry"
-               Text="" />
-    </StackLayout>
+            <!-- A tinted surface in light theme, so the white fields stand out -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceDark}}">
+                <VerticalStackLayout Spacing="16">
+                    <Entry Placeholder="Enter job title"
+                           Text="">
+                        <Entry.Triggers>
+                            <Trigger TargetType="Entry"
+                                     Property="Entry.IsFocused"
+                                     Value="True">
+                                <Trigger.EnterActions>
+                                    <local:FadeTriggerAction StartsFrom="0" />
+                                </Trigger.EnterActions>
+
+                                <Trigger.ExitActions>
+                                    <local:FadeTriggerAction StartsFrom="1" />
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </Entry.Triggers>
+                    </Entry>
+                    <Entry Placeholder="Enter company"
+                           Text="Contoso" />
+                    <Entry Placeholder="Enter industry"
+                           Text="" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
