@@ -4,9 +4,8 @@ namespace GraphicsViewDemos;
 
 public partial class App : Application
 {
-    // Colors used by the drawables in the Drawables folder.
+    // The .NET purple that several drawables in the Drawables folder use.
     public static Color PrimaryColor { get; } = Color.FromArgb("#512BD4");
-    public static Color SecondaryColor { get; } = Color.FromArgb("#DFD8F7");
 
     public App()
     {

@@ -18,8 +18,8 @@
 
             canvas.StrokeSize = 15;
             canvas.StrokeLineJoin = LineJoin.Round;
-            canvas.StrokeColor = App.PrimaryColor;
-            canvas.FillColor = App.SecondaryColor;
+            canvas.StrokeColor = Colors.Red;
+            canvas.FillColor = Colors.Blue;
             canvas.FillPath(path); // Overload automatically uses a NonZero winding mode
             canvas.DrawPath(path);
         }
