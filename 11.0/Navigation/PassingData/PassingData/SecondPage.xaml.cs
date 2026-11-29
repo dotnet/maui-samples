@@ -7,7 +7,7 @@ public partial class SecondPage : ContentPage
         InitializeComponent();
     }
 
-    async void OnNavigateButtonClicked(object sender, EventArgs e)
+    async void OnNavigateButtonClicked(object? sender, EventArgs e)
     {
         await Navigation.PopAsync();
     }
