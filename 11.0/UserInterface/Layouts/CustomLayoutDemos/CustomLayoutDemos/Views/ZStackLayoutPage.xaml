@@ -31,17 +31,17 @@
                        FontAttributes="Bold"
                        VerticalOptions="Start"
                        HorizontalOptions="Center" />
-                <!-- The middle label sits on the rocket, so a contrasting glow keeps it readable. -->
+                <!-- The middle label sits on the rocket, so a dark glow keeps the white text readable. -->
                 <Label Text="Text over the image, in the middle."
-                       TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource White}}"
+                       TextColor="{StaticResource White}"
                        FontSize="20"
                        FontAttributes="Bold"
                        VerticalOptions="Center"
                        HorizontalOptions="Center">
                     <Label.Shadow>
-                        <Shadow Brush="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                        <Shadow Brush="{StaticResource Black}"
                                 Opacity="1"
-                                Radius="8"
+                                Radius="10"
                                 Offset="0,1" />
                     </Label.Shadow>
                 </Label>

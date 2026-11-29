@@ -35,7 +35,7 @@ public class ContentColumnLayoutPage : ContentPage
 
 		Content = DemoChrome.Create(
 			"Content column layout",
-			"new ContentColumnLayout(header, content, footer) stretches content between header and footer.",
+			"A ContentColumnLayout built with new ContentColumnLayout(header, content, footer) stretches the content between the header and the footer.",
 			new ContentColumnLayout(header, content, footer));
 	}
 }
