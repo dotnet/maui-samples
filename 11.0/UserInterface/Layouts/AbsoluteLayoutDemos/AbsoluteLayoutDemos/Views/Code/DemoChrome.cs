@@ -6,7 +6,8 @@ namespace AbsoluteLayoutDemos.Views.Code;
 static class DemoChrome
 {
     // cardBehind draws the card behind the layout instead of around it. Demos that size their layout in SizeChanged need this:
-    // on iOS, a layout inside a Border isn't arranged again when SizeChanged changes its size.
+    // on iOS, inside a Border, the size requests that SizeChanged sets aren't applied.
+    // See https://github.com/dotnet/maui/issues/40808
     public static View Create(string title, string description, View layout, bool cardBehind = false)
     {
         var titleLabel = new Label { Text = title, Style = AppResources.Style("Title1") };

@@ -21,8 +21,9 @@
             <Label Text="LayoutFlags=&quot;All&quot; makes position and size proportional. Each square is 0.125 of the board, and the board stays square as the page resizes." Style="{StaticResource Lead}" />
         </VerticalStackLayout>
 
-        <!-- The card is drawn behind the ContentView rather than around it: on iOS, a layout inside
-             a Border isn't arranged again when SizeChanged changes the board's size. -->
+        <!-- The card is drawn behind the ContentView rather than around it: on iOS, inside a Border,
+             the size requests that SizeChanged sets on the board aren't applied.
+             See https://github.com/dotnet/maui/issues/40808 -->
         <Border Grid.Row="1"
                 Style="{StaticResource LayoutSurface}" />
         <ContentView Grid.Row="1"
