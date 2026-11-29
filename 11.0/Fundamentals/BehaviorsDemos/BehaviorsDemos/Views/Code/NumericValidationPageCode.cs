@@ -4,22 +4,27 @@
 	{
 		public NumericValidationPageCode ()
 		{
-			Title = "Numeric";
-			IconImageSource = "csharp.png";
+			Title = "Numeric validation";
 
 			var entry = new Entry { Placeholder = "Enter a System.Double" };
 			entry.Behaviors.Add (new NumericValidationBehavior ());
 
-			Content = new StackLayout {
-				Padding = new Thickness (5, 50, 5, 0),
+			var layout = new VerticalStackLayout {
+				Spacing = 8,
 				Children = {
 					new Label {
 						Text = "Red when the number isn't valid",
-						FontSize = 12
+						Style = AppResources.Style ("Caption")
 					},
 					entry
 				}
 			};
+
+			Content = DemoChrome.Create (
+				"Behavior<T>",
+				"Numeric validation",
+				"A NumericValidationBehavior in the Entry's Behaviors collection checks every change. Type a number, then a letter: the text turns red.",
+				layout);
 		}
 	}
 }
