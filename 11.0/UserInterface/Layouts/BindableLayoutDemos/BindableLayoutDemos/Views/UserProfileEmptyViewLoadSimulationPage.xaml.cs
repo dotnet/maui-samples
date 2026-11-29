@@ -17,10 +17,7 @@ namespace BindableLayoutDemos.Views
             await Task.Delay(2000);
 
             UserProfileViewModel viewModel = BindingContext as UserProfileViewModel;
-            viewModel.UserWithoutAchievements.ObservableAchievements = new ObservableCollection<string>()
-            {
-                "\uf2d2", "\uf2ba", "\uf30c"
-            };
+            viewModel.UserWithoutAchievements.ObservableAchievements = new ObservableCollection<string>(viewModel.User.Achievements);
         }
     }
 }
