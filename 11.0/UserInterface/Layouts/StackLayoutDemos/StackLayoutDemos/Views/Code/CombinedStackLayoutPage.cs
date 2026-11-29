@@ -33,7 +33,7 @@ namespace StackLayoutDemos.Views.Code
                 Orientation = StackOrientation.Horizontal,
                 Spacing = 15
             };
-            border2StackLayout.Add(new BoxView { Color = AppResources.Color("Amber"), WidthRequest = 40 });
+            border2StackLayout.Add(new BoxView { Color = AppResources.Color("Yellow"), WidthRequest = 40 });
             border2StackLayout.Add(new Label { Text = "Yellow", FontSize = 20, VerticalOptions = LayoutOptions.Center });
             border2.Content = border2StackLayout;
 

@@ -187,12 +187,15 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!-- Brighter than PrimaryContainerDark, so tinted bounds stand out on a dark card. -->
+    <Color x:Key="TintDark">#3A3080</Color>
+
     <!-- A label used as a visible block in a layout demo, such as the children whose alignment
          a page demonstrates. The tinted fill shows the space the layout gives the child. -->
     <Style x:Key="Tag" TargetType="Label">
         <Setter Property="FontFamily" Value="InterMedium" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
-        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource TintDark}}" />
     </Style>
 
     <Style x:Key="Card" TargetType="Border">

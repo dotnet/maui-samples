@@ -18,7 +18,7 @@
                          HorizontalOptions="Center">
                 <BoxView Color="{StaticResource Rose}"
                          WidthRequest="40" />
-                <BoxView Color="{StaticResource Amber}"
+                <BoxView Color="{StaticResource Yellow}"
                          WidthRequest="40" />
                 <BoxView Color="{StaticResource Blue}"
                          WidthRequest="40" />

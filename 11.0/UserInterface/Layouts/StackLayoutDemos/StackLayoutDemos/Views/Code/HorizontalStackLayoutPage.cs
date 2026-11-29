@@ -14,7 +14,7 @@ namespace StackLayoutDemos.Views.Code
             };
 
             stackLayout.Add(new BoxView { Color = AppResources.Color("Rose"), WidthRequest = 40 });
-            stackLayout.Add(new BoxView { Color = AppResources.Color("Amber"), WidthRequest = 40 });
+            stackLayout.Add(new BoxView { Color = AppResources.Color("Yellow"), WidthRequest = 40 });
             stackLayout.Add(new BoxView { Color = AppResources.Color("Blue"), WidthRequest = 40 });
             stackLayout.Add(new BoxView { Color = AppResources.Color("Green"), WidthRequest = 40 });
             stackLayout.Add(new BoxView { Color = AppResources.Color("Orange"), WidthRequest = 40 });

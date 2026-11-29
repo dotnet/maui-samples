@@ -17,7 +17,7 @@
                 <Label Text="Primary colors" />
                 <BoxView Color="{StaticResource Rose}"
                          HeightRequest="40" />
-                <BoxView Color="{StaticResource Amber}"
+                <BoxView Color="{StaticResource Yellow}"
                          HeightRequest="40" />
                 <BoxView Color="{StaticResource Blue}"
                          HeightRequest="40" />

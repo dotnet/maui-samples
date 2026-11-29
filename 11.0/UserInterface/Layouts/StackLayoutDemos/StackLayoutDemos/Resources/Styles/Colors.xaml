@@ -59,6 +59,8 @@
     <Color x:Key="Teal">#0D9488</Color>
     <Color x:Key="Green">#16A34A</Color>
     <Color x:Key="Amber">#F59E0B</Color>
+    <!-- Used by the StackLayout demos, whose swatches are labeled "Yellow" -->
+    <Color x:Key="Yellow">#FACC15</Color>
     <Color x:Key="Orange">#EA580C</Color>
     <Color x:Key="Rose">#F43F5E</Color>
     <Color x:Key="Pink">#EC4899</Color>

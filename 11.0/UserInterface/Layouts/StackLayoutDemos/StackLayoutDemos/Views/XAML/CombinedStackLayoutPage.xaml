@@ -30,7 +30,7 @@
                         Padding="5">
                     <StackLayout Orientation="Horizontal"
                                  Spacing="15">
-                        <BoxView Color="{StaticResource Amber}"
+                        <BoxView Color="{StaticResource Yellow}"
                                  WidthRequest="40" />
                         <Label Text="Yellow"
                                FontSize="20"
