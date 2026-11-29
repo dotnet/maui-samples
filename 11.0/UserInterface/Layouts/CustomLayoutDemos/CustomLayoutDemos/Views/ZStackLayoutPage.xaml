@@ -31,14 +31,20 @@
                        FontAttributes="Bold"
                        VerticalOptions="Start"
                        HorizontalOptions="Center" />
-                <!-- The middle label sits on the rocket, so it gets a fill. Dark text reads well on it in both themes. -->
+                <!-- The middle label sits on the rocket, so a contrasting glow keeps it readable. -->
                 <Label Text="Text over the image, in the middle."
-                       Background="{StaticResource Green}"
-                       TextColor="{StaticResource TextPrimaryLight}"
+                       TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource White}}"
                        FontSize="20"
                        FontAttributes="Bold"
                        VerticalOptions="Center"
-                       HorizontalOptions="Center" />
+                       HorizontalOptions="Center">
+                    <Label.Shadow>
+                        <Shadow Brush="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}"
+                                Opacity="1"
+                                Radius="8"
+                                Offset="0,1" />
+                    </Label.Shadow>
+                </Label>
                 <Label Text="Text over the image, aligned to the bottom."
                        TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
                        FontSize="15"
