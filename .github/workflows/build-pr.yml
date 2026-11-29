@@ -75,8 +75,38 @@ jobs:
     - name: Install .NET MAUI Workload
       if: env.PROJECTS != '[]'
       run: |
-        dotnet workload config --update-mode manifests
-        dotnet workload install maui
+        # Each version folder pins its SDK with global.json, and workloads are installed per SDK feature band,
+        # so install the MAUI workload once for every SDK the changed projects resolve to.
+        $sdkFolders = [ordered]@{}
+        foreach ($project in ($env:PROJECTS | ConvertFrom-Json)) {
+          $folder = Split-Path -Parent $project
+          Push-Location $folder
+          $sdk = dotnet --version
+          $exitCode = $LASTEXITCODE
+          Pop-Location
+          if ($exitCode -ne 0) {
+            throw "Failed to resolve the .NET SDK for $project."
+          }
+          if (-not $sdkFolders.Contains($sdk)) {
+            $sdkFolders[$sdk] = $folder
+          }
+        }
+
+        foreach ($sdk in $sdkFolders.Keys) {
+          Write-Output "::group:: Installing the .NET MAUI workload for .NET SDK $sdk"
+          Push-Location $sdkFolders[$sdk]
+          dotnet workload config --update-mode manifests
+          if ($LASTEXITCODE -eq 0) {
+            dotnet workload install maui
+          }
+          $exitCode = $LASTEXITCODE
+          Pop-Location
+          Write-Output "::endgroup::"
+          if ($exitCode -ne 0) {
+            throw "Failed to install the .NET MAUI workload for .NET SDK $sdk."
+          }
+        }
+      shell: pwsh
 
     - name: Select Xcode Version
       run: sudo xcode-select -s /Applications/Xcode_27.2.app
@@ -114,9 +144,14 @@ jobs:
         foreach ($projectToBuild in ($env:PROJECTS | ConvertFrom-Json)) {
           Write-Output "::group:: Building $projectToBuild"
 
-          dotnet build $projectToBuild
+          # Build from the project folder so the nearest global.json selects the matching .NET SDK.
+          Push-Location ([System.IO.Path]::GetDirectoryName($projectToBuild))
+          Write-Output "Using .NET SDK $(dotnet --version)"
+          dotnet build ([System.IO.Path]::GetFileName($projectToBuild))
+          $buildExitCode = $LASTEXITCODE
+          Pop-Location
 
-          if ($LASTEXITCODE -gt 0) {
+          if ($buildExitCode -gt 0) {
             Write-Output "::error:: Build failed for $projectToBuild"
             Write-Output "| $projectToBuild | :x: |" | Out-File -FilePath $jobSummaryFile -Append
 
