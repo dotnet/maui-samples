@@ -120,7 +120,9 @@
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
     </Style>
 
+    <!-- Section headers such as "Preview" are announced as headings by screen readers. -->
     <Style x:Key="SectionHeader" TargetType="Label">
+        <Setter Property="SemanticProperties.HeadingLevel" Value="Level2" />
         <Setter Property="FontFamily" Value="InterSemiBold" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="CharacterSpacing" Value="1" />

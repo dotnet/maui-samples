@@ -4,14 +4,14 @@
              x:Class="RadioButtonDemos.RadioButtonControlTemplatePage"
              Title="Control template">
     <ContentPage.Resources>
-        <!-- Each RadioButton becomes a tile with a small radio circle in its corner.
+        <!-- Each RadioButton becomes a tile with a small radio circle in its top row and its content below.
              The colors come from Resources/Styles/Colors.xaml, so the tiles suit light and dark themes. -->
         <ControlTemplate x:Key="RadioButtonTemplate">
-            <Border Stroke="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+            <Border Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
                     StrokeThickness="2"
                     StrokeShape="RoundRectangle 16"
                     Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
-                    HeightRequest="104"
+                    MinimumHeightRequest="96"
                     HorizontalOptions="Fill"
                     VerticalOptions="Start">
                 <VisualStateManager.VisualStateGroups>
@@ -33,7 +33,7 @@
                                     <Setter Property="Background"
                                             Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
                                     <Setter Property="Stroke"
-                                            Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+                                            Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
                                     <Setter TargetName="check"
                                             Property="Opacity"
                                             Value="0" />
@@ -42,7 +42,8 @@
                         </VisualStateGroup>
                     </VisualStateGroupList>
                 </VisualStateManager.VisualStateGroups>
-                <Grid Margin="4">
+                <Grid Margin="4"
+                      RowDefinitions="Auto,*">
                     <Grid Margin="0,2,2,0"
                           WidthRequest="18"
                           HeightRequest="18"
@@ -62,8 +63,9 @@
                                  HorizontalOptions="Center"
                                  VerticalOptions="Center" />
                     </Grid>
-                    <ContentPresenter VerticalOptions="End"
-                                      Margin="0,0,0,6" />
+                    <ContentPresenter Grid.Row="1"
+                                      VerticalOptions="Center"
+                                      Margin="0,2,0,4" />
                 </Grid>
             </Border>
         </ControlTemplate>
@@ -98,12 +100,15 @@
                                      CheckedChanged="OnAnimalRadioButtonCheckedChanged"
                                      SemanticProperties.Description="Cat">
                             <RadioButton.Content>
-                                <VerticalStackLayout Spacing="6">
+                                <VerticalStackLayout Spacing="4">
                                     <Image Source="cat.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
                                            HorizontalOptions="Center"
                                            VerticalOptions="Center" />
                                     <Label Text="Cat"
-                                           FontSize="14"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
                                            HorizontalOptions="Center"
                                            VerticalOptions="End" />
                                 </VerticalStackLayout>
@@ -114,12 +119,15 @@
                                      CheckedChanged="OnAnimalRadioButtonCheckedChanged"
                                      SemanticProperties.Description="Dog">
                             <RadioButton.Content>
-                                <VerticalStackLayout Spacing="6">
+                                <VerticalStackLayout Spacing="4">
                                     <Image Source="dog.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
                                            HorizontalOptions="Center"
                                            VerticalOptions="Center" />
                                     <Label Text="Dog"
-                                           FontSize="14"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
                                            HorizontalOptions="Center"
                                            VerticalOptions="End" />
                                 </VerticalStackLayout>
@@ -130,12 +138,15 @@
                                      CheckedChanged="OnAnimalRadioButtonCheckedChanged"
                                      SemanticProperties.Description="Elephant">
                             <RadioButton.Content>
-                                <VerticalStackLayout Spacing="6">
+                                <VerticalStackLayout Spacing="4">
                                     <Image Source="elephant.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
                                            HorizontalOptions="Center"
                                            VerticalOptions="Center" />
                                     <Label Text="Elephant"
-                                           FontSize="14"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
                                            HorizontalOptions="Center"
                                            VerticalOptions="End" />
                                 </VerticalStackLayout>
@@ -146,12 +157,15 @@
                                      CheckedChanged="OnAnimalRadioButtonCheckedChanged"
                                      SemanticProperties.Description="Monkey">
                             <RadioButton.Content>
-                                <VerticalStackLayout Spacing="6">
+                                <VerticalStackLayout Spacing="4">
                                     <Image Source="monkey.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
                                            HorizontalOptions="Center"
                                            VerticalOptions="Center" />
                                     <Label Text="Monkey"
-                                           FontSize="14"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
                                            HorizontalOptions="Center"
                                            VerticalOptions="End" />
                                 </VerticalStackLayout>

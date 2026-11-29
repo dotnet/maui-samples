@@ -66,7 +66,7 @@
                                SemanticProperties.HeadingLevel="Level1" />
                         <Label Grid.Row="2"
                                Grid.ColumnSpan="2"
-                               Text="{Binding DemoCount, StringFormat='{0} demos of choosing one option from a set.'}"
+                               Text="{Binding DemoCount, StringFormat='{0} demos of choosing one option.'}"
                                Style="{StaticResource Body}"
                                TextColor="#E6FFFFFF" />
                     </Grid>

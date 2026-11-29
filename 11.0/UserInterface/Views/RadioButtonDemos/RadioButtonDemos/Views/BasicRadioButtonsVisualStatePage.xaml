@@ -21,7 +21,7 @@
                         <VisualState x:Name="Unchecked">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="{AppThemeBinding Light=Red, Dark=Tomato}" />
+                                        Value="{AppThemeBinding Light=Red, Dark=#FFB4AB}" />
                                 <Setter Property="Opacity"
                                         Value="0.5" />
                             </VisualState.Setters>

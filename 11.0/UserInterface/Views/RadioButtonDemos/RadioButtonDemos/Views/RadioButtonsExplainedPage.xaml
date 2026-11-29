@@ -74,7 +74,7 @@
 
             <Border Grid.Row="2"
                     Style="{StaticResource Hint}">
-                <Label Text="Open this page on Android to compare: the second option shows a message and the third shows the Image's type name."
+                <Label Text="On Android, the second option shows a message and the third shows the Image's type name, because Android needs a ControlTemplate to display a View."
                        Style="{StaticResource HintLabel}" />
             </Border>
         </Grid>
