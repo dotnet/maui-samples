@@ -1,102 +1,109 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FlexLayoutDemos.Views.GrowExperimentPage"
-             Title="Grow Experiment">
-
-    <Grid Margin="10, 0">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+             Title="Grow experiment">
+    <Grid RowDefinitions="Auto,Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FlexLayout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Grow experiment" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="FlexLayout.Grow shares the free space in the column between Label 2 and Label 4." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
         <!-- Control Panel -->
-        <Grid Grid.Row="0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <Border Grid.Row="1"
+                Style="{StaticResource Card}">
+            <Grid ColumnSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-            <Grid.Resources>
-                <Style TargetType="Label">
-                    <Setter Property="VerticalOptions" Value="Center" />
-                </Style>
-            </Grid.Resources>
+                <Grid.Resources>
+                    <Style TargetType="Label" BasedOn="{StaticResource ControlLabel}">
+                        <Setter Property="VerticalOptions" Value="Center" />
+                    </Style>
+                </Grid.Resources>
 
-            <!-- Controls for Label 2 -->
-            <Label Text="Label 2:"
-                   Grid.Row="0" Grid.Column="0" />
+                <!-- Controls for Label 2 -->
+                <Label Text="Label 2:"
+                       Grid.Row="0" Grid.Column="0" />
 
-            <Slider x:Name="grow2Slider"
-                    Grid.Row="0" Grid.Column="1"
-                    Maximum="5" />
+                <Slider x:Name="grow2Slider"
+                        Grid.Row="0" Grid.Column="1"
+                        Maximum="5" />
 
-            <Label x:DataType="Slider"
-                   Text="{Binding Source={x:Reference grow2Slider},
-                                  Path=Value,
-                                  StringFormat='Grow = {0:F2}'}"
-                   Grid.Row="1" Grid.Column="1"
-                   HorizontalOptions="Center" />
+                <Label x:DataType="Slider"
+                       Text="{Binding Source={x:Reference grow2Slider},
+                                      Path=Value,
+                                      StringFormat='Grow = {0:F2}'}"
+                       Grid.Row="1" Grid.Column="1"
+                       HorizontalOptions="Center" />
 
-            <!-- Controls for Label 4 -->
-            <Label Text="Label 4:"
-                   Grid.Row="2" Grid.Column="0" />
+                <!-- Controls for Label 4 -->
+                <Label Text="Label 4:"
+                       Grid.Row="2" Grid.Column="0" />
 
-            <Slider x:Name="grow4Slider"
-                    Grid.Row="2" Grid.Column="1"
-                    Maximum="5" />
+                <Slider x:Name="grow4Slider"
+                        Grid.Row="2" Grid.Column="1"
+                        Maximum="5" />
 
-            <Label x:DataType="Slider"
-                   Text="{Binding Source={x:Reference grow4Slider},
-                                  Path=Value,
-                                  StringFormat='Grow = {0:F2}'}"
-                   Grid.Row="3" Grid.Column="1"
-                   HorizontalOptions="Center" />
-        </Grid>
+                <Label x:DataType="Slider"
+                       Text="{Binding Source={x:Reference grow4Slider},
+                                      Path=Value,
+                                      StringFormat='Grow = {0:F2}'}"
+                       Grid.Row="3" Grid.Column="1"
+                       HorizontalOptions="Center" />
+            </Grid>
+        </Border>
 
         <!-- FlexLayout -->
-        <FlexLayout Grid.Row="1"
-                    Direction="Column"
-                    BackgroundColor="AliceBlue">
+        <Border Grid.Row="2"
+                Style="{StaticResource LayoutSurface}"
+                Padding="12">
+            <FlexLayout Direction="Column">
 
-            <FlexLayout.Resources>
-                <Style TargetType="Label">
-                    <Setter Property="FontSize" Value="20" />
-                </Style>
-            </FlexLayout.Resources>
+                <FlexLayout.Resources>
+                    <Style TargetType="Label">
+                        <Setter Property="FontSize" Value="20" />
+                        <Setter Property="FontFamily" Value="InterMedium" />
+                    </Style>
+                </FlexLayout.Resources>
 
-            <Label Text="Label 1"
-                   TextColor="Blue"
-                   BackgroundColor="Pink" />
+                <Label Text="Label 1"
+                       TextColor="White"
+                       Background="{StaticResource DeepPink}" />
 
-            <Label x:DataType="Slider"
-                   Text="Label 2"
-                   TextColor="Red"
-                   BackgroundColor="Cyan"
-                   FlexLayout.Grow="{Binding Source={x:Reference grow2Slider},
-                                             Path=Value,
-                                             Mode=TwoWay}" />
-            <Label Text="Label 3"
-                   TextColor="Blue"
-                   BackgroundColor="Pink" />
+                <Label x:DataType="Slider"
+                       Text="Label 2"
+                       TextColor="White"
+                       Background="{StaticResource DeepTeal}"
+                       FlexLayout.Grow="{Binding Source={x:Reference grow2Slider},
+                                                 Path=Value,
+                                                 Mode=TwoWay}" />
+                <Label Text="Label 3"
+                       TextColor="White"
+                       Background="{StaticResource DeepPink}" />
 
-            <Label x:DataType="Slider"
-                   Text="Label 4"
-                   TextColor="Red"
-                   BackgroundColor="Cyan"
-                   FlexLayout.Grow="{Binding Source={x:Reference grow4Slider},
-                                             Path=Value,
-                                             Mode=TwoWay}" />
-            <Label Text="Label 5"
-                   TextColor="Blue"
-                   BackgroundColor="Pink" />
-        </FlexLayout>
+                <Label x:DataType="Slider"
+                       Text="Label 4"
+                       TextColor="White"
+                       Background="{StaticResource DeepTeal}"
+                       FlexLayout.Grow="{Binding Source={x:Reference grow4Slider},
+                                                 Path=Value,
+                                                 Mode=TwoWay}" />
+                <Label Text="Label 5"
+                       TextColor="White"
+                       Background="{StaticResource DeepPink}" />
+            </FlexLayout>
+        </Border>
     </Grid>
 </ContentPage>

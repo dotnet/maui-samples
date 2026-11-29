@@ -1,95 +1,109 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FlexLayoutDemos.Views.CatalogItemsPage"
-             Title="Catalog Items">
-    <ContentPage.Resources>
-        <Style TargetType="Border">
-            <Setter Property="BackgroundColor" Value="LightYellow" />
-            <Setter Property="Stroke" Value="Blue" />
-            <Setter Property="Margin" Value="10" />
-            <Setter Property="Padding" Value="10" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 15" />
-        </Style>
+             Title="Catalog items">
 
-        <Style TargetType="Label">
-            <Setter Property="Margin" Value="0, 4" />
-        </Style>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FlexLayout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Catalog items" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Each card is a column FlexLayout. FlexLayout.Order=&quot;-1&quot; moves the image to the top, and an empty label with FlexLayout.Grow=&quot;1&quot; pushes the button down." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
-        <Style x:Key="headerLabel" TargetType="Label">
-            <Setter Property="Margin" Value="0, 8" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="TextColor" Value="Blue" />
-        </Style>
+        <!-- The cards scroll almost to the edges of the screen. -->
+        <ScrollView Grid.Row="1"
+                    Orientation="Both"
+                    Margin="-10,0">
+            <!-- The card styles are scoped to the ScrollView, so they don't change the page header. -->
+            <ScrollView.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+                    <Setter Property="Margin" Value="10" />
+                    <Setter Property="Padding" Value="10" />
+                    <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+                </Style>
 
-        <Style TargetType="Image">
-            <Setter Property="FlexLayout.Order" Value="-1" />
-            <Setter Property="FlexLayout.AlignSelf" Value="Center" />
-        </Style>
+                <Style TargetType="Label">
+                    <Setter Property="Margin" Value="0, 4" />
+                    <Setter Property="FontFamily" Value="InterRegular" />
+                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                </Style>
 
-        <Style TargetType="Button">
-            <Setter Property="Text" Value="LEARN MORE" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="TextColor" Value="White" />
-            <Setter Property="BackgroundColor" Value="Green" />
-            <Setter Property="CornerRadius" Value="20" />
-        </Style>
-    </ContentPage.Resources>
+                <Style x:Key="headerLabel" TargetType="Label">
+                    <Setter Property="Margin" Value="0, 8" />
+                    <Setter Property="FontSize" Value="20" />
+                    <Setter Property="FontFamily" Value="InterBold" />
+                    <Setter Property="TextColor" Value="{StaticResource Blue}" />
+                </Style>
 
-    <ScrollView Orientation="Both">
-        <FlexLayout>
-            <Border WidthRequest="300"
-                    HeightRequest="480">
+                <Style TargetType="Image">
+                    <Setter Property="FlexLayout.Order" Value="-1" />
+                    <Setter Property="FlexLayout.AlignSelf" Value="Center" />
+                </Style>
 
-                <FlexLayout Direction="Column">
-                    <Label Text="Seated Monkey"
-                           Style="{StaticResource headerLabel}" />
-                    <Label Text="This monkey is laid back and relaxed, and likes to watch the world go by." />
-                    <Label Text="  &#x2022; Doesn't make a lot of noise" />
-                    <Label Text="  &#x2022; Often smiles mysteriously" />
-                    <Label Text="  &#x2022; Sleeps sitting up" />
-                    <Image Source="seatedmonkey.jpg"
-                           WidthRequest="180"
-                           HeightRequest="180" />
-                    <Label FlexLayout.Grow="1" />
-                    <Button />
-                </FlexLayout>
-            </Border>
+                <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                    <Setter Property="Text" Value="LEARN MORE" />
+                    <Setter Property="FontSize" Value="20" />
+                    <Setter Property="CornerRadius" Value="20" />
+                </Style>
+            </ScrollView.Resources>
+            <FlexLayout>
+                <Border WidthRequest="300"
+                        HeightRequest="480">
 
-            <Border WidthRequest="300"
-                    HeightRequest="480">
+                    <FlexLayout Direction="Column">
+                        <Label Text="Seated Monkey"
+                               Style="{StaticResource headerLabel}" />
+                        <Label Text="This monkey is laid back and relaxed, and likes to watch the world go by." />
+                        <Label Text="  &#x2022; Doesn't make a lot of noise" />
+                        <Label Text="  &#x2022; Often smiles mysteriously" />
+                        <Label Text="  &#x2022; Sleeps sitting up" />
+                        <Image Source="monkey.png"
+                               WidthRequest="180"
+                               HeightRequest="180" />
+                        <Label FlexLayout.Grow="1" />
+                        <Button />
+                    </FlexLayout>
+                </Border>
 
-                <FlexLayout Direction="Column">
-                    <Label Text="Banana Monkey"
-                           Style="{StaticResource headerLabel}" />
-                    <Label Text="Watch this monkey eat a giant banana." />
-                    <Label Text="  &#x2022; More fun than a barrel of monkeys" />
-                    <Label Text="  &#x2022; Banana not included" />
-                    <Image Source="banana.jpg"
-                           WidthRequest="240"
-                           HeightRequest="180" />
-                    <Label FlexLayout.Grow="1" />
-                    <Button />
-                </FlexLayout>
-            </Border>
+                <Border WidthRequest="300"
+                        HeightRequest="480">
 
-            <Border WidthRequest="300"
-                    HeightRequest="480">
+                    <FlexLayout Direction="Column">
+                        <Label Text="Banana Monkey"
+                               Style="{StaticResource headerLabel}" />
+                        <Label Text="Watch this monkey eat a giant banana." />
+                        <Label Text="  &#x2022; More fun than a barrel of monkeys" />
+                        <Label Text="  &#x2022; Banana not included" />
+                        <Image Source="banana.png"
+                               WidthRequest="240"
+                               HeightRequest="180" />
+                        <Label FlexLayout.Grow="1" />
+                        <Button />
+                    </FlexLayout>
+                </Border>
 
-                <FlexLayout Direction="Column">
-                    <Label Text="Face-Palm Monkey"
-                           Style="{StaticResource headerLabel}" />
-                    <Label Text="This monkey reacts appropriately to ridiculous assertions and actions." />
-                    <Label Text="  &#x2022; Cynical but not unfriendly" />
-                    <Label Text="  &#x2022; Seven varieties of grimaces" />
-                    <Label Text="  &#x2022; Doesn't laugh at your jokes" />
-                    <Image Source="facepalm.jpg"
-                           WidthRequest="180"
-                           HeightRequest="180" />
-                    <Label FlexLayout.Grow="1" />
-                    <Button />
-                </FlexLayout>
-            </Border>
-        </FlexLayout>
-    </ScrollView>
+                <Border WidthRequest="300"
+                        HeightRequest="480">
+
+                    <FlexLayout Direction="Column">
+                        <Label Text="Face-Palm Monkey"
+                               Style="{StaticResource headerLabel}" />
+                        <Label Text="This monkey reacts appropriately to ridiculous assertions and actions." />
+                        <Label Text="  &#x2022; Cynical but not unfriendly" />
+                        <Label Text="  &#x2022; Seven varieties of grimaces" />
+                        <Label Text="  &#x2022; Doesn't laugh at your jokes" />
+                        <Image Source="see_no_evil_monkey.png"
+                               WidthRequest="180"
+                               HeightRequest="180" />
+                        <Label FlexLayout.Grow="1" />
+                        <Button />
+                    </FlexLayout>
+                </Border>
+            </FlexLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

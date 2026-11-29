@@ -1,9 +1,10 @@
-﻿namespace FlexLayoutDemos.Views
+namespace FlexLayoutDemos.Views
 {
     public partial class ExperimentPage : ContentPage
     {
-        static Color[] colors = { Colors.Red, Colors.Magenta, Colors.Blue,
-                                  Colors.Cyan, Colors.Green, Colors.Yellow };
+        // Fill and text color for each item, from the palette in Colors.xaml
+        static (string Fill, string Text)[] colors = { ("DeepRose", "White"), ("DeepPink", "White"), ("DeepBlue", "White"),
+                                                       ("DeepTeal", "White"), ("Green", "TextPrimaryLight"), ("Amber", "TextPrimaryLight") };
 
         static string[] digitsText = { "", "One", "Two", "Three", "Four", "Five",
                                        "Six", "Seven", "Eight", "Nine", "Ten",
@@ -48,8 +49,8 @@
                 {
                     Text = text,
                     FontSize = 16 + 4 * ((number - 1) % 4),
-                    TextColor = colors[(number - 1) % colors.Length],
-                    BackgroundColor = Colors.LightGray
+                    TextColor = AppResources.Color(colors[(number - 1) % colors.Length].Text),
+                    Background = AppResources.Color(colors[(number - 1) % colors.Length].Fill)
                 };
 
                 flexLayout.Children.Add(label);
