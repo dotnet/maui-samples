@@ -1,12 +1,13 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ShapesDemos.Controls"
              xmlns:views="clr-namespace:ShapesDemos.Views"
              x:Class="ShapesDemos.Views.AnalogClockDemoPage"
-             Title="Analog clock demo"
+             x:Name="page"
+             Title="Analog clock"
              x:DataType="views:AnalogClockDemoPage">
     <ContentPage.Resources>
-
         <Style TargetType="Path">
             <Setter Property="Stroke"
                     Value="Black" />
@@ -17,66 +18,83 @@
             <Setter Property="StrokeLineJoin"
                     Value="Round" />
         </Style>
-
     </ContentPage.Resources>
 
-    <Grid x:Name="grid"
-          WidthRequest="200"
-          HeightRequest="200"
-          TranslationX="100"
-          TranslationY="100"
-          HorizontalOptions="Center"
-          VerticalOptions="Center">
-        <!-- Small tick marks -->
-        <Path StrokeThickness="3"
-              StrokeDashArray="0.1 3.04159">
-            <Path.Data>
-                <EllipseGeometry RadiusX="90"
-                                 RadiusY="90" />
-            </Path.Data>
-        </Path>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Drawings" Style="{StaticResource Eyebrow}" />
+            <Label Text="Analog clock" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Dashed circles draw the tick marks. Each hand points straight up from the center at (100,100), and a RotateTransform bound to the current time turns it around that point." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
-        <!-- Long tick marks -->
-        <Path StrokeThickness="6"
-              StrokeDashArray="0.1 7.754">
-            <Path.Data>
-                <EllipseGeometry RadiusX="90"
-                                 RadiusY="90" />
-            </Path.Data>
-        </Path>
+        <Border Grid.Row="1"
+                Style="{StaticResource Artboard}"
+                VerticalOptions="Start">
+            <controls:ScaleToFitView>
+                <Grid WidthRequest="200"
+                      HeightRequest="200">
+                    <!-- Small tick marks -->
+                    <Path StrokeThickness="3"
+                          StrokeDashArray="0.1 3.04159">
+                        <Path.Data>
+                            <EllipseGeometry Center="100,100"
+                                             RadiusX="90"
+                                             RadiusY="90" />
+                        </Path.Data>
+                    </Path>
 
-        <!-- Hour hand pointing straight up -->
-        <Path>
-            <Path.Data>
-                <PathGeometry Figures="M 0 -60 C 0 -30, 20 -30, 5 -20 L 5 0
-                                       C 5 7.5, -5 7.5, -5 0 L -5 -20
-                                       C -20 -30, 0 -30, 0 -60" />
-            </Path.Data>
-            <Path.RenderTransform>
-                <RotateTransform Angle="{Binding HourHandAngle}" />
-            </Path.RenderTransform>
-        </Path>
+                    <!-- Long tick marks -->
+                    <Path StrokeThickness="6"
+                          StrokeDashArray="0.1 7.754">
+                        <Path.Data>
+                            <EllipseGeometry Center="100,100"
+                                             RadiusX="90"
+                                             RadiusY="90" />
+                        </Path.Data>
+                    </Path>
 
-        <!-- Minute hand pointing straight up -->
-        <Path>
-            <Path.Data>
-                <PathGeometry Figures="M 0 -80 C 0 -75, 0 -70, 2.5 -60 L 2.5 0
-                                       C 2.5 5, -2.5 5, -2.5 0 L -2.55 -60
-                                       C 0 -70, 0 -75, 0 -80" />
-            </Path.Data>
-            <Path.RenderTransform>
-                <RotateTransform Angle="{Binding MinuteHandAngle}" />
-            </Path.RenderTransform>
-        </Path>
+                    <!-- Hour hand pointing straight up from the center -->
+                    <Path>
+                        <Path.Data>
+                            <PathGeometry Figures="M 100 40 C 100 70, 120 70, 105 80 L 105 100
+                                                   C 105 107.5, 95 107.5, 95 100 L 95 80
+                                                   C 80 70, 100 70, 100 40" />
+                        </Path.Data>
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="{Binding HourHandAngle, Source={x:Reference page}}"
+                                             CenterX="100"
+                                             CenterY="100" />
+                        </Path.RenderTransform>
+                    </Path>
 
-        <!-- Second hand pointing straight up -->
-        <Path>
-            <Path.Data>
-                <PathGeometry Figures="M 0 10 L 0 -80" />
-            </Path.Data>
-            <Path.RenderTransform>
-                <RotateTransform Angle="{Binding SecondHandAngle}" />
-            </Path.RenderTransform>
-        </Path>
+                    <!-- Minute hand pointing straight up from the center -->
+                    <Path>
+                        <Path.Data>
+                            <PathGeometry Figures="M 100 20 C 100 25, 100 30, 102.5 40 L 102.5 100
+                                                   C 102.5 105, 97.5 105, 97.5 100 L 97.45 40
+                                                   C 100 30, 100 25, 100 20" />
+                        </Path.Data>
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="{Binding MinuteHandAngle, Source={x:Reference page}}"
+                                             CenterX="100"
+                                             CenterY="100" />
+                        </Path.RenderTransform>
+                    </Path>
+
+                    <!-- Second hand pointing straight up from the center -->
+                    <Path>
+                        <Path.Data>
+                            <PathGeometry Figures="M 100 110 L 100 20" />
+                        </Path.Data>
+                        <Path.RenderTransform>
+                            <RotateTransform Angle="{Binding SecondHandAngle, Source={x:Reference page}}"
+                                             CenterX="100"
+                                             CenterY="100" />
+                        </Path.RenderTransform>
+                    </Path>
+                </Grid>
+            </controls:ScaleToFitView>
+        </Border>
     </Grid>
 </ContentPage>

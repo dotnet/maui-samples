@@ -1,56 +1,82 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShapesDemos.Views.LineDemoPage"
-             Title="Line demos">
+             Title="Line">
     <ScrollView>
-        <StackLayout Margin="20">
-            <Label Text="Line" />
-            <Line X1="40"
-                  Y1="0"
-                  X2="0"
-                  Y2="120"
-                  Stroke="Red" />
-            <Label Text="Line with stroke" />
-            <Line X1="40"
-                  Y1="0"
-                  X2="0"
-                  Y2="120"
-                  Stroke="DarkBlue"
-                  StrokeThickness="4" />
-            <Label Text="Dashed line" />
-            <Line X1="40"
-                  Y1="0"
-                  X2="0"
-                  Y2="120"
-                  Stroke="DarkBlue"
-                  StrokeThickness="4"
-                  StrokeDashArray="1,1"
-                  StrokeDashOffset="6" />
-            <Label Text="LineCap: Flat" />
-            <Line X1="0"
-                  Y1="20"
-                  X2="300"
-                  Y2="20"
-                  StrokeLineCap="Flat"
-                  Stroke="Red"
-                  StrokeThickness="12" />
-            <Label Text="LineCap: Square" />
-            <Line X1="0"
-                  Y1="20"
-                  X2="300"
-                  Y2="20"
-                  StrokeLineCap="Square"
-                  Stroke="Red"
-                  StrokeThickness="12" />
-            <Label Text="LineCap: Round" />
-            <Line X1="0"
-                  Y1="20"
-                  X2="300"
-                  Y2="20"
-                  StrokeLineCap="Round"
-                  Stroke="Red"
-                  StrokeThickness="12" />
-        </StackLayout>
+        <VerticalStackLayout Style="{StaticResource DemoStack}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Shapes" Style="{StaticResource Eyebrow}" />
+                <Label Text="Line" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A Line connects the points (X1, Y1) and (X2, Y2). StrokeLineCap sets the shape of its ends." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Label Text="Line" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Line X1="40"
+                      Y1="0"
+                      X2="0"
+                      Y2="120"
+                      Stroke="Red" />
+            </Border>
+
+            <Label Text="Line with stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Line X1="40"
+                      Y1="0"
+                      X2="0"
+                      Y2="120"
+                      Stroke="DarkBlue"
+                      StrokeThickness="4" />
+            </Border>
+
+            <Label Text="Dashed line" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Line X1="40"
+                      Y1="0"
+                      X2="0"
+                      Y2="120"
+                      Stroke="DarkBlue"
+                      StrokeThickness="4"
+                      StrokeDashArray="1,1"
+                      StrokeDashOffset="6" />
+            </Border>
+
+            <Label Text="LineCap: Flat" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}"
+                    Padding="12,20">
+                <Line X1="0"
+                      Y1="20"
+                      X2="300"
+                      Y2="20"
+                      StrokeLineCap="Flat"
+                      Stroke="Red"
+                      StrokeThickness="12" />
+            </Border>
+
+            <Label Text="LineCap: Square" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}"
+                    Padding="12,20">
+                <Line X1="0"
+                      Y1="20"
+                      X2="300"
+                      Y2="20"
+                      StrokeLineCap="Square"
+                      Stroke="Red"
+                      StrokeThickness="12" />
+            </Border>
+
+            <Label Text="LineCap: Round" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}"
+                    Padding="12,20">
+                <Line X1="0"
+                      Y1="20"
+                      X2="300"
+                      Y2="20"
+                      StrokeLineCap="Round"
+                      Stroke="Red"
+                      StrokeThickness="12" />
+            </Border>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
