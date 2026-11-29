@@ -120,9 +120,7 @@
                                                            Style="{StaticResource Headline}"
                                                            LineBreakMode="TailTruncation" />
                                                     <Label Text="{Binding Description}"
-                                                           Style="{StaticResource Caption}"
-                                                           MaxLines="2"
-                                                           LineBreakMode="TailTruncation" />
+                                                           Style="{StaticResource Caption}" />
                                                 </VerticalStackLayout>
                                                 <Label Grid.Column="2"
                                                        Text="{x:Static local:MaterialIcons.ChevronRight}"

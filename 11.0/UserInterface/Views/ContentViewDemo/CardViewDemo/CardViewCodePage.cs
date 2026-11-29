@@ -15,7 +15,6 @@ namespace CardViewDemo
                 {
                     new CardView
                     {
-                        BorderColor = Colors.DarkGray,
                         CardTitle = "Slavko Vlasic",
                         CardDescription = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum.",
                         IconBackgroundColor = Colors.SlateGray,
@@ -23,7 +22,6 @@ namespace CardViewDemo
                     },
                     new CardView
                     {
-                        BorderColor = Colors.DarkGray,
                         CardTitle = "Carolina Pena",
                         CardDescription = "Phasellus eu convallis mi. In tempus augue eu dignissim fermentum. Morbi ut lacus vitae eros lacinia.",
                         IconBackgroundColor = Colors.SlateGray,
@@ -31,7 +29,6 @@ namespace CardViewDemo
                     },
                     new CardView
                     {
-                        BorderColor = Colors.DarkGray,
                         CardTitle = "Wade Blanks",
                         CardDescription = "Aliquam sagittis, odio lacinia fermentum dictum, mi erat scelerisque erat, quis aliquet arcu.",
                         IconBackgroundColor = Colors.SlateGray,
@@ -39,7 +36,6 @@ namespace CardViewDemo
                     },
                     new CardView
                     {
-                        BorderColor = Colors.DarkGray,
                         CardTitle = "Colette Quint",
                         CardDescription = "In pellentesque odio eget augue elementum lobortis. Sed augue massa, rhoncus eu nisi vitae, egestas.",
                         IconBackgroundColor = Colors.SlateGray,
@@ -47,6 +43,12 @@ namespace CardViewDemo
                     },
                 }
             };
+
+            // A softer border color in dark theme.
+            foreach (CardView card in cards.Children)
+            {
+                card.SetAppThemeColor(CardView.BorderColorProperty, Colors.DarkGray, Colors.DimGray);
+            }
 
             // The header uses styles from Resources/Styles/Styles.xaml.
             Label title = new Label { Text = "CardView in code", Style = AppStyle("Title1") };
