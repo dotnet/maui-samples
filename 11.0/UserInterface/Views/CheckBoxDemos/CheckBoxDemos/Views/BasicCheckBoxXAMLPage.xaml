@@ -9,7 +9,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="Event handlers" Style="{StaticResource Eyebrow}" />
                 <Label Text="CheckBox in XAML" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="Each CheckBox raises CheckedChanged when you check or empty it. The handler adds or removes a font attribute or text decoration. Color sets the color of the box." Style="{StaticResource Lead}" />
+                <Label Text="Each CheckBox raises CheckedChanged when you check or uncheck it. The handler adds or removes a font attribute or text decoration. Color sets the color of each CheckBox." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
@@ -18,22 +18,25 @@
                 <Grid ColumnDefinitions="Auto,*,Auto,*"
                       RowDefinitions="Auto,Auto">
                     <CheckBox CheckedChanged="OnItalicCheckBoxChanged"
+                              SemanticProperties.Description="Italic"
                               VerticalOptions="Center" />
                     <Label Grid.Column="1"
                            Text="Italic"
                            FontAttributes="Italic"
                            VerticalOptions="Center" />
                     <CheckBox Grid.Column="2"
-                              Color="Crimson"
+                              Color="{AppThemeBinding Light=Crimson, Dark=LightCoral}"
                               CheckedChanged="OnBoldCheckBoxChanged"
+                              SemanticProperties.Description="Bold"
                               VerticalOptions="Center" />
                     <Label Grid.Column="3"
                            Text="Bold"
                            FontAttributes="Bold"
                            VerticalOptions="Center" />
                     <CheckBox Grid.Row="1"
-                              Color="SeaGreen"
+                              Color="{AppThemeBinding Light=SeaGreen, Dark=MediumSeaGreen}"
                               CheckedChanged="OnUnderlineCheckBoxChanged"
+                              SemanticProperties.Description="Underline"
                               VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.Column="1"
@@ -42,8 +45,9 @@
                            VerticalOptions="Center" />
                     <CheckBox Grid.Row="1"
                               Grid.Column="2"
-                              Color="RoyalBlue"
+                              Color="{AppThemeBinding Light=RoyalBlue, Dark=CornflowerBlue}"
                               CheckedChanged="OnStrikethroughCheckBoxChanged"
+                              SemanticProperties.Description="Strikethrough"
                               VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.Column="3"
@@ -58,11 +62,12 @@
                     Padding="20,16,20,20">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Preview"
-                           Style="{StaticResource SectionHeader}" />
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
                     <Label x:Name="label"
                            FontSize="18"
                            LineHeight="1.25"
-                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam." />
+                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede." />
                 </VerticalStackLayout>
             </Border>
         </Grid>

@@ -8,10 +8,11 @@ namespace CheckBoxDemos
             {
                 FontSize = 18,
                 LineHeight = 1.25,
-                Text = "Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam."
+                Text = "Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede."
             };
 
             CheckBox italicCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            SemanticProperties.SetDescription(italicCheckBox, "Italic");
             italicCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -24,7 +25,9 @@ namespace CheckBoxDemos
                 }
             };
 
-            CheckBox boldCheckBox = new CheckBox { Color = Colors.Crimson, VerticalOptions = LayoutOptions.Center };
+            CheckBox boldCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            boldCheckBox.SetAppThemeColor(CheckBox.ColorProperty, Colors.Crimson, Colors.LightCoral);
+            SemanticProperties.SetDescription(boldCheckBox, "Bold");
             boldCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -37,7 +40,9 @@ namespace CheckBoxDemos
                 }
             };
 
-            CheckBox underlineCheckBox = new CheckBox { Color = Colors.SeaGreen, VerticalOptions = LayoutOptions.Center };
+            CheckBox underlineCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            underlineCheckBox.SetAppThemeColor(CheckBox.ColorProperty, Colors.SeaGreen, Colors.MediumSeaGreen);
+            SemanticProperties.SetDescription(underlineCheckBox, "Underline");
             underlineCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -50,7 +55,9 @@ namespace CheckBoxDemos
                 }
             };
 
-            CheckBox strikethroughCheckBox = new CheckBox { Color = Colors.RoyalBlue, VerticalOptions = LayoutOptions.Center };
+            CheckBox strikethroughCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            strikethroughCheckBox.SetAppThemeColor(CheckBox.ColorProperty, Colors.RoyalBlue, Colors.CornflowerBlue);
+            SemanticProperties.SetDescription(strikethroughCheckBox, "Strikethrough");
             strikethroughCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -102,6 +109,9 @@ namespace CheckBoxDemos
                 }
             };
 
+            Label previewHeader = new Label { Text = "Preview", Style = AppStyle("SectionHeader") };
+            SemanticProperties.SetHeadingLevel(previewHeader, SemanticHeadingLevel.Level2);
+
             Border optionsSurface = new Border { Style = AppStyle("DemoSurface"), Padding = new Thickness(12, 8), Content = options };
 
             Border previewCard = new Border
@@ -113,7 +123,7 @@ namespace CheckBoxDemos
                     Spacing = 10,
                     Children =
                     {
-                        new Label { Text = "Preview", Style = AppStyle("SectionHeader") },
+                        previewHeader,
                         label
                     }
                 }

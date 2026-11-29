@@ -4,7 +4,8 @@
              x:Class="CheckBoxDemos.BasicCheckBoxVisualStatesPage"
              Title="Visual states">
     <ContentPage.Resources>
-        <!-- Every CheckBox on this page is red when it's empty and green when it's checked.
+        <!-- Every CheckBox on this page is red when it's unchecked and green when it's checked
+             (lighter shades in the dark theme, so they stay readable).
              BasedOn keeps the app's CheckBox style, such as its minimum size. -->
         <Style TargetType="CheckBox"
                BasedOn="{StaticResource DefaultCheckBox}">
@@ -14,13 +15,13 @@
                         <VisualState x:Name="Normal">
                             <VisualState.Setters>
                                 <Setter Property="Color"
-                                        Value="Red" />
+                                        Value="{AppThemeBinding Light=Red, Dark=Tomato}" />
                             </VisualState.Setters>
                         </VisualState>
                         <VisualState x:Name="IsChecked">
                             <VisualState.Setters>
                                 <Setter Property="Color"
-                                        Value="Green" />
+                                        Value="{AppThemeBinding Light=Green, Dark=LightGreen}" />
                             </VisualState.Setters>
                         </VisualState>
                     </VisualStateGroup>
@@ -35,7 +36,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="Visual states and triggers" Style="{StaticResource Eyebrow}" />
                 <Label Text="Visual states" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="A Style sets the Color of each CheckBox in its Normal and IsChecked visual states, so a box turns from red to green when you check it." Style="{StaticResource Lead}" />
+                <Label Text="A Style sets the Color of each CheckBox in its Normal and IsChecked visual states, so each CheckBox turns from red to green when you check it." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
@@ -44,6 +45,7 @@
                 <Grid ColumnDefinitions="Auto,*,Auto,*"
                       RowDefinitions="Auto,Auto">
                     <CheckBox CheckedChanged="OnItalicCheckBoxChanged"
+                              SemanticProperties.Description="Italic"
                               VerticalOptions="Center" />
                     <Label Grid.Column="1"
                            Text="Italic"
@@ -51,6 +53,7 @@
                            VerticalOptions="Center" />
                     <CheckBox Grid.Column="2"
                               CheckedChanged="OnBoldCheckBoxChanged"
+                              SemanticProperties.Description="Bold"
                               VerticalOptions="Center" />
                     <Label Grid.Column="3"
                            Text="Bold"
@@ -58,6 +61,7 @@
                            VerticalOptions="Center" />
                     <CheckBox Grid.Row="1"
                               CheckedChanged="OnUnderlineCheckBoxChanged"
+                              SemanticProperties.Description="Underline"
                               VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.Column="1"
@@ -67,6 +71,7 @@
                     <CheckBox Grid.Row="1"
                               Grid.Column="2"
                               CheckedChanged="OnStrikethroughCheckBoxChanged"
+                              SemanticProperties.Description="Strikethrough"
                               VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.Column="3"
@@ -81,11 +86,12 @@
                     Padding="20,16,20,20">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Preview"
-                           Style="{StaticResource SectionHeader}" />
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
                     <Label x:Name="label"
                            FontSize="18"
                            LineHeight="1.25"
-                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam." />
+                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede." />
                 </VerticalStackLayout>
             </Border>
         </Grid>

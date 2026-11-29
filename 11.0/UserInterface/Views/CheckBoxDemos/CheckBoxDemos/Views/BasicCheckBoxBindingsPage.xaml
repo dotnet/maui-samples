@@ -14,13 +14,19 @@
 
             <Border Grid.Row="1"
                     Style="{StaticResource DemoSurface}"
-                    Padding="12,8">
+                    Padding="12,12">
                 <Grid ColumnDefinitions="Auto,*">
                     <CheckBox x:Name="checkBox"
+                              SemanticProperties.Description="Style text"
                               VerticalOptions="Center" />
-                    <Label Grid.Column="1"
-                           Text="Style text"
-                           VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Style text"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="Italic, bold, and 18 point when checked"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
                 </Grid>
             </Border>
 
@@ -29,8 +35,10 @@
                     Padding="20,16,20,20">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Preview"
-                           Style="{StaticResource SectionHeader}" />
-                    <Label Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede.">
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label LineHeight="1.25"
+                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede.">
                         <Label.Triggers>
                             <DataTrigger x:DataType="CheckBox"
                                          TargetType="Label"

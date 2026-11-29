@@ -19,7 +19,7 @@ public static class DemoCatalog
             ]),
             new(noCode,
             [
-                new("Visual states", "Change the color in the IsChecked state", MaterialIcons.Palette, typeof(BasicCheckBoxVisualStatesPage), noCode),
+                new("Visual states", "Set Color for Normal and IsChecked", MaterialIcons.Palette, typeof(BasicCheckBoxVisualStatesPage), noCode),
                 new("Data binding", "Style text with a DataTrigger, no code", MaterialIcons.Link, typeof(BasicCheckBoxBindingsPage), noCode),
             ]),
         ];
