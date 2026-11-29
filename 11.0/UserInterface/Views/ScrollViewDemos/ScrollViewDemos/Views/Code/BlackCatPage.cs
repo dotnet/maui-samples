@@ -1,23 +1,21 @@
-﻿namespace ScrollViewDemos.Views.Code
+namespace ScrollViewDemos.Views.Code
 {
     public class BlackCatPage : ContentPage
     {
         public BlackCatPage()
         {
-            Label titleLabel = new Label
-            {
-                Text = "THE BLACK CAT by Edgar Allan Poe",
-                FontSize = 14,
-                FontAttributes = FontAttributes.Bold,
-                HorizontalOptions = LayoutOptions.Center
-            };
+            Label scrollPositionLabel = new Label { Text = "ScrollY: 0", Style = AppStyle("ChipLabel") };
 
             Label finalLabel = new Label
             {
                 Text = "In the meantime the cat slowly recovered. The socket of the lost eye presented, it is true, a frightful appearance, but he no longer appeared to suffer any pain. He went about the house as usual, but, as might be expected, fled in extreme terror at my approach. I had so much of my old heart left, as to be at first grieved by this evident dislike on the part of a creature which had once so loved me. But this feeling soon gave place to irritation. And then came, as if to my final and irrevocable overthrow, the spirit of PERVERSENESS. Of this spirit philosophy takes no account. Yet I am not more sure that my soul lives, than I am that perverseness is one of the primitive impulses of the human heart -- one of the indivisible primary faculties, or sentiments, which give direction to the character of Man. Who has not, a hundred times, found himself committing a vile or a silly action, for no other reason than because he knows he should not? Have we not a perpetual inclination, in the teeth of our best judgment, to violate that which is Law, merely because we understand it to be such? This spirit of perverseness, I say, came to my final overthrow. It was this unfathomable longing of the soul to vex itself -- to offer violence to its own nature -- to do wrong for the wrong's sake only -- that urged me to continue and finally to consummate the injury I had inflicted upon the unoffending brute. One morning, in cool blood, I slipped a noose about its neck and hung it to the limb of a tree; -- hung it with the tears streaming from my eyes, and with the bitterest remorse at my heart; -- hung it because I knew that it had loved me, and because I felt it had given me no reason of offence; -- hung it because I knew that in so doing I was committing a sin -- a deadly sin that would so jeopardize my immortal soul as to place it -- if such a thing were possible -- even beyond the reach of the infinite mercy of the Most Merciful and Most Terrible God."
             };
 
-            StackLayout stackLayout = new StackLayout();
+            VerticalStackLayout stackLayout = new VerticalStackLayout
+            {
+                Padding = new Thickness(20, 16),
+                Spacing = 14
+            };
             stackLayout.Add(new Label { Text = "FOR the most wild, yet most homely narrative which I am about to pen, I neither expect nor solicit belief. Mad indeed would I be to expect it, in a case where my very senses reject their own evidence. Yet, mad am I not -- and very surely do I not dream. But to-morrow I die, and to-day I would unburthen my soul. My immediate purpose is to place before the world, plainly, succinctly, and without comment, a series of mere household events. In their consequences, these events have terrified -- have tortured -- have destroyed me. Yet I will not attempt to expound them. To me, they have presented little but Horror -- to many they will seem less terrible than barroques. Hereafter, perhaps, some intellect may be found which will reduce my phantasm to the common-place -- some intellect more calm, more logical, and far less excitable than my own, which will perceive, in the circumstances I detail with awe, nothing more than an ordinary succession of very natural causes and effects." });
             stackLayout.Add(new Label { Text = "From my infancy I was noted for the docility and humanity of my disposition. My tenderness of heart was even so conspicuous as to make me the jest of my companions. I was especially fond of animals, and was indulged by my parents with a great variety of pets. With these I spent most of my time, and never was so happy as when feeding and caressing them. This peculiarity of character grew with my growth, and, in my manhood, I derived from it one of my principal sources of pleasure. To those who have cherished an affection for a faithful and sagacious dog, I need hardly be at the trouble of explaining the nature or the intensity of the gratification thus derivable. There is something in the unselfish and self-sacrificing love of a brute, which goes directly to the heart of him who has had frequent occasion to test the paltry friendship and gossamer fidelity of mere Man." });
             stackLayout.Add(new Label { Text = "I married early, and was happy to find in my wife a disposition not uncongenial with my own. Observing my partiality for domestic pets, she lost no opportunity of procuring those of the most agreeable kind. We had birds, gold-fish, a fine dog, rabbits, a small monkey, and a cat." });
@@ -30,7 +28,11 @@
 
             ScrollView scrollView = new ScrollView();
             scrollView.Content = stackLayout;
-            scrollView.Scrolled += (s, e) => Console.WriteLine($"ScrollX: {e.ScrollX}, ScrollY: {e.ScrollY}");
+            scrollView.Scrolled += (s, e) =>
+            {
+                Console.WriteLine($"ScrollX: {e.ScrollX}, ScrollY: {e.ScrollY}");
+                scrollPositionLabel.Text = $"ScrollY: {e.ScrollY:F0}";
+            };
 
             Button button = new Button
             {
@@ -38,10 +40,40 @@
             };
             button.Clicked += async (s, e) => await scrollView.ScrollToAsync(finalLabel, ScrollToPosition.End, true);
 
-            Title = "ScrollView as a child layout demo";
+            // The header and the surface use styles from Resources/Styles/Styles.xaml.
+            Label title = new Label { Text = "The Black Cat", Style = AppStyle("Title1") };
+            SemanticProperties.SetHeadingLevel(title, SemanticHeadingLevel.Level1);
+
+            Grid titleRow = new Grid
+            {
+                ColumnSpacing = 12,
+                ColumnDefinitions =
+                {
+                    new ColumnDefinition(GridLength.Star),
+                    new ColumnDefinition(GridLength.Auto)
+                }
+            };
+            titleRow.Add(title, 0, 0);
+            titleRow.Add(new Border { Style = AppStyle("ScrollPositionChip"), Content = scrollPositionLabel }, 1, 0);
+
+            VerticalStackLayout header = new VerticalStackLayout
+            {
+                Style = AppStyle("DemoHeader"),
+                Children =
+                {
+                    new Label { Text = "ScrollView as a child layout", Style = AppStyle("Eyebrow") },
+                    titleRow,
+                    new Label { Text = "by Edgar Allan Poe", Style = AppStyle("Caption") },
+                    new Label { Text = "The same page as The Black Cat in XAML, built in C#. The ScrollView fills the middle row of the Grid.", Style = AppStyle("Lead") }
+                }
+            };
+
+            Title = "The Black Cat in code";
+
+            // The Grid is the root layout. The ScrollView is a child layout that fills the Grid's star-sized row.
             Grid grid = new Grid
             {
-                Margin = new Thickness(20),
+                Style = AppStyle("DemoLayout"),
                 RowDefinitions =
                 {
                     new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) },
@@ -49,11 +81,13 @@
                     new RowDefinition { Height = new GridLength(0, GridUnitType.Auto) }
                 }
             };
-            grid.Add(titleLabel);
-            grid.Add(scrollView, 0, 1);
+            grid.Add(header);
+            grid.Add(new Border { Style = AppStyle("ListSurface"), Content = scrollView }, 0, 1);
             grid.Add(button, 0, 2);
 
             Content = grid;
         }
+
+        static Style AppStyle(string key) => (Style)Application.Current!.Resources[key];
     }
 }
