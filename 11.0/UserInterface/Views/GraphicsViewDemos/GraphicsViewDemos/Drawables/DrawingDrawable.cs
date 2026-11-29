@@ -2,6 +2,7 @@
 using Font = Microsoft.Maui.Graphics.Font;
 using IImage = Microsoft.Maui.Graphics.IImage;
 using Microsoft.Maui.Graphics.Platform;
+using Microsoft.Maui.Graphics.Text;
 
 namespace GraphicsViewDemos.Drawables
 {
@@ -9,9 +10,19 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.StrokeColor = App.PrimaryColor;
+            canvas.StrokeColor = Colors.Red;
             canvas.StrokeSize = 6;
-            // canvas.StrokeDashPattern = new float[] { 2, 2 };
+            canvas.DrawLine(10, 10, 90, 100);
+        }
+    }
+
+    internal class DashedLineDrawable : IDrawable
+    {
+        public void Draw(ICanvas canvas, RectF dirtyRect)
+        {
+            canvas.StrokeColor = Colors.Red;
+            canvas.StrokeSize = 4;
+            canvas.StrokeDashPattern = new float[] { 2, 2 };
             canvas.DrawLine(10, 10, 90, 100);
         }
     }
@@ -20,9 +31,9 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.StrokeColor = App.PrimaryColor;
+            canvas.StrokeColor = Colors.Red;
             canvas.StrokeSize = 4;
-            canvas.DrawEllipse(10, 10, 150, 50);
+            canvas.DrawEllipse(10, 10, 100, 50);
         }
     }
 
@@ -30,8 +41,8 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.FillColor = App.PrimaryColor;
-            canvas.FillEllipse(10, 10, 100, 50);
+            canvas.FillColor = Colors.Red;
+            canvas.FillEllipse(10, 10, 150, 50);
         }
     }
 
@@ -39,7 +50,7 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.StrokeColor = App.PrimaryColor;
+            canvas.StrokeColor = Colors.Red;
             canvas.StrokeSize = 4;
             canvas.DrawEllipse(10, 10, 100, 100);
         }
@@ -184,13 +195,13 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            //canvas.FontName = "Arial";
-            //canvas.FontSize = 18;
-            //canvas.FontColor = Colors.Blue;
+            canvas.Font = new Font("Arial");
+            canvas.FontSize = 18;
+            canvas.FontColor = Colors.Blue;
 
-            //string markdownText = @"This is *italic text*, **bold text**, __underline text__, and ***bold italic text***.";
-            //IAttributedText attributedText = MarkdownAttributedTextReader.Read(markdownText); // Requires the Microsoft.Maui.Graphics.Text.Markdig package
-            //canvas.DrawText(attributedText, 10, 10, 400, 400);
+            string markdownText = @"This is *italic text*, **bold text**, __underline text__, and ***bold italic text***.";
+            IAttributedText attributedText = MarkdownAttributedTextReader.Read(markdownText); // Requires the Microsoft.Maui.Graphics.Text.Markdig package
+            canvas.DrawText(attributedText, 10, 10, 400, 400);
         }
     }
 
@@ -234,7 +245,7 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.StrokeColor = App.PrimaryColor;
+            canvas.StrokeColor = Colors.Red;
             canvas.StrokeSize = 4;
             canvas.StrokeDashPattern = new float[] { 2, 2 };
             canvas.DrawRectangle(10, 10, 90, 100);
@@ -245,7 +256,7 @@ namespace GraphicsViewDemos.Drawables
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            canvas.StrokeColor = App.PrimaryColor;
+            canvas.StrokeColor = Colors.Red;
             canvas.StrokeSize = 4;
             canvas.StrokeDashPattern = new float[] { 4, 4, 1, 4 };
             canvas.DrawRectangle(10, 10, 90, 100);
@@ -257,7 +268,7 @@ namespace GraphicsViewDemos.Drawables
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
             canvas.StrokeSize = 10;
-            canvas.StrokeColor = App.PrimaryColor;
+            canvas.StrokeColor = Colors.Red;
             canvas.StrokeLineCap = LineCap.Round;
             canvas.DrawLine(10, 10, 110, 110);
         }

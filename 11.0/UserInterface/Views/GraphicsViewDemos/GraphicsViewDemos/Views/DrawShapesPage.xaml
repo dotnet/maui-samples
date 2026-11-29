@@ -6,6 +6,7 @@
              Title="Draw shapes">
     <ContentPage.Resources>
         <drawables:LineDrawable x:Key="lineDrawable" />
+        <drawables:DashedLineDrawable x:Key="dashedLineDrawable" />
         <drawables:EllipseDrawable x:Key="ellipseDrawable" />
         <drawables:FilledEllipseDrawable x:Key="filledEllipseDrawable" />
         <drawables:CircleDrawable x:Key="circleDrawable" />
@@ -49,6 +50,18 @@
                 </Grid>
                 <Border Style="{StaticResource Artboard}">
                     <GraphicsView Drawable="{StaticResource lineDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Dashed line" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="StrokeDashPattern" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource dashedLineDrawable}"
                                   HeightRequest="120" />
                 </Border>
             </VerticalStackLayout>
@@ -219,7 +232,7 @@
                     <Label Text="String" Style="{StaticResource Headline}" />
                     <Label Grid.Column="1" Text="DrawString" Style="{StaticResource ApiName}" />
                 </Grid>
-                <!-- StringDrawable lays out text up to x = 400, so scroll sideways on narrow screens. -->
+                <!-- StringDrawable draws text into a 400-wide area, so scroll sideways on narrow screens. -->
                 <Border Style="{StaticResource Artboard}">
                     <ScrollView Orientation="Horizontal">
                         <GraphicsView Drawable="{StaticResource stringDrawable}"
@@ -235,12 +248,13 @@
                     <Label Text="Attributed text" Style="{StaticResource Headline}" />
                     <Label Grid.Column="1" Text="DrawText" Style="{StaticResource ApiName}" />
                 </Grid>
+                <!-- AttributedTextDrawable draws text into a 400-wide area, so scroll sideways on narrow screens. -->
                 <Border Style="{StaticResource Artboard}">
-                    <GraphicsView Drawable="{StaticResource attributedTextDrawable}"
-                                  HeightRequest="120" />
-                </Border>
-                <Border Style="{StaticResource Hint}">
-                    <Label Text="The code in AttributedTextDrawable is commented out, because reading markdown into attributed text needs the Microsoft.Maui.Graphics.Text.Markdig package." Style="{StaticResource HintLabel}" />
+                    <ScrollView Orientation="Horizontal">
+                        <GraphicsView Drawable="{StaticResource attributedTextDrawable}"
+                                      HeightRequest="120"
+                                      WidthRequest="400" />
+                    </ScrollView>
                 </Border>
             </VerticalStackLayout>
 

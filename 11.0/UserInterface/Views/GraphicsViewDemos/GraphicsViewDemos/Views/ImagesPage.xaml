@@ -41,9 +41,6 @@
                     <GraphicsView Drawable="{StaticResource resizeImageDrawable}"
                                   HeightRequest="70" />
                 </Border>
-                <Border Style="{StaticResource Hint}">
-                    <Label Text="The code in ResizeImageDrawable is commented out, so nothing is drawn here." Style="{StaticResource HintLabel}" />
-                </Border>
             </VerticalStackLayout>
 
             <VerticalStackLayout Style="{StaticResource DrawingItem}">
