@@ -129,4 +129,19 @@
     <value>adicionar novo item</value>
     <comment>this string appears on a button to add a new item to the list</comment>
   </data>
+  <data name="NotesTitle" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="NotesLead" xml:space="preserve">
+    <value>O texto vem de AppResources.resx e a bandeira, dos recursos da plataforma. Mude o idioma do dispositivo para traduzir esta página.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="SettingsLead" xml:space="preserve">
+    <value>Ative a chave para definir a FlowDirection da página como RightToLeft e espelhar o layout.</value>
+  </data>
+  <data name="RightToLeftLabel" xml:space="preserve">
+    <value>Da direita para a esquerda</value>
+  </data>
 </root>

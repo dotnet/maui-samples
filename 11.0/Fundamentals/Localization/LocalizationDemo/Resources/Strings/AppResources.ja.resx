@@ -129,4 +129,19 @@
     <value>新しい項目を追加</value>
     <comment>this string appears on a button to add a new item to the list</comment>
   </data>
+  <data name="NotesTitle" xml:space="preserve">
+    <value>メモ</value>
+  </data>
+  <data name="NotesLead" xml:space="preserve">
+    <value>テキストは AppResources.resx から、国旗はプラットフォームのリソースから読み込まれます。デバイスの言語を変更すると、このページが翻訳されます。</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="SettingsLead" xml:space="preserve">
+    <value>スイッチをオンにすると、ページの FlowDirection が RightToLeft になり、レイアウトが左右反転します。</value>
+  </data>
+  <data name="RightToLeftLabel" xml:space="preserve">
+    <value>右から左</value>
+  </data>
 </root>

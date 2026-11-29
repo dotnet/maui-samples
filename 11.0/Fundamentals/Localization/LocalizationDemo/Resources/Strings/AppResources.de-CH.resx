@@ -25,4 +25,19 @@
 	    <value>Neues Element hinzufügen-gsw</value>
 	    <comment>this string appears on a button to add a new item to the list</comment>
 	</data>
+	<data name="NotesTitle" xml:space="preserve">
+	    <value>Notizen-gsw</value>
+	</data>
+	<data name="NotesLead" xml:space="preserve">
+	    <value>Der Text stammt aus AppResources.resx, die Flagge aus Plattformressourcen. Ändern Sie die Gerätesprache, um diese Seite zu übersetzen-gsw.</value>
+	</data>
+	<data name="SettingsTitle" xml:space="preserve">
+	    <value>Einstellungen-gsw</value>
+	</data>
+	<data name="SettingsLead" xml:space="preserve">
+	    <value>Aktivieren Sie den Schalter, um FlowDirection der Seite auf RightToLeft zu setzen und das Layout zu spiegeln-gsw.</value>
+	</data>
+	<data name="RightToLeftLabel" xml:space="preserve">
+	    <value>Von rechts nach links-gsw</value>
+	</data>
 </root>
