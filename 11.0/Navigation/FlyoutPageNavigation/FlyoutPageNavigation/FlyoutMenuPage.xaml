@@ -4,29 +4,60 @@
              xmlns:local="clr-namespace:FlyoutPageNavigation"
              x:Class="FlyoutPageNavigation.FlyoutMenuPage"
              Padding="0,40,0,0"
+             SafeAreaEdges="Container"
              IconImageSource="hamburger.png"
-             Title="Personal Organiser">
-    <StackLayout>
-        <CollectionView x:Name="collectionView" x:FieldModifier="public" SelectionMode="Single">
-            <CollectionView.ItemsSource>
-                <x:Array Type="{x:Type local:FlyoutPageItem}">
-                    <local:FlyoutPageItem Title="Contacts" IconSource="contacts.png" TargetType="{x:Type local:ContactsPage}" />
-                    <local:FlyoutPageItem Title="TodoList" IconSource="todo.png" TargetType="{x:Type local:TodoListPage}" />
-                    <local:FlyoutPageItem Title="Reminders" IconSource="reminders.png" TargetType="{x:Type local:ReminderPage}" />
-                </x:Array>
-            </CollectionView.ItemsSource>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid Padding="5,10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="30"/>
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Image Source="{Binding IconSource}" />
-                        <Label Grid.Column="1" Text="{Binding Title}" />
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </StackLayout>
+             Title="Personal Organiser"
+             Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+    <CollectionView x:Name="collectionView"
+                    x:FieldModifier="public"
+                    SelectionMode="Single">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20,0,20,20"
+                                 Spacing="4">
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="72"
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,12"
+                       SemanticProperties.Description="The .NET bots riding a rocket" />
+                <Label Text="FlyoutPage"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Personal Organiser"
+                       Style="{StaticResource Title2}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Choose a page to show as the detail."
+                       Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.ItemsSource>
+            <x:Array Type="{x:Type local:FlyoutPageItem}">
+                <local:FlyoutPageItem Title="Contacts"
+                                      IconSource="contacts.png"
+                                      TargetType="{x:Type local:ContactsPage}" />
+                <local:FlyoutPageItem Title="TodoList"
+                                      IconSource="todo.png"
+                                      TargetType="{x:Type local:TodoListPage}" />
+                <local:FlyoutPageItem Title="Reminders"
+                                      IconSource="reminders.png"
+                                      TargetType="{x:Type local:ReminderPage}" />
+            </x:Array>
+        </CollectionView.ItemsSource>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="local:FlyoutPageItem">
+                <Grid Padding="20,14"
+                      Style="{StaticResource SelectableItem}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="{Binding IconSource}" />
+                    <Label Grid.Column="1"
+                           Margin="20,0"
+                           Text="{Binding Title}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

@@ -1,13 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-			 x:Class="FlyoutPageNavigation.TodoListPage"
-			 Title="TodoList Page">
-	<ContentPage.Content>
-		<StackLayout>
-			<Label Text="Todo list data goes here" 
-				   HorizontalOptions="Center" 
-				   VerticalOptions="Center" />
-		</StackLayout>
-	</ContentPage.Content>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FlyoutPageNavigation"
+             x:Class="FlyoutPageNavigation.TodoListPage"
+             Title="TodoList Page">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="FlyoutPage · Detail"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="To-do list"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Selecting TodoList in the flyout sets the Detail to a NavigationPage that shows this page."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource ListSurface}">
+                <VerticalStackLayout Padding="0,16,0,8">
+                    <Grid Padding="20,0"
+                          ColumnDefinitions="*,Auto">
+                        <Label Text="This week"
+                               Style="{StaticResource SectionHeader}" />
+                        <Label Grid.Column="1"
+                               Text="2 of 6 done"
+                               Style="{StaticResource Caption}" />
+                    </Grid>
+                    <ProgressBar Progress="0.33"
+                                 Margin="20,10,20,8" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{x:Static local:SampleData.TodoItems}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="local:TodoItem">
+                                <Grid Padding="20,10"
+                                      ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="14">
+                                    <Label Text="{x:Static local:MaterialIcons.RadioButtonUnchecked}"
+                                           Style="{StaticResource Icon}"
+                                           TextColor="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}"
+                                           VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding IsDone}"
+                                                         Value="True">
+                                                <Setter Property="Text"
+                                                        Value="{x:Static local:MaterialIcons.CheckCircle}" />
+                                                <Setter Property="TextColor"
+                                                        Value="{StaticResource Green}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="2"
+                                                         VerticalOptions="Center">
+                                        <Label Text="{Binding Title}"
+                                               Style="{StaticResource Headline}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding IsDone}"
+                                                             Value="True">
+                                                    <Setter Property="TextDecorations"
+                                                            Value="Strikethrough" />
+                                                    <Setter Property="TextColor"
+                                                            Value="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Text="{Binding Details}"
+                                               Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
