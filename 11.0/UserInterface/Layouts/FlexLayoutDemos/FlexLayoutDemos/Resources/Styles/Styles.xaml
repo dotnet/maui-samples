@@ -210,7 +210,6 @@
          a page demonstrates. The tinted fill shows the space the layout gives the child. -->
     <Style x:Key="Tag" TargetType="Label">
         <Setter Property="FontFamily" Value="InterMedium" />
-        <Setter Property="Padding" Value="10,6" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
         <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
     </Style>
