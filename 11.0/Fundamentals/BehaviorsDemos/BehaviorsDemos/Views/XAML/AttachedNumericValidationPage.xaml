@@ -3,12 +3,23 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:BehaviorsDemos"
              x:Class="BehaviorsDemos.AttachedNumericValidationPage"
-             Title="Attached behavior demo"
-             IconImageSource="xaml.png">
-    <StackLayout Padding="10,60,10,0">
-        <Label Text="Red when the number isn't valid"
-               FontSize="12" />
-        <Entry Placeholder="Enter a System.Double"
-               local:AttachedNumericValidationBehavior.AttachBehavior="true" />
-    </StackLayout>
+             Title="Attached behavior">
+    <Grid RowDefinitions="Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Attached behavior · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Attached behavior" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Setting the AttachBehavior attached property hooks up TextChanged. Type a number, then a letter: the text turns red." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Red when the number isn't valid"
+                       Style="{StaticResource Caption}" />
+                <Entry Placeholder="Enter a System.Double"
+                       local:AttachedNumericValidationBehavior.AttachBehavior="true" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
 </ContentPage>

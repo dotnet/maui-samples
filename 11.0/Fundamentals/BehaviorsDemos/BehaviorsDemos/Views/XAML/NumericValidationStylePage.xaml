@@ -3,8 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:BehaviorsDemos"
              x:Class="BehaviorsDemos.NumericValidationStylePage"
-             Title=".NET MAUI behavior with a style demo"
-             IconImageSource="xaml.png">
+             Title="Behavior in a style">
     <ContentPage.Resources>
         <ResourceDictionary>
             <Style x:Key="NumericValidationStyle"
@@ -16,10 +15,22 @@
             </Style>
         </ResourceDictionary>
     </ContentPage.Resources>
-    <StackLayout Padding="10,50,10,0">
-        <Label Text="Red when the number isn't valid"
-               FontSize="12" />
-        <Entry Placeholder="Enter a System.Double"
-               Style="{StaticResource NumericValidationStyle}" />
-    </StackLayout>
+    <Grid RowDefinitions="Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Behavior&lt;T&gt; + Style · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Behavior in a style" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The NumericValidationStyle style sets an attached property that adds the behavior. Type a number, then a letter: the text turns red." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Red when the number isn't valid"
+                       Style="{StaticResource Caption}" />
+                <Entry Placeholder="Enter a System.Double"
+                       Style="{StaticResource NumericValidationStyle}" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
 </ContentPage>
