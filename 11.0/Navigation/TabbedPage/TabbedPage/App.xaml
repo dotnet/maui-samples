@@ -1,4 +1,4 @@
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version = "1.0" encoding = "UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:TabbedPageSample"
@@ -6,9 +6,16 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources/Colors.xaml" />
-                <ResourceDictionary Source="Resources/Styles.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Tab icons: Material Icons Round glyphs. The tab bar tints them with
+                 SelectedTabColor and UnselectedTabColor. -->
+            <FontImageSource x:Key="TabOne" FontFamily="MaterialIcons" Size="24" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" Glyph="{x:Static local:MaterialIcons.LooksOne}" />
+            <FontImageSource x:Key="TabTwo" FontFamily="MaterialIcons" Size="24" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" Glyph="{x:Static local:MaterialIcons.LooksTwo}" />
+            <FontImageSource x:Key="TabThree" FontFamily="MaterialIcons" Size="24" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" Glyph="{x:Static local:MaterialIcons.LooksThree}" />
+            <FontImageSource x:Key="TabFour" FontFamily="MaterialIcons" Size="24" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" Glyph="{x:Static local:MaterialIcons.LooksFour}" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>
