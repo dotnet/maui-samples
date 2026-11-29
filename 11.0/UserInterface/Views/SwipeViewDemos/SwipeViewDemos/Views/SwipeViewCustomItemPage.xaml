@@ -1,74 +1,119 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:SwipeViewDemos"
              x:Class="SwipeViewDemos.SwipeViewCustomItemPage"
-             Title="Custom SwipeViewItem demo">
-    <StackLayout Margin="20">
-        <Label Text="Questions"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
-        <Label Text="Swipe right to answer the following questions." />
-        <SwipeView>
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItemView Invoked="OnIncorrectAnswerInvoked">
-                        <Grid WidthRequest="100">
-                            <Border Stroke="DarkGray"
-                                    StrokeShape="RoundRectangle 30">
-                                <Label Text="1"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center" />
-                            </Border>
-                        </Grid>
-                    </SwipeItemView>
-                    <SwipeItemView Invoked="OnCorrectAnswerInvoked">
-                        <Grid WidthRequest="100">
-                            <Border Stroke="DarkGray"
-                                    StrokeShape="RoundRectangle 30">
-                                <Label Text="2"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center" />
-                            </Border>
-                        </Grid>
-                    </SwipeItemView>
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <Grid HeightRequest="70"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="What's 1+1?"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
+             Title="Custom swipe items">
+    <ContentPage.Resources>
+        <Style x:Key="AnswerBubble" TargetType="Border">
+            <Setter Property="Margin" Value="8" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 30" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        </Style>
+        <Style x:Key="CheckPill" TargetType="Border">
+            <Setter Property="Padding" Value="20,6" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
+        <Style x:Key="AnswerLabel" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterBold" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Swipe items" Style="{StaticResource Eyebrow}" />
+                <Label Text="Custom swipe items" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="SwipeItemView shows any view as a swipe item. Tapping it executes its Command and raises Invoked." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
 
-        <SwipeView x:Name="swipeView2">
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItemView x:DataType="views:SwipeViewCustomItemPage"
-                                   Command="{Binding CheckAnswerCommand}"
-                                   CommandParameter="{Binding x:DataType='Entry', Source={x:Reference resultEntry}, Path=Text}">
-                        <StackLayout Margin="10"
-                                     WidthRequest="300">
-                            <Entry x:Name="resultEntry"
-                                   Placeholder="Enter answer"
-                                   HorizontalOptions="Center" />
-                            <Label Text="Check"
-                                   FontAttributes="Bold"
-                                   HorizontalOptions="Center" />
-                        </StackLayout>
-                    </SwipeItemView>
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <Grid HeightRequest="70"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="What's 2+2?"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
+            <Border Grid.Row="1"
+                    Style="{StaticResource Hint}">
+                <Label Text="Swipe right to answer the questions. Tap an answer, or enter one and tap Check."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
 
-    </StackLayout>
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Questions"
+                           Style="{StaticResource SectionHeader}" />
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItemView Invoked="OnIncorrectAnswerInvoked">
+                                        <Grid WidthRequest="100">
+                                            <Border Style="{StaticResource AnswerBubble}">
+                                                <Label Text="1"
+                                                       Style="{StaticResource AnswerLabel}" />
+                                            </Border>
+                                        </Grid>
+                                    </SwipeItemView>
+                                    <SwipeItemView Invoked="OnCorrectAnswerInvoked">
+                                        <Grid WidthRequest="100">
+                                            <Border Style="{StaticResource AnswerBubble}">
+                                                <Label Text="2"
+                                                       Style="{StaticResource AnswerLabel}" />
+                                            </Border>
+                                        </Grid>
+                                    </SwipeItemView>
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <Label Text="What's 1+1?"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView x:Name="swipeView2">
+                            <SwipeView.LeftItems>
+                                <!-- RemainOpen, because a tap on the Entry also invokes the SwipeItemView. -->
+                                <SwipeItems SwipeBehaviorOnInvoked="RemainOpen">
+                                    <SwipeItemView x:DataType="views:SwipeViewCustomItemPage"
+                                                   Command="{Binding CheckAnswerCommand}"
+                                                   CommandParameter="{Binding x:DataType='Entry', Source={x:Reference resultEntry}, Path=Text}">
+                                        <VerticalStackLayout Margin="10"
+                                                             WidthRequest="180"
+                                                             Spacing="8">
+                                            <Entry x:Name="resultEntry"
+                                                   Placeholder="Enter answer"
+                                                   Keyboard="Numeric"
+                                                   WidthRequest="160"
+                                                   HorizontalTextAlignment="Center"
+                                                   HorizontalOptions="Center" />
+                                            <Border Style="{StaticResource CheckPill}">
+                                                <Label Text="Check"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}"
+                                                       HorizontalOptions="Center" />
+                                            </Border>
+                                        </VerticalStackLayout>
+                                    </SwipeItemView>
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <!-- Tall enough to show the Entry and the Check button of the SwipeItemView. -->
+                            <Grid Style="{StaticResource SwipeContent}"
+                                  HeightRequest="112">
+                                <Label Text="What's 2+2?"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
