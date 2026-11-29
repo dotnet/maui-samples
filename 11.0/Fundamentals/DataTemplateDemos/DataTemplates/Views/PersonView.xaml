@@ -4,18 +4,33 @@
              xmlns:local="clr-namespace:DataTemplates"
              x:Class="DataTemplates.PersonView"
              x:DataType="local:Person">
-    <Grid>
+    <Grid Padding="16,10"
+          ColumnSpacing="12">
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="0.5*" />
             <ColumnDefinition Width="0.2*" />
             <ColumnDefinition Width="0.3*" />
         </Grid.ColumnDefinitions>
-        <Label Text="{Binding Name}"
-               FontAttributes="Bold" />
+        <Border Style="{StaticResource IconTile}"
+                StrokeShape="RoundRectangle 22"
+                Background="{StaticResource Teal}">
+            <Label Text="{x:Static local:MaterialIcons.Person}"
+                   Style="{StaticResource Icon}"
+                   TextColor="White" />
+        </Border>
         <Label Grid.Column="1"
-               Text="{Binding Age}" />
+               Text="{Binding Name}"
+               FontAttributes="Bold"
+               VerticalOptions="Center" />
         <Label Grid.Column="2"
+               Text="{Binding Age}"
+               Style="{StaticResource BodySecondary}"
+               VerticalOptions="Center" />
+        <Label Grid.Column="3"
                Text="{Binding Location}"
-               HorizontalTextAlignment="End" />
+               Style="{StaticResource BodySecondary}"
+               HorizontalTextAlignment="End"
+               VerticalOptions="Center" />
     </Grid>
 </ContentView>
