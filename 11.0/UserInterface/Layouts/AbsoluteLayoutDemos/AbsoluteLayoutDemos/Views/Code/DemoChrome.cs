@@ -5,7 +5,9 @@ namespace AbsoluteLayoutDemos.Views.Code;
 // The XAML pages declare the same header and card in markup.
 static class DemoChrome
 {
-    public static View Create(string title, string description, View layout)
+    // cardBehind draws the card behind the layout instead of around it. The Chessboard demo needs this:
+    // on iOS, a layout inside a Border isn't arranged again when SizeChanged changes its size.
+    public static View Create(string title, string description, View layout, bool cardBehind = false)
     {
         var titleLabel = new Label { Text = title, Style = AppResources.Style("Title1") };
         SemanticProperties.SetHeadingLevel(titleLabel, SemanticHeadingLevel.Level1);
@@ -24,7 +26,7 @@ static class DemoChrome
         var surface = new Border
         {
             Style = AppResources.Style("LayoutSurface"),
-            Content = layout
+            Content = cardBehind ? null : layout
         };
 
         var grid = new Grid
@@ -34,6 +36,8 @@ static class DemoChrome
         };
         grid.Add(header);
         grid.Add(surface, 0, 1);
+        if (cardBehind)
+            grid.Add(layout, 0, 1);
         return grid;
     }
 }

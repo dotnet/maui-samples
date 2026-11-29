@@ -46,7 +46,8 @@ namespace AbsoluteLayoutDemos.Views.Code
             Content = DemoChrome.Create(
                 "Chessboard",
                 "AbsoluteLayoutFlags.All makes position and size proportional. Each square is 1/8 of the board, and the board stays square as the page resizes.",
-                contentView);
+                contentView,
+                cardBehind: true);
         }
 
         void OnContentViewSizeChanged(object sender, EventArgs e)
