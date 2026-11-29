@@ -1,15 +1,30 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
              x:Class="GraphicsViewDemos.Views.BlendModesPage"
-             Title="Blend mode demo">
+             Title="Blend modes">
     <ContentPage.Resources>
         <drawables:BlendModesDrawable x:Key="drawable" />
     </ContentPage.Resources>
-    <VerticalStackLayout Margin="15">
-        <GraphicsView Drawable="{StaticResource drawable}"
-                      HeightRequest="500"
-                      WidthRequest="400" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="16">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Drawing" Style="{StaticResource Eyebrow}" />
+                <Label Text="Blend modes" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Set canvas.BlendMode to control how new drawing combines with what is already on the canvas. These circles are filled with BlendMode.Multiply." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Hint}"
+                    IsVisible="{OnPlatform Default=True, iOS=False, MacCatalyst=False}">
+                <Label Text="Blend modes are only implemented on iOS and Mac Catalyst. On other platforms, the circles are drawn with the normal blend mode." Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Style="{StaticResource Artboard}">
+                <GraphicsView Drawable="{StaticResource drawable}"
+                              HeightRequest="500" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

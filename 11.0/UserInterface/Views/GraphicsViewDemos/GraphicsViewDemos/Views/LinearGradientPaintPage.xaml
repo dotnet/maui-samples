@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
              x:Class="GraphicsViewDemos.Views.LinearGradientPaintPage"
-             Title="Linear gradient paint demo">
+             Title="Linear gradient paint">
     <ContentPage.Resources>
         <drawables:HorizontalLinearGradientPaintDrawable x:Key="horizontalLinearGradientDrawable" />
         <drawables:VerticalLinearGradientPaintDrawable x:Key="verticalLinearGradientDrawable" />
@@ -11,23 +11,61 @@
         <drawables:FourColorLinearGradientPaintDrawable x:Key="fourColorLinearGradientDrawable" />
     </ContentPage.Resources>
     <ScrollView>
-        <VerticalStackLayout Margin="15">
-            <Label Text="Horizontal linear gradient" />
-            <GraphicsView Drawable="{StaticResource horizontalLinearGradientDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Vertical linear gradient" />
-            <GraphicsView Drawable="{StaticResource verticalLinearGradientDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Diagonal linear gradient" />
-            <GraphicsView Drawable="{StaticResource diagonalLinearGradientDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
-            <Label Text="Four color diagonal linear gradient" />
-            <GraphicsView Drawable="{StaticResource fourColorLinearGradientDrawable}"
-                          HeightRequest="120"
-                          WidthRequest="400" />
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="24">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Paint" Style="{StaticResource Eyebrow}" />
+                <Label Text="Linear gradient paint" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A LinearGradientPaint blends colors from StartPoint to EndPoint. The points are relative to the filled area, so (0, 0) is its top left and (1, 1) its bottom right." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Horizontal linear gradient" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="EndPoint = (1, 0)" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource horizontalLinearGradientDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Vertical linear gradient" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="EndPoint = (0, 1)" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource verticalLinearGradientDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Diagonal linear gradient" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="EndPoint = (1, 1)" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource diagonalLinearGradientDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Style="{StaticResource DrawingItem}">
+                <Grid ColumnDefinitions="*,Auto"
+                      Style="{StaticResource DrawingHeader}">
+                    <Label Text="Four color diagonal linear gradient" Style="{StaticResource Headline}" />
+                    <Label Grid.Column="1" Text="AddOffset" Style="{StaticResource ApiName}" />
+                </Grid>
+                <Border Style="{StaticResource Artboard}">
+                    <GraphicsView Drawable="{StaticResource fourColorLinearGradientDrawable}"
+                                  HeightRequest="120" />
+                </Border>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -1,29 +1,20 @@
-﻿namespace GraphicsViewDemos;
+﻿using GraphicsViewDemos.Views;
+
+namespace GraphicsViewDemos;
 
 public partial class App : Application
 {
-    public static Color PrimaryColor { get; private set; }
-    public static Color SecondaryColor { get; private set; }
-    public static Color TertiaryColor { get; private set; }
+    // Colors used by the drawables in the Drawables folder.
+    public static Color PrimaryColor { get; } = Color.FromArgb("#512BD4");
+    public static Color SecondaryColor { get; } = Color.FromArgb("#DFD8F7");
 
     public App()
-  	{
-    		InitializeComponent();
-
-    		PrimaryColor = GetColorFromResource("Primary");
-    		SecondaryColor = GetColorFromResource("Secondary");
-    		TertiaryColor = GetColorFromResource("Tertiary");
-  	}
+    {
+        InitializeComponent();
+    }
 
     protected override Window CreateWindow(IActivationState activationState)
     {
-        return new Window(new AppShell());
+        return new Window(new NavigationPage(new MainPage()));
     }
-
-  	Color GetColorFromResource(string resourceName)
-  	{
-    		object color;
-    		App.Current.Resources.TryGetValue(resourceName, out color);
-    		return (Color)color;
-  	}
 }
