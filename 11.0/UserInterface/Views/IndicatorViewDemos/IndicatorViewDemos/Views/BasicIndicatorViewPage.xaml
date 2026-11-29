@@ -15,7 +15,7 @@
         <VerticalStackLayout Style="{StaticResource DemoHeader}">
             <Label Text="Basics" Style="{StaticResource Eyebrow}" />
             <Label Text="Basic IndicatorView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-            <Label Text="CarouselView.IndicatorView links the carousel to the indicators below, and MaximumVisible shows at most six. Swipe the cards to move the selection." Style="{StaticResource Lead}" />
+            <Label Text="CarouselView.IndicatorView links the carousel to the indicators below, with one indicator per monkey. Swipe the cards and the selected indicator follows." Style="{StaticResource Lead}" />
         </VerticalStackLayout>
 
         <Grid Grid.Row="1"
@@ -56,9 +56,8 @@
             </CarouselView>
             <IndicatorView x:Name="indicatorView"
                            Grid.Row="1"
-                           MaximumVisible="6"
-                           IndicatorColor="{AppThemeBinding Light=LightGray, Dark=DimGray}"
-                           SelectedIndicatorColor="{AppThemeBinding Light=DarkGray, Dark=White}"
+                           IndicatorColor="{AppThemeBinding Light=Gray, Dark=DimGray}"
+                           SelectedIndicatorColor="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}"
                            HorizontalOptions="Center" />
         </Grid>
     </Grid>

@@ -20,10 +20,12 @@ namespace IndicatorViewDemos.Views
                 if (field != null && !String.IsNullOrEmpty(field.Name))
                     colors.Add(field.Name);
             }
+            // Start with colors that stand out against the page in the current theme.
+            bool isDark = Application.Current?.RequestedTheme == AppTheme.Dark;
             indicatorColorPicker.ItemsSource = colors;
-            indicatorColorPicker.SelectedItem = nameof(Colors.DarkGray);
+            indicatorColorPicker.SelectedItem = isDark ? nameof(Colors.DimGray) : nameof(Colors.Gray);
             selectedIndicatorColorPicker.ItemsSource = colors;
-            selectedIndicatorColorPicker.SelectedItem = nameof(Colors.SlateBlue);
+            selectedIndicatorColorPicker.SelectedItem = isDark ? nameof(Colors.Lavender) : nameof(Colors.DarkSlateBlue);
             maximumVisiblePicker.SelectedIndex = 0;
             indicatorSizePicker.SelectedIndex = 0;
         }

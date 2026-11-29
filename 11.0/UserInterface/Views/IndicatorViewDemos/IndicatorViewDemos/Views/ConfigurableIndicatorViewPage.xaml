@@ -51,9 +51,11 @@
                     </DataTemplate>
                 </CarouselView.ItemTemplate>
             </CarouselView>
-            <!-- The IndicatorView fills the width, so there's room for more indicators when MaximumVisible grows. -->
+            <!-- On iOS and Mac Catalyst, the IndicatorView fills the width, so there's room for more
+                 indicators when MaximumVisible grows. Android centers it. -->
             <IndicatorView x:Name="indicatorView"
-                           Grid.Row="2" />
+                           Grid.Row="2"
+                           HorizontalOptions="{OnPlatform Default=Center, iOS=Fill, MacCatalyst=Fill}" />
 
             <Border Grid.Row="3"
                     Style="{StaticResource DemoSurface}">
@@ -64,12 +66,14 @@
                     <Label Text="IndicatorColor"
                            Style="{StaticResource SettingLabel}" />
                     <Picker x:Name="indicatorColorPicker"
+                            SemanticProperties.Description="IndicatorColor"
                             Grid.Column="1"
                             SelectedIndexChanged="OnIndicatorColorChanged" />
                     <Label Grid.Row="1"
                            Text="SelectedIndicatorColor"
                            Style="{StaticResource SettingLabel}" />
                     <Picker x:Name="selectedIndicatorColorPicker"
+                            SemanticProperties.Description="SelectedIndicatorColor"
                             Grid.Row="1"
                             Grid.Column="1"
                             SelectedIndexChanged="OnIndicatorColorChanged" />
@@ -77,6 +81,7 @@
                            Text="IndicatorsShape"
                            Style="{StaticResource SettingLabel}" />
                     <controls:EnumPicker Grid.Row="2"
+                                         SemanticProperties.Description="IndicatorsShape"
                                          Grid.Column="1"
                                          EnumType="{x:Type IndicatorShape}"
                                          SelectedIndex="0"
@@ -85,6 +90,7 @@
                            Text="MaximumVisible"
                            Style="{StaticResource SettingLabel}" />
                     <Picker x:Name="maximumVisiblePicker"
+                            SemanticProperties.Description="MaximumVisible"
                             Grid.Row="3"
                             Grid.Column="1"
                             SelectedIndexChanged="OnMaximumVisibleChanged">
@@ -100,6 +106,7 @@
                            Text="IndicatorSize"
                            Style="{StaticResource SettingLabel}" />
                     <Picker x:Name="indicatorSizePicker"
+                            SemanticProperties.Description="IndicatorSize"
                             Grid.Row="4"
                             Grid.Column="1"
                             SelectedIndexChanged="OnIndicatorSizeChanged">

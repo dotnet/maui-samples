@@ -1,42 +1,21 @@
-﻿using IndicatorViewDemos.Models;
+using IndicatorViewDemos.Models;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
 
 namespace IndicatorViewDemos.ViewModels
 {
-    public class MonkeysViewModel : INotifyPropertyChanged
+    public class MonkeysViewModel
     {
-        readonly IList<Monkey> source;
-
         public ObservableCollection<Monkey> Monkeys { get; private set; }
-        public IList<Monkey> EmptyMonkeys { get; private set; }
-
-        public Monkey PreviousMonkey { get; set; }
-        public Monkey CurrentMonkey { get; set; }
-        public Monkey CurrentItem { get; set; }
-        public int PreviousPosition { get; set; }
-        public int CurrentPosition { get; set; }
-        public int Position { get; set; }
-
-        public ICommand FilterCommand => new Command<string>(FilterItems);
-        public ICommand ItemChangedCommand => new Command<Monkey>(ItemChanged);
-        public ICommand PositionChangedCommand => new Command<int>(PositionChanged);
 
         public MonkeysViewModel()
         {
-            source = new List<Monkey>();
             CreateMonkeyCollection();
-
-            CurrentItem = Monkeys.Skip(3).FirstOrDefault();
-            OnPropertyChanged("CurrentItem");
-            Position = 3;
-            OnPropertyChanged("Position");
         }
 
         void CreateMonkeyCollection()
         {
+            List<Monkey> source = new List<Monkey>();
+
             source.Add(new Monkey
             {
                 Name = "Baboon",
@@ -175,49 +154,5 @@ namespace IndicatorViewDemos.ViewModels
 
             Monkeys = new ObservableCollection<Monkey>(source);
         }
-
-        void FilterItems(string filter)
-        {
-            var filteredItems = source.Where(monkey => monkey.Name.ToLower().Contains(filter.ToLower())).ToList();
-            foreach (var monkey in source)
-            {
-                if (!filteredItems.Contains(monkey))
-                {
-                    Monkeys.Remove(monkey);
-                }
-                else
-                {
-                    if (!Monkeys.Contains(monkey))
-                    {
-                        Monkeys.Add(monkey);
-                    }
-                }
-            }
-        }
-
-        void ItemChanged(Monkey item)
-        {
-            PreviousMonkey = CurrentMonkey;
-            CurrentMonkey = item;
-            OnPropertyChanged("PreviousMonkey");
-            OnPropertyChanged("CurrentMonkey");
-        }
-
-        void PositionChanged(int position)
-        {
-            PreviousPosition = CurrentPosition;
-            CurrentPosition = position;
-            OnPropertyChanged("PreviousPosition");
-            OnPropertyChanged("CurrentPosition");
-        }
-
-        #region INotifyPropertyChanged
-        public event PropertyChangedEventHandler PropertyChanged;
-
-        void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-        #endregion
     }
 }

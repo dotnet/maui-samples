@@ -21,13 +21,13 @@
                         <VisualState x:Name="Normal">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="{AppThemeBinding Light=LightGray, Dark=DimGray}" />
+                                        Value="{AppThemeBinding Light=Gray, Dark=DimGray}" />
                             </VisualState.Setters>
                         </VisualState>
                         <VisualState x:Name="Selected">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="{AppThemeBinding Light=Black, Dark=White}" />
+                                        Value="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}" />
                             </VisualState.Setters>
                         </VisualState>
                     </VisualStateGroup>
