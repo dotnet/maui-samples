@@ -14,7 +14,7 @@ public partial class AndroidExtendedTitleViewPage : ContentPage
         _returnToMenuPage = restore;
     }
 
-    void OnReturnButtonClicked(object sender, EventArgs e)
+    void OnReturnButtonClicked(object? sender, EventArgs e)
     {
         _returnToMenuPage.Execute(null);
     }

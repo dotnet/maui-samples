@@ -3,16 +3,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
              x:Class="NavigationPageTitleView.iOSExtendedTitleViewPage"
              Title="My Page Title">
-    <StackLayout>
-        <StackLayout BackgroundColor="Transparent" Padding="5">
+    <Grid RowDefinitions="Auto,*">
+        <!-- Sits directly below the navigation bar, on the same background, so it looks like part of the bar. -->
+        <VerticalStackLayout Background="Transparent" Padding="5">
             <SearchBar x:Name="_searchBar" 
-                       BackgroundColor="Transparent"
-                       TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
-                       PlaceholderColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
-        </StackLayout>
-        <StackLayout Margin="20">
-            <Label Text="The separator at the bottom of the navigation bar has been removed." />
-            <Button Text="Return to Menu" Clicked="OnReturnButtonClicked" />    
-        </StackLayout>
-    </StackLayout>    
+                       Placeholder="Search"
+                       Background="Transparent"
+                       TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+        </VerticalStackLayout>
+        <ScrollView Grid.Row="1">
+            <Grid Style="{StaticResource DemoLayout}"
+                  RowDefinitions="Auto,Auto">
+                <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                    <Label Text="iOS · NavigationPage" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Extended navigation bar" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="The separator at the bottom of the navigation bar has been removed." Style="{StaticResource Lead}" />
+                </VerticalStackLayout>
+
+                <Border Grid.Row="1"
+                        Style="{StaticResource DemoSurface}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="Set on iOSNavigationPage" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
+                        <VerticalStackLayout Spacing="6">
+                            <Border Style="{StaticResource CodeChip}">
+                                <Label Text="ios:NavigationPage.PrefersLargeTitles=&quot;true&quot;" Style="{StaticResource Code}" />
+                            </Border>
+                            <Label Text="Shows the page title in a large font." Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <Border Style="{StaticResource CodeChip}">
+                                <Label Text="ios:NavigationPage.HideNavigationBarSeparator=&quot;true&quot;" Style="{StaticResource Code}" />
+                            </Border>
+                            <Label Text="Removes the line, so the search bar blends into the navigation bar." Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Button Text="Return to Menu" Clicked="OnReturnButtonClicked" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
 </ContentPage>
