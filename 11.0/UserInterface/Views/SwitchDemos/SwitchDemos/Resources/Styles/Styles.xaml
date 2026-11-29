@@ -578,15 +578,10 @@
         <Setter Property="BackgroundColor" Value="{StaticResource DeepRose}" />
     </Style>
 
-    <!-- A white thumb on iOS, Mac Catalyst, and Windows. Android has no value, so ThumbColor stays
-         unset and the native thumb keeps its own on and off colors, which stand out on a white card. -->
-    <OnPlatform x:Key="SwitchThumbColor" x:TypeArguments="Color">
-        <On Platform="iOS, MacCatalyst, WinUI" Value="{StaticResource White}" />
-    </OnPlatform>
-
+    <!-- ThumbColor stays unset, so each platform draws its native thumb: white on iOS, and on Android
+         a thumb whose on and off colors stand out on a white card. -->
     <Style TargetType="Switch">
         <Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
-        <Setter Property="ThumbColor" Value="{StaticResource SwitchThumbColor}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
