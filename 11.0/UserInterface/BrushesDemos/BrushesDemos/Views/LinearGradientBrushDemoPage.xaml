@@ -1,64 +1,140 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BrushesDemos.Views.LinearGradientBrushDemoPage"
-             Title="Linear gradient brush demos">
+             Title="LinearGradientBrush">
     <ScrollView>
-        <StackLayout Margin="20">
-            <Label Text="LinearGradientBrush (Horizontal)"
-                   FontAttributes="Bold" />
-            <Border Margin="0,20,0,0"
-                    Stroke="LightGray"
-                    StrokeShape="RoundRectangle 15"
-                    HeightRequest="120"
-                    WidthRequest="120">
-                <Border.Background>
-                    <!-- StartPoint defaults to (0,0) -->
-                    <LinearGradientBrush EndPoint="1,0">
-                        <GradientStop Color="Yellow"
-                                      Offset="0.1" />
-                        <GradientStop Color="Green"
-                                      Offset="1.0" />
-                    </LinearGradientBrush>
-                </Border.Background>
+        <VerticalStackLayout Style="{StaticResource DemoStack}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Brush types" Style="{StaticResource Eyebrow}" />
+                <Label Text="LinearGradientBrush" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A LinearGradientBrush blends its GradientStops along a line from StartPoint to EndPoint. Points are relative: (0,0) is the top-left corner and (1,1) is the bottom-right." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120">
+                        <Border.Background>
+                            <!-- StartPoint defaults to (0,0) -->
+                            <LinearGradientBrush EndPoint="1,0">
+                                <GradientStop Color="Yellow"
+                                              Offset="0.1" />
+                                <GradientStop Color="Green"
+                                              Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="Horizontal"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="EndPoint=&quot;1,0&quot;"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
             </Border>
-            <Label Margin="0,20,0,0"
-                   Text="LinearGradientBrush (Vertical)"
-                   FontAttributes="Bold" />
-            <Border Margin="0,20,0,0"
-                    Stroke="LightGray"
-                    StrokeShape="RoundRectangle 15"
-                    HeightRequest="120"
-                    WidthRequest="120">
-                <Border.Background>
-                    <!-- StartPoint defaults to (0,0) -->
-                    <LinearGradientBrush EndPoint="0,1">
-                        <GradientStop Color="Yellow"
-                                      Offset="0.1" />
-                        <GradientStop Color="Green"
-                                      Offset="1.0" />
-                    </LinearGradientBrush>
-                </Border.Background>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120">
+                        <Border.Background>
+                            <!-- StartPoint defaults to (0,0) -->
+                            <LinearGradientBrush EndPoint="0,1">
+                                <GradientStop Color="Yellow"
+                                              Offset="0.1" />
+                                <GradientStop Color="Green"
+                                              Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="Vertical"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="EndPoint=&quot;0,1&quot;"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
             </Border>
-            <Label Margin="0,20,0,0"
-                   Text="LinearGradientBrush (Diagonal)"
-                   FontAttributes="Bold" />
-            <Border Margin="0,20,0,0"
-                    Stroke="LightGray"
-                    StrokeShape="RoundRectangle 15"
-                    HeightRequest="120"
-                    WidthRequest="120">
-                <Border.Background>
-                    <!-- StartPoint defaults to (0,0)      
-                         Endpoint defaults to (1,1) -->
-                    <LinearGradientBrush>
-                        <GradientStop Color="Yellow"
-                                      Offset="0.1" />
-                        <GradientStop Color="Green"
-                                      Offset="1.0" />
-                    </LinearGradientBrush>
-                </Border.Background>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120">
+                        <Border.Background>
+                            <!-- StartPoint defaults to (0,0)
+                                 EndPoint defaults to (1,1) -->
+                            <LinearGradientBrush>
+                                <GradientStop Color="Yellow"
+                                              Offset="0.1" />
+                                <GradientStop Color="Green"
+                                              Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="Diagonal"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="StartPoint (0,0) and EndPoint (1,1) are the defaults"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
             </Border>
-        </StackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0"
+                                                 EndPoint="1,1">
+                                <GradientStop Color="Yellow"
+                                              Offset="0.0" />
+                                <GradientStop Color="Red"
+                                              Offset="0.25" />
+                                <GradientStop Color="Blue"
+                                              Offset="0.75" />
+                                <GradientStop Color="LimeGreen"
+                                              Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="Four gradient stops"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="Yellow, Red, Blue, and LimeGreen"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
