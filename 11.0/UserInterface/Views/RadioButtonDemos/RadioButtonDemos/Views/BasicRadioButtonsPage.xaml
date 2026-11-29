@@ -1,50 +1,96 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RadioButtonDemos.BasicRadioButtonsPage"
-             Title="Basic RadioButtons demo">
-    <StackLayout Margin="10">
-        <Label Text="What's your favorite animal?" />
-        <!-- RadioButtons with no group name are mutually exclusive at the parent level. -->
-        <RadioButton Content="Cat"
-                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
-        <RadioButton Content="Dog"
-                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
-        <RadioButton Content="Elephant"
-                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
-        <RadioButton Content="Monkey"
-                     IsChecked="True"
-                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
-        <Label x:Name="animalLabel"
-               Text="You have chosen: Monkey" />
-        <Label Text="What's your favorite animal?" />
-        <StackLayout>
-            <RadioButton Value="Cat"
-                         CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
-                <RadioButton.Content>
-                    <Image Source="cat.png" />
-                </RadioButton.Content>
-            </RadioButton>
-            <RadioButton Value="Dog"
-                         CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
-                <RadioButton.Content>
-                    <Image Source="dog.png" />
-                </RadioButton.Content>
-            </RadioButton>
-            <RadioButton Value="Elephant"
-                         CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
-                <RadioButton.Content>
-                    <Image Source="elephant.png" />
-                </RadioButton.Content>
-            </RadioButton>
-            <RadioButton Value="Monkey"
-                         CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
-                <RadioButton.Content>
-                    <Image Source="monkey.png" />
-                </RadioButton.Content>
-            </RadioButton>
-        </StackLayout>
-        <Label x:Name="animalImageLabel"
-               Text="You have chosen:" />
-    </StackLayout>
+             Title="Text and images">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Content" Style="{StaticResource Eyebrow}" />
+                <Label Text="Text and images" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Content sets what a RadioButton displays: a string, or a View such as an Image. Value identifies the option when Content isn't text. CheckedChanged reports each choice." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="String content"
+                           Style="{StaticResource SectionHeader}" />
+                    <!-- RadioButtons with no group name are mutually exclusive at the parent level. -->
+                    <VerticalStackLayout>
+                        <Label Text="What's your favorite animal?"
+                               Style="{StaticResource Headline}" />
+                        <RadioButton Content="Cat"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
+                        <RadioButton Content="Dog"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
+                        <RadioButton Content="Elephant"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
+                        <RadioButton Content="Monkey"
+                                     IsChecked="True"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged" />
+                    </VerticalStackLayout>
+                    <Border Style="{StaticResource Result}">
+                        <Label x:Name="animalLabel"
+                               Text="You have chosen: Monkey"
+                               Style="{StaticResource ResultLabel}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Image content and Value"
+                           Style="{StaticResource SectionHeader}" />
+                    <VerticalStackLayout>
+                        <Label Text="What's your favorite animal?"
+                               Style="{StaticResource Headline}" />
+                        <RadioButton Value="Cat"
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                            <RadioButton.Content>
+                                <Image Source="cat.png"
+                                       HorizontalOptions="Start"
+                                       SemanticProperties.Description="Cat" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Value="Dog"
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                            <RadioButton.Content>
+                                <Image Source="dog.png"
+                                       HorizontalOptions="Start"
+                                       SemanticProperties.Description="Dog" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Value="Elephant"
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                            <RadioButton.Content>
+                                <Image Source="elephant.png"
+                                       HorizontalOptions="Start"
+                                       SemanticProperties.Description="Elephant" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Value="Monkey"
+                                     CheckedChanged="OnAnimalImageRadioButtonCheckedChanged">
+                            <RadioButton.Content>
+                                <Image Source="monkey.png"
+                                       HorizontalOptions="Start"
+                                       SemanticProperties.Description="Monkey" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                    </VerticalStackLayout>
+                    <Border Style="{StaticResource Result}">
+                        <Label x:Name="animalImageLabel"
+                               Text="You have chosen:"
+                               Style="{StaticResource ResultLabel}" />
+                    </Border>
+                    <Border Style="{StaticResource Hint}">
+                        <Label Text="Android can't display a View as Content, so it shows the View's type name instead. A ControlTemplate fixes this: see Control template."
+                               Style="{StaticResource HintLabel}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
