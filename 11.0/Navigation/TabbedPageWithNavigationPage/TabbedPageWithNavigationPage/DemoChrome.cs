@@ -4,7 +4,8 @@ namespace TabbedPageWithNavigationPage;
 // followed by the page's content. The XAML pages declare the same header in markup.
 static class DemoChrome
 {
-	public static ScrollView Create(string eyebrow, string title, string description, params View[] content)
+	// Pages without a navigation bar, such as the Today and Settings tabs, get more space at the top.
+	public static ScrollView Create(bool hasNavigationBar, string eyebrow, string title, string description, params View[] content)
 	{
 		var titleLabel = new Label { Text = title, Style = AppResources.Style("Title1") };
 		SemanticProperties.SetHeadingLevel(titleLabel, SemanticHeadingLevel.Level1);
@@ -21,6 +22,8 @@ static class DemoChrome
 		};
 
 		var grid = new Grid { Style = AppResources.Style("DemoLayout") };
+		if (!hasNavigationBar)
+			grid.Padding = new Thickness(20, 20, 20, 24);
 		grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
 		grid.Add(header);
 		for (int i = 0; i < content.Length; i++)

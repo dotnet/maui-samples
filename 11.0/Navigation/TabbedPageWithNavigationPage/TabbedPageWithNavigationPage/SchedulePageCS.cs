@@ -11,8 +11,9 @@ namespace TabbedPageWithNavigationPage
 
 			Title = "This Week";
 			Content = DemoChrome.Create (
+				hasNavigationBar: true,
 				"TabbedPage · NavigationPage",
-				"Schedule",
+				"This week",
 				"This tab is a NavigationPage. Tap Upcoming Appointments to push a page onto this tab's navigation stack.",
 				DemoChrome.AppointmentList ("This week's appointments", SampleData.ThisWeek),
 				button);

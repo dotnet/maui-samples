@@ -29,6 +29,7 @@ namespace TabbedPageWithNavigationPage
 			};
 
 			Content = DemoChrome.Create (
+				hasNavigationBar: false,
 				"TabbedPage · ContentPage",
 				"Settings",
 				"Like Today, this tab is a ContentPage without a NavigationPage. Its IconImageSource is settings.png.",

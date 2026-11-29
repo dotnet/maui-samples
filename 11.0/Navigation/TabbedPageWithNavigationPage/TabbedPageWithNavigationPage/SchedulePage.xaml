@@ -10,7 +10,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="TabbedPage · NavigationPage"
                        Style="{StaticResource Eyebrow}" />
-                <Label Text="Schedule"
+                <Label Text="This week"
                        Style="{StaticResource Title1}"
                        SemanticProperties.HeadingLevel="Level1" />
                 <Label Text="This tab is a NavigationPage. Tap Upcoming Appointments to push a page onto this tab's navigation stack."

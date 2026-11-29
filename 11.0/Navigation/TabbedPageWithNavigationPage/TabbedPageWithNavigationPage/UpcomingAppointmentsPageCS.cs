@@ -12,6 +12,7 @@ namespace TabbedPageWithNavigationPage
 
 			Title = "Upcoming";
 			Content = DemoChrome.Create (
+				hasNavigationBar: true,
 				"NavigationPage · PushAsync",
 				"Upcoming",
 				"PushAsync opened this page inside the Schedule tab, so the tab bar stays visible. Tap Back to pop it.",
