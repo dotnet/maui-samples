@@ -27,12 +27,12 @@
                             HeightRequest="120"
                             WidthRequest="120" />
                     <Label Grid.Column="1"
-                           Text="SolidColorBrush"
+                           Text="Solid color"
                            Style="{StaticResource Title2}"
                            VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.ColumnSpan="2"
-                           Text="One random color"
+                           Text="SolidColorBrush with one random color"
                            Style="{StaticResource CodeCaption}" />
                 </Grid>
             </Border>
@@ -48,12 +48,12 @@
                             HeightRequest="120"
                             WidthRequest="120" />
                     <Label Grid.Column="1"
-                           Text="LinearGradientBrush"
+                           Text="Linear gradient"
                            Style="{StaticResource Title2}"
                            VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.ColumnSpan="2"
-                           Text="Two random colors, diagonal"
+                           Text="LinearGradientBrush with two random colors"
                            Style="{StaticResource CodeCaption}" />
                 </Grid>
             </Border>
@@ -69,12 +69,12 @@
                             HeightRequest="120"
                             WidthRequest="120" />
                     <Label Grid.Column="1"
-                           Text="RadialGradientBrush"
+                           Text="Radial gradient"
                            Style="{StaticResource Title2}"
                            VerticalOptions="Center" />
                     <Label Grid.Row="1"
                            Grid.ColumnSpan="2"
-                           Text="Two random colors, Radius 0.75"
+                           Text="RadialGradientBrush with Radius 0.75"
                            Style="{StaticResource CodeCaption}" />
                 </Grid>
             </Border>
