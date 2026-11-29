@@ -549,9 +549,10 @@
         <Setter Property="BackgroundColor" Value="{StaticResource DeepRose}" />
     </Style>
 
+    <!-- ThumbColor stays unset, so each platform draws its native thumb: white on iOS, and on Android
+         a thumb whose on and off colors stand out on a white card. -->
     <Style TargetType="Switch">
         <Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
-        <Setter Property="ThumbColor" Value="{StaticResource White}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
