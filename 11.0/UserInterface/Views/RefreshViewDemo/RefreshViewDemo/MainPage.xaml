@@ -29,25 +29,6 @@
     <Grid Padding="20,12,20,0"
           RowDefinitions="Auto,Auto,*"
           RowSpacing="16">
-        <!-- In landscape, hide the hero so the RefreshView keeps enough height. -->
-        <VisualStateManager.VisualStateGroups>
-            <VisualStateGroup>
-                <VisualState x:Name="Portrait">
-                    <VisualState.StateTriggers>
-                        <OrientationStateTrigger Orientation="Portrait" />
-                    </VisualState.StateTriggers>
-                </VisualState>
-                <VisualState x:Name="Landscape">
-                    <VisualState.StateTriggers>
-                        <OrientationStateTrigger Orientation="Landscape" />
-                    </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter TargetName="hero" Property="IsVisible" Value="False" />
-                    </VisualState.Setters>
-                </VisualState>
-            </VisualStateGroup>
-        </VisualStateManager.VisualStateGroups>
-
         <!-- Hero -->
         <Border x:Name="hero"
                 StrokeThickness="0"
