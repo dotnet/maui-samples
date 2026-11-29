@@ -3,42 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FlexLayoutDemos.Views.CatalogItemsPage"
              Title="Catalog items">
-    <ContentPage.Resources>
-        <Style TargetType="Border">
-            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
-            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
-            <Setter Property="Margin" Value="10" />
-            <Setter Property="Padding" Value="10" />
-            <Setter Property="StrokeShape" Value="RoundRectangle 20" />
-        </Style>
-
-        <Style TargetType="Label">
-            <Setter Property="Margin" Value="0, 4" />
-            <Setter Property="FontFamily" Value="InterRegular" />
-            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
-        </Style>
-
-        <Style x:Key="headerLabel" TargetType="Label">
-            <Setter Property="Margin" Value="0, 8" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="FontFamily" Value="InterBold" />
-            <Setter Property="TextColor" Value="{StaticResource Blue}" />
-        </Style>
-
-        <Style TargetType="Image">
-            <Setter Property="FlexLayout.Order" Value="-1" />
-            <Setter Property="FlexLayout.AlignSelf" Value="Center" />
-        </Style>
-
-        <Style TargetType="Button">
-            <Setter Property="Text" Value="LEARN MORE" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="FontFamily" Value="InterSemiBold" />
-            <Setter Property="TextColor" Value="White" />
-            <Setter Property="Background" Value="{StaticResource Green}" />
-            <Setter Property="CornerRadius" Value="20" />
-        </Style>
-    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*"
           Style="{StaticResource DemoLayout}">
@@ -52,6 +16,40 @@
         <ScrollView Grid.Row="1"
                     Orientation="Both"
                     Margin="-10,0">
+            <!-- The card styles are scoped to the ScrollView, so they don't change the page header. -->
+            <ScrollView.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+                    <Setter Property="Margin" Value="10" />
+                    <Setter Property="Padding" Value="10" />
+                    <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+                </Style>
+
+                <Style TargetType="Label">
+                    <Setter Property="Margin" Value="0, 4" />
+                    <Setter Property="FontFamily" Value="InterRegular" />
+                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                </Style>
+
+                <Style x:Key="headerLabel" TargetType="Label">
+                    <Setter Property="Margin" Value="0, 8" />
+                    <Setter Property="FontSize" Value="20" />
+                    <Setter Property="FontFamily" Value="InterBold" />
+                    <Setter Property="TextColor" Value="{StaticResource Blue}" />
+                </Style>
+
+                <Style TargetType="Image">
+                    <Setter Property="FlexLayout.Order" Value="-1" />
+                    <Setter Property="FlexLayout.AlignSelf" Value="Center" />
+                </Style>
+
+                <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                    <Setter Property="Text" Value="LEARN MORE" />
+                    <Setter Property="FontSize" Value="20" />
+                    <Setter Property="CornerRadius" Value="20" />
+                </Style>
+            </ScrollView.Resources>
             <FlexLayout>
                 <Border WidthRequest="300"
                         HeightRequest="480">

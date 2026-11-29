@@ -14,7 +14,8 @@
 
         <!-- Control Panel -->
         <Border Grid.Row="1"
-                Style="{StaticResource Card}">
+                Style="{StaticResource Card}"
+                Padding="10,14">
             <Grid ColumnSpacing="12">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
