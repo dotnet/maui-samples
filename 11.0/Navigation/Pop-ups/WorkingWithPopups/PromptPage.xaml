@@ -1,17 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorkingWithPopups.PromptPage"
-             Padding="20">
-    <StackLayout Spacing="16">
-        <Label Text="Display Prompt"
-               FontSize="22"
-               HorizontalOptions="Center" />
-        <Button Text="Question 1"
-                Clicked="OnQuestion1ButtonClicked" />
-        <Label x:Name="question1ResultLabel" />
-        <Button Text="Question 2"
-                Clicked="OnQuestion2ButtonClicked" />
-        <Label x:Name="question2ResultLabel" />
-    </StackLayout>
+             xmlns:local="clr-namespace:WorkingWithPopups"
+             x:Class="WorkingWithPopups.PromptPage">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Page · DisplayPromptAsync" Style="{StaticResource Eyebrow}" />
+                <Label Text="Prompts" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A prompt asks for text and returns it as a string. Tap a question to answer it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="20">
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}">
+                            <Label Text="{x:Static local:MaterialIcons.Person}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                            <Label Text="What's your name?" Style="{StaticResource Headline}" />
+                            <Border Style="{StaticResource CodeChip}">
+                                <Label Text="DisplayPromptAsync(title, message, initialValue: &quot;&quot;)" Style="{StaticResource Code}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Text="Question 1"
+                                Clicked="OnQuestion1ButtonClicked" />
+                        <Label x:Name="question1ResultLabel"
+                               Grid.Row="2"
+                               Grid.ColumnSpan="2"
+                               Text="Not answered yet."
+                               Style="{StaticResource Headline}"
+                               HorizontalTextAlignment="Center" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}">
+                            <Label Text="{x:Static local:MaterialIcons.Calculate}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                            <Label Text="What's 5 + 5?" Style="{StaticResource Headline}" />
+                            <Border Style="{StaticResource CodeChip}">
+                                <Label Text="initialValue: &quot;10&quot;, maxLength: 2, keyboard: Keyboard.Numeric" Style="{StaticResource Code}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Text="Question 2"
+                                Clicked="OnQuestion2ButtonClicked" />
+                        <Label x:Name="question2ResultLabel"
+                               Grid.Row="2"
+                               Grid.ColumnSpan="2"
+                               Text="Not answered yet."
+                               Style="{StaticResource Headline}"
+                               HorizontalTextAlignment="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
