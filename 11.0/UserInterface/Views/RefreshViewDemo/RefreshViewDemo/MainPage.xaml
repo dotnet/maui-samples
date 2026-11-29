@@ -2,40 +2,161 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:RefreshViewDemo"
              x:Class="RefreshViewDemo.MainPage"
-             x:DataType="local:MainPageViewModel">
-	<ContentPage.BindingContext>
-		<local:MainPageViewModel />
-	</ContentPage.BindingContext>
-	<ContentPage.Resources>
-		<DataTemplate x:Key="ColorItemTemplate"
+             x:DataType="local:MainPageViewModel"
+             Title="RefreshView"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+    <ContentPage.BindingContext>
+        <local:MainPageViewModel />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <DataTemplate x:Key="ColorItemTemplate"
                       x:DataType="local:Item">
-			<Grid Margin="5"
-                  HeightRequest="120"
-                  WidthRequest="105">
-				<BoxView Color="{Binding Color}" />
-				<Label Text="{Binding Name}"
+            <Grid Margin="5"
+                  HeightRequest="104"
+                  WidthRequest="104">
+                <BoxView Color="{Binding Color}"
+                         CornerRadius="16" />
+                <Label Text="{Binding Name}"
+                       TextColor="{Binding TextColor}"
+                       FontFamily="InterSemiBold"
                        HorizontalOptions="Center"
                        VerticalOptions="Center" />
-			</Grid>
-		</DataTemplate>
-	</ContentPage.Resources>
-	<StackLayout Margin="10,35,10,10">
-		<Label Text="RefreshView Demo"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
-		<Label Text="Pull the items down to refresh the ScrollView." />
-		<Label Text="{Binding Items.Count, StringFormat='Number of items: {0}'}" />
-		<RefreshView IsRefreshing="{Binding IsRefreshing}"
-                     RefreshColor="Teal"
-                     Command="{Binding RefreshCommand}">
-			<ScrollView>
-				<FlexLayout Direction="Row"
-                            Wrap="Wrap"
-                            AlignItems="Center"
-                            AlignContent="Center"
-                            BindableLayout.ItemsSource="{Binding Items}"
-                            BindableLayout.ItemTemplate="{StaticResource ColorItemTemplate}" />
-			</ScrollView>
-		</RefreshView>
-	</StackLayout>	
+            </Grid>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <Grid Padding="20,12,20,0"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="16">
+        <!-- Hero -->
+        <Border StrokeThickness="0"
+                StrokeShape="RoundRectangle 28"
+                Padding="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+                    <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                    <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                    <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <!-- Decorative circles -->
+                <Ellipse Fill="#1AFFFFFF"
+                         WidthRequest="240"
+                         HeightRequest="240"
+                         HorizontalOptions="End"
+                         VerticalOptions="Start"
+                         Margin="0,-110,-80,0" />
+                <Ellipse Fill="#12FFFFFF"
+                         WidthRequest="160"
+                         HeightRequest="160"
+                         HorizontalOptions="Start"
+                         VerticalOptions="End"
+                         Margin="-60,0,0,-90" />
+
+                <Grid Padding="22,16,18,18"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnDefinitions="*,Auto"
+                      RowSpacing="4">
+                    <Border Background="#26FFFFFF"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="10,4"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Center">
+                        <Label Text=".NET MAUI"
+                               FontFamily="InterSemiBold"
+                               FontSize="12"
+                               CharacterSpacing="0.6"
+                               TextColor="White" />
+                    </Border>
+                    <Image Grid.Column="1"
+                           Source="dotnet_bot.png"
+                           HeightRequest="64"
+                           Aspect="AspectFit"
+                           SemanticProperties.Description="The .NET bots riding a rocket" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="RefreshView"
+                           Style="{StaticResource Title1}"
+                           TextColor="White"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Grid.Row="2"
+                           Grid.ColumnSpan="2"
+                           Text="Pull down to run the Command of a RefreshView. Each refresh adds 50 colors."
+                           Style="{StaticResource Body}"
+                           TextColor="#E6FFFFFF" />
+                    <Border Grid.Row="3"
+                            Grid.ColumnSpan="2"
+                            Margin="0,10,0,0"
+                            Background="#26FFFFFF"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="12,6"
+                            HorizontalOptions="Start">
+                        <Label Text="{Binding Items.Count, StringFormat='Number of items: {0}'}"
+                               FontFamily="InterSemiBold"
+                               FontSize="14"
+                               TextColor="White" />
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Instructions and options -->
+        <Border Grid.Row="1"
+                Style="{StaticResource Card}">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+                <Label Text="{x:Static local:MaterialIcons.SwipeDown}"
+                       Style="{StaticResource Icon}"
+                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Label Grid.Column="1"
+                       Grid.ColumnSpan="2"
+                       Text="Pull the items down to refresh the ScrollView."
+                       VerticalOptions="Center" />
+                <Label Grid.Row="1"
+                       Text="{x:Static local:MaterialIcons.Refresh}"
+                       Style="{StaticResource Icon}"
+                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <VerticalStackLayout Grid.Row="1"
+                                     Grid.Column="1"
+                                     VerticalOptions="Center">
+                    <Label Text="Pull to refresh"
+                           FontFamily="InterMedium" />
+                    <Label Text="IsRefreshEnabled"
+                           Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+                <Switch Grid.Row="1"
+                        Grid.Column="2"
+                        IsToggled="{Binding CanRefresh}"
+                        VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!-- The RefreshView fills the rest of the page. -->
+        <Border Grid.Row="2"
+                Style="{StaticResource ListSurface}"
+                Margin="0,0,0,24"
+                Padding="8,0">
+            <RefreshView IsRefreshing="{Binding IsRefreshing}"
+                         IsRefreshEnabled="{Binding CanRefresh}"
+                         RefreshColor="Teal"
+                         Command="{Binding RefreshCommand}">
+                <ScrollView>
+                    <FlexLayout Direction="Row"
+                                Wrap="Wrap"
+                                AlignItems="Center"
+                                AlignContent="Start"
+                                Padding="0,8"
+                                BindableLayout.ItemsSource="{Binding Items}"
+                                BindableLayout.ItemTemplate="{StaticResource ColorItemTemplate}" />
+                </ScrollView>
+            </RefreshView>
+        </Border>
+    </Grid>
 </ContentPage>

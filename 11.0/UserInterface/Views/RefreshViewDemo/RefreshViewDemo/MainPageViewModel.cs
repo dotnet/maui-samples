@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
@@ -11,6 +11,7 @@ namespace RefreshViewDemo
         int itemNumber = 1;
         readonly Random random;
         bool isRefreshing;
+        bool canRefresh = true;
 
         public bool IsRefreshing
         {
@@ -22,14 +23,25 @@ namespace RefreshViewDemo
             }
         }
 
+        public bool CanRefresh
+        {
+            get { return canRefresh; }
+            set
+            {
+                canRefresh = value;
+                OnPropertyChanged();
+            }
+        }
+
         public ObservableCollection<Item> Items { get; private set; }
 
-        public ICommand RefreshCommand => new Command(async () => await RefreshItemsAsync());
+        public ICommand RefreshCommand { get; }
 
         public MainPageViewModel()
         {
             random = new Random();
             Items = new ObservableCollection<Item>();
+            RefreshCommand = new Command(async () => await RefreshItemsAsync());
             AddItems();
         }
 
@@ -37,12 +49,23 @@ namespace RefreshViewDemo
         {
             for (int i = 0; i < 50; i++)
             {
+                // A random hue with a fixed saturation and lightness range keeps the colors vivid.
+                Color color = Color.FromHsla(random.NextDouble(), 0.65 + random.NextDouble() * 0.2, 0.5 + random.NextDouble() * 0.2);
                 Items.Add(new Item
                 {
-                    Color = Color.FromRgb((byte)random.Next(0, 255), (byte)random.Next(0, 255), (byte)random.Next(0, 255)),
+                    Color = color,
+                    TextColor = GetTextColor(color),
                     Name = $"Item {itemNumber++}"
                 });
             }
+        }
+
+        // Picks dark or white text, whichever has more contrast with the background color.
+        static Color GetTextColor(Color background)
+        {
+            static double Linear(float c) => c <= 0.03928 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4);
+            double luminance = 0.2126 * Linear(background.Red) + 0.7152 * Linear(background.Green) + 0.0722 * Linear(background.Blue);
+            return luminance > 0.2 ? Color.FromArgb("#17151F") : Colors.White;
         }
 
         async Task RefreshItemsAsync()
