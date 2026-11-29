@@ -4,48 +4,62 @@
              xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
              x:Class="CustomLayoutDemos.Views.HorizontalWrapLayoutPage"
              Title="Horizontal wrap layout">
-    <ScrollView Margin="20">
-        <layouts:HorizontalWrapLayout Spacing="20">
-            <Image Source="img_0074.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0078.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0308.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0437.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0475.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0613.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0718.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_0866.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_1480.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2225.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2261.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2267.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2268.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2313.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2350.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2361.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_2412.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_3535.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_3673.jpg"
-                   WidthRequest="150" />
-            <Image Source="img_3686.jpg"
-                   WidthRequest="150" />
-        </layouts:HorizontalWrapLayout>
-    </ScrollView>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Horizontal wrap layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="HorizontalWrapLayout starts a new row when the next child doesn't fit. Spacing=&quot;20&quot; separates the children." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <!-- 10 instead of the usual 20, because the card already insets the demo from the screen edges.
+                 This keeps two 150-wide columns (150 + 20 + 150) on a phone. -->
+            <ScrollView Margin="10">
+                <layouts:HorizontalWrapLayout Spacing="20">
+                    <Image Source="sunrise_over_mountains.png"
+                           WidthRequest="150" />
+                    <Image Source="fox.png"
+                           WidthRequest="150" />
+                    <Image Source="watermelon.png"
+                           WidthRequest="150" />
+                    <Image Source="desert_island.png"
+                           WidthRequest="150" />
+                    <Image Source="panda.png"
+                           WidthRequest="150" />
+                    <Image Source="pizza.png"
+                           WidthRequest="150" />
+                    <Image Source="volcano.png"
+                           WidthRequest="150" />
+                    <Image Source="butterfly.png"
+                           WidthRequest="150" />
+                    <Image Source="avocado.png"
+                           WidthRequest="150" />
+                    <Image Source="camping.png"
+                           WidthRequest="150" />
+                    <Image Source="tropical_fish.png"
+                           WidthRequest="150" />
+                    <Image Source="doughnut.png"
+                           WidthRequest="150" />
+                    <Image Source="ferris_wheel.png"
+                           WidthRequest="150" />
+                    <Image Source="octopus.png"
+                           WidthRequest="150" />
+                    <Image Source="red_apple.png"
+                           WidthRequest="150" />
+                    <Image Source="rainbow.png"
+                           WidthRequest="150" />
+                    <Image Source="unicorn.png"
+                           WidthRequest="150" />
+                    <Image Source="cherry_blossom.png"
+                           WidthRequest="150" />
+                    <Image Source="sailboat.png"
+                           WidthRequest="150" />
+                    <Image Source="cactus.png"
+                           WidthRequest="150" />
+                </layouts:HorizontalWrapLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
 </ContentPage>

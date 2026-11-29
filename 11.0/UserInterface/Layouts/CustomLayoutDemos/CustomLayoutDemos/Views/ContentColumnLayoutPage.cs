@@ -22,7 +22,7 @@ public class ContentColumnLayoutPage : ContentPage
                 "a header, content, and footer view in its constuctor and lays them out in a single column. No custom layout manager is required; " +
                 "it simply uses the built-in GridLayoutManager.",
             LineBreakMode = LineBreakMode.WordWrap,
-            BackgroundColor = Colors.LightBlue,
+            Style = AppResources.Style("Tag"),
             Padding = new Thickness(10)
         };
 
@@ -30,9 +30,12 @@ public class ContentColumnLayoutPage : ContentPage
 		{
 			Text = "This is the footer",
             Margin = new Thickness(10),
-            FontAttributes = FontAttributes.Italic
+            Style = AppResources.Style("Caption")
 		};
 
-		Content = new ContentColumnLayout(header, content, footer);
+		Content = DemoChrome.Create(
+			"Content column layout",
+			"new ContentColumnLayout(header, content, footer) stretches content between header and footer.",
+			new ContentColumnLayout(header, content, footer));
 	}
 }

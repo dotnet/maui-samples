@@ -4,30 +4,51 @@
              xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
              x:Class="CustomLayoutDemos.Views.ZStackLayoutPage"
              Title="ZStack layout">
-    <layouts:ZStackLayout Margin="20"
-                          HorizontalOptions="Center"
-                          VerticalOptions="Center">
-        <Image Source="dotnet_bot.png"
-               WidthRequest="300"
-               HeightRequest="372"
-               HorizontalOptions="Center" />
-        <Label Text="Text over the image, aligned to the top."
-               TextColor="Orange"
-               FontSize="15"
-               FontAttributes="Bold"
-               VerticalOptions="Start"
-               HorizontalOptions="Center" />
-        <Label Text="Text over the image, in the middle."
-               TextColor="LightGreen"
-               FontSize="20"
-               FontAttributes="Bold"
-               VerticalOptions="Center"
-               HorizontalOptions="Center" />
-        <Label Text="Text over the image, aligned to the bottom."
-               TextColor="Red"
-               FontSize="15"
-               FontAttributes="Bold"
-               VerticalOptions="End"
-               HorizontalOptions="Center" />
-    </layouts:ZStackLayout>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
+            <Label Text="ZStack layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="ZStackLayout gives every child the same bounds, so the labels' VerticalOptions place them over the image." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <layouts:ZStackLayout Margin="20"
+                                  HorizontalOptions="Center"
+                                  VerticalOptions="Center">
+                <Image Source="dotnet_bot.png"
+                       Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                       WidthRequest="300"
+                       HeightRequest="372"
+                       HorizontalOptions="Center" />
+                <!-- ZStackLayoutManager measures each child at its natural size, so the labels stay on one line.
+                     Dark text reads well on these fills in both light and dark theme. -->
+                <Label Text="Text over the image, aligned to the top."
+                       Background="{StaticResource Orange}"
+                       TextColor="{StaticResource TextPrimaryLight}"
+                       Padding="10,4"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       VerticalOptions="Start"
+                       HorizontalOptions="Center" />
+                <Label Text="Text over the image, in the middle."
+                       Background="{StaticResource Green}"
+                       TextColor="{StaticResource TextPrimaryLight}"
+                       Padding="10,4"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+                <Label Text="Text over the image, aligned to the bottom."
+                       Background="{StaticResource Rose}"
+                       TextColor="{StaticResource TextPrimaryLight}"
+                       Padding="10,4"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       VerticalOptions="End"
+                       HorizontalOptions="Center" />
+            </layouts:ZStackLayout>
+        </Border>
+    </Grid>
 </ContentPage>
