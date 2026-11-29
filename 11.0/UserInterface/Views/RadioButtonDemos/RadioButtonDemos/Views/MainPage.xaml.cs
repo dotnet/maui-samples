@@ -1,10 +1,15 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
+using RadioButtonDemos.Models;
 
 namespace RadioButtonDemos;
 
 public partial class MainPage : ContentPage
 {
     public ICommand NavigateCommand { get; private set; }
+
+    public IReadOnlyList<DemoGroup> Groups => DemoCatalog.Groups;
+
+    public int DemoCount => DemoCatalog.DemoCount;
 
     public MainPage()
     {
@@ -18,4 +23,3 @@ public partial class MainPage : ContentPage
         BindingContext = this;
     }
 }
-
