@@ -25,7 +25,7 @@ namespace WorkingWithPopups
 
 		void ShowResult (string? action)
 		{
-			resultLabel.Text = action is null ? "Dismissed without a choice." : $"Action: {action}";
+			resultLabel.Text = action is null or "Cancel" ? "Canceled, or dismissed without a choice." : $"Action: {action}";
 		}
 	}
 }
