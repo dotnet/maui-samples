@@ -635,7 +635,7 @@
 
     <Style x:Key="Code" TargetType="Label">
         <Setter Property="FontFamily" Value="{StaticResource MonospaceFont}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="12" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
     </Style>
 

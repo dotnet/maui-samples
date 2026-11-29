@@ -18,7 +18,7 @@
     </NavigationPage.TitleView>
     <ScrollView>
         <Grid Style="{StaticResource DemoLayout}"
-              RowDefinitions="Auto,Auto">
+              RowDefinitions="Auto,Auto,Auto">
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="Android · NavigationPage.TitleView" Style="{StaticResource Eyebrow}" />
                 <Label Text="Extended TitleView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
@@ -43,6 +43,12 @@
                     </VerticalStackLayout>
                     <Button Text="Return to Menu" Clicked="OnReturnButtonClicked" />
                 </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Designed for Android. On iOS, the navigation bar is 44 points high, so this 70-unit-high TitleView is clipped."
+                       Style="{StaticResource HintLabel}" />
             </Border>
         </Grid>
     </ScrollView>

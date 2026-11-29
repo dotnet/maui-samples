@@ -13,10 +13,10 @@ namespace NavigationPageTitleView
             {
                 new SearchBar { HeightRequest = 44, WidthRequest = 300 },
                 new ActivityIndicator { IsRunning = true },
-                new BoxView { Color = AppResources.Color("Rose"), CornerRadius = 8 },
+                new BoxView { Color = AppResources.Color("Rose"), CornerRadius = 8, WidthRequest = 120, HeightRequest = 28 },
                 new Button { Text = "Save", HeightRequest = 36, MinimumHeightRequest = 36, Padding = new Thickness(16, 0) },
                 new DatePicker { },
-                new Editor { Placeholder = "Enter text in Editor", WidthRequest = 300 },
+                new Editor { Placeholder = "Enter text in Editor", WidthRequest = 300, HeightRequest = 40 },
                 new Entry { Placeholder = "Enter text in Entry", WidthRequest = 300 },
                 new Image { Source = "coffee.png", HeightRequest = 44 },
                 new Label { Text = "Label text" },

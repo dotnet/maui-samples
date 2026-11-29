@@ -25,7 +25,7 @@
                         </Border>
                         <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                             <Label Text="Cross-platform" Style="{StaticResource Headline}" />
-                            <Label Text="Swap 15 different views into the navigation bar." Style="{StaticResource Caption}" />
+                            <Label Text="All platforms. Swap 15 different views into the navigation bar." Style="{StaticResource Caption}" />
                         </VerticalStackLayout>
                         <Button Grid.Row="1"
                                 Grid.ColumnSpan="2"
@@ -45,7 +45,7 @@
                         </Border>
                         <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                             <Label Text="iOS extended" Style="{StaticResource Headline}" />
-                            <Label Text="A large title, no separator, and a search bar below the bar." Style="{StaticResource Caption}" />
+                            <Label Text="iOS only. A large title, no separator, and a search bar under the bar. Android shows a standard bar." Style="{StaticResource Caption}" />
                         </VerticalStackLayout>
                         <Button Grid.Row="1"
                                 Grid.ColumnSpan="2"
@@ -66,7 +66,7 @@
                         </Border>
                         <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
                             <Label Text="Android extended" Style="{StaticResource Headline}" />
-                            <Label Text="A title and a search bar together in the TitleView." Style="{StaticResource Caption}" />
+                            <Label Text="Android only. A title and a search bar in a 70-high TitleView. iOS clips it to its 44-point bar." Style="{StaticResource Caption}" />
                         </VerticalStackLayout>
                         <Button Grid.Row="1"
                                 Grid.ColumnSpan="2"

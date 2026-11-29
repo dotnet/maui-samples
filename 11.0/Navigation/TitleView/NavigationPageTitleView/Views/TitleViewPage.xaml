@@ -15,7 +15,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="NavigationPage.TitleView" Style="{StaticResource Eyebrow}" />
                 <Label Text="Cross-platform TitleView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="The navigation bar shows a Slider set in XAML. Tap Cycle TitleView to show each of 15 views there in turn." Style="{StaticResource Lead}" />
+                <Label Text="Starts with a Slider set in XAML. Tap Cycle TitleView to replace it from code with each of 15 views." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
@@ -33,7 +33,7 @@
                         </VerticalStackLayout>
                     </Grid>
                     <Border Style="{StaticResource CodeChip}">
-                        <Label Text="NavigationPage.SetTitleView(this, titleView);" Style="{StaticResource Code}" />
+                        <Label Text="NavigationPage.SetTitleView(this, view)" Style="{StaticResource Code}" />
                     </Border>
                     <Button Text="Cycle TitleView" Clicked="OnButtonClicked" />
                 </VerticalStackLayout>

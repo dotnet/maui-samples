@@ -5,7 +5,7 @@
              Title="My Page Title">
     <Grid RowDefinitions="Auto,*">
         <!-- Sits directly below the navigation bar, on the same background, so it looks like part of the bar. -->
-        <VerticalStackLayout Background="Transparent" Padding="5">
+        <VerticalStackLayout Background="Transparent" Padding="12,5">
             <SearchBar x:Name="_searchBar" 
                        Placeholder="Search"
                        Background="Transparent"
@@ -14,7 +14,7 @@
         </VerticalStackLayout>
         <ScrollView Grid.Row="1">
             <Grid Style="{StaticResource DemoLayout}"
-                  RowDefinitions="Auto,Auto">
+                  RowDefinitions="Auto,Auto,Auto">
                 <VerticalStackLayout Style="{StaticResource DemoHeader}">
                     <Label Text="iOS · NavigationPage" Style="{StaticResource Eyebrow}" />
                     <Label Text="Extended navigation bar" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
@@ -24,21 +24,27 @@
                 <Border Grid.Row="1"
                         Style="{StaticResource DemoSurface}">
                     <VerticalStackLayout Spacing="16">
-                        <Label Text="Set on iOSNavigationPage" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="iOS-specific, set on iOSNavigationPage" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
                         <VerticalStackLayout Spacing="6">
                             <Border Style="{StaticResource CodeChip}">
-                                <Label Text="ios:NavigationPage.PrefersLargeTitles=&quot;true&quot;" Style="{StaticResource Code}" />
+                                <Label Text="PrefersLargeTitles=&quot;true&quot;" Style="{StaticResource Code}" />
                             </Border>
                             <Label Text="Shows the page title in a large font." Style="{StaticResource Caption}" />
                         </VerticalStackLayout>
                         <VerticalStackLayout Spacing="6">
                             <Border Style="{StaticResource CodeChip}">
-                                <Label Text="ios:NavigationPage.HideNavigationBarSeparator=&quot;true&quot;" Style="{StaticResource Code}" />
+                                <Label Text="HideNavigationBarSeparator=&quot;true&quot;" Style="{StaticResource Code}" />
                             </Border>
                             <Label Text="Removes the line, so the search bar blends into the navigation bar." Style="{StaticResource Caption}" />
                         </VerticalStackLayout>
                         <Button Text="Return to Menu" Clicked="OnReturnButtonClicked" />
                     </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2"
+                        Style="{StaticResource Hint}">
+                    <Label Text="These properties only apply on iOS. On Android, the page shows a standard navigation bar with the search bar below it."
+                           Style="{StaticResource HintLabel}" />
                 </Border>
             </Grid>
         </ScrollView>
