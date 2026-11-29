@@ -1,119 +1,163 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SwipeViewDemos"
              x:Class="SwipeViewDemos.SwipeViewDirectionPage"
-             Title="SwipeView swipe direction demo">
-    <StackLayout Margin="20">
-         <SwipeView>
-            <SwipeView.RightItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               IconImageSource="favorite.png"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.RightItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe left"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-        <SwipeView>
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               IconImageSource="favorite.png"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe right"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-        <SwipeView>
-            <SwipeView.BottomItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               IconImageSource="favorite.png"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.BottomItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe up"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-        <SwipeView>
-            <SwipeView.TopItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               IconImageSource="favorite.png"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.TopItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe down"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-        <SwipeView>
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <SwipeView.RightItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Share"
-                               BackgroundColor="LightYellow"
-                               Invoked="OnShareSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.RightItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe left or right"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-    </StackLayout>
+             x:DataType="local:SwipeViewDirectionPage"
+             Title="Swipe direction">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Swipe items" Style="{StaticResource Eyebrow}" />
+                <Label Text="Swipe direction" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The collection that holds the swipe items sets the direction: LeftItems, RightItems, TopItems, or BottomItems. One SwipeView can have items for several directions." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Hint}">
+                <Label Text="Swipe each item in the direction it shows. The last item has swipe items on both sides."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Invoked="OnFavoriteSwipeItemInvoked" />
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <HorizontalStackLayout Spacing="8"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.SwipeLeft}"
+                                           Style="{StaticResource Icon}" />
+                                    <Label Text="Swipe left"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Invoked="OnFavoriteSwipeItemInvoked" />
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <HorizontalStackLayout Spacing="8"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.SwipeRight}"
+                                           Style="{StaticResource Icon}" />
+                                    <Label Text="Swipe right"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.BottomItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Invoked="OnFavoriteSwipeItemInvoked" />
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.BottomItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <HorizontalStackLayout Spacing="8"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.SwipeUp}"
+                                           Style="{StaticResource Icon}" />
+                                    <Label Text="Swipe up"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.TopItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Invoked="OnFavoriteSwipeItemInvoked" />
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.TopItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <HorizontalStackLayout Spacing="8"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.SwipeDown}"
+                                           Style="{StaticResource Icon}" />
+                                    <Label Text="Swipe down"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Command="{Binding DeleteCommand}" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Command="{Binding FavoriteCommand}" />
+                                    <SwipeItem Text="Share"
+                                               IconImageSource="share.png"
+                                               BackgroundColor="LightYellow"
+                                               Command="{Binding ShareCommand}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <HorizontalStackLayout Spacing="8"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.Swipe}"
+                                           Style="{StaticResource Icon}" />
+                                    <Label Text="Swipe left or right"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

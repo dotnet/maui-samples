@@ -2,6 +2,8 @@ namespace SwipeViewDemos
 {
     public partial class SwipeViewEventsPage : ContentPage
     {
+        int closeRequestedCount;
+
         public SwipeViewEventsPage()
         {
             InitializeComponent();
@@ -9,27 +11,28 @@ namespace SwipeViewDemos
 
         void OnSwipeStarted(object sender, SwipeStartedEventArgs e)
         {
-            Console.WriteLine($"\tSwipeStarted: Direction - {e.SwipeDirection}");
+            swipeStartedLabel.Text = $"{e.SwipeDirection}";
         }
 
         void OnSwipeChanging(object sender, SwipeChangingEventArgs e)
         {
-            Console.WriteLine($"\tSwipeChanging: Direction - {e.SwipeDirection}, Offset - {e.Offset}");
+            swipeChangingLabel.Text = $"{e.SwipeDirection}, offset {e.Offset:F0}";
         }
 
         void OnSwipeEnded(object sender, SwipeEndedEventArgs e)
         {
-            Console.WriteLine($"\tSwipEnded: Direction - {e.SwipeDirection}");
+            swipeEndedLabel.Text = $"{e.SwipeDirection}, IsOpen {e.IsOpen}";
         }
-        
+
         void OnCloseRequested(object sender, EventArgs e)
         {
-            Console.WriteLine("\tCloseRequested.");
+            closeRequestedCount++;
+            closeRequestedLabel.Text = closeRequestedCount == 1 ? "Raised once" : $"Raised {closeRequestedCount} times";
         }
 
         void OnCloseButtonClicked(object sender, EventArgs e)
         {
-            swipeView.Close();   
+            swipeView.Close();
         }
 
         async void OnFavoriteSwipeItemInvoked(object sender, EventArgs e)

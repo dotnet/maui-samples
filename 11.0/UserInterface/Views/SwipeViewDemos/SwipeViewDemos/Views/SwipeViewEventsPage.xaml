@@ -1,35 +1,105 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SwipeViewDemos.SwipeViewEventsPage"
-             Title="SwipeView events demo">
-    <StackLayout Margin="20">
-        <SwipeView x:Name="swipeView"
-                   SwipeStarted="OnSwipeStarted"
-                   SwipeChanging="OnSwipeChanging"
-                   SwipeEnded="OnSwipeEnded"
-                   CloseRequested="OnCloseRequested">
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               IconImageSource="favorite.png"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe right"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-        <Button Text="Close Swipe"
-                Clicked="OnCloseButtonClicked" />
-    </StackLayout>
+             Title="Swipe events">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Events and methods" Style="{StaticResource Eyebrow}" />
+                <Label Text="Swipe events" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="SwipeView raises SwipeStarted, SwipeChanging, and SwipeEnded as you swipe, and each reports the SwipeDirection. Calling Close raises CloseRequested." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Hint}">
+                <Label Text="Swipe right on the item, then tap an item or Close swipe."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView x:Name="swipeView"
+                                   SwipeStarted="OnSwipeStarted"
+                                   SwipeChanging="OnSwipeChanging"
+                                   SwipeEnded="OnSwipeEnded"
+                                   CloseRequested="OnCloseRequested">
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Invoked="OnFavoriteSwipeItemInvoked" />
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <Label Text="Swipe right"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Button Text="Close swipe"
+                            Style="{StaticResource TonalButton}"
+                            Clicked="OnCloseButtonClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource Card}"
+                    Padding="20,16,20,20">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="16"
+                      RowSpacing="10">
+                    <Label Grid.ColumnSpan="2"
+                           Text="Event log"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label Grid.Row="1"
+                           Text="SwipeStarted"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center" />
+                    <Label x:Name="swipeStartedLabel"
+                           Grid.Row="1"
+                           Grid.Column="1"
+                           Text="-"
+                           FontFamily="InterMedium" />
+                    <Label Grid.Row="2"
+                           Text="SwipeChanging"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center" />
+                    <Label x:Name="swipeChangingLabel"
+                           Grid.Row="2"
+                           Grid.Column="1"
+                           Text="-"
+                           FontFamily="InterMedium" />
+                    <Label Grid.Row="3"
+                           Text="SwipeEnded"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center" />
+                    <Label x:Name="swipeEndedLabel"
+                           Grid.Row="3"
+                           Grid.Column="1"
+                           Text="-"
+                           FontFamily="InterMedium" />
+                    <Label Grid.Row="4"
+                           Text="CloseRequested"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center" />
+                    <Label x:Name="closeRequestedLabel"
+                           Grid.Row="4"
+                           Grid.Column="1"
+                           Text="-"
+                           FontFamily="InterMedium" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

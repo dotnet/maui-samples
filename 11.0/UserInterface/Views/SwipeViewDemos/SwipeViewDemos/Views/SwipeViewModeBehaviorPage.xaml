@@ -1,65 +1,91 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:SwipeViewDemos.Controls"
              x:Class="SwipeViewDemos.SwipeViewModeBehaviorPage"
-             Title="SwipeView mode and behavior demo">
-    <StackLayout Margin="20">
-        <StackLayout Orientation="Horizontal"
-                     HorizontalOptions="Center">
-            <Label Text="SwipeMode:"
-                   VerticalTextAlignment="Center" />
-            <controls:EnumPicker x:Name="modeEnumPicker"
-                                 EnumType="{x:Type SwipeMode}"
-                                 SelectedIndex="0"
-                                 SelectedIndexChanged="OnSwipeViewModeChanged" />
-        </StackLayout>
-        <StackLayout Orientation="Horizontal"
-                     HorizontalOptions="Center">
-            <Label Text="SwipeBehaviorOnInvoked:"
-                   VerticalTextAlignment="Center" />
-            <controls:EnumPicker x:Name="behaviorEnumPicker"
-                                 EnumType="{x:Type SwipeBehaviorOnInvoked}"
-                                 SelectedIndex="0"
-                                 SelectedIndexChanged="OnSwipeViewBehaviorChanged" />
-        </StackLayout>
-        <SwipeView x:Name="swipeView1">
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe right (1 SwipeItem)"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-        <SwipeView x:Name="swipeView2">
-            <SwipeView.LeftItems>
-                <SwipeItems>
-                    <SwipeItem Text="Favorite"
-                               IconImageSource="favorite.png"
-                               BackgroundColor="LightGreen"
-                               Invoked="OnFavoriteSwipeItemInvoked" />
-                    <SwipeItem Text="Delete"
-                               IconImageSource="delete.png"
-                               BackgroundColor="LightPink"
-                               Invoked="OnDeleteSwipeItemInvoked" />
-                </SwipeItems>
-            </SwipeView.LeftItems>
-            <Grid HeightRequest="60"
-                  WidthRequest="300"
-                  BackgroundColor="LightGray">
-                <Label Text="Swipe right (2 SwipeItems)"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Grid>
-        </SwipeView>
-    </StackLayout>
+             Title="Mode and behavior">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Swipe behavior" Style="{StaticResource Eyebrow}" />
+                <Label Text="Mode and behavior" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="SwipeItems.Mode sets whether a swipe reveals the items or executes them. SwipeBehaviorOnInvoked sets whether the SwipeView closes or remains open after an item is invoked." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}"
+                    Padding="20,16,20,20">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                      RowSpacing="6">
+                    <Label Text="SwipeMode"
+                           Style="{StaticResource Caption}" />
+                    <controls:EnumPicker x:Name="modeEnumPicker"
+                                         Grid.Row="1"
+                                         EnumType="{x:Type SwipeMode}"
+                                         SelectedIndex="0"
+                                         SelectedIndexChanged="OnSwipeViewModeChanged" />
+                    <Label Grid.Row="2"
+                           Margin="0,10,0,0"
+                           Text="SwipeBehaviorOnInvoked"
+                           Style="{StaticResource Caption}" />
+                    <controls:EnumPicker x:Name="behaviorEnumPicker"
+                                         Grid.Row="3"
+                                         EnumType="{x:Type SwipeBehaviorOnInvoked}"
+                                         SelectedIndex="0"
+                                         SelectedIndexChanged="OnSwipeViewBehaviorChanged" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Swipe right on an item. In Execute mode, a full swipe invokes the first swipe item."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView x:Name="swipeView1">
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <Label Text="Swipe right (1 SwipeItem)"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView x:Name="swipeView2">
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="LightGreen"
+                                               Invoked="OnFavoriteSwipeItemInvoked" />
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.png"
+                                               BackgroundColor="LightPink"
+                                               Invoked="OnDeleteSwipeItemInvoked" />
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <Label Text="Swipe right (2 SwipeItems)"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SwipeViewDemos"
+             x:Class="SwipeViewDemos.SwipeViewItemColorsPage"
+             Title="Icon and text colors">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Swipe items" Style="{StaticResource Eyebrow}" />
+                <Label Text="Icon and text colors" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="New in .NET 11, SwipeItem.IconColor tints the icon and TextColor sets the text color. Both support AppThemeBinding. Without IconColor, an image icon keeps its own colors." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Hint}">
+                <Label Text="Swipe left on each item. Switch between light and dark mode to see the first item change."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               IconImageSource="delete.svg"
+                                               BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"
+                                               IconColor="{AppThemeBinding Light=Black, Dark=White}"
+                                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Style="{StaticResource SwipeContent}"
+                                  ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout VerticalOptions="Center"
+                                                     Spacing="2">
+                                    <Label Text="Follow the app theme"
+                                           FontFamily="InterMedium" />
+                                    <Label Text="AppThemeBinding sets all three colors"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{x:Static local:MaterialIcons.SwipeLeft}"
+                                       Style="{StaticResource Icon}"
+                                       TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Favorite"
+                                               IconImageSource="favorite.png"
+                                               BackgroundColor="{StaticResource DeepViolet}"
+                                               IconColor="White"
+                                               TextColor="White" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Style="{StaticResource SwipeContent}"
+                                  ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout VerticalOptions="Center"
+                                                     Spacing="2">
+                                    <Label Text="Tint an image icon"
+                                           FontFamily="InterMedium" />
+                                    <Label Text="IconColor recolors favorite.png"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{x:Static local:MaterialIcons.SwipeLeft}"
+                                       Style="{StaticResource Icon}"
+                                       TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Share"
+                                               BackgroundColor="{StaticResource DeepTeal}"
+                                               TextColor="White">
+                                        <SwipeItem.IconImageSource>
+                                            <FontImageSource FontFamily="MaterialIcons"
+                                                             Glyph="{x:Static local:MaterialIcons.Share}" />
+                                        </SwipeItem.IconImageSource>
+                                    </SwipeItem>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Style="{StaticResource SwipeContent}"
+                                  ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout VerticalOptions="Center"
+                                                     Spacing="2">
+                                    <Label Text="Font icon"
+                                           FontFamily="InterMedium" />
+                                    <Label Text="The glyph uses TextColor"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{x:Static local:MaterialIcons.SwipeLeft}"
+                                       Style="{StaticResource Icon}"
+                                       TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

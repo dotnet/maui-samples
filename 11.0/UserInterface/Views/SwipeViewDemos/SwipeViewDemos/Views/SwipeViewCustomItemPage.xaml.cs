@@ -20,19 +20,18 @@ namespace SwipeViewDemos
 
         async void OnCorrectAnswerInvoked(object sender, EventArgs e)
         {
-            await DisplayAlertAsync("Correct!", "The answer is 4.", "OK");
+            await DisplayAlertAsync("Correct!", "The answer is 2.", "OK");
         }
 
-        void CheckAnswer(string result)
+        async void CheckAnswer(string result)
         {
-            if (!string.IsNullOrWhiteSpace(result))
-            {
-                int number = Convert.ToInt32(resultEntry.Text);
-                if (number.Equals(4))
-                    OnCorrectAnswerInvoked(swipeView2, EventArgs.Empty);
-                else
-                    OnIncorrectAnswerInvoked(swipeView2, EventArgs.Empty);
-            }
+            if (string.IsNullOrWhiteSpace(result))
+                return;
+
+            if (int.TryParse(result, out int number) && number == 4)
+                await DisplayAlertAsync("Correct!", "The answer is 4.", "OK");
+            else
+                await DisplayAlertAsync("Incorrect!", "Try again.", "OK");
         }
     }
 }
