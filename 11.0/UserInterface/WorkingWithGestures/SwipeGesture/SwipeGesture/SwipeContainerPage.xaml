@@ -1,9 +1,49 @@
-<?xml version="1.0" ?><ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:SwipeGesture" x:Class="SwipeGesture.SwipeContainerPage">
-    <Grid Margin="20" RowSpacing="6" RowDefinitions="Auto,*,Auto">
-        <Label Text="Swipe inside the box with a single finger." Grid.Row="0"/>
-        <local:SwipeContainer Swipe="OnSwiped" HorizontalOptions="Center" VerticalOptions="Center" Grid.Row="1">
-            <BoxView Color="Teal" WidthRequest="300" HeightRequest="300"/>
-        </local:SwipeContainer>
-        <Label x:Name="_label" Text="You swiped: " Grid.Row="2"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SwipeGesture"
+             x:Class="SwipeGesture.SwipeContainerPage"
+             Title="Swipe container">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="SwipeGestureRecognizer · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Swipe container" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Swipe inside the tile with a single finger. SwipeContainer, a ContentView with four SwipeGestureRecognizers, raises its own Swipe event." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid RowSpacing="16"
+                  RowDefinitions="*,Auto">
+                <local:SwipeContainer Swipe="OnSwiped"
+                                      HorizontalOptions="Center"
+                                      VerticalOptions="Center">
+                    <BoxView Color="{StaticResource Teal}"
+                             CornerRadius="18"
+                             WidthRequest="300"
+                             HeightRequest="300"/>
+                </local:SwipeContainer>
+                <!-- Decorative icon. InputTransparent lets swipes reach the SwipeContainer underneath. -->
+                <Label Text="{x:Static local:MaterialIcons.OpenWith}"
+                       Style="{StaticResource Icon}"
+                       FontSize="72"
+                       TextColor="White"
+                       Opacity="0.9"
+                       InputTransparent="True"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+                <Label x:Name="_label"
+                       Grid.Row="1"
+                       Text="You swiped: nothing yet"
+                       Style="{StaticResource Value}" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="On iOS 26 and later, a swipe right can start the system back gesture. Let go early to stay on this page."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
     </Grid>
 </ContentPage>
