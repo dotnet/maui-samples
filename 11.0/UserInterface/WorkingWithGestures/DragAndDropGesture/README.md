@@ -19,7 +19,7 @@ The demos drag a label's text onto an `Entry`, accept or reject an image drop in
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/draganddropgesture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/draganddropgesture-light.png">
-  <img alt="The home page and drag and drop demo pages on iOS and Android" src="images/draganddropgesture-light.png">
+  <img alt="The home page and drag and drop demo pages on iOS" src="images/draganddropgesture-light.png">
 </picture>
 
 For more information about this sample, see [Recognize a drag and drop gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/drag-and-drop).
