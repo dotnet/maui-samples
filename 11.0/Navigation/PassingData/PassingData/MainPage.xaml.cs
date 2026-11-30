@@ -9,7 +9,7 @@ public partial class MainPage : ContentPage
         dateLabel.Text = date;
     }
 
-    async void OnNavigateButtonClicked(object sender, EventArgs e)
+    async void OnNavigateButtonClicked(object? sender, EventArgs e)
     {
         var contact = new Contact 
         {
