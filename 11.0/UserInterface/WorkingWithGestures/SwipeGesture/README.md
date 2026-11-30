@@ -19,7 +19,7 @@ Each demo has a XAML and a C# version: handling the `Swiped` event, binding each
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/swipegesture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/swipegesture-light.png">
-  <img alt="The home page and swipe demo pages on iOS and Android" src="images/swipegesture-light.png">
+  <img alt="The home page and swipe demo pages on iOS" src="images/swipegesture-light.png">
 </picture>
 
 For more information about this sample, see [Recognize a swipe gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/swipe).
