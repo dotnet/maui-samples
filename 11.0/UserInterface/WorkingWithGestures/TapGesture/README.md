@@ -17,7 +17,7 @@ This sample shows how to recognize taps with `TapGestureRecognizer` in .NET Mult
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tapgesture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/tapgesture-light.png">
-  <img alt="The image tap, border tap, and XAML binding tabs on iOS and Android" src="images/tapgesture-light.png">
+  <img alt="The image tap, border tap, and XAML binding tabs on iOS" src="images/tapgesture-light.png">
 </picture>
 
 For more information about this sample, see [Recognize a tap gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/tap).
