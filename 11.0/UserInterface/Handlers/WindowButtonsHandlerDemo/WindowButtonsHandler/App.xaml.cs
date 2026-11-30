@@ -11,7 +11,7 @@ namespace WindowButtonsHandler
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            var window = new CustomWindow(new AppShell())
+            var window = new CustomWindow(new MainPage())
             {
                 Title = "Window Buttons Sample"
             };

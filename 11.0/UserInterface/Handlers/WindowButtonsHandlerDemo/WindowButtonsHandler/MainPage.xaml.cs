@@ -12,10 +12,10 @@ namespace WindowButtonsHandler
             InitializeComponent();
         }
 
-        void OnToggleMinimizeClicked(object sender, EventArgs e)
+        void OnMinimizeToggled(object? sender, ToggledEventArgs e)
         {
-            // Toggle the minimize state
-            _canMinimize = !_canMinimize;
+            // Store the new minimize state from the switch
+            _canMinimize = e.Value;
 
             // Get the parent window and update its properties
             var window = GetParentWindow();
@@ -33,10 +33,10 @@ namespace WindowButtonsHandler
             UpdateStatusLabel();
         }
 
-        void OnToggleMaximizeClicked(object sender, EventArgs e)
+        void OnMaximizeToggled(object? sender, ToggledEventArgs e)
         {
-            // Toggle the maximize state
-            _canMaximize = !_canMaximize;
+            // Store the new maximize state from the switch
+            _canMaximize = e.Value;
 
             // Get the parent window and update its properties
             var window = FindParentWindow();
