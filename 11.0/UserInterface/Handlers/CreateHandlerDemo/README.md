@@ -17,7 +17,7 @@ This sample builds a cross-platform `Video` control and a handler that maps it t
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/createhandlerdemo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/createhandlerdemo-light.png">
-  <img alt="The home page and video demo pages on iOS and Android" src="images/createhandlerdemo-light.png">
+  <img alt="The home page and video demo pages on iOS" src="images/createhandlerdemo-light.png">
 </picture>
 
 For more information about this sample, see [Create a custom control using handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/create).
