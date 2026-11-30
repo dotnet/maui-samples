@@ -78,11 +78,11 @@ public partial class MainPage : ContentPage
 
         // Return the stream or task of stream that contains the content
         // NOTE: the method is NOT awaited, the WebView will continue to load the content
-        e.SetResponse(200, "OK", "image/svg+xml", GetStreamAsync());
+        e.SetResponse(200, "OK", "image/png", GetStreamAsync());
     }
     private async Task<Stream?> GetStreamAsync()
     {
-        return await FileSystem.OpenAppPackageFileAsync("dotnet_sub_light.svg");
+        return await FileSystem.OpenAppPackageFileAsync("wwwroot/images/dotnet_bot.png");
     }
 
 
