@@ -10,30 +10,20 @@ namespace TapGesture
 
 		public TapInsideImage()
 		{
-			BackgroundColor = Color.FromArgb("#F5F5F5");
-			
 			image = new Image
 			{
-				Source = "tapped.jpg",
-				WidthRequest = 200,
-				HeightRequest = 200,
+				Source = "monkey_face.png",
+				WidthRequest = 160,
+				HeightRequest = 160,
 				HorizontalOptions = LayoutOptions.Center,
 				VerticalOptions = LayoutOptions.Center,
 			};
 
-			// Add shadow effect with a Border
+			// Frame the image with a tinted tile
 			var imageBorder = new Border
 			{
 				Content = image,
-				StrokeThickness = 0,
-				BackgroundColor = Colors.White,
-				Shadow = new Shadow
-				{
-					Brush = Colors.Black,
-					Opacity = 0.2f,
-					Radius = 10,
-					Offset = new Point(0, 5)
-				},
+				Style = AppResources.Style("TapTarget"),
 				HorizontalOptions = LayoutOptions.Center,
 				VerticalOptions = LayoutOptions.Center
 			};
@@ -44,50 +34,28 @@ namespace TapGesture
 
 			label = new Label
 			{
-				Text = "Tap the photo to see the magic! ✨",
-				FontSize = 20,
-				FontAttributes = FontAttributes.Bold,
-				TextColor = Color.FromArgb("#2E2E2E"),
+				Text = "Tap the monkey to see the magic! ✨",
+				Style = AppResources.Style("Value"),
 				HorizontalOptions = LayoutOptions.Center,
 				VerticalOptions = LayoutOptions.Center,
 				HorizontalTextAlignment = TextAlignment.Center
 			};
 
-			var titleLabel = new Label
+			var demo = new VerticalStackLayout
 			{
-				Text = "Image Tap Demo",
-				FontSize = 28,
-				FontAttributes = FontAttributes.Bold,
-				TextColor = Color.FromArgb("#512BD4"),
-				HorizontalOptions = LayoutOptions.Center,
-				Margin = new Thickness(0, 20, 0, 10)
-			};
-
-			var instructionsLabel = new Label
-			{
-				Text = "Each tap alternates between color and black & white",
-				FontSize = 16,
-				TextColor = Color.FromArgb("#666666"),
-				HorizontalOptions = LayoutOptions.Center,
-				HorizontalTextAlignment = TextAlignment.Center,
-				Margin = new Thickness(0, 0, 0, 30)
-			};
-
-			Content = new ScrollView
-			{
-				Content = new StackLayout
+				Spacing = 20,
+				VerticalOptions = LayoutOptions.Center,
+				Children =
 				{
-					Padding = new Thickness(20, 50),
-					Spacing = 20,
-					Children =
-					{
-						titleLabel,
-						instructionsLabel,
-						imageBorder,
-						label
-					}
+					imageBorder,
+					label
 				}
 			};
+
+			Content = DemoChrome.Create(
+				"Image tap",
+				"Tap the monkey: a TapGestureRecognizer on the Image swaps its Source on every tap.",
+				demo);
 		}
 
 		async void OnTapGestureRecognizerTapped(object? sender, TappedEventArgs e)
@@ -106,9 +74,9 @@ namespace TapGesture
 
 			// watch the monkey go from color to black&white!
 			if (tapCount % 2 == 0) {
-				imageSender.Source = "tapped.jpg";
+				imageSender.Source = "monkey_face.png";
 			} else {
-				imageSender.Source = "tapped_bw.jpg";
+				imageSender.Source = "monkey_face_bw.png";
 			}
 			Debug.WriteLine ("image tapped: " + ((FileImageSource)imageSender.Source).File);
 		}
