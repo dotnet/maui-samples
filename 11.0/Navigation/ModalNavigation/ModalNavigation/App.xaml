@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ModalNavigation.App">
@@ -7,9 +8,33 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            
-            <Style TargetType="StackLayout">
-                <Setter Property="Spacing" Value="6"/>
+
+            <!-- Contact avatar: initials on the hero gradient -->
+            <LinearGradientBrush x:Key="AvatarBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+            </LinearGradientBrush>
+
+            <Style x:Key="Avatar" TargetType="Border">
+                <Setter Property="WidthRequest" Value="44" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+                <Setter Property="Background" Value="{StaticResource AvatarBrush}" />
+            </Style>
+
+            <Style x:Key="AvatarLabel" TargetType="Label">
+                <Setter Property="FontFamily" Value="InterSemiBold" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="VerticalTextAlignment" Value="Center" />
+            </Style>
+
+            <!-- A thin line between the rows of a details card -->
+            <Style x:Key="Divider" TargetType="BoxView">
+                <Setter Property="HeightRequest" Value="1" />
+                <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
             </Style>
         </ResourceDictionary>
     </Application.Resources>

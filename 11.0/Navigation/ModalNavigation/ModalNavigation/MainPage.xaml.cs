@@ -5,7 +5,7 @@ namespace ModalNavigation;
 
 	public partial class MainPage : ContentPage
 	{
-		List<Contact> contacts;
+		List<Contact> contacts = new List<Contact> ();
 
 		public MainPage ()
 		{
@@ -15,7 +15,7 @@ namespace ModalNavigation;
 			contactsView.ItemsSource = contacts;
 		}
 
-		async void OnSelectionChanged (object sender, SelectionChangedEventArgs e)
+		async void OnSelectionChanged (object? sender, SelectionChangedEventArgs e)
 		{
 			if (e.CurrentSelection.FirstOrDefault() is Contact contact) {
 				var detailPage = new DetailPage ();
