@@ -19,7 +19,7 @@ These samples show the .NET Multi-platform App UI (.NET MAUI) `Map` control. [Wo
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/map-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/map-light.png">
-  <img alt="The WorkingWithMaps home page, map demo pages, and the MapClustering page on iOS and Android" src="images/map-light.png">
+  <img alt="The WorkingWithMaps home page, map demo pages, and the MapClustering page on iOS" src="images/map-light.png">
 </picture>
 
 For more information about this sample, see [Map](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map).
