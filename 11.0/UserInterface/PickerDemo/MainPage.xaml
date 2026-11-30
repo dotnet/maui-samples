@@ -3,50 +3,171 @@
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:PickerDemo"
+             xmlns:f="clr-namespace:Fonts"
              xmlns:sf="clr-namespace:Syncfusion.Maui.Toolkit.SegmentedControl;assembly=Syncfusion.Maui.Toolkit"
-             xmlns:controls="clr-namespace:PickerDemo.Control">
-    <VerticalStackLayout Spacing="20"
-                         Padding="20">
-        <Grid HorizontalOptions="End">
-            <sf:SfSegmentedControl x:Name="ThemeSegmentedControl"
-                                   SelectionChanged="SfSegmentedControl_SelectionChanged"
-                                   SegmentWidth="40"
-                                   SegmentHeight="40">
-                <sf:SfSegmentedControl.ItemsSource>
-                    <x:Array Type="{x:Type sf:SfSegmentItem}">
-                        <sf:SfSegmentItem ImageSource="{StaticResource IconLight}"/>
-                        <sf:SfSegmentItem ImageSource="{StaticResource IconDark}"/>
-                    </x:Array>
-                </sf:SfSegmentedControl.ItemsSource>
-            </sf:SfSegmentedControl>
-        </Grid>
-        <Label Text="Picker Dialog Color Customization Demo"
-               FontSize="24"
-               FontAttributes="Bold"
-               HorizontalOptions="Center"
-               Margin="0,10,0,20"/>
+             xmlns:controls="clr-namespace:PickerDemo.Control"
+             Title="Picker dialog colors"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
 
-        <Label Text="{Binding Source={x:Reference picker}, Path=SelectedItem, StringFormat='Selected Country: {0}'}"
-               FontSize="16"
-               Margin="0,5,0,5"/>
-        <controls:CustomPicker
-            x:Name="picker"
-            Title="Choose Country"
-            DialogBackgroundColor="{AppThemeBinding Light=#9880e5, Dark=#404040}"
-            DialogTextColor="{AppThemeBinding Light=#FF170453, Dark=#FFFFFF}"
-            SelectedTextColor="{AppThemeBinding Light=#FFF4F017, Dark=#2B0B98}"
-            TextColor="{AppThemeBinding Light=#0D0D0D, Dark=#F2F2F2}"
-            FontSize="16">
-            <Picker.Items>
-                <x:String>United States</x:String>
-                <x:String>Canada</x:String>
-                <x:String>United Kingdom</x:String>
-                <x:String>Australia</x:String>
-                <x:String>Germany</x:String>
-                <x:String>France</x:String>
-                <x:String>Japan</x:String>
-                <x:String>India</x:String>
-            </Picker.Items>
-        </controls:CustomPicker>
-    </VerticalStackLayout>
+    <ContentPage.Resources>
+        <!-- A color chip that shows one of the dialog colors of the CustomPicker. -->
+        <Style x:Key="Swatch" TargetType="Border">
+            <Setter Property="WidthRequest" Value="28" />
+            <Setter Property="HeightRequest" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}" />
+        </Style>
+        <Style x:Key="SwatchName" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterMedium" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="SwatchCaption" TargetType="Label" BasedOn="{StaticResource Caption}">
+            <Setter Property="HorizontalTextAlignment" Value="End" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Custom PickerHandler" Style="{StaticResource Eyebrow}" />
+                <Label Text="Picker dialog colors" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="CustomPicker adds three color properties, and a custom PickerHandler applies them to the native picker dialog. Tap the picker to choose a country." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16"
+                                     x:DataType="controls:CustomPicker">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{StaticResource Teal}">
+                            <Label Text="{x:Static local:MaterialIcons.Public}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="22"
+                                   TextColor="White" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Selected country" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding Source={x:Reference picker}, Path=SelectedItem, TargetNullValue='None yet'}"
+                                   Style="{StaticResource Headline}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <controls:CustomPicker
+                        x:Name="picker"
+                        Title="Choose Country"
+                        DialogBackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}"
+                        DialogTextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                        SelectedTextColor="{AppThemeBinding Light={StaticResource DeepPink}, Dark={StaticResource Amber}}">
+                        <Picker.Items>
+                            <x:String>United States</x:String>
+                            <x:String>Canada</x:String>
+                            <x:String>United Kingdom</x:String>
+                            <x:String>Australia</x:String>
+                            <x:String>Germany</x:String>
+                            <x:String>France</x:String>
+                            <x:String>Japan</x:String>
+                            <x:String>India</x:String>
+                        </Picker.Items>
+                    </controls:CustomPicker>
+
+                    <!-- The colors the handler applies to the dialog, read from the picker. -->
+                    <Label Text="Dialog colors"
+                           Style="{StaticResource SectionHeader}"
+                           Margin="0,4,0,0" />
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="10">
+                        <Border Style="{StaticResource Swatch}">
+                            <BoxView Color="{Binding Source={x:Reference picker}, Path=DialogBackgroundColor}" />
+                        </Border>
+                        <Label Grid.Column="1" Text="DialogBackgroundColor" Style="{StaticResource SwatchName}" />
+                        <Label Grid.Column="2" Text="Background" Style="{StaticResource SwatchCaption}" />
+
+                        <Border Grid.Row="1" Style="{StaticResource Swatch}">
+                            <BoxView Color="{Binding Source={x:Reference picker}, Path=DialogTextColor}" />
+                        </Border>
+                        <Label Grid.Row="1" Grid.Column="1" Text="DialogTextColor" Style="{StaticResource SwatchName}" />
+                        <Label Grid.Row="1" Grid.Column="2" Text="Items" Style="{StaticResource SwatchCaption}" />
+
+                        <Border Grid.Row="2" Style="{StaticResource Swatch}">
+                            <BoxView Color="{Binding Source={x:Reference picker}, Path=SelectedTextColor}" />
+                        </Border>
+                        <Label Grid.Row="2" Grid.Column="1" Text="SelectedTextColor" Style="{StaticResource SwatchName}" />
+                        <Label Grid.Row="2" Grid.Column="2" Text="Selected item" Style="{StaticResource SwatchCaption}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="14">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Teal}">
+                        <Label Text="{x:Static local:MaterialIcons.Contrast}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="App theme" Style="{StaticResource Headline}" />
+                        <Label Text="The dialog colors use AppThemeBinding." Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <sf:SfSegmentedControl x:Name="ThemeSegmentedControl"
+                                           Grid.Column="2"
+                                           SelectionChanged="SfSegmentedControl_SelectionChanged"
+                                           SegmentWidth="44"
+                                           SegmentHeight="40"
+                                           CornerRadius="20"
+                                           SegmentBackground="Transparent"
+                                           Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
+                                           VerticalOptions="Center"
+                                           SemanticProperties.Description="App theme">
+                        <sf:SfSegmentedControl.SelectionIndicatorSettings>
+                            <sf:SelectionIndicatorSettings Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                        </sf:SfSegmentedControl.SelectionIndicatorSettings>
+                        <sf:SfSegmentedControl.ItemsSource>
+                            <x:Array Type="{x:Type sf:SfSegmentItem}">
+                                <!-- Sun and moon glyphs from the Fluent System Icons font (Resources/Fonts/FluentUI.cs). -->
+                                <sf:SfSegmentItem>
+                                    <sf:SfSegmentItem.ImageSource>
+                                        <FontImageSource Glyph="{x:Static f:FluentUI.weather_sunny_28_regular}"
+                                                         FontFamily="{x:Static f:FluentUI.FontFamily}"
+                                                         Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                                                         Size="22" />
+                                    </sf:SfSegmentItem.ImageSource>
+                                </sf:SfSegmentItem>
+                                <sf:SfSegmentItem>
+                                    <sf:SfSegmentItem.ImageSource>
+                                        <FontImageSource Glyph="{x:Static f:FluentUI.weather_moon_28_regular}"
+                                                         FontFamily="{x:Static f:FluentUI.FontFamily}"
+                                                         Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                                                         Size="22" />
+                                    </sf:SfSegmentItem.ImageSource>
+                                </sf:SfSegmentItem>
+                            </x:Array>
+                        </sf:SfSegmentedControl.ItemsSource>
+                    </sf:SfSegmentedControl>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource Hint}">
+                <Label Text="Android shows the items in a dialog, iOS in a wheel, Mac Catalyst in an alert, and Windows in a drop-down list. CustomPickerHandler colors each one."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
