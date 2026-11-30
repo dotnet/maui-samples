@@ -1,29 +1,40 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Animations.RotatePage"
              Title="Rotate">
-			 
-    <ScrollView>
-        <VerticalStackLayout 
-            Spacing="25" 
-            Padding="30,0" 
-            VerticalOptions="Center">
-
-            <Image
-                x:Name="BotImg"
-                Source="dotnet_bot.png"
-                SemanticProperties.Description="Cute dot net bot waving hi to you!"
-                HeightRequest="200"
-                HorizontalOptions="Center" />
-                
-            <Button 
-                Text="Flip"
-                SemanticProperties.Hint="Flips the dot net bot"
-                Clicked="OnClickedAsync"
-                HorizontalOptions="Center" />
-
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="RotateToAsync" Style="{StaticResource Eyebrow}" />
+            <Label Text="Rotate" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="RotateToAsync spins the rocket a full turn while TranslateToAsync makes it hop, both with Easing.CubicInOut." Style="{StaticResource Lead}" />
         </VerticalStackLayout>
-    </ScrollView>
- 
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid RowDefinitions="*,Auto"
+                  RowSpacing="16">
+                <Ellipse Fill="{StaticResource StageGlow}"
+                         WidthRequest="260"
+                         HeightRequest="260"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center" />
+
+                <Image
+                    x:Name="BotImg"
+                    Source="dotnet_bot.png"
+                    SemanticProperties.Description="The .NET bots riding a rocket"
+                    HeightRequest="140"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+
+                <Button
+                    Grid.Row="1"
+                    Text="Flip"
+                    SemanticProperties.Hint="Flips the rocket"
+                    Clicked="OnClickedAsync" />
+            </Grid>
+        </Border>
+    </Grid>
 </ContentPage>
