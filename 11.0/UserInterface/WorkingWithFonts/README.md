@@ -17,7 +17,7 @@ This sample bundles a custom font (Lobster), registers it in `MauiProgram.cs`, a
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/workingwithfonts-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/workingwithfonts-light.png">
-  <img alt="The home page and the fonts demo pages on iOS and Android" src="images/workingwithfonts-light.png">
+  <img alt="The home page and the fonts demo pages on iOS" src="images/workingwithfonts-light.png">
 </picture>
 
 For more information about this sample, see [Fonts in .NET MAUI](https://learn.microsoft.com/dotnet/maui/user-interface/fonts).
