@@ -10,7 +10,7 @@ namespace WorkingWithPopups
             InitializeComponent();
         }
 
-        async void OnQuestion1ButtonClicked(object sender, EventArgs e)
+        async void OnQuestion1ButtonClicked(object? sender, EventArgs e)
         {
             string result = await DisplayPromptAsync("Question 1", "What's your name?", initialValue:string.Empty);
             if (!string.IsNullOrWhiteSpace(result))
@@ -19,7 +19,7 @@ namespace WorkingWithPopups
             }
         }
 
-        async void OnQuestion2ButtonClicked(object sender, EventArgs e)
+        async void OnQuestion2ButtonClicked(object? sender, EventArgs e)
         {
             string result = await DisplayPromptAsync("Question 2", "What's 5 + 5?", initialValue:"10", maxLength: 2, keyboard: Keyboard.Numeric);
             if (!string.IsNullOrWhiteSpace(result))
