@@ -19,7 +19,7 @@ In this sample, native buttons send a raw message to the web page with `SendRawM
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hybridwebviewdemo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/hybridwebviewdemo-light.png">
-  <img alt="The HybridWebView page with native buttons and the hosted web content on iOS and Android" src="images/hybridwebviewdemo-light.png">
+  <img alt="The HybridWebView page with native buttons and the hosted web content on iOS" src="images/hybridwebviewdemo-light.png">
 </picture>
 
 For more information about this sample, see [.NET MAUI HybridWebView](https://learn.microsoft.com/dotnet/maui/user-interface/controls/hybridwebview).
