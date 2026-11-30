@@ -2,12 +2,28 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CustomizeHandlersDemo.Views.CustomizeEntryPartialMethodsPage"
-             Title="Customize Entry with partial methods">
-    <VerticalStackLayout Margin="20"
-                         Spacing="10">
-        <Label Text="The Entry below has its text selected on focus." />
-        <Entry Text="The quick brown fox jumped over the lazy dog."
-               HandlerChanged="OnEntryHandlerChanged"
-               HandlerChanging="OnEntryHandlerChanging" />
-    </VerticalStackLayout>
+             Title="Partial methods">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="HandlerChanged · partial methods" Style="{StaticResource Eyebrow}" />
+                <Label Text="Partial methods" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="HandlerChanged calls a partial method that each platform implements. Tap the Entry: all of its text is selected." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Entry Text="The quick brown fox jumped over the lazy dog."
+                       HandlerChanged="OnEntryHandlerChanged"
+                       HandlerChanging="OnEntryHandlerChanging" />
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="The ChangedHandler and ChangingHandler partial methods are implemented in CustomizeEntryPartialMethodsPage.cs in each Platforms folder, so no #if is needed."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
