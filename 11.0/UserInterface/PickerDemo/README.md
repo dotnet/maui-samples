@@ -7,7 +7,7 @@ Tap the picker to choose a country and see the colored list, then switch between
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pickerdemo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/pickerdemo-light.png">
-  <img alt="The picker dialog colors page and the colored picker list on iOS and Android" src="images/pickerdemo-light.png">
+  <img alt="The picker dialog colors page on iOS" src="images/pickerdemo-light.png">
 </picture>
 
 For more information about this sample, see [Picker](https://learn.microsoft.com/dotnet/maui/user-interface/controls/picker) and [Customize controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize).
