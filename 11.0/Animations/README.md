@@ -19,7 +19,7 @@ The easings page shows every built-in and custom easing curve: tap a curve to pl
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/animations-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/animations-light.png">
-  <img alt="The home page and demo pages on iOS and Android" src="images/animations-light.png">
+  <img alt="The home page and demo pages on iOS" src="images/animations-light.png">
 </picture>
 
 For more information about this sample, see [Basic animation](https://learn.microsoft.com/dotnet/maui/user-interface/animation/basic), [Easing functions](https://learn.microsoft.com/dotnet/maui/user-interface/animation/easing), and [Custom animation](https://learn.microsoft.com/dotnet/maui/user-interface/animation/custom).
