@@ -17,7 +17,7 @@ This sample shows the ways to create and use colors in .NET MAUI. The C# page bu
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/workingwithcolors-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/workingwithcolors-light.png">
-  <img alt="The home page and demo pages on iOS and Android" src="images/workingwithcolors-light.png">
+  <img alt="The home page and demo pages on iOS" src="images/workingwithcolors-light.png">
 </picture>
 
 For more information about this sample, see [Colors](https://learn.microsoft.com/dotnet/maui/user-interface/graphics/colors).
