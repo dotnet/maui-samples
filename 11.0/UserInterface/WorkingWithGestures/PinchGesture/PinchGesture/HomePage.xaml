@@ -1,12 +1,33 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:PinchGesture" x:Class="PinchGesture.HomePage">
-	<ContentPage.Content>
-		<Grid Padding="20">
-			<local:PinchToZoomContainer>
-				<local:PinchToZoomContainer.Content>
-					<Image Source="waterfront.jpg" />
-				</local:PinchToZoomContainer.Content>
-			</local:PinchToZoomContainer>
-		</Grid>
-	</ContentPage.Content>
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PinchGesture"
+             x:Class="PinchGesture.HomePage"
+             Title="Pinch to zoom">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="PinchGestureRecognizer · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Pinch to zoom" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Pinch the map with two fingers: the PinchGestureRecognizer in PinchToZoomContainer zooms in where you pinch." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- The surface clips the zoomed map to its rounded corners. -->
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid>
+                <local:PinchToZoomContainer>
+                    <local:PinchToZoomContainer.Content>
+                        <Image Source="world_map.png" />
+                    </local:PinchToZoomContainer.Content>
+                </local:PinchToZoomContainer>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Pinch inward to zoom back out. To pinch in a simulator, hold Option (iOS) or Ctrl (Android) and drag; on a Mac, pinch on the trackpad."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
 </ContentPage>
