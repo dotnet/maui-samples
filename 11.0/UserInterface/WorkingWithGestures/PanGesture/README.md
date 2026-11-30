@@ -19,7 +19,7 @@ The app has a XAML tab and a C# tab that build the same page both ways. The scre
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pangesture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/pangesture-light.png">
-  <img alt="The pan page with the jungle scene on iOS and Android" src="images/pangesture-light.png">
+  <img alt="The pan page with the jungle scene on iOS" src="images/pangesture-light.png">
 </picture>
 
 For more information about this sample, see [Recognize a pan gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/pan).
