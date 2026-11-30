@@ -17,7 +17,7 @@ namespace TitleBarDemo
             _customTitleBar = Window.TitleBar as TitleBar;
         }
 
-        private void SetIconCheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        private void SetIconSwitch_Toggled(object sender, ToggledEventArgs e)
         {
             if (e.Value)
             {
@@ -45,7 +45,7 @@ namespace TitleBarDemo
             }
         }
 
-        private void LeadingCheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        private void LeadingSwitch_Toggled(object sender, ToggledEventArgs e)
         {
             if (e.Value)
             {
@@ -60,7 +60,7 @@ namespace TitleBarDemo
             }
         }
 
-        private void ContentCheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        private void ContentSwitch_Toggled(object sender, ToggledEventArgs e)
         {
             if (e.Value)
             {
@@ -78,7 +78,7 @@ namespace TitleBarDemo
             }
         }
 
-        private void TrailingCheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        private void TrailingSwitch_Toggled(object sender, ToggledEventArgs e)
         {
             if (e.Value)
             {
@@ -88,11 +88,12 @@ namespace TitleBarDemo
                     HeightRequest = 32,
                     StrokeShape = new Ellipse() { WidthRequest = 32, HeightRequest = 32 },
                     StrokeThickness = 0,
-                    BackgroundColor = Colors.Azure,
+                    Background = AppResources.Color("PrimaryContainerLight"),
                     Content = new Label()
                     {
                         Text = "User",
-                        TextColor = Colors.Black,
+                        TextColor = AppResources.Color("OnPrimaryContainerLight"),
+                        FontFamily = "InterSemiBold",
                         HorizontalOptions = LayoutOptions.Center,
                         VerticalOptions = LayoutOptions.Center,
                         FontSize = 10
@@ -105,7 +106,7 @@ namespace TitleBarDemo
             }
         }
 
-        private void TallModeCheckBox_CheckedChanged(object sender, CheckedChangedEventArgs e)
+        private void TallModeSwitch_Toggled(object sender, ToggledEventArgs e)
         {
             if (e.Value)
             {
