@@ -19,7 +19,7 @@ This sample is a `TwoPaneView` playground. Use the sliders and pickers in the fi
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/twopaneview-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/twopaneview-light.png">
-  <img alt="The TwoPaneView playground with its two panes on iOS and Android" src="images/twopaneview-light.png">
+  <img alt="The TwoPaneView playground with its two panes side by side on Mac Catalyst" src="images/twopaneview-light.png">
 </picture>
 
 For more information about this sample, see [.NET MAUI TwoPaneView](https://learn.microsoft.com/dotnet/maui/user-interface/controls/twopaneview).
