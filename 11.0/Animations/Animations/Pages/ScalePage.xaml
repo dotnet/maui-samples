@@ -1,29 +1,40 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Animations.ScalePage"
              Title="Scale">
-			 
-    <ScrollView>
-        <VerticalStackLayout 
-            Spacing="25" 
-            Padding="30,0" 
-            VerticalOptions="Center">
-
-            <Image
-                x:Name="BotImg"
-                Source="dotnet_bot.png"
-                SemanticProperties.Description="Cute dot net bot waving hi to you!"
-                HeightRequest="200"
-                HorizontalOptions="Center" />
-                
-            <Button 
-                Text="Say Bye Bye"
-                SemanticProperties.Hint="Shrinks the dot net bot so it seems to disappear"
-                Clicked="OnClickedAsync"
-                HorizontalOptions="Center" />
-
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="ScaleToAsync" Style="{StaticResource Eyebrow}" />
+            <Label Text="Scale" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="ScaleToAsync shrinks the balloon to nothing with Easing.SpringIn, then springs it back with Easing.SpringOut." Style="{StaticResource Lead}" />
         </VerticalStackLayout>
-    </ScrollView>
- 
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid RowDefinitions="*,Auto"
+                  RowSpacing="16">
+                <Ellipse Fill="{StaticResource StageGlow}"
+                         WidthRequest="260"
+                         HeightRequest="260"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center" />
+
+                <Image
+                    x:Name="BotImg"
+                    Source="balloon.png"
+                    SemanticProperties.Description="A red balloon"
+                    HeightRequest="160"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
+
+                <Button
+                    Grid.Row="1"
+                    Text="Say bye-bye"
+                    SemanticProperties.Hint="Shrinks the balloon so it seems to disappear, then brings it back"
+                    Clicked="OnClickedAsync" />
+            </Grid>
+        </Border>
+    </Grid>
 </ContentPage>

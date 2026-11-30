@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Animations.Controls"
@@ -7,12 +7,38 @@
              x:Class="Animations.EasingsPage">
 
     <ScrollView>
-        <StackLayout Margin="15" Spacing="30">
-            <Label Text="Easing functions specify the rate of change of a parameter over time.&lt;br&gt;&lt;br&gt;Explore the easing functions below. Double-tap to visit the easing editor for more options."
-                TextType="Html"
-            />
+        <VerticalStackLayout Padding="16,8,16,24"
+                             Spacing="16">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                                 Padding="4,0">
+                <Label Text="Easing" Style="{StaticResource Eyebrow}" />
+                <Label Text="Easings" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Easing functions specify the rate of change of a value over time."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static ext:MaterialIcons.TouchApp}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Center"
+                           TextColor="{StaticResource Pink}" />
+                    <Label Grid.Column="1"
+                           Text="Tap a curve to play it. Double-tap a curve to edit it in the easing editor."
+                           Style="{StaticResource HintLabel}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Label Text="Built-in easings"
+                   Style="{StaticResource SectionHeader}"
+                   Margin="4,0"
+                   SemanticProperties.HeadingLevel="Level2" />
 
             <FlexLayout Wrap="Wrap" 
+                        JustifyContent="Center"
                         AlignContent="Start"
                         AlignItems="Start"
             >
@@ -50,7 +76,7 @@
                 <controls:EasingCard CardTitle="Linear"
                                      EasingStyle="{x:Static Easing.Linear}">
                     <Path Data="M1 83.5L122.5 0.5" 
-                          Stroke="White"/>
+                          Stroke="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"/>
                 </controls:EasingCard>
 
                 <controls:EasingCard CardTitle="SinIn"
@@ -85,7 +111,11 @@
                 </controls:EasingCard>
 
 
-                <Label Text="Custom Easings" FlexLayout.Basis="100%" Margin="0,30,0,15" />
+                <Label Text="Custom easings"
+                       Style="{StaticResource SectionHeader}"
+                       FlexLayout.Basis="100%"
+                       Margin="4,24,4,8"
+                       SemanticProperties.HeadingLevel="Level2" />
 
 
                 <controls:EasingCard CardTitle="BounceInOut"
@@ -220,6 +250,6 @@
                           Stroke="{StaticResource InOutGradient}"/>
                 </controls:EasingCard>
             </FlexLayout>
-        </StackLayout>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
