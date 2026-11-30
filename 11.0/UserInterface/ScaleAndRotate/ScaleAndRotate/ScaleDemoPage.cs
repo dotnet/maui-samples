@@ -10,6 +10,7 @@ class ScaleDemoPage : ContentPage
         Label label = new Label
         {
             Text = "SCALE",
+            Style = AppResources.Style("TransformTarget"),
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center
         };
@@ -17,6 +18,7 @@ class ScaleDemoPage : ContentPage
         // Label and Slider for Scale property.
         Label scaleSliderValue = new Label
         {
+            Style = AppResources.Style("TransformValue"),
             VerticalTextAlignment = TextAlignment.Center
         };
         Grid.SetRow(scaleSliderValue, 0);
@@ -42,6 +44,7 @@ class ScaleDemoPage : ContentPage
         // Label and Slider for AnchorX property.
         Label anchorxStepperValue = new Label
         {
+            Style = AppResources.Style("TransformValue"),
             VerticalTextAlignment = TextAlignment.Center
         };
         Grid.SetRow(anchorxStepperValue, 1);
@@ -69,6 +72,7 @@ class ScaleDemoPage : ContentPage
         // Label and Slider for AnchorY property.
         Label anchoryStepperValue = new Label
         {
+            Style = AppResources.Style("TransformValue"),
             VerticalTextAlignment = TextAlignment.Center
         };
         Grid.SetRow(anchoryStepperValue, 2);
@@ -96,7 +100,7 @@ class ScaleDemoPage : ContentPage
         // Create controls grid
         Grid controlsGrid = new Grid
         {
-            Padding = 10,
+            Style = AppResources.Style("TransformControls"),
             RowDefinitions = {
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = GridLength.Auto },
@@ -117,20 +121,25 @@ class ScaleDemoPage : ContentPage
         };
 
         // Assemble the page with proper layout.
-        this.Content = new Grid
+        Grid stage = DemoChrome.WithOutline(label);
+        Grid demo = new Grid
         {
             RowDefinitions = {
                 new RowDefinition { Height = GridLength.Star },
                 new RowDefinition { Height = GridLength.Auto }
             },
             Children = {
-                label,
+                stage,
                 controlsGrid
             }
         };
 
         // Set grid positions
-        Grid.SetRow(label, 0);
+        Grid.SetRow(stage, 0);
         Grid.SetRow(controlsGrid, 1);
+
+        this.Content = DemoChrome.Create("VisualElement.Scale", "Scale",
+            "Drag the slider to change Scale. AnchorX and AnchorY set the point the label scales from.",
+            demo);
     }
 }
