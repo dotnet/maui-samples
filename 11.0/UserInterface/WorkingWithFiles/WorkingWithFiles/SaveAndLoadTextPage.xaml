@@ -1,16 +1,83 @@
-<?xml version="1.0" ?><ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="WorkingWithFiles.SaveAndLoadTextPage" Title="Save/Load Text">
-    <Grid Margin="20" RowSpacing="20" RowDefinitions="Auto,Auto,Auto,Auto,*">
-        <Label Text="Save and Load Text" FontSize="18" FontAttributes="Bold" Grid.Row="0"/>
-        
-        <Label Text="Type below and press Save, then Load" FontSize="14" Grid.Row="1"/>
-        
-        <Entry x:Name="InputEntry" Placeholder="Enter text to save..." VerticalOptions="Start" Grid.Row="2"/>
-        
-        <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="20" Grid.Row="3">
-            <Button x:Name="SaveButton" Text="Save" Clicked="OnSaveClicked"/>
-            <Button x:Name="LoadButton" Text="Load" Clicked="OnLoadClicked"/>
-        </StackLayout>
-        
-        <Label x:Name="OutputLabel" Text="" VerticalOptions="Fill" BackgroundColor="LightGray" Padding="10" Grid.Row="4"/>
-    </Grid>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="WorkingWithFiles.SaveAndLoadTextPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithFiles"
+             Title="Save/Load Text">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="FileSystem.AppDataDirectory" Style="{StaticResource Eyebrow}" />
+                <Label Text="Save/Load Text" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Type below and press Save, then Load. The text is written to temp.txt in the app data folder and read back."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                      RowSpacing="16">
+                    <Entry x:Name="InputEntry"
+                           Placeholder="Enter text to save..."
+                           VerticalOptions="Start" />
+
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+                        <Button x:Name="SaveButton"
+                                Text="Save"
+                                Clicked="OnSaveClicked" />
+                        <Button x:Name="LoadButton"
+                                Grid.Column="1"
+                                Text="Load"
+                                Style="{StaticResource TonalButton}"
+                                Clicked="OnLoadClicked" />
+                    </Grid>
+
+                    <HorizontalStackLayout Grid.Row="2"
+                                           Spacing="6">
+                        <Label Text="{x:Static local:MaterialIcons.Folder}"
+                               Style="{StaticResource Icon}"
+                               FontSize="18"
+                               TextColor="{StaticResource Sky}" />
+                        <Label Text="Loaded from temp.txt"
+                               Style="{StaticResource SectionHeader}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Border Grid.Row="3"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="14"
+                            Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}">
+                        <Grid>
+                            <!-- Shown until OutputLabel gets the loaded text. -->
+                            <Label Text="Nothing loaded yet"
+                                   Style="{StaticResource BodySecondary}"
+                                   IsVisible="False">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Text.Length, Source={x:Reference OutputLabel}, x:DataType=Label}"
+                                                 Value="0">
+                                        <Setter Property="IsVisible" Value="True" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label x:Name="OutputLabel"
+                                   Text=""
+                                   VerticalOptions="Fill"
+                                   Style="{StaticResource Body}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Files in AppDataDirectory are kept until the app is uninstalled, so Load still works after you restart the app."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

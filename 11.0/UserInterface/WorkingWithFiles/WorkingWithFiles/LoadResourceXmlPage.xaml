@@ -2,38 +2,89 @@
 <ContentPage x:Class="WorkingWithFiles.LoadResourceXmlPage"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithFiles"
              xmlns:model="clr-namespace:WorkingWithFiles.Models"
              Title="XML Resource">
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <Label Text="Embedded Resource XML File" 
-               FontSize="18"
-               FontAttributes="Bold"
-               Grid.Row="0" />
-        <CollectionView x:Name="MonkeysCollectionView"
-                        x:DataType="model:Monkey"
-                        Grid.Row="1">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="model:Monkey">
-                    <Grid Padding="10">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Label Grid.Row="0" 
-                               Text="{Binding Name}" 
-                               FontSize="16"
-                               FontAttributes="Bold" />
-                        <Label Grid.Row="1" 
-                               Text="{Binding Location}" 
-                               FontSize="14"
-                               TextColor="Gray" />
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="XmlSerializer" Style="{StaticResource Eyebrow}" />
+            <Label Text="XML Resource" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="LibXmlResource.xml is an EmbeddedResource. XmlSerializer turns it into a List&lt;Monkey&gt; for the CollectionView."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView x:Name="MonkeysCollectionView"
+                            x:DataType="model:Monkey">
+                <CollectionView.Header>
+                    <Grid Padding="16,16,16,8"
+                          ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{StaticResource Sky}">
+                            <Label Text="{x:Static local:MaterialIcons.Code}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="22"
+                                   TextColor="White" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Embedded Resource XML File"
+                                   Style="{StaticResource Headline}" />
+                            <Label Text="Resources/Data/LibXmlResource.xml"
+                                   Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
                     </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Monkey">
+                        <Grid Padding="16,12"
+                              ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto,Auto"
+                              ColumnSpacing="14"
+                              RowSpacing="2">
+                            <Border Grid.RowSpan="3"
+                                    WidthRequest="48"
+                                    HeightRequest="48"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14"
+                                    VerticalOptions="Start"
+                                    Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}">
+                                <Image Source="monkey_face.png"
+                                       WidthRequest="32"
+                                       HeightRequest="32" />
+                            </Border>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Name}"
+                                   Style="{StaticResource Headline}" />
+                            <HorizontalStackLayout Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Spacing="4">
+                                <Label Text="{x:Static local:MaterialIcons.Place}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="15"
+                                       TextColor="{StaticResource Sky}" />
+                                <Label Text="{Binding Location}"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label Grid.Row="2"
+                                   Grid.Column="1"
+                                   Text="{Binding Details}"
+                                   Style="{StaticResource BodySecondary}"
+                                   FontSize="14"
+                                   Margin="0,4,0,0" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="8"
+                             Color="Transparent" />
+                </CollectionView.Footer>
+            </CollectionView>
+        </Border>
     </Grid>
 </ContentPage>
