@@ -8,7 +8,7 @@
         <local:MainWindowViewModel />
     </Window.BindingContext>
     <Window.Page>
-        <local:AppShell />
+        <local:MainPage />
     </Window.Page>
     <Window.TitleBar>
         <TitleBar x:Name="titleBar"
