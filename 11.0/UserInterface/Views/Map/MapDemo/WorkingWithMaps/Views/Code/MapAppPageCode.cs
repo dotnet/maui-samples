@@ -6,11 +6,12 @@ public class MapAppPageCode : ContentPage
     // European (and other countries) use a comma as the separator, which will break the request
     public MapAppPageCode()
     {
-        Title = "Native map app demo";
+        Title = "Native maps app";
 
         var l = new Label
         {
-            Text = "These buttons leave the current app and open the built-in Maps app for the platform"
+            Text = "These buttons leave the current app and open the built-in Maps app for the platform",
+            Style = AppResources.Style("BodySecondary")
         };
 
         var openLocation = new Button
@@ -37,7 +38,8 @@ public class MapAppPageCode : ContentPage
 
         var openDirections = new Button
         {
-            Text = "Get directions using built-in Maps app"
+            Text = "Get directions using built-in Maps app",
+            Style = AppResources.Style("TonalButton")
         };
         openDirections.Clicked += async (sender, e) =>
         {
@@ -57,15 +59,18 @@ public class MapAppPageCode : ContentPage
             }
         };
 
-        StackLayout sl = new StackLayout 
-        { 
-            Padding = new Thickness(5, 20, 5, 0) ,
-            HorizontalOptions = LayoutOptions.Fill
+        VerticalStackLayout sl = new VerticalStackLayout
+        {
+            Spacing = 12
         };
         sl.Add(l);
         sl.Add(openLocation);
         sl.Add(openDirections);
 
-        Content = sl;
+        Content = DemoChrome.CreateForm(
+            "Launcher",
+            "Native maps app",
+            "Launcher.OpenAsync opens a maps URI, so the platform's Maps app shows a location or directions.",
+            sl);
     }
 }

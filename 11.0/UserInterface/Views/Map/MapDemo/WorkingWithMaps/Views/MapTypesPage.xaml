@@ -2,24 +2,54 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:local="clr-namespace:WorkingWithMaps"
              x:Class="WorkingWithMaps.Views.MapTypesPage"
-             Title="Map types demo">
-    <StackLayout Margin="10">
-        <maps:Map x:Name="map" />
-        <Slider Margin="20,0,20,0"
-                Maximum="18"
-                Minimum="1"
-                Value="12"
-                ValueChanged="OnSliderValueChanged" />
-        <StackLayout Orientation="Horizontal"
-                     HorizontalOptions="Center"
-                     Spacing="30">
-            <Button Text="Street"
-                    Clicked="OnButtonClicked" />
-            <Button Text="Satellite"
-                    Clicked="OnButtonClicked" />
-            <Button Text="Hybrid"
-                    Clicked="OnButtonClicked" />
-        </StackLayout>
-    </StackLayout>
+             Title="Map types">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="MapType · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Map types" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Drag the slider to zoom with MoveToRegion, and set the MapType to show a street, satellite, or hybrid map." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <maps:Map x:Name="map" />
+        </Border>
+
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="8">
+                <Label Text="{x:Static local:MaterialIcons.ZoomOut}"
+                       Style="{StaticResource Icon}"
+                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                <Slider Grid.Column="1"
+                        Maximum="18"
+                        Minimum="1"
+                        Value="12"
+                        ValueChanged="OnSliderValueChanged"
+                        SemanticProperties.Description="Zoom level" />
+                <Label Grid.Column="2"
+                       Text="{x:Static local:MaterialIcons.ZoomIn}"
+                       Style="{StaticResource Icon}"
+                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="8">
+                <Button Text="Street"
+                        Style="{StaticResource TonalButton}"
+                        Clicked="OnButtonClicked" />
+                <Button Grid.Column="1"
+                        Text="Satellite"
+                        Style="{StaticResource TonalButton}"
+                        Clicked="OnButtonClicked" />
+                <Button Grid.Column="2"
+                        Text="Hybrid"
+                        Style="{StaticResource TonalButton}"
+                        Clicked="OnButtonClicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
 </ContentPage>

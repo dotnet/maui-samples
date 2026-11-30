@@ -30,10 +30,13 @@ public partial class ClusteringPage : ContentPage
     ];
     // #enddocregion pin_data
 
-    private static readonly HashSet<string> CustomIconPins =
-    [
-        "Space Needle", "Pike Place Market", "Capitol Hill"
-    ];
+    // Custom pin icons: 3D Fluent Emoji in Resources/Images/Emoji
+    private static readonly Dictionary<string, string> CustomIconPins = new()
+    {
+        ["Space Needle"] = "tokyo_tower.png",
+        ["Pike Place Market"] = "fish.png",
+        ["Capitol Hill"] = "hot_beverage.png"
+    };
 
     public ClusteringPage()
     {
@@ -93,8 +96,8 @@ public partial class ClusteringPage : ContentPage
             };
 
             // #docregion custom_pin_icon
-            if (CustomIconPins.Contains(label))
-                pin.ImageSource = ImageSource.FromFile("dotnet_bot.png");
+            if (CustomIconPins.TryGetValue(label, out string? icon))
+                pin.ImageSource = ImageSource.FromFile(icon);
             // #enddocregion custom_pin_icon
 
             pin.MarkerClicked += OnPinClicked;
@@ -177,7 +180,7 @@ public partial class ClusteringPage : ContentPage
         _overlaysVisible = !_overlaysVisible;
         _circle.IsVisible = _overlaysVisible;
         _polygon.IsVisible = _overlaysVisible;
-        overlayToggleButton.Text = _overlaysVisible ? "Toggle Overlays" : "Show Overlays";
+        overlayToggleButton.Text = _overlaysVisible ? "Overlays: On" : "Overlays: Off";
         statusLabel.Text = _overlaysVisible
             ? "Overlays visible (MapElement.IsVisible = true)"
             : "Overlays hidden (MapElement.IsVisible = false)";
