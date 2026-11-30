@@ -19,7 +19,7 @@ Tap **Change Visual State Colors** to change the setters of a label's Normal and
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/invalidatestyledemo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/invalidatestyledemo-light.png">
-  <img alt="The InvalidateStyle demo page on iOS and Android" src="images/invalidatestyledemo-light.png">
+  <img alt="The InvalidateStyle demo page on iOS" src="images/invalidatestyledemo-light.png">
 </picture>
 
 For more information about this sample, see [Invalidate and reapply a style](https://learn.microsoft.com/dotnet/maui/user-interface/styles/xaml#invalidate-and-reapply-a-style) and [Invalidate and reapply visual states](https://learn.microsoft.com/dotnet/maui/user-interface/visual-states#invalidate-and-reapply-visual-states).
