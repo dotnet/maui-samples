@@ -12,12 +12,15 @@ internal static class RouteResultView
 		Label deliveryLabel,
 		Label expectedLabel,
 		Label actualLabel,
-		Label statusLabel)
+		Label statusLabel,
+		Border statusPill)
 	{
+		statusPill.IsVisible = true;
+
 		if (example is null)
 		{
 			statusLabel.Text = "FAIL: route case metadata was not delivered";
-			statusLabel.TextColor = Colors.Red;
+			statusPill.Background = AppResources.Color("DeepRose");
 			return;
 		}
 
@@ -32,6 +35,6 @@ internal static class RouteResultView
 		expectedLabel.Text = example.ExpectedValue;
 		actualLabel.Text = normalizedActual;
 		statusLabel.Text = passed ? "PASS" : "FAIL";
-		statusLabel.TextColor = passed ? Colors.Green : Colors.Red;
+		statusPill.Background = AppResources.Color(passed ? "DeepGreen" : "DeepRose");
 	}
 }
