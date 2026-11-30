@@ -13,7 +13,7 @@
         public HyperlinkSpan()
         {
             TextDecorations = TextDecorations.Underline;
-            TextColor = Colors.Blue;
+            this.SetAppThemeColor(TextColorProperty, Colors.Blue, Color.FromArgb("#8AB4FF"));
             GestureRecognizers.Add(new TapGestureRecognizer
             {
                 Command = new Command(async () => await Launcher.OpenAsync(Url))
