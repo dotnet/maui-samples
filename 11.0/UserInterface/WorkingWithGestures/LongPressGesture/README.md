@@ -19,7 +19,7 @@ The demos show a command and the `LongPressed` and `LongPressing` events, three 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/longpressgesture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/longpressgesture-light.png">
-  <img alt="The home page and long press demo pages on iOS and Android" src="images/longpressgesture-light.png">
+  <img alt="The home page and long press demo pages on iOS" src="images/longpressgesture-light.png">
 </picture>
 
 For more information about this sample, see [Recognize a long press gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/long-press).
