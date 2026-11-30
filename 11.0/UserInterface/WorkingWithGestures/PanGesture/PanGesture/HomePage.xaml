@@ -1,10 +1,27 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:local="clr-namespace:PanGesture" x:Class="PanGesture.HomePage">
-	<ContentPage.Content>
-		<AbsoluteLayout>
-			<local:PanContainer>
-				<Image Source="mono_monkey.jpg" WidthRequest="1024" HeightRequest="768" />
-			</local:PanContainer>
-		</AbsoluteLayout>
-	</ContentPage.Content>
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PanGesture"
+             x:Class="PanGesture.HomePage"
+             Title="XAML">
+    <ContentPage.IconImageSource>
+        <FontImageSource FontFamily="MaterialIcons" Glyph="{x:Static local:MaterialIcons.Code}" Size="24" />
+    </ContentPage.IconImageSource>
+    <Grid RowDefinitions="Auto,*,Auto" Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Style="{StaticResource Eyebrow}" Text="PanGestureRecognizer · XAML" />
+            <Label Style="{StaticResource Title1}" Text="Pan to explore" SemanticProperties.HeadingLevel="Level1" />
+            <Label Style="{StaticResource Lead}" Text="Drag the jungle: a PanGestureRecognizer pans the image. Can you find the three wise monkeys?" />
+        </VerticalStackLayout>
+        <Border Grid.Row="1" Style="{StaticResource LayoutSurface}">
+            <AbsoluteLayout SizeChanged="OnViewportSizeChanged">
+                <local:PanContainer>
+                    <Image Source="jungle.png" WidthRequest="1024" HeightRequest="768" />
+                </local:PanContainer>
+            </AbsoluteLayout>
+        </Border>
+        <Border Grid.Row="2" Style="{StaticResource Hint}">
+            <Label Style="{StaticResource HintLabel}" Text="Drag with one finger to explore. The image stops at its edges." />
+        </Border>
+    </Grid>
 </ContentPage>
