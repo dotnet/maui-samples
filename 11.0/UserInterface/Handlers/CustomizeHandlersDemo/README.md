@@ -12,8 +12,19 @@ urlFragment: userinterface-customizehandler
 
 # Customize a handler
 
-.NET Multi-platform App UI (.NET MAUI) provides a collection of controls that can be used to display data, initiate actions, indicate activity, display collections, pick data, and more. Each control has an interface representation, that abstracts the control. Cross-platform controls that implement these interfaces are known as *virtual views*. *Handlers* map these virtual views to native views on each platform, and are responsible for creating the underlying native view, and mapping the cross-platform view API to the native view API.
+.NET Multi-platform App UI (.NET MAUI) handlers map cross-platform controls to native views on each platform. You can customize a handler to change the native view behind a control.
 
-This sample demonstrates how to customize a .NET MAUI handler.
+In this sample, each demo makes an `Entry` select all of its text when it gets focus. The demos modify the `EntryHandler` mapper for every `Entry`, limit the change to a `MyEntry` subclass, use the `HandlerChanged` and `HandlerChanging` events with conditional compilation, and put the platform code in partial methods under the *Platforms* folders. The screenshots below follow your GitHub theme.
 
-For more information about this sample, see [Customize .NET MAUI controls with handlers](https://docs.microsoft.com/dotnet/maui/user-interface/handlers/customize/).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/customizehandlersdemo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/customizehandlersdemo-light.png">
+  <img alt="The home page and demo pages on iOS" src="images/customizehandlersdemo-light.png">
+</picture>
+
+For more information about this sample, see [Customize .NET MAUI controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize).
+
+## Styling and assets
+
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the colors and styles, in light and dark pairs.
+- The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
