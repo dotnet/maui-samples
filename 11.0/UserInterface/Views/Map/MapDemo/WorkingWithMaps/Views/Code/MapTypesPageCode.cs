@@ -8,15 +8,13 @@ public class MapTypesPageCode : ContentPage
     Map map;
     public MapTypesPageCode()
     {
-        Title = "Map types demo";
+        Title = "Map types";
 
         map = new Map();
 
         // Create a Slider for zoom
-        Slider slider = new Slider(1, 18, 12)
-        {
-            Margin = new Thickness(20, 0, 20, 0)
-        };
+        Slider slider = new Slider(1, 18, 12);
+        SemanticProperties.SetDescription(slider, "Zoom level");
         slider.ValueChanged += (sender, e) =>
         {
             double zoomLevel = e.NewValue; // between 1 and 18
@@ -28,28 +26,43 @@ public class MapTypesPageCode : ContentPage
         };
 
         // Create buttons
-        Button streetButton = new Button { Text = "Street" };
-        Button satelliteButton = new Button { Text = "Satellite" };
-        Button hybridButton = new Button { Text = "Hybrid" };
+        Button streetButton = new Button { Text = "Street", Style = AppResources.Style("TonalButton") };
+        Button satelliteButton = new Button { Text = "Satellite", Style = AppResources.Style("TonalButton") };
+        Button hybridButton = new Button { Text = "Hybrid", Style = AppResources.Style("TonalButton") };
 
         streetButton.Clicked += OnButtonClicked;
         satelliteButton.Clicked += OnButtonClicked;
         hybridButton.Clicked += OnButtonClicked;
 
-        StackLayout buttons = new StackLayout
+        Grid buttons = new Grid
         {
-            Spacing = 30,
-            HorizontalOptions = LayoutOptions.Center,
-            Orientation = StackOrientation.Horizontal,
-            Children = { streetButton, satelliteButton, hybridButton }
+            ColumnSpacing = 8,
+            ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Star) }
         };
+        buttons.Add(streetButton, 0);
+        buttons.Add(satelliteButton, 1);
+        buttons.Add(hybridButton, 2);
+
+        // Zoom out and zoom in icons on either side of the slider
+        Grid zoom = new Grid
+        {
+            ColumnSpacing = 8,
+            ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto) }
+        };
+        zoom.Add(CreateIcon(MaterialIcons.ZoomOut), 0);
+        zoom.Add(slider, 1);
+        zoom.Add(CreateIcon(MaterialIcons.ZoomIn), 2);
 
         // Build the page
-        StackLayout stackLayout = new StackLayout();
-        stackLayout.Add(map);
-        stackLayout.Add(slider);
-        stackLayout.Add(buttons);
-        Content = stackLayout;
+        VerticalStackLayout controls = new VerticalStackLayout { Spacing = 12 };
+        controls.Add(zoom);
+        controls.Add(buttons);
+        Content = DemoChrome.Create(
+            "MapType",
+            "Map types",
+            "Drag the slider to zoom with MoveToRegion, and set the MapType to show a street, satellite, or hybrid map.",
+            map,
+            controls);
     }
 
     void OnButtonClicked(object sender, EventArgs e)
@@ -67,5 +80,12 @@ public class MapTypesPageCode : ContentPage
                 map.MapType = MapType.Hybrid;
                 break;
         }
+    }
+
+    static Label CreateIcon(string glyph)
+    {
+        Label icon = new Label { Text = glyph, Style = AppResources.Style("Icon") };
+        icon.SetAppThemeColor(Label.TextColorProperty, AppResources.Color("TextSecondaryLight"), AppResources.Color("TextSecondaryDark"));
+        return icon;
     }
 }

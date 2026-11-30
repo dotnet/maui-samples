@@ -8,7 +8,7 @@ public class PinPageCode : ContentPage
 {
     public PinPageCode()
     {
-        Title = "Pins demo";
+        Title = "Pins";
 
         Location location = new Location(36.9628066, -122.0194722);
         MapSpan mapSpan = new MapSpan(location, 0.01, 0.01);
@@ -60,9 +60,11 @@ public class PinPageCode : ContentPage
             map.Pins.Add(wharfPin);
         };
 
-        StackLayout sl = new StackLayout { Margin = new Thickness(10) };
-        sl.Add(map);
-        sl.Add(button);
-        Content = sl;
+        Content = DemoChrome.Create(
+            "Pin",
+            "Pins",
+            "Tap a pin to open its info window. Add more pins to try MarkerClicked (Boardwalk) and InfoWindowClicked (Wharf).",
+            map,
+            button);
     }
 }

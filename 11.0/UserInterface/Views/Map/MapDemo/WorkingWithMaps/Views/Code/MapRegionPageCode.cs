@@ -7,7 +7,7 @@ public class MapRegionPageCode : ContentPage
 {
     public MapRegionPageCode()
     {
-        Title = "Map region demo";
+        Title = "Map region";
 
         Location location = new Location(36.9628066, -122.0194722);
         MapSpan mapSpan = new MapSpan(location, 0.01, 0.01);
@@ -15,8 +15,10 @@ public class MapRegionPageCode : ContentPage
 
         Map map = new Map(mapSpan);
 
-        StackLayout sl = new StackLayout { Margin = new Thickness(10) };
-        sl.Add(map);
-        Content = sl;
+        Content = DemoChrome.Create(
+            "MapSpan",
+            "Map region",
+            "A MapSpan passed to the Map constructor centers the map on Santa Cruz and spans 0.01 degrees of latitude and longitude.",
+            map);
     }
 }
