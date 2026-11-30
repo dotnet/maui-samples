@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LongPressGesture"
+             xmlns:vm="clr-namespace:LongPressGesture.ViewModels"
+             x:Class="LongPressGesture.Views.PressAndHoldPage"
+             x:DataType="vm:LongPressViewModel"
+             Title="Press and hold">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="LongPressGestureRecognizer" Style="{StaticResource Eyebrow}" />
+                <Label Text="Press and hold" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Hold the tile: the Command changes its color, and the LongPressed and LongPressing events report the state and position."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- BoxView with LongPressGestureRecognizer. Shows Command, MinimumPressDuration,
+                 AllowableMovement, the LongPressing event for state tracking, and GetPosition(). -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Border Style="{StaticResource SettingChip}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.Timer}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="{OnPlatform Default='Hold 750 ms', Android='System hold time'}" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <!-- Android ignores AllowableMovement. -->
+                        <Border Style="{StaticResource SettingChip}"
+                                IsVisible="{OnPlatform Default=True, Android=False}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.OpenWith}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="Move up to 20" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Grid>
+                        <!-- <docregion_longpress_boxview> -->
+                        <BoxView x:Name="InteractiveBox"
+                                 Color="{Binding BoxColor}"
+                                 HeightRequest="180"
+                                 CornerRadius="20"
+                                 SemanticProperties.Description="Color tile. Press and hold to change its color.">
+                            <BoxView.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBoxTapped" />
+                                <LongPressGestureRecognizer
+                                    Command="{Binding LongPressCommand}"
+                                    CommandParameter="BoxView"
+                                    MinimumPressDuration="750"
+                                    AllowableMovement="20"
+                                    LongPressed="OnLongPressed"
+                                    LongPressing="OnLongPressing" />
+                            </BoxView.GestureRecognizers>
+                        </BoxView>
+                        <!-- </docregion_longpress_boxview> -->
+
+                        <Border Style="{StaticResource PressPill}">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{x:Static local:MaterialIcons.TouchApp}" Style="{StaticResource PressPillIcon}" />
+                                <Label Text="Press and hold" Style="{StaticResource PressPillLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <!-- State and position readout -->
+                    <Border Style="{StaticResource Readout}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding GestureStatus}"
+                                   Style="{StaticResource Headline}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding LongPressState}"
+                                   FontFamily="InterMedium"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="{Binding PositionText}"
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="A quick tap goes to the TapGestureRecognizer instead. iOS and Mac Catalyst report every LongPressing status. Android ignores MinimumPressDuration and AllowableMovement and reports only Completed. Windows reports no event when a press is canceled."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LongPressGesture"
+             xmlns:models="clr-namespace:LongPressGesture.Models"
+             x:Class="LongPressGesture.Views.GestureStatePage"
+             Title="Gesture state">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="LongPressGestureRecognizer" Style="{StaticResource Eyebrow}" />
+                <Label Text="Gesture state" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Hold the tile, move your finger a little, then let go. The LongPressing event logs every status change."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Border Style="{StaticResource SettingChip}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.Timer}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="{OnPlatform Default='Hold 500 ms', Android='System hold time'}" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <!-- Android ignores AllowableMovement. -->
+                        <Border Style="{StaticResource SettingChip}"
+                                IsVisible="{OnPlatform Default=True, Android=False}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.OpenWith}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="Move up to 10" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Grid>
+                        <BoxView Color="{StaticResource Violet}"
+                                 HeightRequest="140"
+                                 CornerRadius="20"
+                                 SemanticProperties.Description="State tile. Press and hold.">
+                            <BoxView.GestureRecognizers>
+                                <LongPressGestureRecognizer x:Name="stateRecognizer"
+                                                            MinimumPressDuration="500"
+                                                            AllowableMovement="10"
+                                                            LongPressing="OnLongPressing" />
+                            </BoxView.GestureRecognizers>
+                        </BoxView>
+
+                        <Border Style="{StaticResource PressPill}">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{x:Static local:MaterialIcons.TouchApp}" Style="{StaticResource PressPillIcon}" />
+                                <Label Text="Press and hold" Style="{StaticResource PressPillLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource Readout}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label x:Name="statusLabel"
+                                   Text="Waiting for a long press"
+                                   Style="{StaticResource Headline}"
+                                   HorizontalTextAlignment="Center" />
+
+                            <!-- The State property of the recognizer, read through a binding. -->
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="stateRecognizer.State"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                                <Border Grid.Column="1"
+                                        Style="{StaticResource SettingChip}">
+                                    <Grid>
+                                        <!-- State starts as Canceled, its default value, before any press. -->
+                                        <Label x:Name="defaultStateLabel"
+                                               Text="Canceled (default)"
+                                               Style="{StaticResource SettingChipLabel}" />
+                                        <Label x:Name="liveStateLabel"
+                                               Text="{Binding State, Source={x:Reference stateRecognizer}, x:DataType=LongPressGestureRecognizer}"
+                                               Style="{StaticResource SettingChipLabel}"
+                                               IsVisible="False" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="LongPressing events"
+                               Style="{StaticResource SectionHeader}"
+                               SemanticProperties.HeadingLevel="Level2" />
+
+                        <!-- Newest first; the page keeps the last 8 events. -->
+                        <VerticalStackLayout x:Name="eventLog"
+                                             Spacing="8">
+                            <BindableLayout.EmptyView>
+                                <Label Text="No events yet."
+                                       Style="{StaticResource Caption}" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:StateEvent">
+                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                          ColumnSpacing="10">
+                                        <BoxView Color="{Binding Accent}"
+                                                 WidthRequest="10"
+                                                 HeightRequest="10"
+                                                 CornerRadius="5"
+                                                 VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Status}"
+                                               FontFamily="InterSemiBold"
+                                               FontSize="15" />
+                                        <Label Grid.Column="2"
+                                               Text="{Binding Time}"
+                                               Style="{StaticResource Caption}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="4">
+                        <Label Text="iOS, Mac Catalyst: every status" Style="{StaticResource HintLabel}" />
+                        <Label Text="Android: Completed only" Style="{StaticResource HintLabel}" />
+                        <Label Text="Windows: no event on cancel" Style="{StaticResource HintLabel}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

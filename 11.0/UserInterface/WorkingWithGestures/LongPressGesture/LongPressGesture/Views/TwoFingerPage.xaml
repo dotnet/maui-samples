@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LongPressGesture"
+             x:Class="LongPressGesture.Views.TwoFingerPage"
+             Title="Two fingers">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="LongPressGestureRecognizer" Style="{StaticResource Eyebrow}" />
+                <Label Text="Two fingers" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="NumberOfTouchesRequired sets how many fingers the press needs. Here it is 2, so one finger does nothing. Supported on iOS and Mac Catalyst."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- Shown instead of the demo on Android and Windows. -->
+            <Border x:Name="UnsupportedSection"
+                    Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    IsVisible="False">
+                <VerticalStackLayout Spacing="10"
+                                     Padding="0,16">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Violet}"
+                            HorizontalOptions="Center">
+                        <Label Text="{x:Static local:MaterialIcons.PhoneIphone}"
+                               Style="{StaticResource Icon}"
+                               TextColor="{StaticResource White}" />
+                    </Border>
+                    <Label Text="Two-finger long press is available on iOS and Mac Catalyst"
+                           Style="{StaticResource Headline}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="On Android and Windows, NumberOfTouchesRequired is ignored and a long press always uses one finger."
+                           Style="{StaticResource Caption}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- NumberOfTouchesRequired (iOS/Mac Catalyst only) -->
+            <Border x:Name="MultiTouchSection"
+                    Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Border Style="{StaticResource SettingChip}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.FrontHand}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="2 fingers" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource SettingChip}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.PhoneIphone}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="iOS and Mac Catalyst" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Grid>
+                        <!-- <docregion_multitouch> -->
+                        <BoxView x:Name="MultiTouchBox"
+                                 Color="{StaticResource Violet}"
+                                 HeightRequest="180"
+                                 CornerRadius="20"
+                                 SemanticProperties.Description="Two-finger tile. Press and hold with two fingers.">
+                            <BoxView.GestureRecognizers>
+                                <LongPressGestureRecognizer
+                                    NumberOfTouchesRequired="2"
+                                    LongPressed="OnMultiTouchLongPressed" />
+                            </BoxView.GestureRecognizers>
+                        </BoxView>
+                        <!-- </docregion_multitouch> -->
+
+                        <Border Style="{StaticResource PressPill}">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{x:Static local:MaterialIcons.FrontHand}" Style="{StaticResource PressPillIcon}" />
+                                <Label Text="Hold with two fingers" Style="{StaticResource PressPillLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource Readout}">
+                        <Label x:Name="MultiTouchStatus"
+                               Text="Waiting for two-finger long press..."
+                               Style="{StaticResource Headline}"
+                               HorizontalTextAlignment="Center" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}"
+                    IsVisible="{OnPlatform Default=True, Android=False, WinUI=False}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="In the iOS Simulator, hold Option to touch with two fingers. On a Mac, use a two-finger press on the trackpad."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
