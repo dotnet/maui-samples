@@ -16,7 +16,7 @@ This sample shows how to work with files in .NET MAUI using `System.IO`. It read
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/workingwithfiles-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/workingwithfiles-light.png">
-  <img alt="The home page and demo pages on iOS and Android" src="images/workingwithfiles-light.png">
+  <img alt="The home page and demo pages on iOS" src="images/workingwithfiles-light.png">
 </picture>
 
 For more information about this sample, see [File system helpers](https://learn.microsoft.com/dotnet/maui/platform-integration/storage/file-system-helpers).
