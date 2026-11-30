@@ -17,7 +17,7 @@ This sample shows how to use a `PinchGestureRecognizer` to zoom in on content at
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pinchgesture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/pinchgesture-light.png">
-  <img alt="The home page and the pinch to zoom page on iOS and Android" src="images/pinchgesture-light.png">
+  <img alt="The home page and the pinch to zoom page on iOS" src="images/pinchgesture-light.png">
 </picture>
 
 For more information about this sample, see [Recognize a pinch gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/pinch).
