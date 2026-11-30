@@ -19,7 +19,7 @@ This sample shows inline hyperlinks on a `Label` and a `Span`, and reusable `Hyp
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hyperlinkdemo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/hyperlinkdemo-light.png">
-  <img alt="The hyperlinks page on iOS and Android" src="images/hyperlinkdemo-light.png">
+  <img alt="The hyperlinks page on iOS" src="images/hyperlinkdemo-light.png">
 </picture>
 
 For more information about this sample, see [Create a hyperlink](https://learn.microsoft.com/dotnet/maui/user-interface/controls/label#create-a-hyperlink).
