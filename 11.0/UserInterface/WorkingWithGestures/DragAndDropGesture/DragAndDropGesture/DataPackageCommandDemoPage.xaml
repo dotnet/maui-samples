@@ -3,54 +3,112 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:DragAndDropGesture"
              x:Class="DragAndDropGesture.DataPackageCommandDemoPage"
-             Title="Data package demo">
+             x:DataType="local:DataPackageViewModel"
+             Title="Text data with commands">
     <ContentPage.BindingContext>
         <local:DataPackageViewModel />
     </ContentPage.BindingContext>
-    <StackLayout Margin="20">
-        <Label Text="Drag the cat to the grey rectangle." />
-        <Image Source="monkeyface.png"
-               HorizontalOptions="Center">
-            <Image.GestureRecognizers>
-                <DragGestureRecognizer DragStartingCommand="{Binding DragCommand}"
-                                       DragStartingCommandParameter="Monkey" />
-            </Image.GestureRecognizers>
-        </Image>
-        <Path Stroke="Black"
-              StrokeThickness="4"
-              RenderTransform="0.5 0 0 0.5 0 0"
-              HorizontalOptions="Center">
-            <Path.GestureRecognizers>
-                <DragGestureRecognizer DragStartingCommand="{Binding DragCommand}"
-                                       DragStartingCommandParameter="Cat" />
-            </Path.GestureRecognizers>
-            <Path.Data>
-                <PathGeometry Figures="M 160 140 L 150 50 220 103
-                                       M 320 140 L 330 50 260 103
-                                       M 215 230 L 40 200
-                                       M 215 240 L 40 240
-                                       M 215 250 L 40 280
-                                       M 265 230 L 440 200
-                                       M 265 240 L 440 240
-                                       M 265 250 L 440 280
-                                       M 240 100
-                                       A 100 100 0 0 1 240 300
-                                       A 100 100 0 0 1 240 100 
-                                       M 180 170
-                                       A 40 40 0 0 1 220 170
-                                       A 40 40 0 0 1 180 170
-                                       M 300 170
-                                       A 40 40 0 0 1 260 170
-                                       A 40 40 0 0 1 300 170" />
-            </Path.Data>
-        </Path>
-        <Border StrokeShape="RoundRectangle 0"
-               StrokeThickness="0"
-               BackgroundColor="Silver"
-               HeightRequest="200">
-            <Border.GestureRecognizers>
-                <DropGestureRecognizer DropCommand="{Binding DropCommand}" />
-            </Border.GestureRecognizers>
-        </Border>
-    </StackLayout>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="DragStartingCommand" Style="{StaticResource Eyebrow}" />
+                <Label Text="Text data with commands" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Drag the cat into the box. The view model's DragCommand gets each animal's name, and its DropCommand checks it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <!-- Drag sources: each DragGestureRecognizer binds DragStartingCommand -->
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="16">
+                        <Border Style="{StaticResource DragSource}">
+                            <Grid>
+                                <VerticalStackLayout Spacing="6">
+                                    <Image Source="monkeyface.png"
+                                           HeightRequest="96"
+                                           WidthRequest="96"
+                                           Aspect="AspectFit"
+                                           HorizontalOptions="Center"
+                                           SemanticProperties.Description="A monkey face">
+                                        <Image.GestureRecognizers>
+                                            <DragGestureRecognizer DragStartingCommand="{Binding DragCommand}"
+                                                                   DragStartingCommandParameter="Monkey" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <Label Text="Monkey"
+                                           FontFamily="InterSemiBold"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                                <Label Style="{StaticResource DragHandle}" />
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Style="{StaticResource DragSource}">
+                            <Grid>
+                                <VerticalStackLayout Spacing="6">
+                                    <Grid HeightRequest="96">
+                                        <Path Stroke="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                              Fill="{AppThemeBinding Light={StaticResource CatFillLight}, Dark={StaticResource CatFillDark}}"
+                                              StrokeThickness="3"
+                                              HorizontalOptions="Center"
+                                              VerticalOptions="Center">
+                                            <Path.GestureRecognizers>
+                                                <DragGestureRecognizer DragStartingCommand="{Binding DragCommand}"
+                                                                       DragStartingCommandParameter="Cat" />
+                                            </Path.GestureRecognizers>
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 40 35 L 37.5 12.5 55 25.75
+                                                                       M 80 35 L 82.5 12.5 65 25.75
+                                                                       M 53.75 57.5 L 10 50
+                                                                       M 53.75 60 L 10 60
+                                                                       M 53.75 62.5 L 10 70
+                                                                       M 66.25 57.5 L 110 50
+                                                                       M 66.25 60 L 110 60
+                                                                       M 66.25 62.5 L 110 70
+                                                                       M 60 25
+                                                                       A 25 25 0 0 1 60 75
+                                                                       A 25 25 0 0 1 60 25 
+                                                                       M 45 42.5
+                                                                       A 10 10 0 0 1 55 42.5
+                                                                       A 10 10 0 0 1 45 42.5
+                                                                       M 75 42.5
+                                                                       A 10 10 0 0 1 65 42.5
+                                                                       A 10 10 0 0 1 75 42.5" />
+                                            </Path.Data>
+                                        </Path>
+                                    </Grid>
+                                    <Label Text="Cat"
+                                           FontFamily="InterSemiBold"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                                <Label Style="{StaticResource DragHandle}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- Drop target: the DropGestureRecognizer binds DropCommand -->
+                    <Border Style="{StaticResource DropZone}"
+                            HeightRequest="160">
+                        <Border.GestureRecognizers>
+                            <DropGestureRecognizer DropCommand="{Binding DropCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout VerticalOptions="Center"
+                                             Spacing="6">
+                            <Label Style="{StaticResource DropZoneIcon}" />
+                            <Label Text="Drop the cat here"
+                                   Style="{StaticResource DropZoneLabel}" />
+                            <Label Text="The view model sends the result as a message."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
