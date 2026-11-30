@@ -19,7 +19,7 @@ In this sample, each demo makes an `Entry` select all of its text when it gets f
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/customizehandlersdemo-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/customizehandlersdemo-light.png">
-  <img alt="The home page and demo pages on iOS and Android" src="images/customizehandlersdemo-light.png">
+  <img alt="The home page and demo pages on iOS" src="images/customizehandlersdemo-light.png">
 </picture>
 
 For more information about this sample, see [Customize .NET MAUI controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize).
