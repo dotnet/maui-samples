@@ -50,13 +50,22 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,187" />
+		<MauiImage Update="Resources\Images\puzzle_piece.png" BaseSize="128,128" />
 
 		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<MauiFont Include="Resources\Fonts\*.ttf" />
+
+		<!-- Font and image licenses -->
+		<MauiAsset Include="Resources\Fonts\*-LICENSE.txt;Media\*-LICENSE.txt" LogicalName="Licenses\%(Filename)%(Extension)" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- The sample picture, composed from Fluent Emoji (Media/FluentEmoji-LICENSE.txt) -->
+		<EmbeddedResource Include="Media\sample.jpg" />
 	</ItemGroup>
 
 	<ItemGroup>
