@@ -23,7 +23,7 @@ public partial class AnimatedGifPage : ContentPage
 
         Assembly assembly = GetType().GetTypeInfo().Assembly;
 
-        using (Stream stream = assembly.GetManifestResourceStream("SkiaSharpDemos.Media.newtons_cradle_animation_book_2.gif"))
+        using (Stream stream = assembly.GetManifestResourceStream("SkiaSharpDemos.Media.newtons_cradle.gif"))
         using (SKManagedStream skStream = new SKManagedStream(stream))
         using (SKCodec codec = SKCodec.Create(skStream))
         {

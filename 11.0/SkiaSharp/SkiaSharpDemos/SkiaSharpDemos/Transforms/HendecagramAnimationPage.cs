@@ -16,7 +16,7 @@ namespace SkiaSharpDemos.Transforms
 
         public HendecagramAnimationPage()
         {
-            Title = "Hedecagram Animation";
+            Title = "Hendecagram Animation";
 
             canvasView = new SKCanvasView();
             canvasView.PaintSurface += OnCanvasViewPaintSurface;
