@@ -1,26 +1,41 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
              x:Class="SpinPaint.MainPage"
              Title="Spin Paint">
-  <Grid RowDefinitions="Auto,*,Auto">
-        <Label x:Name="titleLabel"
-               Text="SpinPaint"
-               Grid.Row="0"
-               Margin="0, 20"
-               FontSize="48"
-               FontAttributes="Italic"
-               VerticalOptions="Center"
-               HorizontalOptions="Center" />
-        <skia:SKCanvasView x:Name="canvasView"
-                           Grid.Row="1"
-                           PaintSurface="OnCanvasViewPaintSurface"
-                           EnableTouchEvents="True"
-                           Touch="OnTouch"
-                           IgnorePixelScaling="True" />         
-        <Button Grid.Row="3"
-                Margin="0,20"
+    <Grid RowDefinitions="Auto,*,Auto"
+          RowSpacing="16"
+          Padding="24,8,24,20">
+        <VerticalStackLayout Spacing="4">
+            <Label x:Name="titleLabel"
+                   Text="SpinPaint"
+                   Style="{StaticResource AppTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Touch the spinning disc to paint. Every stroke is mirrored into all four quarters."
+                   Style="{StaticResource Hint}" />
+        </VerticalStackLayout>
+
+        <!-- MainPage.xaml.cs keeps the deck square and as large as the row allows. -->
+        <ContentView Grid.Row="1"
+                     SizeChanged="OnDeckHostSizeChanged">
+            <Border x:Name="deck"
+                    Style="{StaticResource Deck}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <!-- The platter: a circle that shows only the disc the canvas draws -->
+                <Border Style="{StaticResource Platter}">
+                    <skia:SKCanvasView x:Name="canvasView"
+                                       PaintSurface="OnCanvasViewPaintSurface"
+                                       EnableTouchEvents="True"
+                                       Touch="OnTouch"
+                                       IgnorePixelScaling="True"
+                                       SemanticProperties.Description="Spinning drawing disc" />
+                </Border>
+            </Border>
+        </ContentView>
+
+        <Button Grid.Row="2"
                 Text="Clear"
                 Clicked="OnClearButtonClicked"
                 HorizontalOptions="Center" />
