@@ -5,7 +5,7 @@
              x:Class="LongPressGesture.Views.PressPositionPage"
              Title="Press position">
 
-    <Grid RowDefinitions="Auto,*,Auto"
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
           Style="{StaticResource DemoLayout}">
 
         <VerticalStackLayout Style="{StaticResource DemoHeader}">
@@ -84,6 +84,29 @@
                        Grid.Column="1"
                        Text="–"
                        Style="{StaticResource ReadoutValue}" />
+            </Grid>
+        </Border>
+
+        <!-- Shown on Android and Windows only. -->
+        <Border Grid.Row="3"
+                Style="{StaticResource Hint}"
+                IsVisible="{OnPlatform Default=False, Android=True, WinUI=True}">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10">
+                <Label Text="{x:Static local:MaterialIcons.Info}"
+                       Style="{StaticResource Icon}"
+                       FontSize="20"
+                       VerticalOptions="Start"
+                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource HintLabel}">
+                    <Label.Text>
+                        <OnPlatform x:TypeArguments="x:String">
+                            <On Platform="Android" Value="On Android, GetPosition currently returns pixels, and GetPosition(null) is relative to the view rather than the window (dotnet/maui#41032)." />
+                            <On Platform="WinUI" Value="On Windows, GetPosition(null) currently returns a position relative to the view rather than the window (dotnet/maui#41032)." />
+                        </OnPlatform>
+                    </Label.Text>
+                </Label>
             </Grid>
         </Border>
 
