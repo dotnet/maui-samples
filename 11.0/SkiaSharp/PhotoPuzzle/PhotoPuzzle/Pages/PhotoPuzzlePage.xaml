@@ -1,17 +1,78 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PhotoPuzzle.Controls"
              x:Class="PhotoPuzzle.PhotoPuzzlePage"
              Title="Photo Puzzle">
-    <ContentView SizeChanged="OnContentViewSizeChanged">
-        <StackLayout x:Name="stackLayout">
-            <Button Margin="0,20,0,20"
-                    Text="Randomize"
-                    Clicked="OnRandomizeButtonClicked"
+    <NavigationPage.TitleView>
+        <controls:StepBar Step="4" />
+    </NavigationPage.TitleView>
+    <Grid Style="{StaticResource StepLayout}">
+        <!-- In landscape, the board takes the left half and everything else the right half. -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="OrientationStates">
+                <VisualState x:Name="Portrait">
+                    <VisualState.StateTriggers>
+                        <OrientationStateTrigger Orientation="Portrait" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+                <VisualState x:Name="Landscape">
+                    <VisualState.StateTriggers>
+                        <OrientationStateTrigger Orientation="Landscape" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="ColumnDefinitions" Value="*,*" />
+                        <Setter Property="ColumnSpacing" Value="24" />
+                        <Setter TargetName="header" Property="Grid.Column" Value="1" />
+                        <Setter TargetName="controls" Property="Grid.Column" Value="1" />
+                        <Setter TargetName="board" Property="Grid.Row" Value="0" />
+                        <Setter TargetName="board" Property="Grid.RowSpan" Value="3" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid x:Name="header"
+              Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Play"
+                       Style="{StaticResource PageTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Tap a tile in the same row or column as the gap to slide it. The numbers show where each tile belongs."
+                       Style="{StaticResource Hint}" />
+            </VerticalStackLayout>
+            <Border Grid.Column="1"
+                    Style="{StaticResource StepChip}"
+                    VerticalOptions="Start"
+                    Margin="0,8,0,0">
+                <Label x:Name="movesLabel"
+                       Text="0 moves"
+                       Style="{StaticResource StepText}" />
+            </Border>
+        </Grid>
+
+        <ContentView x:Name="board"
+                     Grid.Row="1"
+                     SizeChanged="OnContentViewSizeChanged">
+            <Border x:Name="boardFrame"
+                    Style="{StaticResource BoardFrame}"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center" />
-            <AbsoluteLayout x:Name="absoluteLayout"
-                            BackgroundColor="Black" />
-        </StackLayout>
-    </ContentView>
+                    VerticalOptions="Center">
+                <AbsoluteLayout x:Name="absoluteLayout" />
+            </Border>
+        </ContentView>
+
+        <VerticalStackLayout x:Name="controls"
+                             Grid.Row="2"
+                             Spacing="12">
+            <Label x:Name="statusLabel"
+                   Text="Tap Randomize to shuffle the tiles."
+                   Style="{StaticResource Hint}"
+                   HorizontalTextAlignment="Center" />
+            <Button Text="Randomize"
+                    Clicked="OnRandomizeButtonClicked" />
+        </VerticalStackLayout>
+    </Grid>
 </ContentPage>

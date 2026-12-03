@@ -1,12 +1,38 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PhotoPuzzle.Controls"
              x:Class="PhotoPuzzle.PickPhotoPage"
-             Title="Pick Photo">
-    <Grid>
-        <Button Text="Pick a photo from your library"
-                VerticalOptions="Center" 
-                HorizontalOptions="Center"
-                Clicked="OnPickButtonClicked"/>
+             Title="Pick Photo"
+             NavigationPage.HasNavigationBar="False">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="24,12,24,24">
+        <controls:StepBar Step="1" />
+
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="14"
+                             VerticalOptions="Center">
+            <Image Source="puzzle_piece.png"
+                   WidthRequest="128"
+                   HeightRequest="128"
+                   HorizontalOptions="Center"
+                   Rotation="-8"
+                   SemanticProperties.Description="A puzzle piece" />
+            <Label Text="Photo Puzzle"
+                   Style="{StaticResource Display}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Turn a photo into a sliding puzzle of 15 tiles. Pick a picture, straighten it, crop it square, then shuffle and solve."
+                   Style="{StaticResource Hint}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="12">
+            <Button Text="Pick a photo from your library"
+                    Clicked="OnPickButtonClicked" />
+            <Button Text="Use the sample picture"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnSampleButtonClicked" />
+        </VerticalStackLayout>
     </Grid>
 </ContentPage>
