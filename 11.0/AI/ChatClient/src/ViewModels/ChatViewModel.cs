@@ -15,12 +15,16 @@ public partial class ChatViewModel : ObservableObject
 
     public ObservableCollection<UiChatMessage> Messages { get; } = new();
 
-    private readonly IChatClient _chatClient;
+    private readonly IChatClient? _chatClient;
 
-    public ChatViewModel(IChatClient chatClient)
+    // The chat client is only registered on Windows and Mac Catalyst, when the environment variables are set
+    // (see MauiProgram.cs). Without one, the page shows setup instructions instead of crashing.
+    public ChatViewModel(IChatClient? chatClient = null)
     {
         _chatClient = chatClient;
     }
+
+    public bool IsConfigured => _chatClient is not null;
 
     [RelayCommand(CanExecute = nameof(CanSend))]
     private async Task Send()
@@ -41,6 +45,9 @@ public partial class ChatViewModel : ObservableObject
         // Call AI and update the placeholder with assistant response
         try
         {
+            if (_chatClient is null)
+                throw new InvalidOperationException("No chat client is configured. See the setup note above.");
+
             var response = await _chatClient.GetResponseAsync(text);
             var reply = string.IsNullOrWhiteSpace(response.Text) ? "(no response)" : response.Text;
             if (placeholderIndex >= 0 && placeholderIndex < Messages.Count)
