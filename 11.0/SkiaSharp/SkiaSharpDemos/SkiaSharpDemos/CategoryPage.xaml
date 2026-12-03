@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SkiaSharpDemos"
+             xmlns:models="clr-namespace:SkiaSharpDemos.Models"
+             x:Class="SkiaSharpDemos.CategoryPage"
+             x:Name="page"
+             x:DataType="local:CategoryPage"
+             Title="{Binding Category.Name}"
+             ControlTemplate="{x:Null}">
+    <CollectionView ItemsSource="{Binding Category.Sections}"
+                    IsGrouped="True"
+                    SelectionMode="None">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical"
+                               ItemSpacing="10" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.Header>
+            <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                                 Padding="20,8,20,4">
+                <Label Text="SkiaSharp"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="{Binding Category.Name}"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{Binding Category.Description}"
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.GroupHeaderTemplate>
+            <DataTemplate x:DataType="models:DemoSection">
+                <Grid Padding="24,22,24,2"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="10">
+                    <Label Text="{Binding Glyph}"
+                           Style="{StaticResource Icon}"
+                           FontSize="18"
+                           TextColor="{Binding Category.Accent}" />
+                    <Label Grid.Column="1"
+                           Text="{Binding Name}"
+                           Style="{StaticResource SectionHeader}"
+                           VerticalOptions="Center"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label Grid.Column="2"
+                           Text="{Binding Count}"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.GroupHeaderTemplate>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:DemoInfo">
+                <Border Style="{StaticResource Card}"
+                        Margin="20,0"
+                        SemanticProperties.Description="{Binding Title}"
+                        SemanticProperties.Hint="{Binding Description}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenDemoCommand, Source={x:Reference page}, x:DataType=local:CategoryPage}"
+                                              CommandParameter="{Binding .}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="{Binding Title}"
+                                   Style="{StaticResource Headline}" />
+                            <Label Text="{Binding Description}"
+                                   Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1"
+                               Text="{x:Static local:MaterialIcons.ChevronRight}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <BoxView HeightRequest="24"
+                     Color="Transparent" />
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

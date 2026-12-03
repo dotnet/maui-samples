@@ -5,10 +5,10 @@
              x:Class="SkiaSharpDemos.Effects.DropShadowExperimentPage"
              Title="Drop Shadow Experiment">
     <ContentPage.Resources>
-        <Style TargetType="Slider">
+        <Style TargetType="Slider" BasedOn="{StaticResource BaseSlider}">
             <Setter Property="Margin" Value="10,0" />
         </Style>
-        <Style TargetType="Label">
+        <Style TargetType="Label" BasedOn="{StaticResource BaseLabel}">
             <Setter Property="HorizontalTextAlignment" Value="Center" />
         </Style>
     </ContentPage.Resources>

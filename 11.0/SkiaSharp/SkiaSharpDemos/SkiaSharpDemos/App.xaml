@@ -1,4 +1,4 @@
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version = "1.0" encoding = "UTF-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:SkiaSharpDemos"
@@ -21,7 +21,40 @@
                 <Setter Property="Spacing" Value="6" />
             </Style>
 
+            <local:DemoInfoConverter x:Key="DemoInfoConverter" />
+            <local:DemoCardPaddingConverter x:Key="DemoCardPaddingConverter" />
+
+            <!-- Frames every demo page with a header (category, title, and description) and a
+                 card for its content. A page that is just a canvas fills the card edge to edge. The demo pages themselves are plain ContentPages that only
+                 contain their canvas and controls, so their code matches the SkiaSharp guides. -->
+            <ControlTemplate x:Key="DemoPageTemplate">
+                <Grid x:DataType="ContentPage"
+                      Style="{StaticResource DemoLayout}"
+                      Padding="16,8,16,20"
+                      RowDefinitions="Auto,*">
+                    <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                        <Label Text="{Binding Source={RelativeSource TemplatedParent}, Converter={StaticResource DemoInfoConverter}, ConverterParameter=Category}"
+                               Style="{StaticResource Eyebrow}"
+                               HorizontalTextAlignment="Start" />
+                        <Label Text="{Binding Source={RelativeSource TemplatedParent}, Path=Title}"
+                               Style="{StaticResource Title1}"
+                               HorizontalTextAlignment="Start"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="{Binding Source={RelativeSource TemplatedParent}, Converter={StaticResource DemoInfoConverter}, ConverterParameter=Description}"
+                               Style="{StaticResource Lead}"
+                               HorizontalTextAlignment="Start" />
+                    </VerticalStackLayout>
+                    <Border Grid.Row="1"
+                            Style="{StaticResource DemoCanvasSurface}"
+                            Padding="{Binding Source={RelativeSource TemplatedParent}, Path=Content, Converter={StaticResource DemoCardPaddingConverter}}">
+                        <ContentPresenter />
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True" BasedOn="{StaticResource PageStyle}">
+                <Setter Property="ControlTemplate" Value="{StaticResource DemoPageTemplate}" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
-

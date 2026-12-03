@@ -52,10 +52,13 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,187" />
 
 		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<MauiFont Include="Resources\Fonts\*.ttf;Resources\Fonts\*.otf" />
+
+		<!-- Font and image licenses -->
+		<MauiAsset Include="Resources\Fonts\*-LICENSE.txt;Media\*-LICENSE.txt" LogicalName="Licenses\%(Filename)%(Extension)" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
@@ -75,7 +78,7 @@
 	  <EmbeddedResource Include="Media\banana.jpg" />
 	  <EmbeddedResource Include="Media\pageofcode.png" />
 	  <EmbeddedResource Include="Media\monkeyface.png" />
-	  <EmbeddedResource Include="Media\newtons_cradle_animation_book_2.gif" />
+	  <EmbeddedResource Include="Media\newtons_cradle.gif" />
 	  <EmbeddedResource Include="Media\bananamatte.png" />
 	  <EmbeddedResource Include="Media\stonewalltile.jpg" />
 	  <EmbeddedResource Include="Media\brickwalltile.jpg" />
