@@ -29,7 +29,15 @@
     <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
     <MauiImage Include="Resources\Images\*" />
-    <MauiFont Include="Resources\Fonts\*" />
+
+    <!-- 3D Fluent Emoji by Microsoft (MIT), 256 px source images -->
+    <MauiImage Include="Resources\Images\Emoji\*.png" BaseSize="128,128" />
+
+    <!-- Custom Fonts: Inter (SIL OFL 1.1) and Material Icons Round (Apache 2.0) -->
+    <MauiFont Include="Resources\Fonts\*.ttf;Resources\Fonts\*.otf" />
+
+    <!-- Font and image licenses, shipped with the app as the licenses require -->
+    <MauiAsset Include="Resources\Fonts\*-LICENSE.txt;Resources\Images\Emoji\*-LICENSE.txt" LogicalName="Licenses\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

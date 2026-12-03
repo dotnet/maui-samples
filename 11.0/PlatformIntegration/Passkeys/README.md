@@ -23,6 +23,16 @@ This sample demonstrates passkey registration and passwordless sign-in with the 
 The server uses an in-memory SQLite database. Accounts and passkeys are sample data and disappear when
 the server stops.
 
+The app is a single page, in light and dark themes. Sign in with a test account, create a passkey, then
+sign out and sign back in with only the passkey. A status bar at the bottom shows each step of the
+ceremony and any error, and the relying-party card shows which server URL the app was built with.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/passkeys-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/passkeys-light.png">
+  <img alt="The passkeys sign-in page on iOS and Android" src="images/passkeys-light.png">
+</picture>
+
 ## Security boundary
 
 The native client does **not** validate WebAuthn attestation or assertion responses. It requests
@@ -203,10 +213,13 @@ dotnet build -t:Run src/Passkeys.Client/Passkeys.Client.csproj -f net11.0-window
 
 In the app:
 
-1. Create a test account or sign in with its password.
+1. Enter an email and password, then select **Create account** (or **Sign in** for an existing account).
 2. Select **Create a passkey** and approve the platform prompt.
-3. Sign out.
+3. Select **Sign out**.
 4. Select **Sign in with a passkey** and choose the credential.
+
+Without a running, reachable server, every action ends with a network or server error in the status
+bar. That's expected: the app has no offline or fake signed-in mode.
 
 ## Key files
 
@@ -217,6 +230,19 @@ In the app:
 | `src/Passkeys.Server/Program.cs` | Configures Identity, in-memory storage, RP ID, and allowed origins. |
 | `Configure-Passkeys.ps1` | Creates/reuses the tunnel and writes local-only trust configuration. |
 | `src/Passkeys.Client/Passkeys.Local.in.props` | Template for generated URL, application ID, entitlements, and signing settings. |
+
+## Styling and assets
+
+The client uses the same design system as the other .NET MAUI gallery samples:
+
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the light and dark color
+  tokens, typography, and implicit control styles.
+- [Inter](https://rsms.me/inter/) (SIL Open Font License 1.1) and
+  [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0) are in `Resources/Fonts`.
+- The padlock and key images are 3D [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by
+  Microsoft (MIT License), in `Resources/Images/Emoji`.
+
+The license files ship with the app under `Licenses/`.
 
 ## Troubleshooting
 
