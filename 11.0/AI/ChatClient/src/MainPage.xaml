@@ -1,142 +1,374 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SimpleChatClient.MainPage"
-             x:DataType="ChatViewModel">
+             x:DataType="ChatViewModel"
+             Title="Simple Chat"
+             SafeAreaEdges="All">
 
-    <Grid RowDefinitions="*,Auto"
-          Padding="10"
-          RowSpacing="8">
+    <ContentPage.Resources>
+        <DataTemplate x:Key="UserMessageTemplate"
+                      x:DataType="ChatMessage">
+            <Grid Padding="64,0,16,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource UserBubble}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Text}"
+                               Style="{StaticResource UserMessageText}" />
+                        <Label Text="{Binding Timestamp, StringFormat='{0:t}'}"
+                               Style="{StaticResource UserTimestamp}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AssistantMessageTemplate"
+                      x:DataType="ChatMessage">
+            <Grid Padding="16,0,48,0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource Avatar}"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Image Source="robot.png" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource AssistantBubble}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Text}"
+                               Style="{StaticResource MessageText}" />
+                        <Label Text="{Binding Timestamp, StringFormat='{0:t}'}"
+                               Style="{StaticResource Timestamp}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Shown for the "..." placeholder message while the reply is on its way -->
+        <DataTemplate x:Key="TypingTemplate"
+                      x:DataType="ChatMessage">
+            <Grid Padding="16,0,48,0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource Avatar}"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Image Source="robot.png" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource AssistantBubble}"
+                        Padding="18,12">
+                    <TypingIndicator />
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ErrorMessageTemplate"
+                      x:DataType="ChatMessage">
+            <Grid Padding="16,0,48,0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource Avatar}"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Image Source="robot.png" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource ErrorBubble}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="8">
+                        <Label Text="{x:Static MaterialIcons.ErrorOutline}"
+                               Style="{StaticResource Icon}"
+                               FontSize="20"
+                               VerticalOptions="Start"
+                               TextColor="{AppThemeBinding Light={StaticResource OnErrorContainerLight}, Dark={StaticResource OnErrorContainerDark}}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Text}"
+                               Style="{StaticResource ErrorMessageText}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <ChatMessageTemplateSelector x:Key="MessageTemplateSelector"
+                                     UserTemplate="{StaticResource UserMessageTemplate}"
+                                     AssistantTemplate="{StaticResource AssistantMessageTemplate}"
+                                     TypingTemplate="{StaticResource TypingTemplate}"
+                                     ErrorTemplate="{StaticResource ErrorMessageTemplate}"
+                                     TypingText="..." />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Padding="16,10"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="12"
+              MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+            <Border Style="{StaticResource Avatar}"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    StrokeShape="RoundRectangle 20"
+                    VerticalOptions="Center"
+                    AutomationProperties.IsInAccessibleTree="False">
+                <Image Source="robot.png" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="2"
+                                 VerticalOptions="Center">
+                <Label Text="Simple Chat"
+                       Style="{StaticResource ChatTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <HorizontalStackLayout Spacing="6">
+                    <Ellipse Style="{StaticResource StatusDot}">
+                        <Ellipse.Triggers>
+                            <DataTrigger TargetType="Ellipse"
+                                         Binding="{Binding IsConfigured}"
+                                         Value="False">
+                                <Setter Property="Fill"
+                                        Value="{StaticResource Amber}" />
+                            </DataTrigger>
+                        </Ellipse.Triggers>
+                    </Ellipse>
+                    <Label Text="Azure OpenAI · Microsoft.Extensions.AI"
+                           Style="{StaticResource ChatSubtitle}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding IsConfigured}"
+                                         Value="False">
+                                <Setter Property="Text"
+                                        Value="Not configured" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+
+        <BoxView Grid.Row="1"
+                 Style="{StaticResource HeaderDivider}" />
+
+        <!-- Setup note, shown whenever no IChatClient is registered -->
+        <Border Grid.Row="2"
+                Style="{StaticResource SetupBanner}"
+                IsVisible="False">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding IsConfigured}"
+                             Value="False">
+                    <Setter Property="IsVisible"
+                            Value="True" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Grid Padding="16,8"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Image Source="key.png"
+                       WidthRequest="22"
+                       HeightRequest="22"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource SetupBannerText}">
+                    <Label.Text>
+                        <OnPlatform x:TypeArguments="x:String"
+                                    Default="Chat isn't set up on this platform. This sample talks to Azure OpenAI on Windows and Mac Catalyst, with AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY set.">
+                            <On Platform="WinUI, MacCatalyst"
+                                Value="Chat isn't set up. Set AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY (and optionally AZURE_OPENAI_MODEL), then restart the app." />
+                        </OnPlatform>
+                    </Label.Text>
+                </Label>
+            </Grid>
+        </Border>
+
         <!-- Chat messages -->
-        <CollectionView Grid.Row="0"
+        <CollectionView Grid.Row="3"
                         x:Name="MessagesView"
                         ItemsSource="{Binding Messages}"
+                        ItemTemplate="{StaticResource MessageTemplateSelector}"
                         ItemsUpdatingScrollMode="KeepLastItemInView"
                         Background="Transparent"
                         SelectionMode="None">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical"
-                                   ItemSpacing="8"/>
+                                   ItemSpacing="12" />
             </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <ContentView HeightRequest="12" />
+            </CollectionView.Header>
+            <CollectionView.Footer>
+                <ContentView HeightRequest="12" />
+            </CollectionView.Footer>
             <CollectionView.EmptyView>
                 <ScrollView>
-                    <VerticalStackLayout Spacing="16"
-                                         Padding="24">
+                    <VerticalStackLayout Padding="20,12,20,24"
+                                         Spacing="12"
+                                         MaximumWidthRequest="640">
+                        <Border Style="{StaticResource HeroAvatar}"
+                                AutomationProperties.IsInAccessibleTree="False">
+                            <Image Source="robot.png" />
+                        </Border>
                         <Label Text="Ask me anything"
-                               FontSize="28"
-                               FontAttributes="Bold"
-                               HorizontalTextAlignment="Center"/>
+                               Style="{StaticResource Title1}"
+                               Margin="0,4,0,0"
+                               HorizontalTextAlignment="Center"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="Questions about .NET MAUI work best. Pick a suggestion or type your own below."
+                               Style="{StaticResource Lead}"
+                               HorizontalTextAlignment="Center" />
 
-                        <Button Text="How do I create a MAUI CollectionView with grouping?"
-                                Command="{Binding SendPromptCommand}"
-                                CommandParameter="How do I create a .NET MAUI CollectionView with grouping and headers?"
-                                Grid.Row="0"
-                                Grid.Column="0"
-                                Padding="16"
-                                Background="Transparent"
-                                TextColor="#222"
-                                BorderColor="#888"
-                                BorderWidth="1.5"
-                                CornerRadius="10"/>
+                        <Label Text="Try asking"
+                               Style="{StaticResource SectionHeader}"
+                               Margin="4,12,0,0" />
 
-                        <Button Text="What’s the best way to structure MVVM commands?"
-                                Command="{Binding SendPromptCommand}"
-                                CommandParameter="What are best practices for structuring MVVM commands with CommunityToolkit in .NET MAUI?"
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                Padding="16"
-                                Background="Transparent"
-                                TextColor="#222"
-                                BorderColor="#888"
-                                BorderWidth="1.5"
-                                CornerRadius="10"/>
+                        <Border Style="{StaticResource SuggestionCard}">
+                            <Grid>
+                                <Grid Padding="14,12"
+                                      ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="14"
+                                      AutomationProperties.ExcludedWithChildren="True">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="card_index_dividers.png" />
+                                    </Border>
+                                    <Label Grid.Column="1"
+                                           Text="How do I create a MAUI CollectionView with grouping?"
+                                           Style="{StaticResource SuggestionText}" />
+                                    <Label Grid.Column="2"
+                                           Text="{x:Static MaterialIcons.NorthEast}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="18"
+                                           TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                </Grid>
+                                <Button x:Name="SuggestionGrouping"
+                                        Style="{StaticResource CardButton}"
+                                        Command="{Binding SendPromptCommand}"
+                                        CommandParameter="How do I create a .NET MAUI CollectionView with grouping and headers?"
+                                        SemanticProperties.Description="How do I create a MAUI CollectionView with grouping?"
+                                        SemanticProperties.Hint="Sends this question" />
+                            </Grid>
+                        </Border>
 
-                        <Button Text="Show me a sample HTTP call in MAUI."
-                                Command="{Binding SendPromptCommand}"
-                                CommandParameter="Provide a simple example of calling a REST API with HttpClient in .NET MAUI and displaying results."
-                                Grid.Row="1"
-                                Grid.Column="0"
-                                Padding="16"
-                                Background="Transparent"
-                                TextColor="#222"
-                                BorderColor="#888"
-                                BorderWidth="1.5"
-                                CornerRadius="10"/>
+                        <Border Style="{StaticResource SuggestionCard}">
+                            <Grid>
+                                <Grid Padding="14,12"
+                                      ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="14"
+                                      AutomationProperties.ExcludedWithChildren="True">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="control_knobs.png" />
+                                    </Border>
+                                    <Label Grid.Column="1"
+                                           Text="What’s the best way to structure MVVM commands?"
+                                           Style="{StaticResource SuggestionText}" />
+                                    <Label Grid.Column="2"
+                                           Text="{x:Static MaterialIcons.NorthEast}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="18"
+                                           TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                </Grid>
+                                <Button x:Name="SuggestionCommands"
+                                        Style="{StaticResource CardButton}"
+                                        Command="{Binding SendPromptCommand}"
+                                        CommandParameter="What are best practices for structuring MVVM commands with CommunityToolkit in .NET MAUI?"
+                                        SemanticProperties.Description="What’s the best way to structure MVVM commands?"
+                                        SemanticProperties.Hint="Sends this question" />
+                            </Grid>
+                        </Border>
 
-                        <Button Text="How do I use DI to resolve services?"
-                                Command="{Binding SendPromptCommand}"
-                                CommandParameter="How do I register and resolve services with Microsoft.Extensions.DependencyInjection in a .NET MAUI app?"
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                Padding="16"
-                                Background="Transparent"
-                                TextColor="#222"
-                                BorderColor="#888"
-                                BorderWidth="1.5"
-                                CornerRadius="10"/>
+                        <Border Style="{StaticResource SuggestionCard}">
+                            <Grid>
+                                <Grid Padding="14,12"
+                                      ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="14"
+                                      AutomationProperties.ExcludedWithChildren="True">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="globe_with_meridians.png" />
+                                    </Border>
+                                    <Label Grid.Column="1"
+                                           Text="Show me a sample HTTP call in MAUI."
+                                           Style="{StaticResource SuggestionText}" />
+                                    <Label Grid.Column="2"
+                                           Text="{x:Static MaterialIcons.NorthEast}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="18"
+                                           TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                </Grid>
+                                <Button x:Name="SuggestionHttp"
+                                        Style="{StaticResource CardButton}"
+                                        Command="{Binding SendPromptCommand}"
+                                        CommandParameter="Provide a simple example of calling a REST API with HttpClient in .NET MAUI and displaying results."
+                                        SemanticProperties.Description="Show me a sample HTTP call in MAUI."
+                                        SemanticProperties.Hint="Sends this question" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource SuggestionCard}">
+                            <Grid>
+                                <Grid Padding="14,12"
+                                      ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="14"
+                                      AutomationProperties.ExcludedWithChildren="True">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="puzzle_piece.png" />
+                                    </Border>
+                                    <Label Grid.Column="1"
+                                           Text="How do I use DI to resolve services?"
+                                           Style="{StaticResource SuggestionText}" />
+                                    <Label Grid.Column="2"
+                                           Text="{x:Static MaterialIcons.NorthEast}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="18"
+                                           TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                </Grid>
+                                <Button x:Name="SuggestionDI"
+                                        Style="{StaticResource CardButton}"
+                                        Command="{Binding SendPromptCommand}"
+                                        CommandParameter="How do I register and resolve services with Microsoft.Extensions.DependencyInjection in a .NET MAUI app?"
+                                        SemanticProperties.Description="How do I use DI to resolve services?"
+                                        SemanticProperties.Hint="Sends this question" />
+                            </Grid>
+                        </Border>
                     </VerticalStackLayout>
                 </ScrollView>
             </CollectionView.EmptyView>
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="ChatMessage">
-                    <Grid>
-                        <Border x:Name="Bubble"
-                                StrokeThickness="0"
-                                Padding="12"
-                                MaximumWidthRequest="520"
-                                Background="#F1F1F1"
-                                HorizontalOptions="Start"
-                                StrokeShape="RoundRectangle 14">
-                            <VerticalStackLayout Spacing="4">
-                                <Label x:Name="MessageText"
-                                       Text="{Binding Text}"
-                                       TextColor="#222"
-                                       LineBreakMode="WordWrap"/>
-                                <Label Text="{Binding Timestamp, StringFormat='{0:t}'}"
-                                       FontSize="10"
-                                       TextColor="#888"
-                                       HorizontalTextAlignment="End"/>
-                            </VerticalStackLayout>
-                            <Border.Triggers>
-                                <!-- User messages: right aligned, accent background -->
-                                <DataTrigger TargetType="Border"
-                                             Binding="{Binding From}"
-                                             Value="User">
-                                    <Setter Property="HorizontalOptions"
-                                            Value="End"/>
-                                    <Setter Property="Background"
-                                            Value="#D1E8FF"/>
-                                </DataTrigger>
-                            </Border.Triggers>
-                        </Border>
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
         </CollectionView>
 
+        <BoxView Grid.Row="4"
+                 Style="{StaticResource HeaderDivider}"
+                 VerticalOptions="Start" />
 
-        <SfTextInputLayout ContainerType="Outlined"
-                           Hint="Ask something…"
-                           Grid.Row="1">
-            <Entry x:Name="PromptEditor"
-                   Text="{Binding InputText, Mode=TwoWay}"
-                   Completed="OnCompleted"
-                   TextChanged="OnTextChanged"
-                   Keyboard="Chat"
-                   MaxLength="4000"
-                   Background="Transparent"
-                   Margin="16,12"/>
-
-            <SfTextInputLayout.TrailingView>
-                <ImageButton Source="{StaticResource IconSend}"
-                             Background="Transparent"
-                             Command="{Binding SendCommand}"
-                             WidthRequest="44"
-                             HeightRequest="44"
-                             Padding="10"
-                             Margin="8,0"/>
-            </SfTextInputLayout.TrailingView>
-        </SfTextInputLayout>
+        <!-- Composer: Enter (or the Send key) sends the message -->
+        <Grid Grid.Row="4"
+              Padding="16,10,16,10"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="6"
+              MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+            <Border Style="{StaticResource Composer}">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8">
+                    <Entry x:Name="PromptEditor"
+                           Placeholder="Ask something…"
+                           Text="{Binding InputText, Mode=TwoWay}"
+                           Completed="OnCompleted"
+                           TextChanged="OnTextChanged"
+                           Keyboard="Chat"
+                           ReturnType="Send"
+                           MaxLength="4000"
+                           Background="Transparent"
+                           VerticalOptions="Center"
+                           SemanticProperties.Description="Message" />
+                    <Button Grid.Column="1"
+                            Text="{x:Static MaterialIcons.ArrowUpward}"
+                            Style="{StaticResource SendButton}"
+                            Command="{Binding SendCommand}"
+                            SemanticProperties.Description="Send"
+                            ToolTipProperties.Text="Send" />
+                </Grid>
+            </Border>
+            <Label Grid.Row="1"
+                   Text="AI-generated answers can be wrong. Check important information."
+                   Style="{StaticResource ComposerCaption}" />
+        </Grid>
     </Grid>
 
 </ContentPage>
