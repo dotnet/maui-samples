@@ -19,7 +19,7 @@ Pick a photo from your library, or use the sample picture that comes with the ap
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/photopuzzle-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/photopuzzle-light.png">
-  <img alt="Picking and cropping a photo on iOS" src="images/photopuzzle-light.png">
+  <img alt="Picking and cropping a photo on iOS, and playing the shuffled puzzle on Android" src="images/photopuzzle-light.png">
 </picture>
 
 After pressing the **Randomize** button, just tap a tile to move it into an empty position. You can *tap* any tile in the row or column of the empty position to move one, two, or three tiles at once. Use the numbers in the lower-right corner of each tile as a guide. The app counts your moves and tells you when the picture is back together.
