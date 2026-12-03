@@ -17,6 +17,18 @@ This sample shows how a .NET MAUI app (`LiveActivityDemo`) starts, updates, and 
 1. A small Swift bridge compiled as an **XCFramework** (P/Invoke surface for C#).
 2. A **Widget Extension (.appex)** implemented in SwiftUI that renders the Live Activity / Dynamic Island UI.
 
+The page lists the steps to try, shows the status of the Live Activity, and has **Start**, **Update (+10%)**, and **End** buttons. It supports light and dark themes. Live Activities need iOS 16.1 or later; on Android, Mac Catalyst, and Windows the app shows the page, and the buttons report "iOS only".
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/liveactivity-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/liveactivity-light.png">
+  <img alt="The Live Activity page on iOS after an update, and on Android" src="images/liveactivity-light.png">
+</picture>
+
+The sample includes prebuilt copies of the Swift bridge (`Platforms/iOS/LiveActivityBridge.xcframework`) and the widget extension for the iOS simulator (`Platforms/iOS/PlugIns/iphonesimulator/`) and devices (`Platforms/iOS/PlugIns/`), so you can build and run it without opening Xcode or rebuilding the Swift artifacts. You still need Xcode installed, because the .NET MAUI iOS build uses its SDK and tools. Rebuild the artifacts only when you change the Swift code, or to sign the widget extension with your own team for a device.
+
+The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `LiveActivityDemo/Resources/Fonts`.
+
 Everything below explains the Xcode workflow that produced the native artifacts used in this sample.
 
 ## 1. Folder & Component Overview
@@ -37,9 +49,8 @@ native/
   LiveActivityBridge/            # Swift Package (sources for bridge that becomes the XCFramework)
     Package.swift
     Sources/LiveActivityBridge/
-  LiveActivityWidget/            # Swift sources for the Widget Extension UI (copied into an Xcode-created target)
-    Sources/LiveActivityWidget/
-  LiveActivityAppHost/           # Optional sample SwiftUI host app (not required by MAUI build)
+  LiveActivityAppHost/           # Xcode project: optional SwiftUI host app (not required by MAUI build)
+    LiveActivityWidget/          # Swift sources for the Widget Extension UI (LiveActivityWidgetExtension target)
 ```
 
 Key ideas:
@@ -91,7 +102,7 @@ So it will be linked automatically when present.
 2. File → New → Target… → **Widget Extension** → Check **Include Live Activity**.
 3. Name it (e.g.) `LiveActivityWidget` (must use a bundle identifier that starts with the MAUI app id: `com.simplyprofound.maui.liveactivity.`).
 4. In the new target’s Build Settings / General, add a dependency on the Swift package(s) containing your shared attributes & bridge (e.g. add the `LiveActivityBridge` package; or if you separate model code, add that specific package).
-5. Replace the template Swift files with those under: `native/LiveActivityWidget/Sources/LiveActivityWidget/`.
+5. Replace the template Swift files with those under: `native/LiveActivityAppHost/LiveActivityWidget/`.
 
 ### 3.3 Ensure Attributes & State Types Match
 
