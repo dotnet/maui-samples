@@ -17,7 +17,7 @@ This sample demonstrates how to use SkiaSharp for touch drawing in a .NET Multi-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/spinpaint-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/spinpaint-light.png">
-  <img alt="SpinPaint on iOS" src="images/spinpaint-light.png">
+  <img alt="SpinPaint on iOS and Android" src="images/spinpaint-light.png">
 </picture>
 
 ## Use SkiaSharp in an app
