@@ -15,6 +15,7 @@
             <converters:BoolToTextConverter x:Key="BoolToTextConverter" />
             <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
             <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converters:InitialLoadConverter x:Key="InitialLoadConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

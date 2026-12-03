@@ -12,9 +12,9 @@ public abstract class BaseBillingService : IBillingService
     // Sample product definitions - shared across all platforms
     protected readonly List<Product> _sampleProducts = new()
     {
-        new Product { Id = "Team_license", Name = "Team License", Description = "Team licenses offer the best value to get started", Price = "$300.99", PriceAmount = 400.99m, ImageUrl = "Team.png" },
-        new Product { Id = "Global_license", Name = "Global License", Description = "Get Our Entire Product Line for Free", Price = "$600.99", PriceAmount = 700.99m, ImageUrl = "Global_license.png" },
-        new Product { Id = "Unlimited_license", Name = "Unlimited License", Description = "Cover everyone for one low, annual fee", Price = "$700.99", PriceAmount = 600.99m, ImageUrl = "no_ads.png" }
+        new Product { Id = "Team_license", Name = "Team License", Description = "Team licenses offer the best value to get started", Price = "$300.99", PriceAmount = 400.99m, ImageUrl = "handshake.png" },
+        new Product { Id = "Global_license", Name = "Global License", Description = "Get Our Entire Product Line for Free", Price = "$600.99", PriceAmount = 700.99m, ImageUrl = "globe_showing_americas.png" },
+        new Product { Id = "Unlimited_license", Name = "Unlimited License", Description = "Cover everyone for one low, annual fee", Price = "$700.99", PriceAmount = 600.99m, ImageUrl = "gem_stone.png" }
     };
 
     // For demo purposes, simulate 2 owned items initially
