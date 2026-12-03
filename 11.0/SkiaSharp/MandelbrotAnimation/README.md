@@ -17,7 +17,7 @@ This sample demonstrates the use of SkiaSharp bitmap animations in a .NET Multi-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/mandelbrot-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/mandelbrot-light.png">
-  <img alt="Mandelbrot Animation on iOS" src="images/mandelbrot-light.png">
+  <img alt="Mandelbrot Animation on iOS and Android" src="images/mandelbrot-light.png">
 </picture>
 
 As the sample is creating the 50 bitmaps, it stores them in application local storage as PNG files. This allows the sample to access those PNG files the next time that you run the program, so you don't have to wait for them to be created. However, these 50 bitmaps occupy over 20 megabytes of storage on your device.
