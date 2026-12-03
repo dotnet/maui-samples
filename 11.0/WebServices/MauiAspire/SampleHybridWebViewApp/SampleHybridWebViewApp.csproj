@@ -39,17 +39,17 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,187" />
 
-		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<!-- Custom Fonts: Inter (SIL OFL 1.1) -->
+		<MauiFont Include="Resources\Fonts\*.ttf;Resources\Fonts\*.otf" />
+
+		<!-- Font licenses, shipped with the app as the licenses require -->
+		<MauiAsset Include="Resources\Fonts\*-LICENSE.txt" LogicalName="Licenses\%(Filename)%(Extension)" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<!-- The HybridWebView content is in Resources\Raw\wwwroot, so it's deployed to wwwroot -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
-		
-		<!-- Link HTML/JS files with wwwroot logical name -->
-		<MauiAsset Include="Resources\Raw\index.html" LogicalName="wwwroot\index.html" />
-		<MauiAsset Include="Resources\Raw\wwwroot\HybridWebView.js" LogicalName="wwwroot\HybridWebView.js" />
-		<MauiAsset Include="Resources\Raw\dotnet_bot.png" LogicalName="wwwroot\dotnet_bot.png" />
 	</ItemGroup>
 
 	<ItemGroup>
