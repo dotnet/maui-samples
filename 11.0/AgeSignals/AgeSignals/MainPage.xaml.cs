@@ -1,4 +1,5 @@
 
+using AgeSignals.Models;
 using AgeSignals.Services;
 namespace AgeSignals;
 public partial class MainPage : ContentPage
@@ -10,7 +11,7 @@ public partial class MainPage : ContentPage
         _ageSignalService = ageSignalService;
         
         // Set platform information
-        PlatformLabel.Text = $"Platform: {_ageSignalService.GetPlatformName()}";
+        PlatformLabel.Text = _ageSignalService.GetPlatformName();
     }
     private async void OnCheckAgeClicked(object sender, EventArgs e)
     {
@@ -23,53 +24,70 @@ public partial class MainPage : ContentPage
             var result = await _ageSignalService.RequestAgeVerificationAsync(13, null);
             // Show result border
             ResultBorder.IsVisible = true;
+            ShowAgeRange(result);
             if (result.IsSuccess)
             {
                 // Success state
-                ResultTitleLabel.Text = "Age Verification Successful";
-                ResultTitleLabel.TextColor = Color.FromArgb("#28a745");
-                
-                var maxAge = result.MaxAge.HasValue ? result.MaxAge.Value.ToString() : "∞";
-                ResultLabel.Text = $"Age Range: {result.MinAge} - {maxAge} years\n" +
-                                 $"Verification Method: {result.VerificationMethod}";
-                ResultLabel.TextColor = Color.FromArgb("#333333");
-                
-                ResultBorder.Stroke = Color.FromArgb("#28a745");
+                VisualStateManager.GoToState(ResultBorder, "Success");
+                ResultTitleLabel.Text = "Age verification successful";
+                ResultLabel.Text = "The user's age range meets the minimum age of 13.";
+                ShowPlatformMessage(null);
             }
             else if (result.UserDeclined)
             {
                 // User declined
-                ResultTitleLabel.Text = "User Declined";
-                ResultTitleLabel.TextColor = Color.FromArgb("#ff8c00");
+                VisualStateManager.GoToState(ResultBorder, "Declined");
+                ResultTitleLabel.Text = "User declined";
                 ResultLabel.Text = result.ErrorMessage ?? "User chose not to share age information";
-                ResultLabel.TextColor = Color.FromArgb("#666666");
-                ResultBorder.Stroke = Color.FromArgb("#ff8c00");
+                ShowPlatformMessage(null);
             }
             else
             {
                 // Error state
-                ResultTitleLabel.Text = "Verification Unavailable";
-                ResultTitleLabel.TextColor = Color.FromArgb("#dc3545");
-                ResultLabel.Text = result.ErrorMessage ?? "Unable to verify age";
-                ResultLabel.TextColor = Color.FromArgb("#666666");
-                ResultBorder.Stroke = Color.FromArgb("#dc3545");
+                VisualStateManager.GoToState(ResultBorder, "Unavailable");
+                ResultTitleLabel.Text = "Verification unavailable";
+                ResultLabel.Text = result.MinAge.HasValue
+                    ? "The platform returned an age range, but it doesn't meet the minimum age of 13."
+                    : "The platform couldn't return an age range. Check the requirements below, then try again on a supported device.";
+                ShowPlatformMessage(result.ErrorMessage ?? "Unable to verify age");
             }
         }
         catch (Exception ex)
         {
             // Exception handling
             ResultBorder.IsVisible = true;
-            ResultTitleLabel.Text = "Error Occurred";
-            ResultTitleLabel.TextColor = Color.FromArgb("#dc3545");
-            ResultLabel.Text = $"{ex.Message}\n\nPlease ensure all platform-specific requirements are met.";
-            ResultLabel.TextColor = Color.FromArgb("#666666");
-            ResultBorder.Stroke = Color.FromArgb("#dc3545");
+            RangePanel.IsVisible = false;
+            VisualStateManager.GoToState(ResultBorder, "Unavailable");
+            ResultTitleLabel.Text = "Error occurred";
+            ResultLabel.Text = "Something went wrong while requesting the age range. Make sure the platform requirements below are met, then try again.";
+            ShowPlatformMessage(ex.Message);
         }
         finally
         {
             // Reset button state
             CheckAgeButton.IsEnabled = true;
-            CheckAgeButton.Text = "Verify Age";
+            CheckAgeButton.Text = "Verify age";
         }
+    }
+
+    // Shows the raw message from the platform below the explanation
+    private void ShowPlatformMessage(string? message)
+    {
+        DetailPanel.IsVisible = !string.IsNullOrEmpty(message);
+        DetailLabel.Text = message;
+    }
+
+    // Shows the age range, verification method, and user status when the platform returns a range
+    private void ShowAgeRange(AgeVerificationResult result)
+    {
+        RangePanel.IsVisible = result.MinAge.HasValue;
+        if (!result.MinAge.HasValue)
+            return;
+
+        MinAgeLabel.Text = result.MinAge.Value.ToString();
+        MaxAgeLabel.Text = result.MaxAge.HasValue ? result.MaxAge.Value.ToString() : "∞";
+        MethodLabel.Text = result.VerificationMethod.ToString();
+        UserStatusRow.IsVisible = !string.IsNullOrEmpty(result.UserStatus);
+        UserStatusLabel.Text = result.UserStatus;
     }
 }
