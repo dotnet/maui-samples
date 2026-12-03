@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Weather Forecast</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="HybridWebView.js"></script>
+</head>
+<body>
+    <div class="weather-container">
+        <header class="hero">
+            <p class="eyebrow">HybridWebView · Aspire</p>
+            <h1>Weather forecast</h1>
+            <p class="lead">Live data from SampleWebApi</p>
+            <img src="dotnet_bot.png" alt="The .NET bot riding a rocket" class="hero-art">
+
+            <!-- The service the app talks to, as registered in MauiProgram.cs and AppHost.cs -->
+            <span class="service-chip">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4,18.2C8.78,18.7,9,19.32,9,20c0,1.66-1.34,3-3,3s-3-1.34-3-3s1.34-3,3-3c0.44,0,0.85,0.09,1.23,0.26l1.41-1.77 c-0.92-1.03-1.29-2.39-1.09-3.69l-2.03-0.68C4.98,11.95,4.06,12.5,3,12.5c-1.66,0-3-1.34-3-3s1.34-3,3-3s3,1.34,3,3 c0,0.07,0,0.14-0.01,0.21l2.03,0.68c0.64-1.21,1.82-2.09,3.22-2.32l0-2.16C9.96,5.57,9,4.4,9,3c0-1.66,1.34-3,3-3s3,1.34,3,3 c0,1.4-0.96,2.57-2.25,2.91v2.16c1.4,0.23,2.58,1.11,3.22,2.32l2.03-0.68C18,9.64,18,9.57,18,9.5c0-1.66,1.34-3,3-3s3,1.34,3,3 s-1.34,3-3,3c-1.06,0-1.98-0.55-2.52-1.37l-2.03,0.68c0.2,1.29-0.16,2.65-1.09,3.69l1.41,1.77C17.15,17.09,17.56,17,18,17 c1.66,0,3,1.34,3,3s-1.34,3-3,3s-3-1.34-3-3c0-0.68,0.22-1.3,0.6-1.8l-1.41-1.77c-1.35,0.75-3.01,0.76-4.37,0L8.4,18.2z" /></svg>
+                <span><strong>https+http://webapi</strong> · service discovery</span>
+            </span>
+        </header>
+
+        <div class="actions">
+            <button id="loadButton" class="primary" onclick="loadWeatherData()">Load weather</button>
+            <p class="status" role="status">
+                <span id="spinner" class="spinner" aria-hidden="true" hidden></span>
+                <span id="statusMessage">Initializing...</span>
+            </p>
+        </div>
+
+        <div id="forecasts" class="weather-grid" hidden></div>
+
+        <div id="readyState" class="state-card">
+            <img src="images/weather/satellite_antenna.png" alt="">
+            <h2>Ready to call webapi</h2>
+            <p>The app asks for <code>https+http://webapi</code>, and Aspire service discovery resolves that name to SampleWebApi.</p>
+        </div>
+
+        <div id="failedState" class="state-card" hidden>
+            <img src="images/weather/cloud_with_lightning_and_rain.png" alt="">
+            <h2>Couldn't reach webapi</h2>
+            <p>Start the AppHost with <code>aspire run</code>, then launch this app from the Aspire dashboard so service discovery can find the API.</p>
+        </div>
+    </div>
+
+    <template id="forecastTemplate">
+        <article class="weather-card">
+            <div class="icon-tile"><img class="icon" alt=""></div>
+            <div>
+                <h2 class="day"></h2>
+                <p class="caption"></p>
+            </div>
+            <div class="temperature">
+                <span class="temp-c"></span>
+                <span class="temp-f"></span>
+            </div>
+        </article>
+    </template>
+
+    <script>
+        let forecasts = [];
+        let isLoading = false;
+        let statusMessage = 'Initializing...';
+        let hasRequested = false;
+
+        // Check HybridWebView availability on load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('window.HybridWebView:', window.HybridWebView);
+
+            statusMessage = window.HybridWebView
+                ? 'Tap Load weather to get the forecast'
+                : 'Error: HybridWebView not available. Check console for details.';
+            render();
+        });
+
+        // Called from C# (MainPage.xaml.cs) with the forecasts from WeatherProxy
+        window.receiveWeatherData = (data) => {
+            try {
+                console.log('Received weather data:', data);
+                forecasts = data;
+                statusMessage = data.length > 0
+                    ? `Loaded ${data.length} weather forecasts`
+                    : 'No weather data available';
+            } catch (error) {
+                console.error('Error processing weather data:', error);
+                statusMessage = `Error: ${error.message}`;
+                forecasts = [];
+            } finally {
+                isLoading = false;
+                render();
+            }
+        };
+
+        function loadWeatherData() {
+            try {
+                isLoading = true;
+                hasRequested = true;
+                statusMessage = 'Loading weather data...';
+                render();
+
+                // Check if HybridWebView is available
+                if (!window.HybridWebView) {
+                    throw new Error('HybridWebView not available');
+                }
+
+                // Send message to C# via HybridWebView
+                console.log('Sending GetWeatherForecast message...');
+                window.HybridWebView.SendRawMessage('GetWeatherForecast');
+            } catch (error) {
+                console.error('Error loading weather data:', error);
+                statusMessage = `Error: ${error.message}`;
+                forecasts = [];
+                isLoading = false;
+                render();
+            }
+        }
+
+        function formatDate(dateString, options) {
+            if (!dateString) return 'Unknown date';
+            // DateOnly arrives as "yyyy-MM-dd". Parse it as a local date so the day doesn't shift.
+            const [year, month, day] = dateString.split('-').map(Number);
+            const date = new Date(year, month - 1, day);
+            if (isNaN(date.getTime())) return 'Invalid date';
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        // Picks one of the bundled Fluent Emoji images (images/weather) for a forecast.
+        // SampleWebApi returns one of ten summaries; other summaries fall back to the temperature.
+        function getWeatherIcon(summary, temperatureC) {
+            const icons = {
+                Freezing: 'snowflake',
+                Bracing: 'wind_face',
+                Chilly: 'cloud_with_rain',
+                Cool: 'cloud',
+                Mild: 'sun_behind_cloud',
+                Warm: 'sun_behind_small_cloud',
+                Balmy: 'sun',
+                Hot: 'sun_with_face',
+                Sweltering: 'hot_face',
+                Scorching: 'fire'
+            };
+            const icon = icons[summary]
+                ?? (temperatureC < 0 ? 'snowflake'
+                    : temperatureC < 10 ? 'cloud'
+                    : temperatureC < 20 ? 'sun_behind_cloud'
+                    : temperatureC < 30 ? 'sun'
+                    : 'hot_face');
+            return `images/weather/${icon}.png`;
+        }
+
+        function render() {
+            const button = document.getElementById('loadButton');
+            button.disabled = isLoading;
+            button.textContent = isLoading ? 'Loading...' : 'Load weather';
+
+            document.getElementById('spinner').hidden = !isLoading;
+            document.getElementById('statusMessage').textContent = statusMessage;
+
+            const list = document.getElementById('forecasts');
+            const template = document.getElementById('forecastTemplate');
+            list.replaceChildren(...forecasts.map(forecast => {
+                // Handle both PascalCase and camelCase property names
+                const date = forecast.date || forecast.Date;
+                const tempC = forecast.temperatureC ?? forecast.TemperatureC ?? 'N/A';
+                const tempF = forecast.temperatureF ?? forecast.TemperatureF ?? 'N/A';
+                const summary = forecast.summary || forecast.Summary || 'No summary';
+
+                const card = template.content.firstElementChild.cloneNode(true);
+                card.querySelector('.icon').src = getWeatherIcon(summary, tempC);
+                card.querySelector('.day').textContent = formatDate(date, { weekday: 'long' });
+                card.querySelector('.caption').textContent = `${formatDate(date, { month: 'long', day: 'numeric' })} · ${summary}`;
+                card.querySelector('.temp-c').textContent = `${tempC}°C`;
+                card.querySelector('.temp-f').textContent = `${tempF}°F`;
+                return card;
+            }));
+
+            const hasForecasts = forecasts.length > 0;
+            // WeatherProxy returns an empty array when the API can't be reached.
+            const loadFailed = hasRequested && !isLoading && !hasForecasts;
+
+            list.hidden = !hasForecasts;
+            list.classList.toggle('busy', isLoading);
+            document.getElementById('failedState').hidden = hasForecasts || !loadFailed;
+            document.getElementById('readyState').hidden = hasForecasts || loadFailed;
+            document.getElementById('readyState').classList.toggle('busy', isLoading);
+        }
+    </script>
+</body>
+</html>
