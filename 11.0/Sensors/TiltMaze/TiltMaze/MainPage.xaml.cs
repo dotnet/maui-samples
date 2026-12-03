@@ -1,4 +1,4 @@
-﻿using Microsoft.Maui.Layouts;
+using Microsoft.Maui.Layouts;
 using System.Diagnostics;
 using System.Numerics;
 using Rect = Microsoft.Maui.Graphics.Rect;
@@ -74,11 +74,13 @@ namespace TiltMaze
                 Label label = new Label
                 {
                     Text = "Sorry, an accelerometer is not available on this device",
-                    FontSize = 24,
+                    FontSize = 20,
+                    FontFamily = "InterSemiBold",
                     TextColor = Colors.White,
-                    BackgroundColor = Colors.DarkGray,
+                    Background = Color.FromArgb("#D92E1F12"),
+                    Padding = new Thickness(16),
                     HorizontalTextAlignment = TextAlignment.Center,
-                    Margin = new Thickness(48, 0)
+                    Margin = new Thickness(32, 0)
                 };
                 absoluteLayout.Children.Add(label);
                 AbsoluteLayout.SetLayoutBounds(label, new Rect(0.5, 0.5, AbsoluteLayout.AutoSize, AbsoluteLayout.AutoSize));
@@ -123,11 +125,6 @@ namespace TiltMaze
 
             // Initialize borders collection
             borders.Clear();
-
-            // Get the primary color from resources, fallback to green if not found or not a Color
-            Color wallColor = Colors.Green;
-            if (Application.Current?.Resources.TryGetValue("Primary", out var primaryObj) == true && primaryObj is Color primaryColor)
-                wallColor = primaryColor;
 
             // Create Line2D objects for the border lines of the maze
             float cellWidth = width / mazeGrid.Width;
@@ -175,7 +172,13 @@ namespace TiltMaze
 
             // Prepare AbsoluteLayout for new children
             absoluteLayout.Children.Clear();
-            BoxView createBoxView() => new BoxView { Color = wallColor };
+            // The wall color comes in a Light/Dark pair from Resources/Styles/Colors.xaml.
+            BoxView createBoxView()
+            {
+                BoxView box = new BoxView();
+                box.SetAppThemeColor(BoxView.ColorProperty, GetColor("WallLight"), GetColor("WallDark"));
+                return box;
+            }
             for (int x = 0; x < mazeGrid.Width; x++)
                 for (int y = 0; y < mazeGrid.Height; y++)
                 {
@@ -224,9 +227,11 @@ namespace TiltMaze
 
             // Create the hole first (so Z order is under the ball) 
             //      and position it in the opposite corner from the ball
+            // The shaded hole looks like it is drilled into the board
             hole = new EllipseView
             {
-                Color = Colors.Black,
+                Color = GetColor("HoleRim"),
+                HighlightColor = GetColor("Hole"),
                 WidthRequest = 2 * HOLE_RADIUS,
                 HeightRequest = 2 * HOLE_RADIUS
             };
@@ -240,7 +245,8 @@ namespace TiltMaze
             // Create the ball and set initial position 
             ball = new EllipseView
             {
-                Color = Colors.Red,
+                Color = GetColor("Ball"),
+                HighlightColor = GetColor("BallShine"),
                 WidthRequest = 2 * BALL_RADIUS,
                 HeightRequest = 2 * BALL_RADIUS
             };
@@ -442,6 +448,9 @@ namespace TiltMaze
             // Return true for GAME OVER if the ball is within the hole 
             return (ballPosition - holePosition).Length() < HOLE_RADIUS - BALL_RADIUS;
         }
+
+        static Color GetColor(string key) =>
+            Application.Current!.Resources.TryGetValue(key, out object value) ? (Color)value : Colors.Gray;
 
         // Forces angle between -PI and PI
         float WrapAngle(float angle)

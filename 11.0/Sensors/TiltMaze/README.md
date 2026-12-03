@@ -8,12 +8,22 @@ products:
 - maui
 urlFragment: sensors-tiltmaze
 ---
+
 # Tilt Maze
 
-**Tilt Maze** is a game for .NET MAUI that uses the cross-platform [`Accelerometer`](https://learn.microsoft.com/dotnet/maui/platform-integration/device/sensors/accelerometer?view=net-maui-9.0) included in .NET MAUI Essentials.
+**Tilt Maze** is a game for .NET MAUI that uses the cross-platform [`Accelerometer`](https://learn.microsoft.com/dotnet/maui/platform-integration/device/sensors/accelerometer) included in .NET MAUI Essentials. The screenshots below follow your GitHub theme.
 
-**Tilt Maze** runs on iOS, Android, and Windows, but you'll need to run the program on an actual phone, tablet, or supported desktop device rather than a simulator, ideally in Release mode. The objective is to tilt the device back and forth so that the red ball navigates through the maze and rolls down the black hole. (The ball must be entirely within the hole to fall down into it.) The maze then changes for another game.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/tiltmaze-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/tiltmaze-light.png">
+  <img alt="Tilt Maze on Android" src="images/tiltmaze-light.png">
+</picture>
 
-A different version of this program originally appeared in the book _Programming Windows Phone 7_, published in 2010. That version used XNA for the graphics. The .NET MAUI version uses a custom `EllipseView` element for the ball and hole, and draws the maze walls using `BoxView` elements.
+**Tilt Maze** runs on iOS, Android, and Windows, but you'll need to run the program on an actual phone, tablet, or supported desktop device rather than a simulator, ideally in Release mode. The objective is to tilt the device back and forth so that the red marble navigates through the maze and rolls down the hole. (The marble must be entirely within the hole to fall down into it.) The maze then changes for another game.
 
-![Tilt Maze application screenshot](Screenshots/tilt-maze.png "Tilt Maze application screenshot")
+A different version of this program originally appeared in the book _Programming Windows Phone 7_, published in 2010. That version used XNA for the graphics. The .NET MAUI version uses a custom `EllipseView` element for the marble and hole, and draws the maze walls using `BoxView` elements.
+
+## Styling and assets
+
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the colors and styles, in light and dark themes. `MainPage.xaml.cs` picks the wall, marble, and hole colors.
+- The app uses the [Alfa Slab One](https://fonts.google.com/specimen/Alfa+Slab+One) and [Inter](https://rsms.me/inter/) typefaces (SIL Open Font License). Their license files are in `Resources/Fonts`.
