@@ -27,6 +27,8 @@ public partial class TodoListPage : ContentPage
             foreach (var item in items)
                 Items.Add(item);
 
+            // Refreshes the "2 of 5 done" summary in the header.
+            OnPropertyChanged(nameof(Items));
         });
     }
     async void OnItemAdded(object sender, EventArgs e)
@@ -41,6 +43,9 @@ public partial class TodoListPage : ContentPage
     {
         if (e.CurrentSelection.FirstOrDefault() is not TodoItem item)
             return;
+
+        // Clear the selection, so the same item can be selected again after coming back.
+        ((CollectionView)sender).SelectedItem = null;
 
         await Shell.Current.GoToAsync(nameof(TodoItemPage), true, new Dictionary<string, object>
         {

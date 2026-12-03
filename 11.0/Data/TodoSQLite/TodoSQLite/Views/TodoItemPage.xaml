@@ -1,15 +1,42 @@
-<?xml version="1.0" ?><ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:models="clr-namespace:TodoSQLite.Models" x:Class="TodoSQLite.Views.TodoItemPage" Title="{Binding Name}" x:DataType="models:TodoItem">
+<?xml version="1.0" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TodoSQLite.Models"
+             x:Class="TodoSQLite.Views.TodoItemPage"
+             Title="{Binding Name}"
+             x:DataType="models:TodoItem">
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="10" VerticalOptions="Start">
-            <Label Text="Name"/>
-            <Entry Text="{Binding Name}"/>
-            <Label Text="Notes"/>
-            <Entry Text="{Binding Notes}"/>
-            <Label Text="Done"/>
-            <Switch IsToggled="{Binding Done}"/>
-            <Button Text="Save" Clicked="OnSaveClicked"/>
-            <Button Text="Delete" Clicked="OnDeleteClicked"/>
-            <Button Text="Cancel" Clicked="OnCancelClicked"/>
+        <VerticalStackLayout Padding="20,8,20,32" Spacing="16" VerticalOptions="Start">
+            <Border Style="{StaticResource TodoCard}" Padding="16">
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Style="{StaticResource FieldLabel}" Text="Name" />
+                        <Entry Text="{Binding Name}" Placeholder="What needs doing?" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Style="{StaticResource FieldLabel}" Text="Notes" />
+                        <Entry Text="{Binding Notes}" Placeholder="Add a note (optional)" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource TodoCard}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="Done" FontFamily="InterSemiBold" FontSize="17" />
+                        <Label Style="{StaticResource Caption}" Text="Mark the task as finished" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding Done}"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Margin="0,8,0,0" Spacing="10">
+                <Button Text="Save" Clicked="OnSaveClicked" />
+                <Button Text="Delete" Clicked="OnDeleteClicked" Style="{StaticResource DangerButton}" />
+                <Button Text="Cancel" Clicked="OnCancelClicked" Style="{StaticResource QuietButton}" />
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
