@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LongPressGesture"
+             x:Class="LongPressGesture.Views.PressPositionPage"
+             Title="Press position">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="LongPressGestureRecognizer" Style="{StaticResource Eyebrow}" />
+            <Label Text="Press position" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Hold anywhere on the canvas. LongPressedEventArgs.GetPosition returns the point relative to the element you pass in."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <!-- The recognizer is on the container. A Background makes its empty area hit-testable. -->
+            <Grid x:Name="canvas"
+                  Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+                <Grid.GestureRecognizers>
+                    <LongPressGestureRecognizer LongPressed="OnLongPressed" />
+                </Grid.GestureRecognizers>
+
+                <Label Text="Hold anywhere"
+                       Style="{StaticResource Caption}"
+                       Margin="16,14"
+                       InputTransparent="True" />
+
+                <Image x:Name="image"
+                       Source="dotnet_bot.png"
+                       WidthRequest="200"
+                       HeightRequest="125"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       SemanticProperties.Description="The .NET bots riding a rocket" />
+
+                <!-- Marks the last long press. Moved with TranslationX/Y. -->
+                <Ellipse x:Name="marker"
+                         Fill="{StaticResource Rose}"
+                         Stroke="{StaticResource White}"
+                         StrokeThickness="3"
+                         WidthRequest="28"
+                         HeightRequest="28"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Start"
+                         InputTransparent="True"
+                         IsVisible="False" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Readout}">
+            <Grid ColumnDefinitions="Auto,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="8">
+                <Label Text="GetPosition(null)"
+                       Style="{StaticResource Caption}"
+                       VerticalOptions="Center" />
+                <Label x:Name="windowPositionLabel"
+                       Grid.Column="1"
+                       Text="–"
+                       Style="{StaticResource ReadoutValue}" />
+
+                <Label Grid.Row="1"
+                       Text="GetPosition(image)"
+                       Style="{StaticResource Caption}"
+                       VerticalOptions="Center" />
+                <Label x:Name="imagePositionLabel"
+                       Grid.Row="1"
+                       Grid.Column="1"
+                       Text="–"
+                       Style="{StaticResource ReadoutValue}" />
+
+                <Label Grid.Row="2"
+                       Text="GetPosition((View)sender)"
+                       Style="{StaticResource Caption}"
+                       VerticalOptions="Center" />
+                <Label x:Name="containerPositionLabel"
+                       Grid.Row="2"
+                       Grid.Column="1"
+                       Text="–"
+                       Style="{StaticResource ReadoutValue}" />
+            </Grid>
+        </Border>
+
+        <!-- Shown on Android and Windows only. -->
+        <Border Grid.Row="3"
+                Style="{StaticResource Hint}"
+                IsVisible="{OnPlatform Default=False, Android=True, WinUI=True}">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10">
+                <Label Text="{x:Static local:MaterialIcons.Info}"
+                       Style="{StaticResource Icon}"
+                       FontSize="20"
+                       VerticalOptions="Start"
+                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource HintLabel}">
+                    <Label.Text>
+                        <OnPlatform x:TypeArguments="x:String">
+                            <On Platform="Android" Value="On Android, GetPosition currently returns pixels, and GetPosition(null) is relative to the view rather than the window (dotnet/maui#41032)." />
+                            <On Platform="WinUI" Value="On Windows, GetPosition(null) currently returns a position relative to the view rather than the window (dotnet/maui#41032)." />
+                        </OnPlatform>
+                    </Label.Text>
+                </Label>
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</ContentPage>
