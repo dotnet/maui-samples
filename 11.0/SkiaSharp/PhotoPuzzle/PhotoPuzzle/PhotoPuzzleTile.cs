@@ -10,13 +10,22 @@ namespace PhotoPuzzle
         // The tile's place in the solved puzzle, from 1 to 15
         public int Number { get; }
 
-        // Show the number while the puzzle is shuffled, and hide it to show the whole picture
+        // Show the number while the puzzle is shuffled, and hide it to show the whole picture.
+        // The badge is added to and removed from the tile, because Android kept showing it
+        // when only its IsVisible property was changed.
         public bool ShowNumber
         {
-            get => numberBadge.IsVisible;
-            set => numberBadge.IsVisible = value;
+            get => tileGrid.Contains(numberBadge);
+            set
+            {
+                if (value && !ShowNumber)
+                    tileGrid.Add(numberBadge);
+                else if (!value && ShowNumber)
+                    tileGrid.Remove(numberBadge);
+            }
         }
 
+        readonly Grid tileGrid;
         readonly Border numberBadge;
 
         public PhotoPuzzleTile(int row, int col, int number, ImageSource imageSource)
@@ -37,7 +46,6 @@ namespace PhotoPuzzle
                 Margin = new Thickness(4),
                 HorizontalOptions = LayoutOptions.End,
                 VerticalOptions = LayoutOptions.End,
-                IsVisible = false,
                 Content = new Label
                 {
                     Text = number.ToString(),
@@ -47,23 +55,24 @@ namespace PhotoPuzzle
                 }
             };
 
-            // A rounded tile with its number in the lower-right corner
+            // A rounded tile, with room for its number in the lower-right corner
+            tileGrid = new Grid
+            {
+                Children =
+                {
+                    new Image
+                    {
+                        Source = imageSource,
+                        Aspect = Aspect.Fill
+                    }
+                }
+            };
+
             Content = new Border
             {
                 StrokeThickness = 0,
                 StrokeShape = new RoundRectangle { CornerRadius = 10 },
-                Content = new Grid
-                {
-                    Children =
-                    {
-                        new Image
-                        {
-                            Source = imageSource,
-                            Aspect = Aspect.Fill
-                        },
-                        numberBadge
-                    }
-                }
+                Content = tileGrid
             };
         }
     }
