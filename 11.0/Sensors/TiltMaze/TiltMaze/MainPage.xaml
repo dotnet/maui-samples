@@ -1,16 +1,38 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TiltMaze.MainPage">
+             x:Class="TiltMaze.MainPage"
+             SafeAreaEdges="Container">
 
-    <ContentPage.Padding>
-        <OnPlatform x:TypeArguments="Thickness">
-            <On Platform="iOS" Value="0, 35, 0, 0" />
-        </OnPlatform>
-    </ContentPage.Padding>
+    <Grid RowDefinitions="Auto,*,Auto"
+          RowSpacing="14"
+          Padding="16,8,16,16">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Tilt Maze"
+                   Style="{StaticResource AppTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Tilt your device to roll the marble into the hole."
+                   Style="{StaticResource Subtitle}" />
+        </VerticalStackLayout>
 
-    <AbsoluteLayout x:Name="absoluteLayout"
-                    IsClippedToBounds="True"
-                    BackgroundColor="SkyBlue"
-                    SizeChanged="OnAbsoluteLayoutSizeChanged" />
+        <!-- MainPage.xaml.cs draws the maze walls, the hole, and the ball in the AbsoluteLayout. -->
+        <Border Grid.Row="1"
+                Style="{StaticResource MazeFrame}">
+            <AbsoluteLayout x:Name="absoluteLayout"
+                            IsClippedToBounds="True"
+                            Style="{StaticResource Board}"
+                            SizeChanged="OnAbsoluteLayoutSizeChanged" />
+        </Border>
+
+        <HorizontalStackLayout Grid.Row="2"
+                               Spacing="8"
+                               HorizontalOptions="Center">
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="24"
+                   SemanticProperties.Description="The .NET bot on a rocket" />
+            <Label Text="Made with .NET MAUI"
+                   Style="{StaticResource Subtitle}"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Grid>
 </ContentPage>
