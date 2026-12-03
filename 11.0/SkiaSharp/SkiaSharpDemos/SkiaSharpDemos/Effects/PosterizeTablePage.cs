@@ -11,15 +11,18 @@ namespace SkiaSharpDemos.Effects
                             "SkiaSharpDemos.Media.monkeyface.png");
 
         byte[] colorTable = new byte[256];
+        byte[] identityTable = new byte[256];
 
         public PosterizeTablePage()
         {
             Title = "Posterize Table";
 
-            // Create color table
+            // Create color tables. SkiaSharp 3 doesn't accept null for an
+            // unchanged component, so pass a table that maps each value to itself.
             for (int i = 0; i < 256; i++)
             {
                 colorTable[i] = (byte)(0xC0 & i);
+                identityTable[i] = (byte)i;
             }
 
             SKCanvasView canvasView = new SKCanvasView();
@@ -38,7 +41,7 @@ namespace SkiaSharpDemos.Effects
             using (SKPaint paint = new SKPaint())
             {
                 paint.ColorFilter =
-                    SKColorFilter.CreateTable(null, null, colorTable, colorTable);
+                    SKColorFilter.CreateTable(identityTable, identityTable, colorTable, colorTable);
 
                 canvas.DrawBitmap(bitmap, info.Rect, BitmapStretch.Uniform, paint: paint);
             }
