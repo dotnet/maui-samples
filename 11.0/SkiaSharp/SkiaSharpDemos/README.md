@@ -19,13 +19,13 @@ This sample contains more than 150 SkiaSharp demos, grouped into six topics: dra
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, a topic page, and a demo page on iOS" src="images/home-light.png">
+  <img alt="The home page, a topic page, and a demo page on iOS, and the Color Explore demo on Android" src="images/home-light.png">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/demos-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/demos-light.png">
-  <img alt="Demo pages for drawing on a bitmap, a rainbow gradient, and separable blend modes on iOS" src="images/demos-light.png">
+  <img alt="Demo pages for drawing on a bitmap, a rainbow gradient, and separable blend modes on iOS, and 3D rotation on Android" src="images/demos-light.png">
 </picture>
 
 Every demo page is a plain `ContentPage` with an `SKCanvasView`, so its code matches the guides. `DemoPageTemplate` in `App.xaml` adds the header and the card around each demo, and `Models/DemoCatalog.cs` lists all the demos.
