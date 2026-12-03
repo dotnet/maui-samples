@@ -17,7 +17,7 @@ This sample demonstrates various features of SkiaSharp graphics in a .NET Multi-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/catclock-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="images/catclock-light.png">
-  <img alt="Cat Clock on iOS" src="images/catclock-light.png">
+  <img alt="Cat Clock on iOS and Android" src="images/catclock-light.png">
 </picture>
 
 ## Use SkiaSharp in an app
