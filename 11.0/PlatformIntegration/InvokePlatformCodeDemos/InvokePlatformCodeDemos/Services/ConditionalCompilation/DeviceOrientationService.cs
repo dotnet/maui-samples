@@ -20,7 +20,9 @@ namespace InvokePlatformCodeDemos.Services.ConditionalCompilation
             bool isLandscape = orientation == SurfaceOrientation.Rotation90 || orientation == SurfaceOrientation.Rotation270;
             return isLandscape ? DeviceOrientation.Landscape : DeviceOrientation.Portrait;
 #elif IOS
-            UIInterfaceOrientation orientation = UIApplication.SharedApplication.StatusBarOrientation;
+            UIInterfaceOrientation orientation = UIApplication.SharedApplication.ConnectedScenes
+                .OfType<UIWindowScene>()
+                .FirstOrDefault()?.InterfaceOrientation ?? UIInterfaceOrientation.Unknown;
             bool isPortrait = orientation == UIInterfaceOrientation.Portrait || orientation == UIInterfaceOrientation.PortraitUpsideDown;
             return isPortrait ? DeviceOrientation.Portrait : DeviceOrientation.Landscape;
 #else

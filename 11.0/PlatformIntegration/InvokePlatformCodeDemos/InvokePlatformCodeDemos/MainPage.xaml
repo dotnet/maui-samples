@@ -1,26 +1,162 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="InvokePlatformCodeDemos.MainPage">
+             xmlns:local="clr-namespace:InvokePlatformCodeDemos"
+             x:Class="InvokePlatformCodeDemos.MainPage"
+             Title="Invoke platform code"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
     <ContentPage.Resources>
-        <Style TargetType="Label">
-            <Setter Property="FontSize"
-                    Value="{OnPlatform Default=14, WinUI=20}" />
+        <!-- The panel that shows the orientation a service returned. -->
+        <Style x:Key="ResultTile" TargetType="Border">
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="Padding" Value="16,14" />
+        </Style>
+
+        <!-- Shows a portrait or landscape phone to match the orientation label's text. -->
+        <Style x:Key="OrientationIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="Text" Value="{x:Static local:MaterialIcons.DeviceUnknown}" />
+            <Setter Property="FontSize" Value="32" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
         </Style>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto, Auto, Auto"
-          ColumnDefinitions="0.8*, 0.2*"
-          Margin="20"
-          RowSpacing="10">
-        <Label Text="Orientation using conditional compilation:"
-               FontAttributes="Bold" />
-        <Label x:Name="conditionalCompilationOrientationLabel"
-               Grid.Column="1" />
-        <Label Grid.Row="1" Text="Orientation using partial methods:"
-               FontAttributes="Bold" />
-        <Label x:Name="partialMethodsOrientationLabel"
-               Grid.Row="1"
-               Grid.Column="1" />
-    </Grid>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                                 Margin="0,12,0,0">
+                <Label Text="Platform code"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Invoke platform code"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Two ways to call native APIs from shared code. Each service reads the device orientation when the page appears."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Blue}"
+                            VerticalOptions="Start">
+                        <Label Text="{x:Static local:MaterialIcons.Tag}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Conditional compilation"
+                               Style="{StaticResource Headline}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="One class with #if ANDROID and #if IOS blocks that call each platform's API."
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource ResultTile}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+                            <Label x:Name="conditionalCompilationOrientationLabel"
+                                   Grid.Column="1"
+                                   Style="{StaticResource Value}"
+                                   HorizontalTextAlignment="Start"
+                                   VerticalTextAlignment="Center" />
+                            <Label Style="{StaticResource OrientationIcon}"
+                                   x:DataType="Label">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Text, Source={x:Reference conditionalCompilationOrientationLabel}}"
+                                                 Value="Portrait">
+                                        <Setter Property="Text" Value="{x:Static local:MaterialIcons.StayCurrentPortrait}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Text, Source={x:Reference conditionalCompilationOrientationLabel}}"
+                                                 Value="Landscape">
+                                        <Setter Property="Text" Value="{x:Static local:MaterialIcons.StayCurrentLandscape}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Teal}"
+                            VerticalOptions="Start">
+                        <Label Text="{x:Static local:MaterialIcons.AccountTree}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Partial methods"
+                               Style="{StaticResource Headline}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="A partial method declared in shared code and implemented in each Platforms folder."
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Style="{StaticResource ResultTile}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+                            <Label x:Name="partialMethodsOrientationLabel"
+                                   Grid.Column="1"
+                                   Style="{StaticResource Value}"
+                                   HorizontalTextAlignment="Start"
+                                   VerticalTextAlignment="Center" />
+                            <Label Style="{StaticResource OrientationIcon}"
+                                   x:DataType="Label">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Text, Source={x:Reference partialMethodsOrientationLabel}}"
+                                                 Value="Portrait">
+                                        <Setter Property="Text" Value="{x:Static local:MaterialIcons.StayCurrentPortrait}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Text, Source={x:Reference partialMethodsOrientationLabel}}"
+                                                 Value="Landscape">
+                                        <Setter Property="Text" Value="{x:Static local:MaterialIcons.StayCurrentLandscape}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="The services are implemented for Android and iOS. On Mac Catalyst and Windows they return Undefined."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
