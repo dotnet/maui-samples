@@ -14,7 +14,11 @@ urlFragment: chat-client-with-tools
 
 A .NET MAUI sample showing how to enhance using an LLM via `Microsoft.Extensions.AI` with function calling. This can improve reliability and repeatability of responses, as well as enable the LLM to answer queries it otherwise could not.
 
-![chat with tools image](images/chat-tool-prompts.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chatclientwithtools-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/chatclientwithtools-light.png">
+  <img alt="A weather tool call on Mac Catalyst, and the empty state on iOS" src="images/chatclientwithtools-light.png">
+</picture>
 
 ## What you'll learn
 
@@ -59,9 +63,9 @@ Each tool subclasses `AIFunction` and overrides: `Name`, `Description`, `JsonSch
 
 - `Services/HostingExtensions.cs` – Registers `IChatClient` (AzureOpenAIClient under the hood) and all tool singletons.
 - `Services/Tools/*.cs` – Tool implementations (plain `AIFunction` subclasses; no custom base abstraction to keep things clear).
-- `ViewModels/ChatViewModel.cs` – Collects tools and invokes `_chatClient.GetResponseAsync` passing `ChatOptions.Tools`.
+- `ViewModels/ChatViewModel.cs` – Collects tools and invokes `_chatClient.GetResponseAsync` passing `ChatOptions.Tools`, then turns the function calls and results in the response into tool messages.
 - `Models/ChatMessage.cs` – Chat + tool result model with typed helper accessors and UI flags.
-- `MainPage.xaml` – Chat layout, rich cards per tool result, EmptyView sample prompts, and a `Clear` toolbar item (resets to EmptyView).
+- `MainPage.xaml` – Chat layout, a `DataTemplateSelector` that picks a bubble, tool call chip, or rich card per tool result, EmptyView sample prompts, and a **Clear** button in the header (resets to EmptyView).
 
 ## Sample prompts
 
@@ -77,7 +81,7 @@ Try:
 
 ## Running (Windows desktop)
 
-Build target `net11.0-windows10.0.19041.0` and run. Use a sample prompt or type your own. Use the toolbar "Clear" to reset and revisit the instructional prompt list.
+Build target `net11.0-windows10.0.19041.0` and run. Use a sample prompt or type your own. Use **Clear** in the header to reset and revisit the instructional prompt list.
 
 ## Architecture highlights
 
@@ -86,7 +90,7 @@ Build target `net11.0-windows10.0.19041.0` and run. Use a sample prompt or type 
 1. User sends natural language input.
 2. `ChatViewModel` builds `ChatOptions` with the registered tool objects.
 3. `IChatClient` (Microsoft.Extensions.AI) decides if any tool(s) should be invoked and executes them, passing JSON arguments that conform to each tool's declared schema.
-4. Tool result objects surface in the assistant response stream and are bound to specialized UI cards.
+4. Tool result objects surface in the response as `FunctionCallContent` and `FunctionResultContent`. `ChatViewModel` turns them into tool call and tool result messages, which are bound to specialized UI cards.
 5. UI shows structured cards or plain text depending on `ChatMessage` flags.
 
 ### Reliability & fallback
@@ -97,9 +101,9 @@ Build target `net11.0-windows10.0.19041.0` and run. Use a sample prompt or type 
 
 ### UI features
 
-- EmptyView with categorized starter buttons (Weather / Calculator / Files / System Info / Timers).
-- Rich result cards styled with color-coded borders.
-- Toolbar "Clear" to wipe conversation state quickly (teaching scenario friendly).
+- EmptyView with categorized starter prompts (Weather / Calculator / Files / System Info / Timers).
+- Rich result cards, with a Fluent Emoji per tool and weather condition.
+- A **Clear** button in the header to wipe conversation state quickly (teaching scenario friendly).
 - Auto-scroll to the latest message.
 
 ## Useful references
@@ -111,6 +115,7 @@ Build target `net11.0-windows10.0.19041.0` and run. Use a sample prompt or type 
 ## Notes & disclaimers
 
 - Requires a model that supports tool (function) calling. Adjust `AZURE_OPENAI_MODEL` as needed.
+- The chat client is registered on Windows and Mac Catalyst only. On iOS and Android, or when the environment variables are missing, the app shows a setup note below the header that explains how to configure it.
 - Weather and other external APIs may rate limit; mock fallbacks keep the UX consistent.
 - Timers are in-memory only (lost on app exit) and currently surface completion via console log.
 - File operations intentionally conservative; expand with care for security.
