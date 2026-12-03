@@ -29,7 +29,7 @@ public class MonkeyDataModel
                 Subfamily = "Homininae",
                 Tribe = "Panini",
                 Genus = "Pan",
-                PhotoUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Schimpanse_Zoo_Leipzig.jpg/640px-Schimpanse_Zoo_Leipzig.jpg"
+                PhotoUrl = "monkey_face.png"
             },
             new MonkeyDataModel
             {
@@ -37,14 +37,14 @@ public class MonkeyDataModel
                 Family = "Hominidae",
                 Subfamily = "Ponginae",
                 Genus = "Pongo",
-                PhotoUrl = "https://upload.wikimedia.org/wikipedia/commons/b/be/Orang_Utan%2C_Semenggok_Forest_Reserve%2C_Sarawak%2C_Borneo%2C_Malaysia.JPG"
+                PhotoUrl = "orangutan.png"
             },
             new MonkeyDataModel
             {
                 Name = "Tamarin",
                 Family = "Callitrichidae",
                 Genus = "Saguinus",
-                PhotoUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tamarin_portrait_2_edit3.jpg/640px-Tamarin_portrait_2_edit3.jpg"
+                PhotoUrl = "speak_no_evil_monkey.png"
             }
         };
     }
