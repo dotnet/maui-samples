@@ -1,46 +1,193 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="LiveActivityDemo.MainPage">
+             xmlns:local="clr-namespace:LiveActivityDemo"
+             x:Class="LiveActivityDemo.MainPage"
+             Title="Live Activity"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <!-- A lighter rose keeps 4.5:1 contrast in dark mode. -->
+        <Color x:Key="DestructiveTextDark">#FB7185</Color>
+
+        <!-- Outlined, lower-emphasis button for ending the Live Activity. -->
+        <Style x:Key="EndButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource DestructiveTextDark}}" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+            <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextDisabledLight}, Dark={StaticResource TextDisabledDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <!-- Numbered circle in the steps list. -->
+        <Style x:Key="StepNumber" TargetType="Border">
+            <Setter Property="WidthRequest" Value="28" />
+            <Setter Property="HeightRequest" Value="28" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        </Style>
+
+        <Style x:Key="StepNumberLabel" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterSemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+        </Style>
+
+        <Style x:Key="StepText" TargetType="Label" BasedOn="{StaticResource Body}">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+            <Setter Property="MinimumHeightRequest" Value="28" />
+        </Style>
+    </ContentPage.Resources>
 
     <ScrollView>
-        <VerticalStackLayout
-            Padding="30,15"
-            Spacing="25">
-            <Label
-                Text="(iOS) Live Activity"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1"/>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                                 Margin="0,12,0,0">
+                <Label Text="ActivityKit"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Live Activity"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Start, update, and end a Live Activity that appears on the Lock Screen and in the Dynamic Island."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
 
-            <Label Text="This sample demonstrates starting, updating, and ending a Live Activity on iOS 16.1+. Display includes a lock screen widget and dynamic island display.&#10;&#10;1. Tap Start&#10;2. Lock the phone and observe the widget&#10;3. Unlock and observe the dynamic island&#10;4. Click update to see the displays change&#10;5. Tap End"/>
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="10">
+                    <Border Style="{StaticResource StepNumber}">
+                        <Label Text="1" Style="{StaticResource StepNumberLabel}" />
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="Tap Start."
+                           Style="{StaticResource StepText}" />
 
-            <Label
-                TextColor="Purple"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                x:Name="StatusTxt"/>
+                    <Border Grid.Row="1"
+                            Style="{StaticResource StepNumber}">
+                        <Label Text="2" Style="{StaticResource StepNumberLabel}" />
+                    </Border>
+                    <Label Grid.Row="1"
+                           Grid.Column="1"
+                           Text="Lock the phone and look at the Lock Screen widget."
+                           Style="{StaticResource StepText}" />
 
-            <Button
-                x:Name="StartBtn"
-                Text="Start"
-                SemanticProperties.Hint="Start the live activity"
-                Clicked="StartBtn_Clicked"
-                HorizontalOptions="Fill"/>
+                    <Border Grid.Row="2"
+                            Style="{StaticResource StepNumber}">
+                        <Label Text="3" Style="{StaticResource StepNumberLabel}" />
+                    </Border>
+                    <Label Grid.Row="2"
+                           Grid.Column="1"
+                           Text="Unlock it and look at the Dynamic Island."
+                           Style="{StaticResource StepText}" />
 
-            <Button
-                x:Name="UpdateBtn"
-                Text="Update (+10%)"
-                SemanticProperties.Hint="Update the live activity progress"
-                Clicked="UpdateBtn_Clicked"
-                HorizontalOptions="Fill"/>
+                    <Border Grid.Row="3"
+                            Style="{StaticResource StepNumber}">
+                        <Label Text="4" Style="{StaticResource StepNumberLabel}" />
+                    </Border>
+                    <Label Grid.Row="3"
+                           Grid.Column="1"
+                           Text="Tap Update to see both displays change."
+                           Style="{StaticResource StepText}" />
 
-            <Button
-                x:Name="EndBtn"
-                Text="End"
-                SemanticProperties.Hint="End the live activity"
-                Clicked="EndBtn_Clicked"
-                HorizontalOptions="Fill"/>
-        </VerticalStackLayout>
+                    <Border Grid.Row="4"
+                            Style="{StaticResource StepNumber}">
+                        <Label Text="5" Style="{StaticResource StepNumberLabel}" />
+                    </Border>
+                    <Label Grid.Row="4"
+                           Grid.Column="1"
+                           Text="Tap End."
+                           Style="{StaticResource StepText}" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}">
+                            <Label Text="{x:Static local:MaterialIcons.Bolt}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="22"
+                                   TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Status"
+                                   Style="{StaticResource Caption}" />
+                            <Label x:Name="StatusTxt"
+                                   Text="Ready"
+                                   Style="{StaticResource Value}"
+                                   HorizontalTextAlignment="Start"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button x:Name="StartBtn"
+                            Text="Start"
+                            SemanticProperties.Hint="Start the live activity"
+                            Clicked="StartBtn_Clicked" />
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+                        <Button x:Name="UpdateBtn"
+                                Text="Update (+10%)"
+                                Style="{StaticResource TonalButton}"
+                                Padding="8,12"
+                                SemanticProperties.Hint="Update the live activity progress"
+                                Clicked="UpdateBtn_Clicked" />
+                        <Button x:Name="EndBtn"
+                                Grid.Column="1"
+                                Text="End"
+                                Style="{StaticResource EndButton}"
+                                Padding="8,12"
+                                SemanticProperties.Hint="End the live activity"
+                                Clicked="EndBtn_Clicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="Live Activities need iOS 16.1 or later, on an iPhone or simulator that supports them. On Android, Mac Catalyst, and Windows, the buttons only show &quot;iOS only&quot;."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+        </Grid>
     </ScrollView>
-
 </ContentPage>
