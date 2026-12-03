@@ -4,7 +4,23 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ShellMixedSample"
-    Shell.FlyoutBehavior="Flyout">
+    xmlns:controls="clr-namespace:ShellMixedSample.Controls"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+    FlyoutBackdrop="#66000000">
+
+    <Shell.FlyoutHeader>
+        <controls:FlyoutHeader />
+    </Shell.FlyoutHeader>
+
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="24,*" Style="{StaticResource FlyoutItemLayout}">
+                <Label Text="{Binding FlyoutIcon, Converter={StaticResource FontImageSourceGlyph}}" Style="{StaticResource FlyoutItemIcon}" />
+                <Label Grid.Column="1" Text="{Binding Title}" Style="{StaticResource FlyoutItemLabel}" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
 
     <FlyoutItem Title="Flyout One" FlyoutIcon="{StaticResource IconOne}">
         <ShellContent
@@ -14,25 +30,25 @@
     </FlyoutItem>
     <FlyoutItem Title="Flyout Two" FlyoutIcon="{StaticResource IconTwo}">
         
-            <Tab Title="Tab 1" Icon="{StaticResource IconOne}">
+            <Tab Title="Tab 1" Icon="tab_one.png">
                 <ShellContent
                 Title="One"
                 ContentTemplate="{DataTemplate local:MainPage}"
                 Route="OnePage" />
             </Tab>
-            <Tab Title="Tab 2" Icon="{StaticResource IconTwo}">
+            <Tab Title="Tab 2" Icon="tab_two.png">
                 <ShellContent
                 Title="Two"
                 ContentTemplate="{DataTemplate local:MainPage}"
                 Route="TwoPage" />
             </Tab>
-            <Tab Title="Tab 3" Icon="{StaticResource IconThree}">
+            <Tab Title="Tab 3" Icon="tab_three.png">
                 <ShellContent
                 Title="Three"
                 ContentTemplate="{DataTemplate local:MainPage}"
                 Route="ThreePage" />
             </Tab>
-            <Tab Title="Tab 4" Icon="{StaticResource IconFour}">
+            <Tab Title="Tab 4" Icon="tab_four.png">
                 <ShellContent
                 Title="Four"
                 ContentTemplate="{DataTemplate local:MainPage}"
