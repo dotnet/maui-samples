@@ -1,8 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using ChatClientWithTools.ViewModels;
 using ChatClientWithTools.Services;
-using Fonts;
-using Syncfusion.Maui.Toolkit.Hosting;
 
 namespace ChatClientWithTools;
 
@@ -13,13 +11,24 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-			.ConfigureSyncfusionToolkit()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-				fonts.AddFont("FluentSystemIcons-Regular.ttf", FluentUI.FontFamily);
+				fonts.AddFont("Inter-Regular.ttf", "InterRegular");
+				fonts.AddFont("Inter-Medium.ttf", "InterMedium");
+				fonts.AddFont("Inter-SemiBold.ttf", "InterSemiBold");
+				fonts.AddFont("Inter-Bold.ttf", "InterBold");
+				fonts.AddFont("MaterialIconsRound-Regular.otf", "MaterialIcons");
 			});
+
+		// Remove the native text field border (iOS, Mac Catalyst) and underline (Android); the chat composer draws its own field.
+		Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping("NoBorder", (handler, view) =>
+		{
+#if IOS || MACCATALYST
+			handler.PlatformView.BorderStyle = UIKit.UITextBorderStyle.None;
+#elif ANDROID
+			handler.PlatformView.BackgroundTintList = Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+#endif
+		});
 
 		// Register ViewModels and Pages
 		builder.Services.AddSingleton<ChatViewModel>();
