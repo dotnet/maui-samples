@@ -138,13 +138,16 @@ public class MainViewController : UIViewController
     // the IntrinsicContentSize to the .NET MAUI view's SizeThatFits.
     class ContainerView : UIView
     {
+        nfloat _lastWidth;
+
         public ContainerView(UIView view)
         {
             AddSubview(view);
         }
 
+        // Measure at the width the stack view gives this view, so wrapping text gets its full height.
         public override CGSize IntrinsicContentSize =>
-            SizeThatFits(new CGSize(nfloat.MaxValue, nfloat.MaxValue));
+            SizeThatFits(new CGSize(Bounds.Width > 0 ? Bounds.Width : nfloat.MaxValue, nfloat.MaxValue));
 
         public override CGSize SizeThatFits(CGSize size) =>
             Subviews?.FirstOrDefault()?.SizeThatFits(size) ?? CGSize.Empty;
@@ -153,6 +156,12 @@ public class MainViewController : UIViewController
         {
             if (Subviews?.FirstOrDefault() is { } view)
                 view.Frame = Bounds;
+
+            if (Bounds.Width != _lastWidth)
+            {
+                _lastWidth = Bounds.Width;
+                InvalidateIntrinsicContentSize();
+            }
         }
 
         public override void SetNeedsLayout()
