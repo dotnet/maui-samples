@@ -16,15 +16,20 @@ Push notifications deliver information from a backend system to a client app. Ap
 
 This sample demonstrates the use of Azure Notification Hubs via a backend service to send push notifications to Android and iOS apps built with .NET Multi-platform App UI (.NET MAUI).  An ASP.NET Core Web API backend is used to handle device registration for the client, and to initiate a push notification. These operations are handled using the [Microsoft.Azure.NotificationHubs](https://www.nuget.org/packages/Microsoft.Azure.NotificationHubs/) NuGet package.
 
-Notifications will appear in the notification center when the app is stopped or in the background:
+The app shows whether this device is registered (including a registration from an earlier session), the result of the last Register or Deregister request (including any error), and how a notification travels from the app to PushNotificationsAPI, Azure Notification Hubs, and FCM or APNs. Until you configure the backend, it shows a **Setup needed** status that explains what's missing.
 
-![Android app screenshot](Screenshots/action-received-android.png "Android app screenshot")
-![iOS app screenshot](Screenshots/action-received-ios.png "iOS app screenshot")
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/pushnotifications-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/pushnotifications-light.png">
+  <img alt="The registration status and how-it-works cards on iOS and Android" src="images/pushnotifications-light.png">
+</picture>
 
-If a notification contains an action and is received when app is in the foreground, or where a notification is used to launch the application from notification center, a message is presented identifying the action specified:
+Notifications appear in the notification center when the app is stopped or in the background:
 
 ![Android push notification screenshot](Screenshots/push-notification-android.png "Android push notification screenshot")
 ![iOS push notification screenshot](Screenshots/push-notification-ios.png "iOS push notification screenshot")
+
+If a notification contains an action and is received while the app is in the foreground, or a notification is used to launch the app from the notification center, the app shows an alert that names the action, such as **ActionA action received**.
 
 In this sample, registration and de-registration is performed in response to user input, to allow this functionality to be explored and tested more easily. In a production app you would typically perform the registration and de-registration actions during the appropriate point in the app lifecycle, without requiring explicit user input.
 
@@ -68,8 +73,14 @@ Before running the sample you'll need to:
 1. Use the [Secret Manager tool](https://learn.microsoft.com/aspnet/core/security/app-secrets#secret-manager) to set values for `NotificationHub:Name`, `NotificationHub:ConnectionString`, and `Authentication:ApiKey`. Alternatively, if you publish the backend service to Azure App Service, these keys and values should be added to the app settings for the API app.
 1. Update the mobile app config (*Config.cs* in the **PushNotificationsDemo** project) to use the api key and service endpoint values.
 1. Update the `<ApplicationId>` value in the project file (.csproj) to match the value you defined when creating your Firebase project, and when registering your iOS app for push notifications.
-1. Add your *google-services.json* file to the *Platforms/Android* folder of the **PushNotificationsDemo** project.
+1. Add your *google-services.json* file to the *Platforms/Android* folder of the **PushNotificationsDemo** project. The project file picks it up automatically with the `GoogleServicesJson` build action. Don't commit this file to source control. Without it, the app still starts, but registering on Android fails because there's no Firebase token.
 1. **For iOS entitlements**: The iOS entitlements file has been renamed to `Entitlements.plist.txt` to allow the sample to build without requiring a valid provisioning profile. For production deployment, rename this file back to `Entitlements.plist` and ensure you have proper iOS code signing configured.
 1. Ensure that the appropriate certificate and provisioning profile has been downloaded and is being used for bundle signing on iOS, if you intend to run the sample on a physical device.
 
 For more information about this sample, including full instructions for all these steps, see [Send push notifications to .NET MAUI apps using Azure Notification Hubs via a backend service](https://learn.microsoft.com/dotnet/maui/data-cloud/push-notifications).
+
+## Styling and assets
+
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the light and dark color tokens and the styles the page uses.
+- The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
+- The bell is a 3D [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License), bundled in `Resources/Images/Emoji` with its license file.
