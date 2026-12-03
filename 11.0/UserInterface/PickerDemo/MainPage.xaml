@@ -11,6 +11,28 @@
              SafeAreaEdges="Container">
 
     <ContentPage.Resources>
+        <!-- The theme toggle's items. MainPage.xaml.cs assigns them to ItemsSource after InitializeComponent,
+             because SfSegmentedControl 1.0.12 crashes on Android if ItemsSource is set before the control has a parent. -->
+        <x:Array x:Key="ThemeItems" Type="{x:Type sf:SfSegmentItem}">
+            <!-- Sun and moon glyphs from the Fluent System Icons font (Resources/Fonts/FluentUI.cs). -->
+            <sf:SfSegmentItem>
+                <sf:SfSegmentItem.ImageSource>
+                    <FontImageSource Glyph="{x:Static f:FluentUI.weather_sunny_28_regular}"
+                                     FontFamily="{x:Static f:FluentUI.FontFamily}"
+                                     Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                                     Size="22" />
+                </sf:SfSegmentItem.ImageSource>
+            </sf:SfSegmentItem>
+            <sf:SfSegmentItem>
+                <sf:SfSegmentItem.ImageSource>
+                    <FontImageSource Glyph="{x:Static f:FluentUI.weather_moon_28_regular}"
+                                     FontFamily="{x:Static f:FluentUI.FontFamily}"
+                                     Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                                     Size="22" />
+                </sf:SfSegmentItem.ImageSource>
+            </sf:SfSegmentItem>
+        </x:Array>
+
         <!-- A color chip that shows one of the dialog colors of the CustomPicker. -->
         <Style x:Key="Swatch" TargetType="Border">
             <Setter Property="WidthRequest" Value="28" />
@@ -138,27 +160,6 @@
                         <sf:SfSegmentedControl.SelectionIndicatorSettings>
                             <sf:SelectionIndicatorSettings Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
                         </sf:SfSegmentedControl.SelectionIndicatorSettings>
-                        <sf:SfSegmentedControl.ItemsSource>
-                            <x:Array Type="{x:Type sf:SfSegmentItem}">
-                                <!-- Sun and moon glyphs from the Fluent System Icons font (Resources/Fonts/FluentUI.cs). -->
-                                <sf:SfSegmentItem>
-                                    <sf:SfSegmentItem.ImageSource>
-                                        <FontImageSource Glyph="{x:Static f:FluentUI.weather_sunny_28_regular}"
-                                                         FontFamily="{x:Static f:FluentUI.FontFamily}"
-                                                         Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
-                                                         Size="22" />
-                                    </sf:SfSegmentItem.ImageSource>
-                                </sf:SfSegmentItem>
-                                <sf:SfSegmentItem>
-                                    <sf:SfSegmentItem.ImageSource>
-                                        <FontImageSource Glyph="{x:Static f:FluentUI.weather_moon_28_regular}"
-                                                         FontFamily="{x:Static f:FluentUI.FontFamily}"
-                                                         Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
-                                                         Size="22" />
-                                    </sf:SfSegmentItem.ImageSource>
-                                </sf:SfSegmentItem>
-                            </x:Array>
-                        </sf:SfSegmentedControl.ItemsSource>
                     </sf:SfSegmentedControl>
                 </Grid>
             </Border>
