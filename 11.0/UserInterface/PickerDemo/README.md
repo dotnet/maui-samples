@@ -14,7 +14,7 @@ For more information about this sample, see [Picker](https://learn.microsoft.com
 
 ## How the handler works
 
-- **Android**: colors the `AlertDialog` window and wraps its list adapter to color each item.
+- **Android**: colors the `AlertDialog` window, and gives each list row a `ColorStateList` so the checked item uses the selected color.
 - **iOS**: colors the `UIPickerView` and uses a custom delegate to color the selected row.
 - **Mac Catalyst**: finds the presented `UIAlertController` and colors its embedded `UIPickerView`.
 - **Windows**: styles the `ComboBox` items through `ComboBox.Resources`.
