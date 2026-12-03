@@ -1,4 +1,4 @@
-﻿namespace Weather;
+namespace Weather;
 
 public partial class MainPage : ContentPage
 {
@@ -23,6 +23,14 @@ public partial class MainPage : ContentPage
             WeatherData? weatherData = await _restService.GetWeatherData(requestUri);
             BindingContext = weatherData;
         }
+    }
+
+    // Show the weather when there's data, and a hint until then.
+    protected override void OnBindingContextChanged()
+    {
+        base.OnBindingContextChanged();
+        emptyState.IsVisible = BindingContext is null;
+        weatherView.IsVisible = BindingContext is not null;
     }
 
     string GenerateRequestUri(string endpoint)
