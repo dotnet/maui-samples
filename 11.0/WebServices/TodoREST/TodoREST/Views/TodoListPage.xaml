@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:local="clr-namespace:TodoREST"
+             xmlns:converters="clr-namespace:TodoREST.Converters"
              xmlns:models="clr-namespace:TodoREST.Models"
              x:Class="TodoREST.Views.TodoListPage"
              Title="Todo">
@@ -8,27 +10,110 @@
         <ToolbarItem Text="Add Item" Clicked="OnAddItemClicked">
             <ToolbarItem.IconImageSource>
                 <OnPlatform x:TypeArguments="ImageSource">
-                    <On Platform="Android, WinUI" Value="plus.png" />
+                    <On Platform="Android, WinUI">
+                        <FontImageSource FontFamily="MaterialIcons"
+                                         Glyph="{x:Static local:MaterialIcons.Add}"
+                                         Size="26"
+                                         Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                    </On>
                 </OnPlatform>
             </ToolbarItem.IconImageSource>
         </ToolbarItem>
     </ContentPage.ToolbarItems>
-    <CollectionView x:Name="collectionView"
-                    Margin="20"
-                    SelectionMode="Single"
-                    SelectionChanged="OnSelectionChanged">
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="models:TodoItem">
-                <Grid Padding="20,0,0,0"
-                      ColumnDefinitions="0.9*, 0.1*">
-                    <Label Text="{Binding Name}" 
-                           VerticalTextAlignment="Center" />
-                    <Image Grid.Column="1"
-                           Source="check.png" 
-                           IsVisible="{Binding Done}"
-                           HorizontalOptions="End" />
+
+    <!-- The page shows its own large title, so the navigation bar only shows the Add Item button. -->
+    <Shell.TitleView>
+        <Grid />
+    </Shell.TitleView>
+
+    <ContentPage.Resources>
+        <converters:TodoSummaryConverter x:Key="TodoSummary" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Padding="20,0,20,14" Spacing="4">
+            <HorizontalStackLayout Spacing="6">
+                <Label Style="{StaticResource SourceIcon}" Text="{x:Static local:MaterialIcons.Cloud}" />
+                <Label Style="{StaticResource SourceLabel}" Text="From the TodoAPI REST service" />
+            </HorizontalStackLayout>
+            <Label Style="{StaticResource TodoTitle}"
+                   Text="Todo"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Style="{StaticResource Lead}"
+                   Text="{Binding ItemsSource, Source={x:Reference collectionView}, x:DataType=CollectionView, Converter={StaticResource TodoSummary}}" />
+            <ProgressBar Margin="0,10,0,0"
+                         Progress="{Binding ItemsSource, Source={x:Reference collectionView}, x:DataType=CollectionView, Converter={StaticResource TodoSummary}, ConverterParameter=Progress}" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="collectionView"
+                        Grid.Row="1"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <Grid Style="{StaticResource TodoItemRoot}">
+                        <Border Style="{StaticResource TodoCard}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Style="{StaticResource CheckCircle}">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Done}" Value="True">
+                                            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <!-- The glyph is only visible for done items, so screen readers announce "Done". -->
+                                    <Label Style="{StaticResource CheckGlyph}"
+                                           Text="{x:Static local:MaterialIcons.Check}"
+                                           IsVisible="{Binding Done}"
+                                           SemanticProperties.Description="Done" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Style="{StaticResource ItemName}" Text="{Binding Name}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Done}" Value="True">
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label Style="{StaticResource ItemNotes}" Text="{Binding Notes}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Notes}" Value="{x:Null}">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Notes}" Value="">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource Chevron}"
+                                       Text="{x:Static local:MaterialIcons.ChevronRight}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <!-- RestService returns an empty list both when there are no items and when the
+                 web service can't be reached, so the empty view covers both cases. -->
+            <CollectionView.EmptyView>
+                <Grid Padding="40,24">
+                    <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Image Source="memo.png"
+                               WidthRequest="112"
+                               HeightRequest="112"
+                               HorizontalOptions="Center"
+                               AutomationProperties.IsInAccessibleTree="False" />
+                        <Label Style="{StaticResource TodoSubtitle}"
+                               Text="Nothing to do yet"
+                               HorizontalTextAlignment="Center" />
+                        <Label Style="{StaticResource Lead}"
+                               Text="Add an item to write down your first task. Expected to see tasks? Make sure the TodoAPI web service is running."
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
                 </Grid>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-    </CollectionView>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
 </ContentPage>

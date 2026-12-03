@@ -49,8 +49,16 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-		<MauiFont Include="Resources\Fonts\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,187" />
+
+		<!-- 3D Fluent Emoji by Microsoft (MIT), 256 px source images -->
+		<MauiImage Include="Resources\Images\Emoji\*.png" BaseSize="128,128" />
+
+		<!-- Custom Fonts: Inter and Young Serif (SIL OFL 1.1), Material Icons Round (Apache 2.0) -->
+		<MauiFont Include="Resources\Fonts\*.ttf;Resources\Fonts\*.otf" />
+
+		<!-- Font and image licenses, shipped with the app as the licenses require -->
+		<MauiAsset Include="Resources\Fonts\*-LICENSE.txt;Resources\Images\Emoji\*-LICENSE.txt" LogicalName="Licenses\%(Filename)%(Extension)" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
@@ -58,8 +66,6 @@
 
 	<ItemGroup>
 	  <None Remove="Platforms\Android\Resources\xml\network_security_config.xml" />
-	  <None Remove="Resources\Images\check.png" />
-	  <None Remove="Resources\Images\plus.png" />
 	</ItemGroup>
 
 	<ItemGroup>
