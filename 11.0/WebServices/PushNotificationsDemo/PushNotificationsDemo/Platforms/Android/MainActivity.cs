@@ -24,7 +24,18 @@ namespace PushNotificationsDemo
             base.OnCreate(savedInstanceState);
 
             if (DeviceInstallationService.NotificationsSupported)
-                FirebaseMessaging.Instance.GetToken().AddOnSuccessListener(this);
+            {
+                try
+                {
+                    FirebaseMessaging.Instance.GetToken().AddOnSuccessListener(this);
+                }
+                catch (Java.Lang.IllegalStateException ex)
+                {
+                    // Firebase isn't initialized when google-services.json hasn't been added to the project.
+                    // The app still starts, and registering reports that there's no FCM token.
+                    System.Diagnostics.Debug.WriteLine(ex.Message);
+                }
+            }
 
             ProcessNotificationsAction(Intent);
         }

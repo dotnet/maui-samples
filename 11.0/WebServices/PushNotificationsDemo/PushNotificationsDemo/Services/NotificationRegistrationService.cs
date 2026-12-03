@@ -7,7 +7,7 @@ namespace PushNotificationsDemo.Services;
 public class NotificationRegistrationService : INotificationRegistrationService
 {
     const string RequestUrl = "api/notifications/installations";
-    const string CachedDeviceTokenKey = "cached_device_token";
+    internal const string CachedDeviceTokenKey = "cached_device_token";
     const string CachedTagsKey = "cached_tags";
 
     string _baseApiUrl;
