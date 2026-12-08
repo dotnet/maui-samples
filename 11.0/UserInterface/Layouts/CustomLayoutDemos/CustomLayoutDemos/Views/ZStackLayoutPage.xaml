@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
+             x:Class="CustomLayoutDemos.Views.ZStackLayoutPage"
+             Title="ZStack layout">
+    <!-- The labels need more width than the other layout demos, so the page has less padding. -->
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
+            <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
+            <Label Text="ZStack layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="ZStackLayout gives every child the same bounds, so the labels' VerticalOptions place them over the image." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <layouts:ZStackLayout Margin="20"
+                                  HorizontalOptions="Center"
+                                  VerticalOptions="Center">
+                <Image Source="dotnet_bot.png"
+                       Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                       WidthRequest="300"
+                       HeightRequest="372"
+                       HorizontalOptions="Center" />
+                <Label Text="Text over the image, aligned to the top."
+                       TextColor="{StaticResource Orange}"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       VerticalOptions="Start"
+                       HorizontalOptions="Center" />
+                <!-- The middle label sits on the rocket, so a dark glow keeps the white text readable. -->
+                <Label Text="Text over the image, in the middle."
+                       TextColor="{StaticResource White}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center">
+                    <Label.Shadow>
+                        <Shadow Brush="{StaticResource Black}"
+                                Opacity="1"
+                                Radius="10"
+                                Offset="0,1" />
+                    </Label.Shadow>
+                </Label>
+                <Label Text="Text over the image, aligned to the bottom."
+                       TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       VerticalOptions="End"
+                       HorizontalOptions="Center" />
+            </layouts:ZStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SolitaireEncryption.SolitairePage"
+             SafeAreaEdges="Container"
+             Title="Solitaire">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,12,20,24"
+                                 Spacing="14">
+
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="14">
+                    <Image Source="joker.png"
+                           WidthRequest="60"
+                           HeightRequest="60"
+                           Rotation="-8"
+                           SemanticProperties.Description="A joker playing card" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center">
+                        <Label Text="A POCKET CIPHER"
+                               Style="{StaticResource Overline}" />
+                        <Label Text="Solitaire"
+                               Style="{StaticResource AppTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="Bruce Schneier's encryption algorithm from Neal Stephenson's novel Cryptonomicon. Enter the plaintext and a key to encrypt, or the ciphertext and the key to decrypt."
+                       Style="{StaticResource Body}" />
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="MESSAGE"
+                               Style="{StaticResource FieldLabel}" />
+                        <Entry x:Name="plaintext"
+                               Placeholder="Plaintext or ciphertext" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout>
+                        <Label Text="KEY"
+                               Style="{StaticResource FieldLabel}" />
+                        <Entry x:Name="key"
+                               Placeholder="Key" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+                    <Button Text="Encrypt"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="EncryptClicked" />
+                    <Button Text="Decrypt"
+                            Grid.Column="1"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="DecryptClicked" />
+                </Grid>
+
+                <Border Style="{StaticResource Tape}">
+                    <VerticalStackLayout>
+                        <Label Text="RESULT"
+                               Style="{StaticResource FieldLabel}" />
+                        <Entry x:Name="ciphertext"
+                               Placeholder="Result appears here"
+                               IsReadOnly="True"
+                               Style="{StaticResource ResultEntry}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer -->
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="10"
+                             Padding="20,8,20,16">
+            <HorizontalStackLayout Spacing="14"
+                                   HorizontalOptions="Center"
+                                   SemanticProperties.Description="Spades, hearts, diamonds, clubs">
+                <Label Text="&#x2660;&#xFE0E;" Style="{StaticResource Suit}" />
+                <Label Text="&#x2665;&#xFE0E;" Style="{StaticResource RedSuit}" />
+                <Label Text="&#x2666;&#xFE0E;" Style="{StaticResource RedSuit}" />
+                <Label Text="&#x2663;&#xFE0E;" Style="{StaticResource Suit}" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="8"
+                                   HorizontalOptions="Center">
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="24"
+                       SemanticProperties.Description="The .NET bot on a rocket" />
+                <Label Text="Made with .NET MAUI"
+                       Style="{StaticResource Body}"
+                       FontSize="14"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

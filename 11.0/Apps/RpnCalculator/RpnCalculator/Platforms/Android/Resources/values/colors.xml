@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match the calculator body in Resources/Styles/Colors.xaml. -->
+    <color name="colorPrimary">#ECE7DD</color>
+    <color name="colorPrimaryDark">#ECE7DD</color>
+    <color name="colorAccent">#E8962E</color>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameOfLife.MainPage"
+             SafeAreaEdges="Container"
+             Title="Game of Life">
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          RowSpacing="14"
+          Padding="20,8,20,16">
+
+        <Grid ColumnDefinitions="Auto,*"
+              ColumnSpacing="12">
+            <Image Source="microbe.png"
+                   WidthRequest="46"
+                   HeightRequest="46"
+                   SemanticProperties.Description="A microbe" />
+            <VerticalStackLayout Grid.Column="1"
+                                 VerticalOptions="Center">
+                <Label Text="CONWAY · 1970"
+                       Style="{StaticResource Overline}" />
+                <Label Text="Game of Life"
+                       Style="{StaticResource AppTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- The culture plate. MainPage.xaml.cs fills it with GameCell views. -->
+        <Border Grid.Row="1"
+                Style="{StaticResource Plate}">
+            <AbsoluteLayout x:Name="absoluteLayout"
+                            SizeChanged="OnLayoutSizeChanged" />
+        </Border>
+
+        <Label Grid.Row="2"
+               Text="Tap cells to bring them to life, then press Run!"
+               Style="{StaticResource Hint}"
+               HorizontalTextAlignment="Center" />
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="10">
+            <Button x:Name="runButton"
+                    Text="Run!"
+                    Style="{StaticResource RunButton}"
+                    Clicked="OnRunButtonClicked" />
+            <Button x:Name="clearButton"
+                    Grid.Column="1"
+                    Text="Clear"
+                    Style="{StaticResource LabButton}"
+                    Clicked="OnClearButtonClicked" />
+            <Button Grid.Column="2"
+                    Text="About"
+                    Style="{StaticResource LabButton}"
+                    Clicked="OnAboutButtonClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

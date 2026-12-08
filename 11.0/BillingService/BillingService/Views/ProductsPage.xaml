@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BillingService.ViewModels"
+             xmlns:syncfusion="http://schemas.syncfusion.com/maui/toolkit"
+             xmlns:models="clr-namespace:BillingService.Models"
+             xmlns:local="clr-namespace:BillingService"
+             x:Class="BillingService.Views.ProductsPage"
+             x:DataType="vm:ProductsViewModel"
+             Title="{Binding Title}">
+
+    <Grid Style="{StaticResource DemoLayout}"
+          Padding="20,16,20,20"
+          RowDefinitions="Auto,*,Auto">
+
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="In-app purchases"
+                   Style="{StaticResource Eyebrow}" />
+            <Label Text="License marketplace"
+                   Style="{StaticResource Title1}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Buy a license through Google Play Billing or StoreKit, or restore the ones you already own."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- Shown only while the catalog loads for the first time; purchases and restores keep the list visible -->
+        <syncfusion:SfShimmer x:Name="shimmer"
+                              Grid.Row="1"
+                              Background="Transparent"
+                              Fill="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource SurfaceVariantDark}}"
+                              WaveColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource OutlineDark}}">
+            <!-- The shimmer draws a placeholder for every ShimmerView and BoxView in its CustomView -->
+            <syncfusion:SfShimmer.IsActive>
+                <MultiBinding Converter="{StaticResource InitialLoadConverter}">
+                    <Binding Path="IsLoading" />
+                    <Binding Path="Products.Count" />
+                </MultiBinding>
+            </syncfusion:SfShimmer.IsActive>
+            <syncfusion:SfShimmer.CustomView>
+                <VerticalStackLayout Spacing="12">
+                    <syncfusion:ShimmerView ShapeType="RoundedRectangle"
+                                            WidthRequest="150"
+                                            HeightRequest="14"
+                                            Margin="4,0,0,12"
+                                            HorizontalOptions="Start" />
+                    <VerticalStackLayout Spacing="12">
+                        <BindableLayout.ItemsSource>
+                            <x:Array Type="{x:Type x:Int32}">
+                                <x:Int32>1</x:Int32>
+                                <x:Int32>2</x:Int32>
+                                <x:Int32>3</x:Int32>
+                            </x:Array>
+                        </BindableLayout.ItemsSource>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:Int32">
+                                <Grid ColumnDefinitions="72,*"
+                                      RowDefinitions="72,48"
+                                      ColumnSpacing="12"
+                                      RowSpacing="14"
+                                      Padding="16">
+                                    <BoxView WidthRequest="64"
+                                             HeightRequest="64"
+                                             CornerRadius="18"
+                                             HorizontalOptions="Start"
+                                             VerticalOptions="End" />
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="10"
+                                                         VerticalOptions="Center">
+                                        <syncfusion:ShimmerView ShapeType="RoundedRectangle"
+                                                                WidthRequest="140"
+                                                                HeightRequest="16"
+                                                                HorizontalOptions="Start" />
+                                        <syncfusion:ShimmerView ShapeType="RoundedRectangle"
+                                                                HeightRequest="12" />
+                                        <syncfusion:ShimmerView ShapeType="RoundedRectangle"
+                                                                WidthRequest="100"
+                                                                HeightRequest="10"
+                                                                HorizontalOptions="Start" />
+                                    </VerticalStackLayout>
+                                    <BoxView Grid.Row="1"
+                                             WidthRequest="96"
+                                             HeightRequest="34"
+                                             CornerRadius="12"
+                                             HorizontalOptions="Start"
+                                             VerticalOptions="Center" />
+                                    <BoxView Grid.Row="1"
+                                             Grid.Column="1"
+                                             WidthRequest="120"
+                                             CornerRadius="14"
+                                             HorizontalOptions="End" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </syncfusion:SfShimmer.CustomView>
+
+            <syncfusion:SfShimmer.Content>
+                <CollectionView ItemsSource="{Binding Products}">
+
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical"
+                                           ItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.Header>
+                        <Label Text="Available licenses"
+                               Style="{StaticResource SectionHeader}"
+                               Margin="4,0,0,12" />
+                    </CollectionView.Header>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Product">
+                            <Border Style="{StaticResource Card}"
+                                    Padding="16">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border"
+                                                 Binding="{Binding IsOwned}"
+                                                 Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Green}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+
+                                <Grid ColumnDefinitions="72,*"
+                                      RowDefinitions="Auto,Auto"
+                                      ColumnSpacing="12"
+                                      RowSpacing="14">
+
+                                    <!-- Product art with a check badge once the product is owned -->
+                                    <Grid WidthRequest="72"
+                                          HeightRequest="72"
+                                          VerticalOptions="Start">
+                                        <Border WidthRequest="64"
+                                                HeightRequest="64"
+                                                HorizontalOptions="Start"
+                                                VerticalOptions="End"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 18"
+                                                Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                                            <Image Source="{Binding ImageUrl}"
+                                                   WidthRequest="44"
+                                                   HeightRequest="44"
+                                                   SemanticProperties.Description="{Binding Name}" />
+                                        </Border>
+                                        <Border IsVisible="{Binding IsOwned}"
+                                                WidthRequest="26"
+                                                HeightRequest="26"
+                                                HorizontalOptions="End"
+                                                VerticalOptions="Start"
+                                                StrokeThickness="2"
+                                                StrokeShape="RoundRectangle 13"
+                                                Stroke="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+                                                Background="{StaticResource Green}">
+                                            <Label Text="{x:Static local:MaterialIcons.Check}"
+                                                   Style="{StaticResource Icon}"
+                                                   FontSize="16"
+                                                   TextColor="{StaticResource White}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Spacing="2"
+                                                         VerticalOptions="Center">
+                                        <Label Text="{Binding Name}"
+                                               Style="{StaticResource Headline}"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Description}"
+                                               Style="{StaticResource Caption}"
+                                               FontSize="14"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Id}"
+                                               Style="{StaticResource Caption}"
+                                               FontFamily="InterMedium"
+                                               FontSize="12"
+                                               TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}"
+                                               Margin="0,2,0,0" />
+                                    </VerticalStackLayout>
+
+                                    <Grid Grid.Row="1"
+                                          Grid.ColumnSpan="2"
+                                          ColumnDefinitions="Auto,*">
+                                        <Border StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 12"
+                                                Padding="12,6"
+                                                VerticalOptions="Center"
+                                                Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                                            <Label Text="{Binding Price}"
+                                                   FontFamily="InterBold"
+                                                   FontSize="17"
+                                                   TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                        </Border>
+
+                                        <Button Grid.Column="1"
+                                                Text="{Binding IsOwned, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Owned|Buy now'}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=PurchaseCommand}"
+                                                CommandParameter="{Binding .}"
+                                                IsEnabled="{Binding IsOwned, Converter={StaticResource InverseBoolConverter}}"
+                                                HorizontalOptions="End"
+                                                MinimumWidthRequest="120" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Spacing="12"
+                                             Padding="24,32"
+                                             VerticalOptions="Center">
+                            <Image Source="shopping_bags.png"
+                                   WidthRequest="96"
+                                   HeightRequest="96"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Store unavailable"
+                                   Style="{StaticResource Title2}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="The billing service couldn't load any products. Make sure the device is signed in to Google Play or the App Store, then try again."
+                                   Style="{StaticResource BodySecondary}"
+                                   HorizontalTextAlignment="Center" />
+                            <Button Text="Refresh"
+                                    Style="{StaticResource TonalButton}"
+                                    Command="{Binding LoadProductsCommand}"
+                                    HorizontalOptions="Center"
+                                    Margin="0,4,0,0" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.Footer>
+                        <Border Style="{StaticResource Hint}"
+                                Margin="0,16,0,8">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="10">
+                                <Label Text="{x:Static local:MaterialIcons.Info}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="20"
+                                       VerticalOptions="Start"
+                                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                <Label Grid.Column="1"
+                                       Style="{StaticResource HintLabel}"
+                                       Text="Sample catalog: until you create Team_license, Global_license, and Unlimited_license in Google Play Console or App Store Connect, names and prices come from BaseBillingService and Team License starts as owned. Buying needs a store-signed build and a test account." />
+                            </Grid>
+                        </Border>
+                    </CollectionView.Footer>
+                </CollectionView>
+            </syncfusion:SfShimmer.Content>
+        </syncfusion:SfShimmer>
+
+        <Button Grid.Row="2"
+                Text="Restore purchases"
+                Style="{StaticResource TonalButton}"
+                Command="{Binding RestorePurchasesCommand}"
+                IsEnabled="{Binding IsLoading, Converter={StaticResource InverseBoolConverter}}" />
+    </Grid>
+</ContentPage>

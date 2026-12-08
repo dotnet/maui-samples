@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:sensors="clr-namespace:Microsoft.Maui.Devices.Sensors;assembly=Microsoft.Maui.Essentials"
+             x:Class="WorkingWithMaps.Views.PinPage"
+             Title="Pins">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Pin · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Pins" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Tap a pin to open its info window. Add more pins to try MarkerClicked (Boardwalk) and InfoWindowClicked (Wharf)." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <maps:Map x:Name="map">
+                <x:Arguments>
+                    <maps:MapSpan>
+                        <x:Arguments>
+                            <sensors:Location>
+                                <x:Arguments>
+                                    <x:Double>36.9628066</x:Double>
+                                    <x:Double>-122.0194722</x:Double>
+                                </x:Arguments>
+                            </sensors:Location>
+                            <x:Double>0.01</x:Double>
+                            <x:Double>0.01</x:Double>
+                        </x:Arguments>
+                    </maps:MapSpan>
+                </x:Arguments>
+                <maps:Map.Pins>
+                    <maps:Pin
+                              Label="Santa Cruz"
+                              Address="The city with a boardwalk"
+                              Type="Place">
+                        <maps:Pin.Location>
+                            <sensors:Location>
+                                <x:Arguments>
+                                    <x:Double>36.9628066</x:Double>
+                                    <x:Double>-122.0194722</x:Double>
+                                </x:Arguments>
+                            </sensors:Location>
+                        </maps:Pin.Location>
+                    </maps:Pin>
+                </maps:Map.Pins>
+            </maps:Map>
+        </Border>
+
+        <Button Grid.Row="2"
+                Text="Add more pins"
+                Clicked="OnButtonClicked" />
+    </Grid>
+</ContentPage>

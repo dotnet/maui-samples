@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Word Puzzle styles. Fonts (registered in MauiProgram.cs):
+      ArchivoBlack                           - Archivo Black, SIL Open Font License 1.1
+      InterRegular, InterSemiBold, InterBold - Inter, SIL Open Font License 1.1
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <LinearGradientBrush x:Key="ClothLight" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource ClothTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource ClothBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ClothDark" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource ClothTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource ClothBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="TrayLight" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource TrayTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource TrayBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="TrayDark" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource TrayTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource TrayBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource ClothLight}, Dark={StaticResource ClothDark}}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+    </Style>
+
+    <Style x:Key="AppTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="ArchivoBlack" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Subtitle" TargetType="Label">
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkSecondaryLight}, Dark={StaticResource InkSecondaryDark}}" />
+    </Style>
+
+    <Style x:Key="RandomizeButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="ArchivoBlack" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="CharacterSpacing" Value="1" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="Padding" Value="22,0" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TimePill" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PillLight}, Dark={StaticResource PillDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="Padding" Value="14,0,18,0" />
+    </Style>
+
+    <Style x:Key="TimeText" TargetType="Label">
+        <Setter Property="FontFamily" Value="ArchivoBlack" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- The wooden tray that holds the tiles -->
+    <Style x:Key="Tray" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource TrayLight}, Dark={StaticResource TrayDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.25" />
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

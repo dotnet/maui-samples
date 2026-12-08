@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:templates="clr-namespace:WorkingWithMaps.Templates"
+             xmlns:viewmodels="clr-namespace:WorkingWithMaps.ViewModels"
+             xmlns:models="clr-namespace:WorkingWithMaps.Models"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="WorkingWithMaps.Views.PinItemsSourcePage"
+             Title="Pin collection"
+             x:DataType="viewmodels:PinItemsSourcePageViewModel">
+    <ContentPage.Resources>
+        <!-- Five equal chips in one row, so the toolbar fits a phone without scrolling. -->
+        <Style x:Key="ToolbarChip"
+               TargetType="Button"
+               BasedOn="{StaticResource ChipButton}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinimumWidthRequest" Value="0" />
+        </Style>
+
+        <!--<templates:MapItemTemplateSelector x:Key="MapItemTemplateSelector">
+            <templates:MapItemTemplateSelector.DefaultTemplate>
+                <DataTemplate>
+                    <maps:Pin Location="{Binding Location}"
+                              Address="{Binding Address}"
+                              Label="{Binding Description}" />
+                </DataTemplate>
+            </templates:MapItemTemplateSelector.DefaultTemplate>
+            <templates:MapItemTemplateSelector.SanFranTemplate>
+                <DataTemplate>
+                    <maps:Pin Location="{Binding Location}"
+                              Address="{Binding Address}"
+                              Label="Xamarin!" />
+                </DataTemplate>
+            </templates:MapItemTemplateSelector.SanFranTemplate>    
+        </templates:MapItemTemplateSelector>-->
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Map.ItemsSource" Style="{StaticResource Eyebrow}" />
+            <Label Text="Pin collection" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Map.ItemsSource binds to a collection, and the ItemTemplate turns each item into a Pin. The buttons change the collection." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <maps:Map x:Name="map"
+                      MapClicked="OnMapClicked"
+                      ItemsSource="{Binding Positions}">
+                <!-- Alternatively, set ItemTemplateSelector to MapItemTemplateSelector -->
+                <maps:Map.ItemTemplate>
+                    <DataTemplate x:DataType="models:Position">
+                        <maps:Pin Location="{Binding Location}"
+                                  Address="{Binding Address}"
+                                  Label="{Binding Description}" />
+                    </DataTemplate>    
+                </maps:Map.ItemTemplate>
+            </maps:Map>
+        </Border>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*,*,*,*"
+              ColumnSpacing="6">
+            <Button Text="Add"
+                    Style="{StaticResource ToolbarChip}"
+                    Command="{Binding AddLocationCommand}" />
+            <Button Grid.Column="1"
+                    Text="Remove"
+                    Style="{StaticResource ToolbarChip}"
+                    Command="{Binding RemoveLocationCommand}" />
+            <Button Grid.Column="2"
+                    Text="Clear"
+                    Style="{StaticResource ToolbarChip}"
+                    Command="{Binding ClearLocationsCommand}" />
+            <Button Grid.Column="3"
+                    Text="Update"
+                    Style="{StaticResource ToolbarChip}"
+                    Command="{Binding UpdateLocationsCommand}" />
+            <Button Grid.Column="4"
+                    Text="Replace"
+                    Style="{StaticResource ToolbarChip}"
+                    Command="{Binding ReplaceLocationCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Game of Life colors: a culture plate in a lab. Pale agar by day,
+    glowing cells under the microscope lamp in dark mode.
+    Styles.xaml and GameCell.cs combine each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Lab bench -->
+    <Color x:Key="BenchLight">#F2F4EE</Color>
+    <Color x:Key="BenchDark">#0B1416</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkLight">#16302A</Color>
+    <Color x:Key="InkDark">#E3F5EE</Color>
+    <Color x:Key="InkSecondaryLight">#58716A</Color>
+    <Color x:Key="InkSecondaryDark">#8FAFA6</Color>
+
+    <!-- The culture plate and its cells -->
+    <Color x:Key="PlateLight">#D8E6CB</Color>
+    <Color x:Key="PlateDark">#0E2723</Color>
+    <Color x:Key="PlateRimLight">#B9CFA9</Color>
+    <Color x:Key="PlateRimDark">#1F4A42</Color>
+    <Color x:Key="DeadCellLight">#E9F1DF</Color>
+    <Color x:Key="DeadCellDark">#13332D</Color>
+    <Color x:Key="LiveCellLight">#1F8A4C</Color>
+    <Color x:Key="LiveCellDark">#6CF5A6</Color>
+
+    <!-- Buttons -->
+    <Color x:Key="AccentLight">#1F8A4C</Color>
+    <Color x:Key="AccentDark">#6CF5A6</Color>
+    <Color x:Key="OnAccentLight">#FFFFFF</Color>
+    <Color x:Key="OnAccentDark">#06231A</Color>
+    <Color x:Key="ChipLight">#E2EADB</Color>
+    <Color x:Key="ChipDark">#1A2E2B</Color>
+    <Color x:Key="CardLight">#FFFFFF</Color>
+    <Color x:Key="CardDark">#13211F</Color>
+
+</ResourceDictionary>

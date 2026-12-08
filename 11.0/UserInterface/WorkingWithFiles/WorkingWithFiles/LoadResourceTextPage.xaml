@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="WorkingWithFiles.LoadResourceTextPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithFiles"
+             Title="Text Resource">
+    <ContentPage.Resources>
+        <!-- The platform's monospace font, so the file reads like a code editor. -->
+        <OnPlatform x:Key="MonoFont" x:TypeArguments="x:String">
+            <On Platform="iOS, MacCatalyst" Value="Menlo" />
+            <On Platform="Android" Value="monospace" />
+            <On Platform="WinUI" Value="Consolas" />
+        </OnPlatform>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="GetManifestResourceStream" Style="{StaticResource Eyebrow}" />
+            <Label Text="Text Resource" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The text below is read from LibTextResource.txt, a file built into the app as an EmbeddedResource, with a StreamReader."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="16">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Sky}">
+                        <Label Text="{x:Static local:MaterialIcons.Description}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Embedded Resource Text File"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="Resources/Data/LibTextResource.txt"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <!-- Lines keep their original breaks; scroll sideways to read long lines. -->
+                <ScrollView Grid.Row="1"
+                            Orientation="Both">
+                    <Label x:Name="TextLabel"
+                           Text="Loading..."
+                           FontFamily="{StaticResource MonoFont}"
+                           FontSize="13"
+                           LineHeight="1.3"
+                           LineBreakMode="NoWrap" />
+                </ScrollView>
+            </Grid>
+        </Border>
+
+        <!-- The zero-width space (&#x200B;) lets the resource ID wrap before the file name, not inside it. -->
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Style="{StaticResource HintLabel}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="A resource ID is the default namespace plus the folder path and file name, separated by periods:&#x0a;" />
+                        <Span Text="WorkingWithFiles.Resources.Data.&#x200B;LibTextResource.txt"
+                              FontFamily="{StaticResource MonoFont}"
+                              FontSize="13" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </Border>
+    </Grid>
+</ContentPage>

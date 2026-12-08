@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BugSweeper"
+             x:Class="BugSweeper.MainPage"
+             SafeAreaEdges="Container"
+             Title="BugSweeper">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
+          RowSpacing="14"
+          Padding="20,8,20,20">
+
+        <HorizontalStackLayout Spacing="10"
+                               HorizontalOptions="Center">
+            <Image Source="ladybug.png"
+                   WidthRequest="40"
+                   HeightRequest="40"
+                   SemanticProperties.Description="A ladybug" />
+            <Label Text="BugSweeper"
+                   Style="{StaticResource AppTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+        </HorizontalStackLayout>
+
+        <!-- How to play -->
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="2"
+                             HorizontalOptions="Center">
+            <Label Style="{StaticResource Hint}"
+                   HorizontalTextAlignment="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Tap" FontFamily="InterBold" />
+                        <Span Text=" to flag or unflag a potential bug." />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Label Style="{StaticResource Hint}"
+                   HorizontalTextAlignment="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Double-tap" FontFamily="InterBold" />
+                        <Span Text=" if you're sure it's not a bug." />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Label Text="The first double-tap is always safe!"
+                   Style="{StaticResource HintEmphasis}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- Flagged bugs and elapsed time -->
+        <HorizontalStackLayout Grid.Row="2"
+                               Spacing="10"
+                               HorizontalOptions="Center">
+            <Border Style="{StaticResource StatPill}">
+                <HorizontalStackLayout Spacing="8">
+                    <Image Source="flag.png"
+                           WidthRequest="24"
+                           HeightRequest="24" />
+                    <Label Style="{StaticResource StatText}"
+                           x:DataType="local:Board">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding FlaggedTileCount, StringFormat='{0}'}"
+                                      BindingContext="{x:Reference board}" />
+                                <Span Text="{Binding BugCount, StringFormat=' / {0} bugs'}"
+                                      BindingContext="{x:Reference board}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </HorizontalStackLayout>
+            </Border>
+            <Border Style="{StaticResource StatPill}">
+                <HorizontalStackLayout Spacing="8">
+                    <Image Source="stopwatch.png"
+                           WidthRequest="24"
+                           HeightRequest="24" />
+                    <Label x:Name="timeLabel"
+                           Text="0:00"
+                           Style="{StaticResource StatText}" />
+                </HorizontalStackLayout>
+            </Border>
+        </HorizontalStackLayout>
+
+        <!-- Single-cell Grid for Board and overlays. -->
+        <Grid Grid.Row="3"
+              SizeChanged="OnBoardGridSizeChanged">
+            <!-- The board sits in a garden bed with a wooden frame. -->
+            <Border Style="{StaticResource BoardFrame}">
+                <Border Style="{StaticResource BoardClip}">
+                    <local:Board x:Name="board" />
+                </Border>
+            </Border>
+            <HorizontalStackLayout x:Name="congratulationsText"
+                                   Style="{StaticResource Ribbon}">
+                <Label Text="C" Style="{StaticResource BannerLetter}" />
+                <Label Text="O" Style="{StaticResource BannerLetter}" />
+                <Label Text="N" Style="{StaticResource BannerLetter}" />
+                <Label Text="G" Style="{StaticResource BannerLetter}" />
+                <Label Text="R" Style="{StaticResource BannerLetter}" />
+                <Label Text="A" Style="{StaticResource BannerLetter}" />
+                <Label Text="T" Style="{StaticResource BannerLetter}" />
+                <Label Text="U" Style="{StaticResource BannerLetter}" />
+                <Label Text="L" Style="{StaticResource BannerLetter}" />
+                <Label Text="A" Style="{StaticResource BannerLetter}" />
+                <Label Text="T" Style="{StaticResource BannerLetter}" />
+                <Label Text="I" Style="{StaticResource BannerLetter}" />
+                <Label Text="O" Style="{StaticResource BannerLetter}" />
+                <Label Text="N" Style="{StaticResource BannerLetter}" />
+                <Label Text="S" Style="{StaticResource BannerLetter}" />
+                <Label Text="!" Style="{StaticResource BannerLetter}" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout x:Name="consolationText"
+                                   Style="{StaticResource Ribbon}">
+                <Label Text="T" Style="{StaticResource BannerLetter}" />
+                <Label Text="O" Style="{StaticResource BannerLetter}" />
+                <Label Text="O" Style="{StaticResource BannerLetter}" />
+                <Label Text=" " Style="{StaticResource BannerLetter}" />
+                <Label Text="B" Style="{StaticResource BannerLetter}" />
+                <Label Text="A" Style="{StaticResource BannerLetter}" />
+                <Label Text="D" Style="{StaticResource BannerLetter}" />
+                <Label Text="!" Style="{StaticResource BannerLetter}" />
+            </HorizontalStackLayout>
+            <Button x:Name="playAgainButton"
+                    Text="Play another game?"
+                    Style="{StaticResource PlayAgainButton}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Margin="0,110,0,0"
+                    Clicked="OnplayAgainButtonClicked" />
+        </Grid>
+
+        <HorizontalStackLayout Grid.Row="4"
+                               Spacing="8"
+                               HorizontalOptions="Center">
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="24"
+                   SemanticProperties.Description="The .NET bot on a rocket" />
+            <Label Text="Made with .NET MAUI"
+                   Style="{StaticResource Hint}" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

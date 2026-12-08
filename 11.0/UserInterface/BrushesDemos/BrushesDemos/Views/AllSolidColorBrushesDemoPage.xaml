@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BrushesDemos"
+             x:Class="BrushesDemos.Views.AllSolidColorBrushesDemoPage"
+             Title="All solid color brushes">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Brush types" Style="{StaticResource Eyebrow}" />
+            <Label Text="All solid color brushes" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The Brush class has a static SolidColorBrush for every named color, such as Brush.Indigo. This list reads them with reflection." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView ItemsSource="{x:Static local:SolidColorBrushColor.All}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:SolidColorBrushColor">
+                        <Grid Padding="16,8"
+                              ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="14">
+                            <BoxView Color="{Binding Color}"
+                                     CornerRadius="10"
+                                     HeightRequest="36"
+                                     WidthRequest="36"
+                                     VerticalOptions="Center" />
+                            <!-- An outline keeps light colors, such as White, visible. -->
+                            <Border StrokeShape="RoundRectangle 10"
+                                    HeightRequest="36"
+                                    WidthRequest="36"
+                                    VerticalOptions="Center"
+                                    InputTransparent="True" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Name}"
+                                   Style="{StaticResource Headline}"
+                                   VerticalOptions="Center" />
+                            <Label Grid.Column="2"
+                                   Text="{Binding Hex}"
+                                   Style="{StaticResource CodeCaption}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</ContentPage>

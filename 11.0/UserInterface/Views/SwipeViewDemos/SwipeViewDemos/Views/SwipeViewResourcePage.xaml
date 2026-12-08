@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwipeViewDemos.SwipeViewResourcePage"
+             Title="Shared swipe items">
+    <ContentPage.Resources>
+        <SwipeItems x:Key="SwipeItems">
+            <SwipeItem Text="Favorite"
+                       IconImageSource="favorite.png"
+                       BackgroundColor="LightGreen"
+                       Invoked="OnFavoriteSwipeItemInvoked" />
+            <SwipeItem Text="Delete"
+                       IconImageSource="delete.png"
+                       BackgroundColor="LightPink"
+                       Invoked="OnDeleteSwipeItemInvoked" />
+        </SwipeItems>
+    </ContentPage.Resources>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Swipe items" Style="{StaticResource Eyebrow}" />
+                <Label Text="Shared swipe items" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Swipe items can be defined once as a SwipeItems resource, and then set as the LeftItems, RightItems, TopItems, or BottomItems of a SwipeView." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Hint}">
+                <Label Text="Swipe right on the first item and up on the second. Both show the same swipe items."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView x:Name="swipeView1"
+                                   LeftItems="{StaticResource SwipeItems}"
+                                   SwipeStarted="OnSwipeStarted">
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <Label Text="Swipe right"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                    <Border Style="{StaticResource SwipeRow}">
+                        <SwipeView x:Name="swipeView2"
+                                   BottomItems="{StaticResource SwipeItems}"
+                                   SwipeStarted="OnSwipeStarted">
+                            <Grid Style="{StaticResource SwipeContent}">
+                                <Label Text="Swipe up"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </SwipeView>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

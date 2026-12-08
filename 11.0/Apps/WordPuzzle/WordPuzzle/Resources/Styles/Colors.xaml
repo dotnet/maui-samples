@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Word Puzzle colors: ivory letter tiles in a wooden tray, like a word game on a
+    linen tablecloth. Styles.xaml and GameSquare.cs combine each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Tablecloth -->
+    <Color x:Key="ClothTopLight">#F5F0E6</Color>
+    <Color x:Key="ClothBottomLight">#E8DFCC</Color>
+    <Color x:Key="ClothTopDark">#1C1712</Color>
+    <Color x:Key="ClothBottomDark">#100D0A</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkLight">#2E2418</Color>
+    <Color x:Key="InkDark">#F3EAD8</Color>
+    <Color x:Key="InkSecondaryLight">#7B6B55</Color>
+    <Color x:Key="InkSecondaryDark">#A89A85</Color>
+
+    <!-- Wooden tray -->
+    <Color x:Key="TrayTopLight">#C28B55</Color>
+    <Color x:Key="TrayBottomLight">#9E6A3B</Color>
+    <Color x:Key="TrayTopDark">#5A3920</Color>
+    <Color x:Key="TrayBottomDark">#3E2715</Color>
+
+    <!-- Tiles -->
+    <Color x:Key="TileFaceLight">#FBEFD2</Color>
+    <Color x:Key="TileFaceDark">#EBD9AE</Color>
+    <Color x:Key="TileInkLight">#2E2418</Color>
+    <Color x:Key="TileInkDark">#2E2418</Color>
+    <Color x:Key="TileNumberLight">#9C7A4E</Color>
+    <Color x:Key="TileNumberDark">#8A6A40</Color>
+
+    <!-- Triple-word red -->
+    <Color x:Key="AccentLight">#C8423A</Color>
+    <Color x:Key="AccentDark">#D94E43</Color>
+    <Color x:Key="PillLight">#B3FFFFFF</Color>
+    <Color x:Key="PillDark">#1AFFFFFF</Color>
+
+</ResourceDictionary>

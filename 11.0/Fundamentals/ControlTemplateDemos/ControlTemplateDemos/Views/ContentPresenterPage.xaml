@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<controls:HeaderFooterPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                           xmlns:controls="clr-namespace:ControlTemplateDemos.Controls"
+                           x:Class="ControlTemplateDemos.ContentPresenterPage"
+                           Title="ContentPresenter" 
+                           HeaderText="MyApp"
+                           ControlTemplate="{StaticResource SecondaryColorTemplate}">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Templated page" Style="{StaticResource Eyebrow}" />
+                <Label Text="ContentPresenter" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The page's template draws the MyApp header and footer. This content appears where the template places its ContentPresenter." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="10">
+                <StackLayout Margin="10"
+                             Spacing="12">
+                    <Entry Placeholder="Enter username" />
+                    <Entry Placeholder="Enter password"
+                           IsPassword="True" />
+                    <Button Text="Login" />
+                </StackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</controls:HeaderFooterPage>

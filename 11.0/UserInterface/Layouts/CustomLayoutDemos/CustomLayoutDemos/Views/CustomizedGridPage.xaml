@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CustomLayoutDemos.Views.CustomizedGridPage"
+             Title="Customized grid">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Customized grid" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="This Grid sets no RowDefinitions. A custom layout manager adds them." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid Margin="20">
+                <Label Text="This page demonstrates replacing the LayoutManager for an existing layout type."
+                       FontSize="14" />
+                <Label Grid.Row="1"
+                       Text="In this case, it's a LayoutManager for Grid which automatically adds enough rows to accommodate the rows specified in the child views' attached properties."
+                       FontSize="14" />
+                <Label Grid.Row="2"
+                       Text="Notice that the Grid doesn't explicitly specify a RowDefinitions collection."
+                       FontSize="14" />
+                <Label Grid.Row="3"
+                       Text="In MauiProgram.cs, an instance of an ILayoutManagerFactory has been added that replaces the default GridLayoutManager. The custom manager will automatically add the necessary RowDefinitions at runtime."
+                       FontSize="14" />
+                <Label Grid.Row="5"
+                       Text="We can even skip some rows, and it will add the intervening ones for us (notice the gap between the previous label and this one)."
+                       FontSize="14" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

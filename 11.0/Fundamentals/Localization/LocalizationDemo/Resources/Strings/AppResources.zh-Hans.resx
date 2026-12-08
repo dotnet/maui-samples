@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+
+	<data name="NotesLabel" xml:space="preserve">
+	    <value>注意事项：</value>
+	    <comment>label for input field</comment>
+	</data>
+	<data name="NotesPlaceholder" xml:space="preserve">
+	    <value>例如。买奶粉</value>
+	    <comment>example input for notes field</comment>
+	</data>
+	<data name="AddButton" xml:space="preserve">
+	    <value>添加新项</value>
+	    <comment>this string appears on a button to add a new item to the list</comment>
+	</data>
+	<data name="NotesTitle" xml:space="preserve">
+	    <value>笔记</value>
+	</data>
+	<data name="NotesLead" xml:space="preserve">
+	    <value>文本来自 AppResources.resx，国旗来自平台资源。更改设备语言即可翻译此页面。</value>
+	</data>
+	<data name="SettingsTitle" xml:space="preserve">
+	    <value>设置</value>
+	</data>
+	<data name="SettingsLead" xml:space="preserve">
+	    <value>打开开关，将页面的 FlowDirection 设置为 RightToLeft 并镜像其布局。</value>
+	</data>
+	<data name="RightToLeftLabel" xml:space="preserve">
+	    <value>从右到左</value>
+	</data>
+</root>

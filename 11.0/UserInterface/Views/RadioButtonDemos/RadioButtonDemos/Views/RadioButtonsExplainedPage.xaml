@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RadioButtonDemos.RadioButtonsExplainedPage"
+             Title="Content on each platform">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Content" Style="{StaticResource Eyebrow}" />
+                <Label Text="Content on each platform" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A string Content works everywhere. A View as Content needs a ControlTemplate on Android, while iOS, Mac Catalyst, and Windows display it directly." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <!-- These RadioButtons share a parent, so they're mutually exclusive. -->
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="String"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label Text="When RadioButton.Content is a string, it will be translated to text on each platform:"
+                           Style="{StaticResource Caption}" />
+                    <RadioButton Content="RadioButton containing a string" />
+
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Label Text="View"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label Text="When RadioButton.Content is a View, it will be displayed only on supported platforms:"
+                           Style="{StaticResource Caption}" />
+                    <OnPlatform x:TypeArguments="View">
+                        <On Platform="iOS, MacCatalyst, WinUI">
+                            <!-- iOS, Mac Catalyst, and Windows can assign a View to RadioButton.Content. -->
+                            <RadioButton SemanticProperties.Description="Monkey">
+                                <RadioButton.Content>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Image Source="monkey.png" />
+                                        <Label Text="Monkey"
+                                               VerticalTextAlignment="Center" />
+                                    </HorizontalStackLayout>
+                                </RadioButton.Content>
+                            </RadioButton>
+                        </On>
+                        <On Platform="Android">
+                            <RadioButton Content="Android can't assign a View to RadioButton.Content." />
+                        </On>
+                    </OnPlatform>
+
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Label Text="View with a string fallback"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label Text="When RadioButton.Content is a View, it will be displayed on supported platforms and will otherwise fallback to a string representation:"
+                           Style="{StaticResource Caption}" />
+                    <RadioButton SemanticProperties.Description="Elephant">
+                        <RadioButton.Content>
+                            <Image Source="elephant.png"
+                                   HorizontalOptions="Start" />
+                        </RadioButton.Content>
+                    </RadioButton>
+
+                    <BoxView Style="{StaticResource Divider}" />
+                    <Label Text="View with a ControlTemplate"
+                           Style="{StaticResource SectionHeader}" />
+                    <Label Text="When a ControlTemplate is applied, a View can be assigned to RadioButton.Content on every platform:"
+                           Style="{StaticResource Caption}" />
+                    <RadioButton ControlTemplate="{x:Static RadioButton.DefaultTemplate}"
+                                 SemanticProperties.Description="Cat">
+                        <RadioButton.Content>
+                            <Image Source="cat.png"
+                                   HorizontalOptions="Start" />
+                        </RadioButton.Content>
+                    </RadioButton>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="On Android, the second option shows a message and the third shows the Image's type name, because Android needs a ControlTemplate to display a View."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkingWithTriggers.CompareStateTriggerDemoPage"
+             Title="Compare state trigger">
+    <ContentPage.Resources>
+        <!-- Keyed and set on the demo Grid only, so the page's root Grid keeps its colors.
+             Checked: deep violet (black in the docs). Unchecked: gray (white in the docs). -->
+        <Style x:Key="DemoGridStyle"
+               TargetType="Grid">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup>
+                        <VisualState x:Name="Checked">
+                            <VisualState.StateTriggers>
+                                <CompareStateTrigger Property="{Binding x:DataType='CheckBox', Source={x:Reference checkBox}, Path=IsChecked}"
+                                                     Value="True" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource DeepViolet}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Unchecked">
+                            <VisualState.StateTriggers>
+                                <CompareStateTrigger Property="{Binding x:DataType='CheckBox', Source={x:Reference checkBox}, Path=IsChecked}"
+                                                     Value="False" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor"
+                                        Value="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="CompareStateTrigger" Style="{StaticResource Eyebrow}" />
+            <Label Text="Compare state trigger" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Check the box: CompareStateTriggers compare IsChecked with True and False to pick the Grid's visual state." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid Style="{StaticResource DemoGridStyle}">
+                <Border Style="{StaticResource Card}"
+                        StrokeShape="RoundRectangle 12"
+                        Margin="24"
+                        Padding="24"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <StackLayout Orientation="Horizontal">
+                        <CheckBox x:Name="checkBox"
+                                  VerticalOptions="Center" />
+                        <!-- A horizontal StackLayout doesn't limit its children's width, so cap it to let the text wrap -->
+                        <Label Text="Check the CheckBox to modify the Grid background color."
+                               MaximumWidthRequest="220"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RadioButtonDemos.RadioButtonControlTemplatePage"
+             Title="Control template">
+    <ContentPage.Resources>
+        <!-- Each RadioButton becomes a tile with a small radio circle in its top row and its content below.
+             The colors come from Resources/Styles/Colors.xaml, so the tiles suit light and dark themes. -->
+        <ControlTemplate x:Key="RadioButtonTemplate">
+            <Border Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 16"
+                    Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                    MinimumHeightRequest="96"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Start">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CheckedStates">
+                            <VisualState x:Name="Checked">
+                                <VisualState.Setters>
+                                    <Setter Property="Stroke"
+                                            Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                    <Setter Property="Background"
+                                            Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                                    <Setter TargetName="check"
+                                            Property="Opacity"
+                                            Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Unchecked">
+                                <VisualState.Setters>
+                                    <Setter Property="Background"
+                                            Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+                                    <Setter Property="Stroke"
+                                            Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+                                    <Setter TargetName="check"
+                                            Property="Opacity"
+                                            Value="0" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Grid Margin="4"
+                      RowDefinitions="Auto,*">
+                    <Grid Margin="0,2,2,0"
+                          WidthRequest="18"
+                          HeightRequest="18"
+                          HorizontalOptions="End"
+                          VerticalOptions="Start">
+                        <Ellipse Stroke="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                                 StrokeThickness="2"
+                                 Fill="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+                                 WidthRequest="18"
+                                 HeightRequest="18"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center" />
+                        <Ellipse x:Name="check"
+                                 Fill="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                                 WidthRequest="8"
+                                 HeightRequest="8"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center" />
+                    </Grid>
+                    <ContentPresenter Grid.Row="1"
+                                      VerticalOptions="Center"
+                                      Margin="0,2,0,4" />
+                </Grid>
+            </Border>
+        </ControlTemplate>
+
+        <Style TargetType="RadioButton"
+               BasedOn="{StaticResource DefaultRadioButton}">
+            <Setter Property="ControlTemplate"
+                    Value="{StaticResource RadioButtonTemplate}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Appearance" Style="{StaticResource Eyebrow}" />
+                <Label Text="Control template" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A ControlTemplate replaces the RadioButton's visual structure on every platform. Its Checked and Unchecked visual states highlight the tile, and a ContentPresenter shows each image and label." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="14,20">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="What's your favorite animal?"
+                           Style="{StaticResource Headline}" />
+                    <Grid RadioButtonGroup.GroupName="animals"
+                          ColumnDefinitions="*,*,*,*"
+                          ColumnSpacing="8">
+                        <RadioButton Grid.Column="0"
+                                     Value="Cat"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Cat">
+                            <RadioButton.Content>
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="cat.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                    <Label Text="Cat"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="End" />
+                                </VerticalStackLayout>
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Grid.Column="1"
+                                     Value="Dog"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Dog">
+                            <RadioButton.Content>
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="dog.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                    <Label Text="Dog"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="End" />
+                                </VerticalStackLayout>
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Grid.Column="2"
+                                     Value="Elephant"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Elephant">
+                            <RadioButton.Content>
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="elephant.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                    <Label Text="Elephant"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="End" />
+                                </VerticalStackLayout>
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Grid.Column="3"
+                                     Value="Monkey"
+                                     CheckedChanged="OnAnimalRadioButtonCheckedChanged"
+                                     SemanticProperties.Description="Monkey">
+                            <RadioButton.Content>
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="monkey.png"
+                                           HeightRequest="40"
+                                           WidthRequest="40"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                    <Label Text="Monkey"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="End" />
+                                </VerticalStackLayout>
+                            </RadioButton.Content>
+                        </RadioButton>
+                    </Grid>
+                    <Border Style="{StaticResource Result}">
+                        <Label x:Name="animalLabel"
+                               Text="You have chosen:"
+                               Style="{StaticResource ResultLabel}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

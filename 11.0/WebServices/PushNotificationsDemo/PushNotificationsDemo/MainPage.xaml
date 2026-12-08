@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PushNotificationsDemo"
+             x:Class="PushNotificationsDemo.MainPage"
+             Title="Push notifications demo"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <!-- A step of the "How it works" flow: a colored icon tile with a line down to the next step. -->
+        <Style x:Key="StepTile" TargetType="Border" BasedOn="{StaticResource IconTile}">
+            <Setter Property="WidthRequest" Value="40" />
+            <Setter Property="HeightRequest" Value="40" />
+        </Style>
+        <Style x:Key="StepIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="TextColor" Value="{StaticResource White}" />
+        </Style>
+        <Style x:Key="StepLine" TargetType="BoxView">
+            <Setter Property="WidthRequest" Value="2" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        </Style>
+        <Style x:Key="StepText" TargetType="VerticalStackLayout">
+            <Setter Property="Spacing" Value="2" />
+            <Setter Property="Padding" Value="0,0,0,18" />
+        </Style>
+        <Style x:Key="StepDescription" TargetType="Label" BasedOn="{StaticResource BodySecondary}">
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}"
+              Padding="20,12,20,32">
+
+            <!-- Hero -->
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="22,20,22,24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="6">
+                    <Label Text="Azure Notification Hubs"
+                           Style="{StaticResource Eyebrow}"
+                           TextColor="#DDD5FF"
+                           VerticalOptions="End" />
+                    <Label Grid.Row="1"
+                           Text="Push notifications"
+                           Style="{StaticResource Title1}"
+                           TextColor="{StaticResource White}"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Image Grid.Column="1"
+                           Grid.RowSpan="2"
+                           Source="bell.png"
+                           WidthRequest="84"
+                           HeightRequest="84"
+                           Rotation="-12"
+                           VerticalOptions="Center"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                    <Label Grid.Row="2"
+                           Grid.ColumnSpan="2"
+                           Margin="0,6,0,0"
+                           Text="Register this device, then send a notification from your backend. It's delivered by Firebase Cloud Messaging on Android and the Apple Push Notification service on iOS."
+                           Style="{StaticResource Lead}"
+                           TextColor="#ECE8FF" />
+                </Grid>
+            </Border>
+
+            <!-- Registration status and actions -->
+            <Border x:Name="statusCard"
+                    Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="RegistrationStates">
+                            <VisualState x:Name="NotConfigured">
+                                <VisualState.Setters>
+                                    <Setter TargetName="statusTile" Property="Border.Background" Value="{StaticResource Amber}" />
+                                    <Setter TargetName="statusIcon" Property="Label.Text" Value="{x:Static local:MaterialIcons.Settings}" />
+                                    <Setter TargetName="statusIcon" Property="Label.TextColor" Value="{StaticResource TextPrimaryLight}" />
+                                    <Setter TargetName="setupHint" Property="Border.IsVisible" Value="True" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Ready">
+                                <VisualState.Setters>
+                                    <Setter TargetName="statusTile" Property="Border.Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                                    <Setter TargetName="statusIcon" Property="Label.Text" Value="{x:Static local:MaterialIcons.NotificationsNone}" />
+                                    <Setter TargetName="statusIcon" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Working">
+                                <VisualState.Setters>
+                                    <Setter TargetName="statusTile" Property="Border.Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                                    <Setter TargetName="statusIcon" Property="Label.IsVisible" Value="False" />
+                                    <Setter TargetName="busyIndicator" Property="ActivityIndicator.IsVisible" Value="True" />
+                                    <Setter TargetName="busyIndicator" Property="ActivityIndicator.IsRunning" Value="True" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Registered">
+                                <VisualState.Setters>
+                                    <Setter TargetName="statusTile" Property="Border.Background" Value="{StaticResource Green}" />
+                                    <Setter TargetName="statusIcon" Property="Label.Text" Value="{x:Static local:MaterialIcons.NotificationsActive}" />
+                                    <Setter TargetName="statusIcon" Property="Label.TextColor" Value="{StaticResource White}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Deregistered">
+                                <VisualState.Setters>
+                                    <Setter TargetName="statusTile" Property="Border.Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+                                    <Setter TargetName="statusIcon" Property="Label.Text" Value="{x:Static local:MaterialIcons.NotificationsOff}" />
+                                    <Setter TargetName="statusIcon" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Failed">
+                                <VisualState.Setters>
+                                    <Setter TargetName="statusTile" Property="Border.Background" Value="{StaticResource DeepRose}" />
+                                    <Setter TargetName="statusIcon" Property="Label.Text" Value="{x:Static local:MaterialIcons.Error}" />
+                                    <Setter TargetName="statusIcon" Property="Label.TextColor" Value="{StaticResource White}" />
+                                    <Setter TargetName="statusDetailLabel" Property="Label.TextColor" Value="{AppThemeBinding Light={StaticResource DeepRose}, Dark=#FDA4AF}" />
+                                    <Setter TargetName="setupHint" Property="Border.IsVisible" Value="True" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                      RowSpacing="16">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border x:Name="statusTile"
+                                Style="{StaticResource IconTile}"
+                                WidthRequest="52"
+                                HeightRequest="52"
+                                StrokeShape="RoundRectangle 16">
+                            <Grid>
+                                <Label x:Name="statusIcon"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="28" />
+                                <ActivityIndicator x:Name="busyIndicator"
+                                                   IsVisible="False"
+                                                   IsRunning="False"
+                                                   WidthRequest="28"
+                                                   HeightRequest="28"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Device status"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Label x:Name="statusTitleLabel"
+                                   Style="{StaticResource Title2}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label x:Name="statusDetailLabel"
+                           Grid.Row="1"
+                           Style="{StaticResource BodySecondary}" />
+
+                    <Border x:Name="setupHint"
+                            Grid.Row="2"
+                            Style="{StaticResource Hint}"
+                            IsVisible="False">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="10">
+                            <Label Text="{x:Static local:MaterialIcons.Lightbulb}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="20"
+                                   VerticalOptions="Start"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource HintLabel}"
+                                   Text="Registering needs PushNotificationsAPI running, with its address and API key in Config.cs, plus a push token: add google-services.json on Android, or the APNs entitlements and provisioning profile on iOS." />
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="3"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+                        <Button x:Name="registerButton"
+                                Text="Register"
+                                Clicked="OnRegisterButtonClicked" />
+                        <Button x:Name="deregisterButton"
+                                Grid.Column="1"
+                                Text="Deregister"
+                                Style="{StaticResource TonalButton}"
+                                Clicked="OnDeregisterButtonClicked" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- How it works -->
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="20,20,20,2">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="How it works"
+                           Style="{StaticResource Headline}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="40,*"
+                              ColumnSpacing="14">
+                            <Grid RowDefinitions="Auto,*">
+                                <Border Style="{StaticResource StepTile}"
+                                        Background="{StaticResource Violet}">
+                                    <Label Text="{x:Static local:MaterialIcons.Smartphone}"
+                                           Style="{StaticResource StepIcon}" />
+                                </Border>
+                                <BoxView Grid.Row="1"
+                                         Style="{StaticResource StepLine}" />
+                            </Grid>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource StepText}">
+                                <Label Text="This device"
+                                       Style="{StaticResource Headline}" />
+                                <Label Text="Gets a push token from FCM or APNs. Register sends it to your backend, with the API key in the apikey header."
+                                       Style="{StaticResource StepDescription}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="40,*"
+                              ColumnSpacing="14">
+                            <Grid RowDefinitions="Auto,*">
+                                <Border Style="{StaticResource StepTile}"
+                                        Background="{StaticResource Blue}">
+                                    <Label Text="{x:Static local:MaterialIcons.Dns}"
+                                           Style="{StaticResource StepIcon}" />
+                                </Border>
+                                <BoxView Grid.Row="1"
+                                         Style="{StaticResource StepLine}" />
+                            </Grid>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource StepText}">
+                                <Label Text="PushNotificationsAPI"
+                                       Style="{StaticResource Headline}" />
+                                <Label Text="Your ASP.NET Core backend creates or deletes the device installation, and accepts notification requests."
+                                       Style="{StaticResource StepDescription}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="40,*"
+                              ColumnSpacing="14">
+                            <Grid RowDefinitions="Auto,*">
+                                <Border Style="{StaticResource StepTile}"
+                                        Background="{StaticResource Teal}">
+                                    <Label Text="{x:Static local:MaterialIcons.Hub}"
+                                           Style="{StaticResource StepIcon}" />
+                                </Border>
+                                <BoxView Grid.Row="1"
+                                         Style="{StaticResource StepLine}" />
+                            </Grid>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource StepText}">
+                                <Label Text="Azure Notification Hubs"
+                                       Style="{StaticResource Headline}" />
+                                <Label Text="Stores installations and sends each notification to the right platform service."
+                                       Style="{StaticResource StepDescription}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid ColumnDefinitions="40,*"
+                              ColumnSpacing="14">
+                            <Border Style="{StaticResource StepTile}"
+                                    Background="{StaticResource Orange}"
+                                    VerticalOptions="Start">
+                                <Label Text="{x:Static local:MaterialIcons.CellTower}"
+                                       Style="{StaticResource StepIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource StepText}">
+                                <Label Text="FCM and APNs"
+                                       Style="{StaticResource Headline}" />
+                                <Label Text="Deliver the notification. If it carries an action, such as action_a, the app shows an alert."
+                                       Style="{StaticResource StepDescription}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource Hint}">
+                <Label Text="Registration runs when you tap a button, so you can explore it. A production app registers at a suitable point in the app lifecycle instead."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

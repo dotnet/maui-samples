@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TipCalc"
+             x:Class="TipCalc.TipCalcPage"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:TipCalcModel x:Key="Model" TipPercent="15" />
+            <local:DoubleToStringConverter x:Key="StringConverter" />
+            <local:DoubleRoundingConverter x:Key="RoundConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,4,20,24"
+                             Spacing="12">
+
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center">
+                <Image Source="plate.png"
+                       WidthRequest="48"
+                       HeightRequest="48"
+                       VerticalOptions="Center" />
+                <Label Text="TipCalc"
+                       Style="{StaticResource AppTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </HorizontalStackLayout>
+
+            <!-- The guest check. Its bottom edge is a zigzag Path. -->
+            <VerticalStackLayout Spacing="0">
+                <VerticalStackLayout.Shadow>
+                    <Shadow Brush="Black" Offset="0,8" Radius="16" Opacity="0.18" />
+                </VerticalStackLayout.Shadow>
+
+                <Border Style="{StaticResource Check}">
+                    <Grid BindingContext="{StaticResource Model}"
+                          x:DataType="local:TipCalcModel"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="10">
+
+                        <Label Text="GUEST CHECK"
+                               Grid.ColumnSpan="2"
+                               Style="{StaticResource CheckHeading}" />
+                        <Label Grid.Row="1" Grid.ColumnSpan="2"
+                               Style="{StaticResource Rule}" />
+
+                        <!-- Inputs -->
+                        <Label Text="Food &amp; Drink"
+                               Grid.Row="2" />
+                        <Border Grid.Row="2" Grid.Column="1"
+                                Style="{StaticResource Field}">
+                            <Entry Keyboard="Numeric"
+                                   Placeholder="Subtotal"
+                                   Text="{Binding SubTotal, Converter={StaticResource StringConverter}}" />
+                        </Border>
+
+                        <Label Text="Total after Tax"
+                               Grid.Row="3" />
+                        <Border Grid.Row="3" Grid.Column="1"
+                                Style="{StaticResource Field}">
+                            <Entry Keyboard="Numeric"
+                                   Placeholder="Receipt total"
+                                   Text="{Binding PostTaxTotal, Converter={StaticResource StringConverter}}" />
+                        </Border>
+
+                        <Label Text="Tip Percent"
+                               Grid.Row="4" />
+                        <Border Grid.Row="4" Grid.Column="1"
+                                Style="{StaticResource Field}">
+                            <Entry Keyboard="Numeric"
+                                   Text="{Binding TipPercent, Converter={StaticResource StringConverter}}" />
+                        </Border>
+
+                        <Slider Grid.Row="5" Grid.ColumnSpan="2"
+                                Minimum="0"
+                                Maximum="100"
+                                Value="{Binding TipPercent, Mode=TwoWay, Converter={StaticResource RoundConverter}, ConverterParameter=0.5}" />
+
+                        <Label Grid.Row="6" Grid.ColumnSpan="2"
+                               Style="{StaticResource Rule}" />
+
+                        <!-- Results -->
+                        <Label Text="Tip Amount"
+                               Grid.Row="7" />
+                        <Label Grid.Row="7" Grid.Column="1"
+                               Text="{Binding TipAmount, StringFormat='{0:C}'}"
+                               Style="{StaticResource Amount}" />
+
+                        <Label Text="TOTAL"
+                               Grid.Row="8"
+                               FontFamily="CourierPrimeBold"
+                               FontSize="20" />
+                        <Label Grid.Row="8" Grid.Column="1"
+                               Text="{Binding Total, StringFormat='{0:C}'}"
+                               Style="{StaticResource TotalAmount}" />
+
+                        <Label Text="Total includes the tip, rounded to the nearest quarter."
+                               Grid.Row="9" Grid.ColumnSpan="2"
+                               Style="{StaticResource Small}" />
+
+                        <Label Grid.Row="10" Grid.ColumnSpan="2"
+                               Style="{StaticResource Rule}" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Check}"
+                        StrokeShape="Rectangle"
+                        Padding="20,0,20,10">
+                    <HorizontalStackLayout Spacing="8"
+                                           HorizontalOptions="Center">
+                        <Image Source="dotnet_bot.png"
+                               HeightRequest="24"
+                               SemanticProperties.Description="The .NET bot on a rocket" />
+                        <Label Text="THANK YOU! MADE WITH .NET MAUI"
+                               Style="{StaticResource Small}" />
+                    </HorizontalStackLayout>
+                </Border>
+                <Path Style="{StaticResource TornEdge}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

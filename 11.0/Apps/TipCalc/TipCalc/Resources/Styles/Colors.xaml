@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    TipCalc colors: a guest check on a mint diner counter, with ketchup-red accents.
+    Styles.xaml combines each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Counter -->
+    <Color x:Key="CounterTopLight">#C6E8DF</Color>
+    <Color x:Key="CounterBottomLight">#A8D7CB</Color>
+    <Color x:Key="CounterTopDark">#122120</Color>
+    <Color x:Key="CounterBottomDark">#0A1312</Color>
+
+    <!-- Paper and ink -->
+    <Color x:Key="PaperLight">#FFFDF6</Color>
+    <Color x:Key="PaperDark">#2E2B26</Color>
+    <Color x:Key="FieldLight">#F3EDDC</Color>
+    <Color x:Key="FieldDark">#3C3831</Color>
+    <Color x:Key="InkLight">#2B2A27</Color>
+    <Color x:Key="InkDark">#F2ECDF</Color>
+    <Color x:Key="InkSecondaryLight">#625C52</Color>
+    <Color x:Key="InkSecondaryDark">#A69F91</Color>
+
+    <!-- Ketchup red -->
+    <Color x:Key="RedLight">#D33B33</Color>
+    <Color x:Key="RedDark">#FF6B5F</Color>
+    <Color x:Key="TrackLight">#D3C8AE</Color>
+    <Color x:Key="TrackDark">#57524A</Color>
+
+</ResourceDictionary>

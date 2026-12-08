@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GridDemos.Views.XAML.GridAlignmentPage"
+             Title="Grid alignment">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Grid · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Grid alignment" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="HorizontalOptions and VerticalOptions set to Start, Center, or End position each label within its cell." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}"
+                Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <BoxView Color="{StaticResource Sky}" />
+                <Label Text="Upper left"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Start"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Column="1"
+                         Color="{StaticResource Blue}" />
+                <Label Grid.Column="1"
+                       Text="Upper center"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Column="2"
+                         Color="{StaticResource DeepBlue}" />
+                <Label Grid.Column="2"
+                       Text="Upper right"
+                       HorizontalOptions="End"
+                       VerticalOptions="Start"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Row="1"
+                         Color="{StaticResource Blue}" />
+                <Label Grid.Row="1"
+                       Text="Center left"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Row="1"
+                         Grid.Column="1"
+                         Color="{StaticResource DeepBlue}" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="Center center"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Row="1"
+                         Grid.Column="2"
+                         Color="{StaticResource Violet}" />
+                <Label Grid.Row="1"
+                       Grid.Column="2"
+                       Text="Center right"
+                       HorizontalOptions="End"
+                       VerticalOptions="Center"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Row="2"
+                         Color="{StaticResource DeepBlue}" />
+                <Label Grid.Row="2"
+                       Text="Lower left"
+                       HorizontalOptions="Start"
+                       VerticalOptions="End"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Row="2"
+                         Grid.Column="1"
+                         Color="{StaticResource Violet}" />
+                <Label Grid.Row="2"
+                       Grid.Column="1"
+                       Text="Lower center"
+                       HorizontalOptions="Center"
+                       VerticalOptions="End"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+                <BoxView Grid.Row="2"
+                         Grid.Column="2"
+                         Color="{StaticResource DeepViolet}" />
+                <Label Grid.Row="2"
+                       Grid.Column="2"
+                       Text="Lower right"
+                       HorizontalOptions="End"
+                       VerticalOptions="End"
+                       FontSize="14"
+                       Style="{StaticResource Tag}" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
