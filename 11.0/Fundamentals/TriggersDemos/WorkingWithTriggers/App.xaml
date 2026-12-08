@@ -18,7 +18,20 @@
                 <Setter Property="ColumnSpacing" Value="6" />
             </Style>
 
-            <!-- DeviceStateTrigger demo -->
+            <!-- Entry look for the pages whose triggers change BackgroundColor.
+                 The implicit Entry style in Styles.xaml sets Background, which takes
+                 precedence over BackgroundColor, so this style uses BackgroundColor. -->
+            <Style x:Key="TriggerEntry"
+                   TargetType="Entry">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FieldLight}, Dark={StaticResource FieldDark}}" />
+                <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                <Setter Property="FontFamily" Value="InterRegular" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <!-- DeviceStateTrigger demo. Calm tints: gray (iOS), blue (Android), teal (Windows). -->
             <Style x:Key="DeviceStateTriggerPageStyle"
                    TargetType="ContentPage">
                 <Setter Property="VisualStateManager.VisualStateGroups">
@@ -30,7 +43,7 @@
                                 </VisualState.StateTriggers>
                                 <VisualState.Setters>
                                     <Setter Property="BackgroundColor"
-                                            Value="Silver" />
+                                            Value="{AppThemeBinding Light=#D5D1E0, Dark=#3A3649}" />
                                 </VisualState.Setters>
                             </VisualState>
                             <VisualState x:Name="Android">
@@ -39,7 +52,7 @@
                                 </VisualState.StateTriggers>
                                 <VisualState.Setters>
                                     <Setter Property="BackgroundColor"
-                                            Value="#2196F3" />
+                                            Value="{AppThemeBinding Light=#CFE0FC, Dark=#1E3A6E}" />
                                 </VisualState.Setters>
                             </VisualState>
                             <VisualState x:Name="UWP">
@@ -48,7 +61,7 @@
                                 </VisualState.StateTriggers>
                                 <VisualState.Setters>
                                     <Setter Property="BackgroundColor"
-                                            Value="Aquamarine" />
+                                            Value="{AppThemeBinding Light=#C6EDE8, Dark=#134E4A}" />
                                 </VisualState.Setters>
                             </VisualState>
                         </VisualStateGroup>
@@ -56,7 +69,7 @@
                 </Setter>
             </Style>
 
-            <!-- OrientationStateTrigger demo -->
+            <!-- OrientationStateTrigger demo. Calm tints: gray (portrait), sky blue (landscape). -->
             <Style x:Key="OrientationStateTriggerPageStyle"
                TargetType="ContentPage">
                 <Setter Property="VisualStateManager.VisualStateGroups">
@@ -68,7 +81,7 @@
                                 </VisualState.StateTriggers>
                                 <VisualState.Setters>
                                     <Setter Property="BackgroundColor"
-                                            Value="Silver" />
+                                            Value="{AppThemeBinding Light=#D5D1E0, Dark=#3A3649}" />
                                 </VisualState.Setters>
                             </VisualState>
                             <VisualState x:Name="Landscape">
@@ -77,7 +90,7 @@
                                 </VisualState.StateTriggers>
                                 <VisualState.Setters>
                                     <Setter Property="BackgroundColor"
-                                            Value="White" />
+                                            Value="{AppThemeBinding Light=#D6ECF8, Dark=#123B52}" />
                                 </VisualState.Setters>
                             </VisualState>
                         </VisualStateGroup>
