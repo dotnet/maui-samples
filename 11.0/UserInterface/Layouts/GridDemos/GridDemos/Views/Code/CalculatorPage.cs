@@ -4,36 +4,38 @@
     {
         public CalculatorPage()
         {
-            Style plainButton = new Style(typeof(Button))
+            // Keys fill their cells, so they have square corners and no padding.
+            Style digitButton = new Style(typeof(Button))
             {
+                BasedOn = AppResources.Style("TonalButton"),
                 Setters =
                 {
-                    new Setter { Property = Button.BackgroundColorProperty, Value = Color.FromArgb ("#eee") },
-                    new Setter { Property = Button.TextColorProperty, Value = Colors.Black },
                     new Setter { Property = Button.CornerRadiusProperty, Value = 0 },
-                    new Setter { Property = Button.FontSizeProperty, Value = 40 }
+                    new Setter { Property = Button.PaddingProperty, Value = new Thickness(0) },
+                    new Setter { Property = Button.FontFamilyProperty, Value = "InterMedium" },
+                    new Setter { Property = Button.FontSizeProperty, Value = 32 }
                 }
             };
 
-            Style darkerButton = new Style(typeof(Button))
+            Style functionButton = new Style(typeof(Button))
             {
+                BasedOn = AppResources.Style("NeutralButton"),
                 Setters =
                 {
-                    new Setter { Property = Button.BackgroundColorProperty, Value = Color.FromArgb ("#ddd") },
-                    new Setter { Property = Button.TextColorProperty, Value = Colors.Black },
                     new Setter { Property = Button.CornerRadiusProperty, Value = 0 },
-                    new Setter { Property = Button.FontSizeProperty, Value = 40 }
+                    new Setter { Property = Button.PaddingProperty, Value = new Thickness(0) },
+                    new Setter { Property = Button.FontSizeProperty, Value = 28 }
                 }
             };
 
-            Style orangeButton = new Style(typeof(Button))
+            Style operatorButton = new Style(typeof(Button))
             {
+                BasedOn = AppResources.Style("PrimaryButton"),
                 Setters =
                 {
-                    new Setter { Property = Button.BackgroundColorProperty, Value = Color.FromArgb ("#E8AD00") },
-                    new Setter { Property = Button.TextColorProperty, Value = Colors.White },
                     new Setter { Property = Button.CornerRadiusProperty, Value = 0 },
-                    new Setter { Property = Button.FontSizeProperty, Value = 40 }
+                    new Setter { Property = Button.PaddingProperty, Value = new Thickness(0) },
+                    new Setter { Property = Button.FontSizeProperty, Value = 32 }
                 }
             };
 
@@ -56,39 +58,53 @@
                 Text = "0",
                 HorizontalTextAlignment = TextAlignment.End,
                 VerticalTextAlignment = TextAlignment.End,
-                TextColor = Colors.White,
-                FontSize = 60
+                TextColor = AppResources.Color("White"),
+                FontSize = 60,
+                FontFamily = "InterMedium",
+                Padding = new Thickness(24, 0, 24, 12),
+                Background = new LinearGradientBrush
+                {
+                    StartPoint = new Point(0, 0),
+                    EndPoint = new Point(1, 1),
+                    GradientStops =
+                    {
+                        new GradientStop(AppResources.Color("HeroStart"), 0),
+                        new GradientStop(AppResources.Color("HeroEnd"), 1)
+                    }
+                }
             };
 
             grid.Add(label, 0, 0);
             Grid.SetColumnSpan(label, 4);
 
-            grid.Add(new Button { Text = "C", Style = darkerButton }, 0, 1);
-            grid.Add(new Button { Text = "+/-", Style = darkerButton }, 1, 1);
-            grid.Add(new Button { Text = "%", Style = darkerButton }, 2, 1);
-            grid.Add(new Button { Text = "div", Style = orangeButton }, 3, 1);
-            grid.Add(new Button { Text = "7", Style = plainButton }, 0, 2);
-            grid.Add(new Button { Text = "8", Style = plainButton }, 1, 2);
-            grid.Add(new Button { Text = "9", Style = plainButton }, 2, 2);
-            grid.Add(new Button { Text = "X", Style = orangeButton }, 3, 2);
-            grid.Add(new Button { Text = "4", Style = plainButton }, 0, 3);
-            grid.Add(new Button { Text = "5", Style = plainButton }, 1, 3);
-            grid.Add(new Button { Text = "6", Style = plainButton }, 2, 3);
-            grid.Add(new Button { Text = "-", Style = orangeButton }, 3, 3);
-            grid.Add(new Button { Text = "1", Style = plainButton }, 0, 4);
-            grid.Add(new Button { Text = "2", Style = plainButton }, 1, 4);
-            grid.Add(new Button { Text = "3", Style = plainButton }, 2, 4);
-            grid.Add(new Button { Text = "+", Style = orangeButton }, 3, 4);
-            grid.Add(new Button { Text = ".", Style = plainButton }, 2, 5);
-            grid.Add(new Button { Text = "=", Style = orangeButton }, 3, 5);
+            grid.Add(new Button { Text = "C", Style = functionButton }, 0, 1);
+            grid.Add(new Button { Text = "+/-", Style = functionButton }, 1, 1);
+            grid.Add(new Button { Text = "%", Style = functionButton }, 2, 1);
+            grid.Add(new Button { Text = "÷", Style = operatorButton }, 3, 1);
+            grid.Add(new Button { Text = "7", Style = digitButton }, 0, 2);
+            grid.Add(new Button { Text = "8", Style = digitButton }, 1, 2);
+            grid.Add(new Button { Text = "9", Style = digitButton }, 2, 2);
+            grid.Add(new Button { Text = "×", Style = operatorButton }, 3, 2);
+            grid.Add(new Button { Text = "4", Style = digitButton }, 0, 3);
+            grid.Add(new Button { Text = "5", Style = digitButton }, 1, 3);
+            grid.Add(new Button { Text = "6", Style = digitButton }, 2, 3);
+            grid.Add(new Button { Text = "-", Style = operatorButton }, 3, 3);
+            grid.Add(new Button { Text = "1", Style = digitButton }, 0, 4);
+            grid.Add(new Button { Text = "2", Style = digitButton }, 1, 4);
+            grid.Add(new Button { Text = "3", Style = digitButton }, 2, 4);
+            grid.Add(new Button { Text = "+", Style = operatorButton }, 3, 4);
+            grid.Add(new Button { Text = ".", Style = digitButton }, 2, 5);
+            grid.Add(new Button { Text = "=", Style = operatorButton }, 3, 5);
 
-            Button zeroButton = new Button { Text = "0", Style = plainButton };
+            Button zeroButton = new Button { Text = "0", Style = digitButton };
             grid.Add(zeroButton, 0, 5);
             Grid.SetColumnSpan(zeroButton, 2);
 
-            Title = "Calculator layout demo";
-            BackgroundColor = Color.FromArgb("#404040");
-            Content = grid;
+            Title = "Calculator";
+            Content = DemoChrome.Create(
+                "Calculator",
+                "A display row that is 150 tall sits above five star rows, and Grid.SetColumnSpan widens the 0 key. The keys are layout only.",
+                grid);
         }
     }
 }

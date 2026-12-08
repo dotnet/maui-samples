@@ -11,16 +11,6 @@ namespace GridDemos.Views.Code
 
         public ColorSlidersGridPage()
         {
-            // Create an implicit style for the Labels
-            Style labelStyle = new Style(typeof(Label))
-            {
-                Setters =
-                {
-                    new Setter { Property = Label.HorizontalTextAlignmentProperty, Value = TextAlignment.Center }
-                }
-            };
-            Resources.Add(labelStyle);
-
             // Root page layout
             Grid rootGrid = new Grid
             {
@@ -31,7 +21,7 @@ namespace GridDemos.Views.Code
                 }
             };
 
-            boxView = new BoxView { Color = Colors.Black };
+            boxView = new BoxView { Color = AppResources.Color("Black") };
             rootGrid.Add(boxView);
 
             // Child page layout
@@ -55,7 +45,7 @@ namespace GridDemos.Views.Code
             redSlider.ValueChanged += OnSliderValueChanged;
             childGrid.Add(redSlider);
 
-            Label redLabel = new Label();
+            Label redLabel = new Label { Style = AppResources.Style("Value") };
             redLabel.SetBinding(Label.TextProperty, Binding.Create(static (Slider slider) => slider.Value, converter: doubleToInt, converterParameter: "255", stringFormat: "Red = {0}", source: redSlider));
             Grid.SetRow(redLabel, 1);
             childGrid.Add(redLabel);
@@ -65,7 +55,7 @@ namespace GridDemos.Views.Code
             Grid.SetRow(greenSlider, 2);
             childGrid.Add(greenSlider);
 
-            Label greenLabel = new Label();
+            Label greenLabel = new Label { Style = AppResources.Style("Value") };
             greenLabel.SetBinding(Label.TextProperty, Binding.Create(static (Slider slider) => slider.Value, converter: doubleToInt, converterParameter: "255", stringFormat: "Green = {0}", source: greenSlider));
             Grid.SetRow(greenLabel, 3);
             childGrid.Add(greenLabel);
@@ -75,7 +65,7 @@ namespace GridDemos.Views.Code
             Grid.SetRow(blueSlider, 4);
             childGrid.Add(blueSlider);
 
-            Label blueLabel = new Label();
+            Label blueLabel = new Label { Style = AppResources.Style("Value") };
             blueLabel.SetBinding(Label.TextProperty, Binding.Create(static (Slider slider) => slider.Value, converter: doubleToInt, converterParameter: "255", stringFormat: "Blue = {0}", source: blueSlider));
             Grid.SetRow(blueLabel, 5);
             childGrid.Add(blueLabel);
@@ -83,8 +73,17 @@ namespace GridDemos.Views.Code
             // Place the child Grid in the root Grid
             rootGrid.Add(childGrid, 0, 1);
 
-            Title = "Nested Grids demo";
-            Content = rootGrid;
+            // Start at .NET purple (#512BD4). Set after all three sliders exist, because
+            // OnSliderValueChanged reads every slider.
+            redSlider.Value = 81 / 255.0;
+            greenSlider.Value = 43 / 255.0;
+            blueSlider.Value = 212 / 255.0;
+
+            Title = "Nested grids";
+            Content = DemoChrome.Create(
+                "Nested grids",
+                "A child Grid of sliders sits in the second row of the root Grid, below a BoxView in a row that is 250 tall.",
+                rootGrid);
         }
 
         void OnSliderValueChanged(object sender, ValueChangedEventArgs e)

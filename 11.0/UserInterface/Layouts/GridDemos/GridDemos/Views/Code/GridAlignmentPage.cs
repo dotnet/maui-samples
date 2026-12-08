@@ -23,10 +23,12 @@
             // Row 0
             grid.Add(new BoxView
             {
-                Color = Colors.AliceBlue
+                Color = AppResources.Color("Sky")
             });
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Upper left",
                 HorizontalOptions = LayoutOptions.Start,
                 VerticalOptions = LayoutOptions.Start
@@ -34,10 +36,12 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.LightSkyBlue
+                Color = AppResources.Color("Blue")
             }, 1, 0);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Upper center",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Start
@@ -45,10 +49,12 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.CadetBlue
+                Color = AppResources.Color("DeepBlue")
             }, 2, 0);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Upper right",
                 HorizontalOptions = LayoutOptions.End,
                 VerticalOptions = LayoutOptions.Start
@@ -57,10 +63,12 @@
             // Row 1
             grid.Add(new BoxView
             {
-                Color = Colors.CornflowerBlue
+                Color = AppResources.Color("Blue")
             }, 0, 1);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Center left",
                 HorizontalOptions = LayoutOptions.Start,
                 VerticalOptions = LayoutOptions.Center
@@ -68,10 +76,12 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.DodgerBlue
+                Color = AppResources.Color("DeepBlue")
             }, 1, 1);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Center center",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center
@@ -79,10 +89,12 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.DarkSlateBlue
+                Color = AppResources.Color("Violet")
             }, 2, 1);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Center right",
                 HorizontalOptions = LayoutOptions.End,
                 VerticalOptions = LayoutOptions.Center
@@ -91,10 +103,12 @@
             // Row 2
             grid.Add(new BoxView
             {
-                Color = Colors.SteelBlue
+                Color = AppResources.Color("DeepBlue")
             }, 0, 2);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Lower left",
                 HorizontalOptions = LayoutOptions.Start,
                 VerticalOptions = LayoutOptions.End
@@ -102,10 +116,12 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.LightBlue
+                Color = AppResources.Color("Violet")
             }, 1, 2);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Lower center",
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.End
@@ -113,17 +129,23 @@
 
             grid.Add(new BoxView
             {
-                Color = Colors.BlueViolet
+                Color = AppResources.Color("DeepViolet")
             }, 2, 2);
             grid.Add(new Label
             {
+                Style = AppResources.Style("Tag"),
+                FontSize = 14,
                 Text = "Lower right",
                 HorizontalOptions = LayoutOptions.End,
                 VerticalOptions = LayoutOptions.End
             }, 2, 2);
 
-            Title = "Grid alignment demo";
-            Content = grid;
+            Title = "Grid alignment";
+            Content = DemoChrome.Create(
+                "Grid alignment",
+                "HorizontalOptions and VerticalOptions set to LayoutOptions.Start, Center, or End position each label within its cell.",
+                grid,
+                cardPadding: 12);
         }
     }
 }
