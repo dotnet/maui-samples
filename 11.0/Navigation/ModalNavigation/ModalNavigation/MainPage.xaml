@@ -1,22 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-			 xmlns:local="clr-namespace:ModalNavigation"
-			 x:Class="ModalNavigation.MainPage">
-	<ContentPage.Padding>
-		<OnPlatform x:TypeArguments="Thickness">
-            <On Platform="iOS" Value="0,40,0,0" />
-        </OnPlatform>
-	</ContentPage.Padding>
-	<ContentPage.Content>
-		<Grid>
-			<CollectionView x:Name="contactsView" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
-				<CollectionView.ItemTemplate>
-					<DataTemplate x:DataType="local:Contact">
-						<Label Text="{Binding Name}" Padding="10" />
-					</DataTemplate>
-				</CollectionView.ItemTemplate>
-			</CollectionView>
-		</Grid>
-	</ContentPage.Content>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ModalNavigation"
+             x:Class="ModalNavigation.MainPage"
+             SafeAreaEdges="Container">
+    <CollectionView x:Name="contactsView"
+                    SelectionMode="Single"
+                    SelectionChanged="OnSelectionChanged">
+        <CollectionView.Header>
+            <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                                 Padding="20,16,20,12">
+                <Label Text="Modal navigation · PushModalAsync" Style="{StaticResource Eyebrow}" />
+                <Label Text="Contacts" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Tap a contact to show its details on a modal page. The app has no NavigationPage: PushModalAsync works from any page." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="local:Contact">
+                <Grid Padding="20,5">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="Background" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Border Style="{StaticResource Card}"
+                            Padding="14,12">
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="14">
+                            <Border Style="{StaticResource Avatar}">
+                                <Label Text="{Binding Initials}" Style="{StaticResource AvatarLabel}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Name}" Style="{StaticResource Headline}" />
+                                <Label Text="{Binding Occupation}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2"
+                                   Text="{x:Static local:MaterialIcons.ChevronRight}"
+                                   Style="{StaticResource Icon}"
+                                   TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <Border Style="{StaticResource Hint}"
+                    Margin="20,11,20,24">
+                <Label Text="On Android, the system Back button or gesture also closes the modal page." Style="{StaticResource HintLabel}" />
+            </Border>
+        </CollectionView.Footer>
+    </CollectionView>
 </ContentPage>
