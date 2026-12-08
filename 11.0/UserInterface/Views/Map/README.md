@@ -14,10 +14,10 @@ urlFragment: userinterface-map-features
 
 These .NET Multi-platform App UI (.NET MAUI) samples show the `Map` control: map types, regions, pins, shapes, and geocoding, plus the Map features that are new in .NET 11, such as pin clustering and custom pin icons.
 
+![The WorkingWithMaps home page, the Pins and Polygons and polylines pages, and the MapClustering page on iOS, in the light theme on the left and the dark theme on the right](images/map-hero.png)
+
 > [!IMPORTANT]
 > On Android and Windows, the map stays blank until you add a map API key. This is how Google Maps and Azure Maps work, not a .NET MAUI issue. See [Before you run](#before-you-run).
-
-![The WorkingWithMaps home page, the Pins and Polygons and polylines pages, and the MapClustering page on iOS, in the light theme on the left and the dark theme on the right](images/map-hero.png)
 
 ## What's in the sample
 
@@ -30,6 +30,19 @@ These .NET Multi-platform App UI (.NET MAUI) samples show the `Map` control: map
   - **Overlay click events**: handle `Circle.CircleClicked` and `Polygon.PolygonClicked` to respond to overlay taps.
   - **Overlay visibility and layering**: toggle `MapElement.IsVisible` to show or hide overlays without removing them, and set `MapElement.ZIndex` to control their draw order.
   - **Animated map navigation**: call `Map.MoveToRegion` with `MapSpan.FromCenterAndRadius` for smooth camera transitions.
+
+## Run the sample
+
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. For Android or Windows, add your map API key as described in [Before you run](#before-you-run). iOS and Mac Catalyst don't need a key.
+1. Open `MapDemo/WorkingWithMaps.sln` or `MapClustering.sln` in Visual Studio or Visual Studio Code, or run an app from this folder:
+
+   ```bash
+   dotnet build MapDemo/WorkingWithMaps/WorkingWithMaps.csproj -t:Run -f net11.0-android
+   dotnet build MapClustering/MapClustering.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
 
 ## Before you run
 
@@ -78,19 +91,6 @@ On Windows, the map shows pins, but not polygons, polylines, circles, or the use
 No key or extra setup is needed.
 
 For more information, see [Platform configuration](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map#platform-configuration) in the .NET MAUI Map documentation.
-
-## Run the sample
-
-1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
-1. Add your map API keys as described in [Before you run](#before-you-run).
-1. Open `MapDemo/WorkingWithMaps.sln` or `MapClustering.sln` in Visual Studio or Visual Studio Code, or run an app from this folder:
-
-   ```bash
-   dotnet build MapDemo/WorkingWithMaps/WorkingWithMaps.csproj -t:Run -f net11.0-android
-   dotnet build MapClustering/MapClustering.csproj -t:Run -f net11.0-android
-   ```
-
-   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
 
 ## Styling and assets
 
