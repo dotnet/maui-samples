@@ -12,13 +12,9 @@ urlFragment: userinterface-createhandler
 
 # Create a handler
 
-This sample builds a cross-platform `Video` control and a handler that maps it to the native video player on Android, iOS, Mac Catalyst, and Windows. The demos play videos from a URL, an app resource, and the device's video library, and set the video by selecting or binding a `CollectionView` item. Two pages replace the platform's playback controls with custom Play, Pause, and Stop buttons and a custom position slider. The screenshots below follow your GitHub theme.
+This sample builds a cross-platform `Video` control and a handler that maps it to the native video player on Android, iOS, Mac Catalyst, and Windows. The demos play videos from a URL, an app resource, and the device's video library, and set the video by selecting or binding a `CollectionView` item. Two pages replace the platform's playback controls with custom Play, Pause, and Stop buttons and a custom position slider.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/createhandlerdemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/createhandlerdemo-light.png">
-  <img alt="The home page and video demo pages on iOS" src="images/createhandlerdemo-light.png">
-</picture>
+![The home page and video demo pages on iOS, in the light theme on the left and the dark theme on the right](images/createhandlerdemo.png)
 
 For more information about this sample, see [Create a custom control using handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/create).
 

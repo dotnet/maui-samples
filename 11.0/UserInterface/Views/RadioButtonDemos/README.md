@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `RadioButton` is a type of button tha
 
 This sample demonstrates how to use the .NET MAUI `RadioButton`: text and image content, grouping in XAML and code, binding the selected value, visual states, and a control template.
 
-The home page lists the demos by category. Each demo page names the API it uses, then shows the radio buttons in a card with the choice you made, in light and dark themes. The screenshots below follow your GitHub theme.
+The home page lists the demos by category. Each demo page names the API it uses, then shows the radio buttons in a card with the choice you made, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, text and image content, and control template demos" src="images/home-light.png">
-</picture>
+![The home page, text and image content, and control template demos, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI RadioButton](https://docs.microsoft.com/dotnet/maui/user-interface/controls/radiobutton).
 

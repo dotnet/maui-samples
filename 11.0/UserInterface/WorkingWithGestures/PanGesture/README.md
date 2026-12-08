@@ -14,13 +14,9 @@ urlFragment: gestures-pangesture
 
 This sample shows how to use the .NET Multi-platform App UI (.NET MAUI) `PanGestureRecognizer` to pan an image that's larger than its viewport. A reusable `PanContainer` wraps a 1024x768 jungle scene and moves it with your finger, stopping at the image's edges.
 
-The app has a XAML tab and a C# tab that build the same page both ways. The screenshots below follow your GitHub theme.
+The app has a XAML tab and a C# tab that build the same page both ways.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/pangesture-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/pangesture-light.png">
-  <img alt="The pan page with the jungle scene on iOS" src="images/pangesture-light.png">
-</picture>
+![The pan page with the jungle scene on iOS, in the light theme on the left and the dark theme on the right](images/pangesture.png)
 
 For more information about this sample, see [Recognize a pan gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/pan).
 

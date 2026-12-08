@@ -12,13 +12,9 @@ urlFragment: windowbuttonshandler
 
 # Custom Window Buttons Handler
 
-This sample shows how to extend the .NET Multi-platform App UI (.NET MAUI) `Window` with `CanMinimize` and `CanMaximize` properties and map them to the native window through a custom `WindowHandler`. Turn a switch off and the window's own minimize or maximize button disappears from the title bar on Mac Catalyst, or is disabled on Windows. A small title bar preview and a status line mirror the current state. The screenshots below follow your GitHub theme.
+This sample shows how to extend the .NET Multi-platform App UI (.NET MAUI) `Window` with `CanMinimize` and `CanMaximize` properties and map them to the native window through a custom `WindowHandler`. Turn a switch off and the window's own minimize or maximize button disappears from the title bar on Mac Catalyst, or is disabled on Windows. A small title bar preview and a status line mirror the current state.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/windowbuttonshandlerdemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/windowbuttonshandlerdemo-light.png">
-  <img alt="The window buttons page with its minimize and maximize switches on Mac Catalyst" src="images/windowbuttonshandlerdemo-light.png">
-</picture>
+![The window buttons page with its minimize and maximize switches on Mac Catalyst, in the light theme on the left and the dark theme on the right](images/windowbuttonshandlerdemo.png)
 
 For more information, see [.NET MAUI windows](https://learn.microsoft.com/dotnet/maui/user-interface/controls/window) and [.NET MAUI handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/).
 

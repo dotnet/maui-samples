@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `CheckBox` is a type of button that c
 
 This sample demonstrates how to use a .NET MAUI `CheckBox` in code, XAML with code-behind, and XAML data-binding scenarios.
 
-The home page lists the demos by category. Each demo page names the API it uses, then shows the check boxes in a card, with a preview of the text they style. The screenshots below follow your GitHub theme.
+The home page lists the demos by category. Each demo page names the API it uses, then shows the check boxes in a card, with a preview of the text they style.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demo-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demo-pages-light.png">
-  <img alt="The home page and the XAML, visual states, and data binding demos on iOS and Android" src="images/demo-pages-light.png">
-</picture>
+![The home page and the XAML, visual states, and data binding demos on iOS and Android, in the light theme on the left and the dark theme on the right](images/demo-pages.png)
 
 For more information about this sample, see [.NET MAUI CheckBox](https://docs.microsoft.com/dotnet/maui/user-interface/controls/checkbox).
 

@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `RefreshView` is a container control 
 
 This sample demonstrates how to use the .NET MAUI `RefreshView`.
 
-The page opens with a short introduction and the number of items, followed by a switch for `IsRefreshEnabled` and a `RefreshView` that wraps a `ScrollView` of colored items. Pull the items down to run the refresh `Command`, which adds 50 more colors. The screenshots below follow your GitHub theme.
+The page opens with a short introduction and the number of items, followed by a switch for `IsRefreshEnabled` and a `RefreshView` that wraps a `ScrollView` of colored items. Pull the items down to run the refresh `Command`, which adds 50 more colors.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The RefreshView page before and during a refresh on iOS and Android" src="images/home-light.png">
-</picture>
+![The RefreshView page before and during a refresh on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI RefreshView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/refreshview).
 

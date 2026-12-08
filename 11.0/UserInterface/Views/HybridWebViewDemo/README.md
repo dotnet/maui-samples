@@ -14,13 +14,9 @@ urlFragment: userinterface-hybridwebview
 
 The .NET Multi-platform App UI (.NET MAUI) `HybridWebView` hosts HTML, JavaScript, and CSS content from your app package in a web view, and lets the web content and your C# code talk to each other. The whole app, including the web content, runs locally on the device.
 
-In this sample, native buttons send a raw message to the web page with `SendRawMessage` and call JavaScript functions with `InvokeJavaScriptAsync`. Buttons in the web page send raw messages to C# and call synchronous and asynchronous C# methods with `window.HybridWebView.InvokeDotNet`, and both sides log what they receive. The page also opens a bundled PDF and shows an image that a `WebResourceRequested` handler supplies from C#. The web content follows the app's light or dark theme, and the screenshots below follow your GitHub theme.
+In this sample, native buttons send a raw message to the web page with `SendRawMessage` and call JavaScript functions with `InvokeJavaScriptAsync`. Buttons in the web page send raw messages to C# and call synchronous and asynchronous C# methods with `window.HybridWebView.InvokeDotNet`, and both sides log what they receive. The page also opens a bundled PDF and shows an image that a `WebResourceRequested` handler supplies from C#. The web content follows the app's light or dark theme.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/hybridwebviewdemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/hybridwebviewdemo-light.png">
-  <img alt="The HybridWebView page with native buttons and the hosted web content on iOS" src="images/hybridwebviewdemo-light.png">
-</picture>
+![The HybridWebView page with native buttons and the hosted web content on iOS, in the light theme on the left and the dark theme on the right](images/hybridwebviewdemo.png)
 
 For more information about this sample, see [.NET MAUI HybridWebView](https://learn.microsoft.com/dotnet/maui/user-interface/controls/hybridwebview).
 

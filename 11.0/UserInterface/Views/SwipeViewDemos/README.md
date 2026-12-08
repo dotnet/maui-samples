@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `SwipeView` is a container control th
 
 This sample demonstrates how to use the .NET MAUI `SwipeView`.
 
-The home page lists the demos by category: swipe items, swipe behavior, and events and methods. Each demo page names the API it uses, then shows one or more swipe-enabled items in a card, with a hint that tells you which way to swipe. The screenshots below follow your GitHub theme.
+The home page lists the demos by category: swipe items, swipe behavior, and events and methods. Each demo page names the API it uses, then shows one or more swipe-enabled items in a card, with a hint that tells you which way to swipe.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page and the swipe direction, icon and text colors, and swipe events demos on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page and the swipe direction, icon and text colors, and swipe events demos on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI SwipeView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/swipeview).
 

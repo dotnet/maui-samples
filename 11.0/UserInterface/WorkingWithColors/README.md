@@ -12,13 +12,9 @@ urlFragment: workingwithcolors
 
 # Working with Colors in .NET MAUI
 
-This sample shows the ways to create and use colors in .NET MAUI. The C# page builds colors from the `Colors` class, `Color.FromRgb`, `FromRgba`, `FromHsla`, and `FromArgb`, and from app resources, and shows each one as a tile with the code that created it. The XAML page uses named colors, hex strings, and `ResourceDictionary` colors on buttons and swatches. The screenshots below follow your GitHub theme.
+This sample shows the ways to create and use colors in .NET MAUI. The C# page builds colors from the `Colors` class, `Color.FromRgb`, `FromRgba`, `FromHsla`, and `FromArgb`, and from app resources, and shows each one as a tile with the code that created it. The XAML page uses named colors, hex strings, and `ResourceDictionary` colors on buttons and swatches.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/workingwithcolors-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/workingwithcolors-light.png">
-  <img alt="The home page and demo pages on iOS" src="images/workingwithcolors-light.png">
-</picture>
+![The home page and demo pages on iOS, in the light theme on the left and the dark theme on the right](images/workingwithcolors.png)
 
 For more information about this sample, see [Colors](https://learn.microsoft.com/dotnet/maui/user-interface/graphics/colors).
 

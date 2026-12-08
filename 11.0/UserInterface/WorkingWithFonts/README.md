@@ -12,13 +12,9 @@ urlFragment: workingwithfonts
 
 # Working with Fonts in .NET MAUI
 
-This sample bundles a custom font (Lobster), registers it in `MauiProgram.cs`, and uses it with `FontFamily`. It also sets `FontAttributes` and `FontSize` on labels, and uses a `FormattedString` to mix font settings within one label. Each demo has an equivalent XAML and C# page. The screenshots below follow your GitHub theme.
+This sample bundles a custom font (Lobster), registers it in `MauiProgram.cs`, and uses it with `FontFamily`. It also sets `FontAttributes` and `FontSize` on labels, and uses a `FormattedString` to mix font settings within one label. Each demo has an equivalent XAML and C# page.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/workingwithfonts-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/workingwithfonts-light.png">
-  <img alt="The home page and the fonts demo pages on iOS" src="images/workingwithfonts-light.png">
-</picture>
+![The home page and the fonts demo pages on iOS, in the light theme on the left and the dark theme on the right](images/workingwithfonts.png)
 
 For more information about this sample, see [Fonts in .NET MAUI](https://learn.microsoft.com/dotnet/maui/user-interface/fonts).
 

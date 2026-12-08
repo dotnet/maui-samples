@@ -14,13 +14,9 @@ urlFragment: userinterface-styles-invalidatestyle
 
 This sample shows two .NET MAUI 11 APIs that reapply styles after you change them at runtime. Tap **Change Style** to change the setters of a button's `Style` and call `InvalidateStyle()`: the button switches between a blue look with font size 18 and an orange look with font size 24.
 
-Tap **Change Visual State Colors** to change the setters of a label's Normal and PointerOver visual states and call `VisualStateManager.InvalidateVisualStates()`, so the label switches from violet to amber. The screenshots below follow your GitHub theme.
+Tap **Change Visual State Colors** to change the setters of a label's Normal and PointerOver visual states and call `VisualStateManager.InvalidateVisualStates()`, so the label switches from violet to amber.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/invalidatestyledemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/invalidatestyledemo-light.png">
-  <img alt="The InvalidateStyle demo page on iOS" src="images/invalidatestyledemo-light.png">
-</picture>
+![The InvalidateStyle demo page on iOS, in the light theme on the left and the dark theme on the right](images/invalidatestyledemo.png)
 
 For more information about this sample, see [Invalidate and reapply a style](https://learn.microsoft.com/dotnet/maui/user-interface/styles/xaml#invalidate-and-reapply-a-style) and [Invalidate and reapply visual states](https://learn.microsoft.com/dotnet/maui/user-interface/visual-states#invalidate-and-reapply-visual-states).
 

@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `ScrollView` is a view that's capable
 
 This sample demonstrates how to use the .NET MAUI `ScrollView`.
 
-The home page lists the demos by category. Each demo page names the layout it demonstrates: the color list pages use a `ScrollView` as the root layout, so the whole page scrolls, and the Black Cat pages put a `ScrollView` in a `Grid` row, with a live `ScrollY` readout from the `Scrolled` event and a button that calls `ScrollToAsync`. Every demo comes in a XAML and a C# version. The screenshots below follow your GitHub theme.
+The home page lists the demos by category. Each demo page names the layout it demonstrates: the color list pages use a `ScrollView` as the root layout, so the whole page scrolls, and the Black Cat pages put a `ScrollView` in a `Grid` row, with a live `ScrollY` readout from the `Scrolled` event and a button that calls `ScrollToAsync`. Every demo comes in a XAML and a C# version.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, the color list, and the Black Cat demos on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page, the color list, and the Black Cat demos on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI ScrollView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/scrollview).
 

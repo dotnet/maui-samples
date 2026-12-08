@@ -12,13 +12,9 @@ urlFragment: gestures-pinchgesture
 
 # PinchGesture
 
-This sample shows how to use a `PinchGestureRecognizer` to zoom in on content at the point where you pinch. A reusable `PinchToZoomContainer` wraps a world map and scales and moves it as you pinch. The demo has a XAML version and an equivalent C# version, and the home page explains how to pinch on a device, in a simulator, or on a trackpad. The screenshots below follow your GitHub theme.
+This sample shows how to use a `PinchGestureRecognizer` to zoom in on content at the point where you pinch. A reusable `PinchToZoomContainer` wraps a world map and scales and moves it as you pinch. The demo has a XAML version and an equivalent C# version, and the home page explains how to pinch on a device, in a simulator, or on a trackpad.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/pinchgesture-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/pinchgesture-light.png">
-  <img alt="The home page and the pinch to zoom page on iOS" src="images/pinchgesture-light.png">
-</picture>
+![The home page and the pinch to zoom page on iOS, in the light theme on the left and the dark theme on the right](images/pinchgesture.png)
 
 For more information about this sample, see [Recognize a pinch gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/pinch).
 

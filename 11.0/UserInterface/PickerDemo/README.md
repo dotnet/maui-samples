@@ -2,13 +2,9 @@
 
 This .NET Multi-platform App UI (.NET MAUI) sample shows how to extend the `Picker` with a custom handler. `CustomPicker` adds `DialogBackgroundColor`, `DialogTextColor`, and `SelectedTextColor` properties, and `CustomPickerHandler` applies them to the native list on each platform.
 
-Tap the picker to choose a country and see the colored list, then switch between the light and dark themes: the colors are set with `AppThemeBinding`, so the dialog follows the theme. The screenshots below follow your GitHub theme.
+Tap the picker to choose a country and see the colored list, then switch between the light and dark themes: the colors are set with `AppThemeBinding`, so the dialog follows the theme.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/pickerdemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/pickerdemo-light.png">
-  <img alt="The picker dialog colors page on iOS" src="images/pickerdemo-light.png">
-</picture>
+![The picker dialog colors page on iOS, in the light theme on the left and the dark theme on the right](images/pickerdemo.png)
 
 For more information about this sample, see [Picker](https://learn.microsoft.com/dotnet/maui/user-interface/controls/picker) and [Customize controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize).
 

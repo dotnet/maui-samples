@@ -16,19 +16,11 @@ A .NET Multi-platform App UI (.NET MAUI) `Shape` is a type of `View` that enable
 
 This sample demonstrates how to use .NET MAUI Shapes: `Rectangle`, `Ellipse`, `Line`, `Polygon`, `Polyline`, and `Path`, with geometries, fill rules, transforms, brushes, and clipping, plus a few complete drawings.
 
-The home page groups the demos by category, and you can search or filter them. Each demo page names the API it uses, then draws each example on a light canvas, so the shapes keep their colors in both light and dark themes. The screenshots below follow your GitHub theme.
+The home page groups the demos by category, and you can search or filter them. Each demo page names the API it uses, then draws each example on a light canvas, so the shapes keep their colors in both light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, Rectangle, Path aspect, and Analog clock pages on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page, Rectangle, Path aspect, and Analog clock pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demo-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demo-pages-light.png">
-  <img alt="The Polyline, Render transforms, Clipping, and Flower pages" src="images/demo-pages-light.png">
-</picture>
+![The Polyline, Render transforms, Clipping, and Flower pages, in the light theme on the left and the dark theme on the right](images/demo-pages.png)
 
 For more information about the sample, see [.NET MAUI Shapes](https://docs.microsoft.com/dotnet/maui/user-interface/controls/shapes/).
 

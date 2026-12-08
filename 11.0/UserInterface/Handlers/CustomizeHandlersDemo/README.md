@@ -14,13 +14,9 @@ urlFragment: userinterface-customizehandler
 
 .NET Multi-platform App UI (.NET MAUI) handlers map cross-platform controls to native views on each platform. You can customize a handler to change the native view behind a control.
 
-In this sample, each demo makes an `Entry` select all of its text when it gets focus. The demos modify the `EntryHandler` mapper for every `Entry`, limit the change to a `MyEntry` subclass, use the `HandlerChanged` and `HandlerChanging` events with conditional compilation, and put the platform code in partial methods under the *Platforms* folders. The screenshots below follow your GitHub theme.
+In this sample, each demo makes an `Entry` select all of its text when it gets focus. The demos modify the `EntryHandler` mapper for every `Entry`, limit the change to a `MyEntry` subclass, use the `HandlerChanged` and `HandlerChanging` events with conditional compilation, and put the platform code in partial methods under the *Platforms* folders.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/customizehandlersdemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/customizehandlersdemo-light.png">
-  <img alt="The home page and demo pages on iOS" src="images/customizehandlersdemo-light.png">
-</picture>
+![The home page and demo pages on iOS, in the light theme on the left and the dark theme on the right](images/customizehandlersdemo.png)
 
 For more information about this sample, see [Customize .NET MAUI controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize).
 

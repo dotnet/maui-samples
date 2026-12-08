@@ -16,19 +16,11 @@ The .NET Multi-platform App UI (.NET MAUI) `CarouselView` is a view for presenti
 
 This sample demonstrates how to use the .NET MAUI `CarouselView`: horizontal and vertical layouts, peek areas, spacing, item sizing, the current item and position, visual states, looping, `IndicatorView`, empty views, scrolling and snap points, incremental loading, pull to refresh, and swipe items.
 
-The home page groups the demos by category, and you can search or filter them. Each demo page names the API it uses, then shows the `CarouselView`, in light and dark themes. The screenshots below follow your GitHub theme.
+The home page groups the demos by category, and you can search or filter them. Each demo page names the API it uses, then shows the `CarouselView`, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demo-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demo-pages-light.png">
-  <img alt="The peek items, IndicatorView, current item and position, and DataTemplateSelector pages" src="images/demo-pages-light.png">
-</picture>
+![The peek items, IndicatorView, current item and position, and DataTemplateSelector pages, in the light theme on the left and the dark theme on the right](images/demo-pages.png)
 
 For more information about this sample, see [.NET MAUI CarouselView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/carouselview/).
 

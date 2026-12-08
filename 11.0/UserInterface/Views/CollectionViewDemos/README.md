@@ -16,19 +16,11 @@ The .NET Multi-platform App UI (.NET MAUI) `CollectionView` is a view for presen
 
 This sample demonstrates how to use the .NET MAUI `CollectionView`: layouts, spacing, item sizing, selection, empty views, grouping, pull to refresh, headers and footers, scrolling, and swipe actions.
 
-The home page groups the demos by category, and you can search or filter them. Each demo page names the API it uses, then shows the `CollectionView` in a card, in light and dark themes. The screenshots below follow your GitHub theme.
+The home page groups the demos by category, and you can search or filter them. Each demo page names the API it uses, then shows the `CollectionView` in a card, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, vertical grid, and grouped list on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page, vertical grid, and grouped list on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demo-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demo-pages-light.png">
-  <img alt="The multiple selection, grouped list, empty view, and swipe pages" src="images/demo-pages-light.png">
-</picture>
+![The multiple selection, grouped list, empty view, and swipe pages, in the light theme on the left and the dark theme on the right](images/demo-pages.png)
 
 For more information about this sample, see [.NET MAUI CollectionView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/collectionview/).
 

@@ -29,13 +29,9 @@ This sample demonstrates the following custom layouts:
 - `HorizontalWrapLayout`, which works like a horizontal stack layout, except that instead of extending out as far as it needs to the right, it will wrap to a new row when it encounters the right edge of its container.
 - `ZStackLayout`, which is a variation of a `StackLayout` that arranges its children on top of each other. All its children are laid out at the origin. The arrangement area's width is determined by the widest child and the height is determined by the tallest child.
 
-The home page opens each demo. Each page describes what the layout does and shows it in a card, in light and dark themes. The screenshots below follow your GitHub theme.
+The home page opens each demo. Each page describes what the layout does and shows it in a card, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/customlayouts-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/customlayouts-light.png">
-  <img alt="The home page and the horizontal wrap, cascade, and ZStack layout pages on iOS and Android" src="images/customlayouts-light.png">
-</picture>
+![The home page and the horizontal wrap, cascade, and ZStack layout pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/customlayouts.png)
 
 In some situations you may find that you want to change the behavior of an existing layout type without having to create a custom layout. For those scenarios you can create an `ILayoutManagerFactory` and use it to replace the default layout manager type with your own. The `CustomizedGridLayoutManager` type in the sample demonstrates doing this.
 

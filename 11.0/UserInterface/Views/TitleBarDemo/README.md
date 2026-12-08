@@ -14,13 +14,9 @@ urlFragment: userinterface-titlebar
 
 The .NET Multi-platform App UI (.NET MAUI) `TitleBar` lets you replace a window's title bar with your own, to match the personality of your app.
 
-This sample defines a `TitleBar` on its `Window` with a title, subtitle, and a `SearchBar`. The settings page changes the title bar at runtime: edit the title and subtitle, turn the icon and the leading, center, and trailing content on and off, switch between the standard and tall heights, hide the title bar, and set its background and foreground colors. The screenshots below follow your GitHub theme.
+This sample defines a `TitleBar` on its `Window` with a title, subtitle, and a `SearchBar`. The settings page changes the title bar at runtime: edit the title and subtitle, turn the icon and the leading, center, and trailing content on and off, switch between the standard and tall heights, hide the title bar, and set its background and foreground colors.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/titlebardemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/titlebardemo-light.png">
-  <img alt="The title bar settings page on Mac Catalyst" src="images/titlebardemo-light.png">
-</picture>
+![The title bar settings page on Mac Catalyst, in the light theme on the left and the dark theme on the right](images/titlebardemo.png)
 
 For more information about this sample, see [.NET MAUI TitleBar](https://learn.microsoft.com/dotnet/maui/user-interface/controls/titlebar).
 

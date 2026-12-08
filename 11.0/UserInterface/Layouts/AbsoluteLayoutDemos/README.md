@@ -14,13 +14,9 @@ urlFragment: userinterface-absolutelayout
 
 This sample demonstrates how to use the .NET Multi-platform App UI (.NET MAUI) `AbsoluteLayout` to position and size children using absolute values, proportional values, or both.
 
-Each demo has a XAML page and an equivalent C# page, which you open from the home page: a header built from absolute coordinates, views pinned to the edges, a proportional chessboard, fractional coordinate conversion, a busy overlay over page content, and text that bounces across the layout. Each page describes what it demonstrates and shows the `AbsoluteLayout` in a card, in light and dark themes. The screenshots below follow your GitHub theme.
+Each demo has a XAML page and an equivalent C# page, which you open from the home page: a header built from absolute coordinates, views pinned to the edges, a proportional chessboard, fractional coordinate conversion, a busy overlay over page content, and text that bounces across the layout. Each page describes what it demonstrates and shows the `AbsoluteLayout` in a card, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/absolutelayout-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/absolutelayout-light.png">
-  <img alt="The home page and the stylish header, chessboard, and proportional position pages on iOS and Android" src="images/absolutelayout-light.png">
-</picture>
+![The home page and the stylish header, chessboard, and proportional position pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/absolutelayout.png)
 
 For more information about this sample, see [.NET MAUI AbsoluteLayout](https://learn.microsoft.com/dotnet/maui/user-interface/layouts/absolutelayout).
 

@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `ContentView` is a control that enabl
 
 This sample demonstrates how to create a custom `CardView` control, based on the `ContentView` class, and instantiate it in XAML, XAML with data bindings, and code. This sample also demonstrates how to use a `ControlTemplate` to override the layout of a custom control such as the `CardView` class.
 
-The home page lists the demos by category. Each demo page names the API it uses, then shows the cards: `CardView` objects created in XAML and in code, and cards whose layout a `ControlTemplate` replaces. The screenshots below follow your GitHub theme.
+The home page lists the demos by category. Each demo page names the API it uses, then shows the cards: `CardView` objects created in XAML and in code, and cards whose layout a `ControlTemplate` replaces.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page and the CardView and ControlTemplate demos on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page and the CardView and ControlTemplate demos on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI ContentView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/contentview).
 

@@ -14,13 +14,9 @@ urlFragment: userinterface-hyperlinks
 
 In a .NET Multi-platform App UI (.NET MAUI) app, the text displayed by `Label` and `Span` objects can be turned into hyperlinks by setting `TextColor` and `TextDecorations`, and adding a `TapGestureRecognizer` that opens the URL with `Launcher.OpenAsync`.
 
-This sample shows inline hyperlinks on a `Label` and a `Span`, and reusable `HyperlinkLabel` and `HyperlinkSpan` classes that wrap the pattern behind a `Url` property. The link color adapts to the light and dark themes. The screenshots below follow your GitHub theme.
+This sample shows inline hyperlinks on a `Label` and a `Span`, and reusable `HyperlinkLabel` and `HyperlinkSpan` classes that wrap the pattern behind a `Url` property. The link color adapts to the light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/hyperlinkdemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/hyperlinkdemo-light.png">
-  <img alt="The hyperlinks page on iOS" src="images/hyperlinkdemo-light.png">
-</picture>
+![The hyperlinks page on iOS, in the light theme on the left and the dark theme on the right](images/hyperlinkdemo.png)
 
 For more information about this sample, see [Create a hyperlink](https://learn.microsoft.com/dotnet/maui/user-interface/controls/label#create-a-hyperlink).
 

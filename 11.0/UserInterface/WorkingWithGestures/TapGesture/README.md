@@ -12,13 +12,9 @@ urlFragment: gestures-tapgesture
 
 # TapGesture
 
-This sample shows how to recognize taps with `TapGestureRecognizer` in .NET Multi-platform App UI (.NET MAUI). One tab swaps an image on each tap from C#, another counts taps on a `Border` and changes its stroke color, and the third binds two recognizers to the same view-model command in XAML, using `CommandParameter` to tell them apart. The screenshots below follow your GitHub theme.
+This sample shows how to recognize taps with `TapGestureRecognizer` in .NET Multi-platform App UI (.NET MAUI). One tab swaps an image on each tap from C#, another counts taps on a `Border` and changes its stroke color, and the third binds two recognizers to the same view-model command in XAML, using `CommandParameter` to tell them apart.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tapgesture-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tapgesture-light.png">
-  <img alt="The image tap, border tap, and XAML binding tabs on iOS" src="images/tapgesture-light.png">
-</picture>
+![The image tap, border tap, and XAML binding tabs on iOS, in the light theme on the left and the dark theme on the right](images/tapgesture.png)
 
 For more information about this sample, see [Recognize a tap gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/tap).
 

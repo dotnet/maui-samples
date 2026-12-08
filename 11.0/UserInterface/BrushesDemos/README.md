@@ -20,13 +20,9 @@ The `Brush` class is an abstract class that paints an area with its output. Clas
 - `LinearGradientBrush`, which paints an area with a linear gradient.
 - `RadialGradientBrush`, which paints an area with a radial gradient.
 
-This sample demonstrates how to paint areas with .NET MAUI brushes, list every predefined brush, update brushes at runtime, and define gradients in CSS. Each example shows the painted area next to the properties it sets, in light and dark themes. The screenshots below follow your GitHub theme.
+This sample demonstrates how to paint areas with .NET MAUI brushes, list every predefined brush, update brushes at runtime, and define gradients in CSS. Each example shows the painted area next to the properties it sets, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/brushes-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/brushes-light.png">
-  <img alt="The home page, LinearGradientBrush, RadialGradientBrush, and all solid color brushes pages on iOS and Android" src="images/brushes-light.png">
-</picture>
+![The home page, LinearGradientBrush, RadialGradientBrush, and all solid color brushes pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/brushes.png)
 
 For more information about this sample, see [.NET MAUI Brushes](https://docs.microsoft.com/dotnet/maui/user-interface/brushes/).
 

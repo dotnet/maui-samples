@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `IndicatorView` is a control that dis
 
 This sample demonstrates how to use the .NET MAUI `IndicatorView`.
 
-The home page lists the demos by category. Each demo page names the API it uses, then shows a `CarouselView` of monkeys with its `IndicatorView`: plain indicators, indicators drawn by a template with a `Selected` visual state, and indicators you configure with pickers. The screenshots below follow your GitHub theme.
+The home page lists the demos by category. Each demo page names the API it uses, then shows a `CarouselView` of monkeys with its `IndicatorView`: plain indicators, indicators drawn by a template with a `Selected` visual state, and indicators you configure with pickers.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page and the basic, templated, and configurable IndicatorView demos on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page and the basic, templated, and configurable IndicatorView demos on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI IndicatorView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/indicatorview).
 

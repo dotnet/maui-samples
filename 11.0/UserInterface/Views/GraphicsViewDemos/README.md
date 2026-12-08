@@ -16,19 +16,11 @@ The .NET Multi-platform App UI (.NET MAUI) `GraphicsView` is a graphics canvas o
 
 This sample demonstrates how to use the .NET MAUI `GraphicsView`: drawing shapes, paths, images, and text, filling shapes with solid, image, pattern, and gradient paints, applying transforms, and choosing a blend mode or winding mode.
 
-The home page groups the demos by category. Each drawing is an `IDrawable` class in the `Drawables` folder, shown on a white canvas with a short description of the API it demonstrates. The screenshots below follow your GitHub theme.
+The home page groups the demos by category. Each drawing is an `IDrawable` class in the `Drawables` folder, shown on a white canvas with a short description of the API it demonstrates.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, draw shapes, and image operations pages on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page, draw shapes, and image operations pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demo-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demo-pages-light.png">
-  <img alt="The linear gradient paint, combine transforms, blend modes, and even odd winding mode pages" src="images/demo-pages-light.png">
-</picture>
+![The linear gradient paint, combine transforms, blend modes, and even odd winding mode pages, in the light theme on the left and the dark theme on the right](images/demo-pages.png)
 
 For more information about this sample, see [.NET MAUI GraphicsView](https://docs.microsoft.com/dotnet/maui/user-interface/controls/graphicsview).
 

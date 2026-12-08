@@ -14,13 +14,9 @@ urlFragment: gestures-swipegesture
 
 This sample shows how to recognize swipe gestures in .NET Multi-platform App UI (.NET MAUI) with `SwipeGestureRecognizer`. Swipe the tile left, right, up, or down, and the page shows the direction you swiped.
 
-Each demo has a XAML and a C# version: handling the `Swiped` event, binding each recognizer's `Command` and `CommandParameter` to a view model, and a reusable `SwipeContainer` that wraps any view. The screenshots below follow your GitHub theme.
+Each demo has a XAML and a C# version: handling the `Swiped` event, binding each recognizer's `Command` and `CommandParameter` to a view model, and a reusable `SwipeContainer` that wraps any view.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/swipegesture-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/swipegesture-light.png">
-  <img alt="The home page and swipe demo pages on iOS" src="images/swipegesture-light.png">
-</picture>
+![The home page and swipe demo pages on iOS, in the light theme on the left and the dark theme on the right](images/swipegesture.png)
 
 For more information about this sample, see [Recognize a swipe gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/swipe).
 

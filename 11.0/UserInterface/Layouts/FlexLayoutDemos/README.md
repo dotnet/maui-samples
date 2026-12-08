@@ -14,13 +14,9 @@ urlFragment: userinterface-flexlayout
 
 This sample demonstrates how to use the .NET Multi-platform App UI (.NET MAUI) `FlexLayout`, which can arrange its children horizontally and vertically in a stack, and can also wrap its children if there are too many to fit in a single row or column.
 
-It includes a simple stack, a wrapping photo gallery, the classic "holy grail" page layout, and catalog cards. Experiment pages let you change `FlexLayout` properties such as `Direction`, `Wrap`, `JustifyContent`, `Grow`, `Shrink`, and `Basis`, and see the effect right away. The screenshots below follow your GitHub theme.
+It includes a simple stack, a wrapping photo gallery, the classic "holy grail" page layout, and catalog cards. Experiment pages let you change `FlexLayout` properties such as `Direction`, `Wrap`, `JustifyContent`, `Grow`, `Shrink`, and `Basis`, and see the effect right away.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/flexlayout-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/flexlayout-light.png">
-  <img alt="The home page and the photo wrapping, holy grail, and experiment pages on iOS and Android" src="images/flexlayout-light.png">
-</picture>
+![The home page and the photo wrapping, holy grail, and experiment pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/flexlayout.png)
 
 For more information about this sample, see [.NET MAUI FlexLayout](https://learn.microsoft.com/dotnet/maui/user-interface/layouts/flexlayout).
 

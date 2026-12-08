@@ -14,13 +14,9 @@ urlFragment: userinterface-bindablelayout
 
 This sample demonstrates how to use the .NET Multi-platform App UI (.NET MAUI) `BindableLayout`, which enables any layout class that derives from the `Layout` class to generate its content by binding to a collection of items, with the option to set the appearance of each item with a `DataTemplate`.
 
-A profile screen is the example. One page uses `ItemTemplate` and `ItemTemplateSelector` for followers and favorite technologies. The other pages show what to display when there's no data: `EmptyView` as a string or as views, `EmptyViewTemplate`, a template selector, data that loads later, and swapping the empty view at runtime. The screenshots below follow your GitHub theme.
+A profile screen is the example. One page uses `ItemTemplate` and `ItemTemplateSelector` for followers and favorite technologies. The other pages show what to display when there's no data: `EmptyView` as a string or as views, `EmptyViewTemplate`, a template selector, data that loads later, and swapping the empty view at runtime.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/bindablelayout-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/bindablelayout-light.png">
-  <img alt="The home page, the profile page, and the empty view pages on iOS and Android" src="images/bindablelayout-light.png">
-</picture>
+![The home page, the profile page, and the empty view pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/bindablelayout.png)
 
 For more information about this sample, see [.NET MAUI BindableLayout](https://learn.microsoft.com/dotnet/maui/user-interface/layouts/bindablelayout).
 

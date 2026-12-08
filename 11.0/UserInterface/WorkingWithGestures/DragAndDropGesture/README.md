@@ -14,13 +14,9 @@ urlFragment: gestures-draganddropgesture
 
 .NET Multi-platform App UI (.NET MAUI) lets you drag views, and the data that goes with them, onto drop targets with the `DragGestureRecognizer` and `DropGestureRecognizer` classes.
 
-The demos drag a label's text onto an `Entry`, accept or reject an image drop in `DragOver`, and send text or a custom `Square` object in a `DataPackage`. Each data demo comes in two versions: one uses event handlers and the other uses MVVM commands. To start a drag, long-press an item (or click and hold on a Mac), then move it onto a dashed drop target. The screenshots below follow your GitHub theme.
+The demos drag a label's text onto an `Entry`, accept or reject an image drop in `DragOver`, and send text or a custom `Square` object in a `DataPackage`. Each data demo comes in two versions: one uses event handlers and the other uses MVVM commands. To start a drag, long-press an item (or click and hold on a Mac), then move it onto a dashed drop target.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/draganddropgesture-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/draganddropgesture-light.png">
-  <img alt="The home page and drag and drop demo pages on iOS" src="images/draganddropgesture-light.png">
-</picture>
+![The home page and drag and drop demo pages on iOS, in the light theme on the left and the dark theme on the right](images/draganddropgesture.png)
 
 For more information about this sample, see [Recognize a drag and drop gesture](https://learn.microsoft.com/dotnet/maui/fundamentals/gestures/drag-and-drop).
 

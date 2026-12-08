@@ -16,13 +16,9 @@ The .NET Multi-platform App UI (.NET MAUI) `Switch` control is a horizontal togg
 
 This sample demonstrates how to use a .NET MAUI `Switch` in XAML and code, how to set its colors, and how to respond to it with an event handler, a data trigger, and visual states.
 
-The home page lists the demos by category. Each demo page names the API it uses, then shows the switches in a card with the result of toggling them, in light and dark themes. The screenshots below follow your GitHub theme.
+The home page lists the demos by category. Each demo page names the API it uses, then shows the switches in a card with the result of toggling them, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page and the XAML, data binding, and visual states demos" src="images/home-light.png">
-</picture>
+![The home page and the XAML, data binding, and visual states demos, in the light theme on the left and the dark theme on the right](images/home.png)
 
 For more information about this sample, see [.NET MAUI Switch](https://docs.microsoft.com/dotnet/maui/user-interface/controls/switch).
 
