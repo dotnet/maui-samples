@@ -7,42 +7,59 @@ public class SignUpPageCS : ContentPage
 
     public SignUpPageCS()
     {
-        messageLabel = new Label();
+        messageLabel = new Label { Style = AppResources.Style("ErrorLabel") };
         usernameEntry = new Entry 
         {
             Placeholder = "username"	
         };
         passwordEntry = new Entry 
         {
-            IsPassword = true
+            IsPassword = true,
+            Placeholder = "password"
         };
-        emailEntry = new Entry();
+        emailEntry = new Entry
+        {
+            Keyboard = Keyboard.Email,
+            Placeholder = "name@example.com"
+        };
         var signUpButton = new Button 
         {
-            Text = "Sign Up"
+            Text = "Sign Up",
+            Margin = new Thickness(0, 12, 0, 0)
         };
         signUpButton.Clicked += OnSignUpButtonClicked;
 
         Title = "Sign Up";
-        Content = new StackLayout 
-        { 
-            Padding = new Thickness(20),
-            VerticalOptions = LayoutOptions.Start,
-            Children =
+        Content = DemoChrome.Create(
+            "NavigationPage · PopToRootAsync",
+            "Sign Up",
+            "Create an account to sign in. The app inserts the main page at the root of the stack, then pops to it.",
+            new Border
             {
-                new Label { Text = "Username" },
-                usernameEntry,
-                new Label { Text = "Password" },
-                passwordEntry,
-                new Label { Text = "Email address" },
-                emailEntry,
-                signUpButton,
-                messageLabel
-            }
-        };
+                Style = AppResources.Style("DemoSurface"),
+                Content = new VerticalStackLayout
+                {
+                    Spacing = 8,
+                    Children =
+                    {
+                        DemoChrome.FieldLabel("Username", first: true),
+                        usernameEntry,
+                        DemoChrome.FieldLabel("Password"),
+                        passwordEntry,
+                        DemoChrome.FieldLabel("Email address"),
+                        emailEntry,
+                        signUpButton,
+                        messageLabel
+                    }
+                }
+            },
+            DemoChrome.Hint(MaterialIcons.Info, new Label
+            {
+                Text = "Any username and password work, as long as the email address contains @."
+            }));
     }
 
-    async void OnSignUpButtonClicked(object sender, EventArgs e)
+    async void OnSignUpButtonClicked(object? sender, EventArgs e)
     {
         var user = new User() 
         {
