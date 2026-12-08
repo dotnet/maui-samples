@@ -12,13 +12,9 @@ urlFragment: skiasharpmaui-spinpaint
 
 # SpinPaint
 
-This sample demonstrates how to use SkiaSharp for touch drawing in a .NET Multi-platform App UI (.NET MAUI) app. Touch the spinning disc to paint on it. Each stroke is drawn on a bitmap and mirrored into all four quarters of the disc, while the paint color cycles through the hues. Tap **Clear** to start again. The screenshots below follow your GitHub theme.
+This sample demonstrates how to use SkiaSharp for touch drawing in a .NET Multi-platform App UI (.NET MAUI) app. Touch the spinning disc to paint on it. Each stroke is drawn on a bitmap and mirrored into all four quarters of the disc, while the paint color cycles through the hues. Tap **Clear** to start again.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/spinpaint-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/spinpaint-light.png">
-  <img alt="SpinPaint on iOS and Android" src="images/spinpaint-light.png">
-</picture>
+![SpinPaint on iOS and Android, in the light theme on the left and the dark theme on the right](images/spinpaint.png)
 
 ## Use SkiaSharp in an app
 

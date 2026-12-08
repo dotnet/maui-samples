@@ -12,13 +12,9 @@ urlFragment: rpncalculator
 
 # RPN Calculator
 
-An RPN (Reverse Polish Notation) calculator allows numbers and operations to be entered without parentheses or an equal key. RPN (also called postfix notation) is described in the Wikipedia article [**Reverse Polish notation**](https://en.wikipedia.org/wiki/Reverse_Polish_notation). This sample demonstrates how to build an RPN calculator using .NET MAUI. The screenshots below follow your GitHub theme.
+An RPN (Reverse Polish Notation) calculator allows numbers and operations to be entered without parentheses or an equal key. RPN (also called postfix notation) is described in the Wikipedia article [**Reverse Polish notation**](https://en.wikipedia.org/wiki/Reverse_Polish_notation). This sample demonstrates how to build an RPN calculator using .NET MAUI.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/rpncalculator-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/rpncalculator-light.png">
-  <img alt="RPN Calculator on iOS, in portrait and landscape" src="images/rpncalculator-light.png">
-</picture>
+![RPN Calculator on iOS, in portrait and landscape, in the light theme on the left and the dark theme on the right](images/rpncalculator.png)
 
 RPN is based on a stack. Numbers are pushed on the stack by pressing the ENTER key. Unary operations (such as **log** and **sin**) pop a number from the stack, apply the operation, and push the result back on the stack. Binary operations (such as **+** and **/**) pop two numbers from the stack, perform the operation, and push the result on the stack.
 

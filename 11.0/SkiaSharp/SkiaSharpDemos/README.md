@@ -14,19 +14,11 @@ urlFragment: skiasharpmaui-demos
 
 SkiaSharp is a 2D graphics system for .NET and C# powered by the open-source Skia graphics engine that's used extensively in Google products. You can use SkiaSharp in your .NET Multi-platform App UI (.NET MAUI) apps to draw 2D vector graphics, bitmaps, and text.
 
-This sample contains more than 150 SkiaSharp demos, grouped into six topics: drawing basics, lines and paths, transforms, curves and paths, bitmaps, and effects. Each topic lists its demos by the [SkiaSharp guide](https://mono.github.io/SkiaSharp/docs/guides/) article they belong to. The screenshots below follow your GitHub theme.
+This sample contains more than 150 SkiaSharp demos, grouped into six topics: drawing basics, lines and paths, transforms, curves and paths, bitmaps, and effects. Each topic lists its demos by the [SkiaSharp guide](https://mono.github.io/SkiaSharp/docs/guides/) article they belong to.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, a topic page, and a demo page on iOS, and the Color Explore demo on Android" src="images/home-light.png">
-</picture>
+![The home page, a topic page, and a demo page on iOS, and the Color Explore demo on Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demos-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demos-light.png">
-  <img alt="Demo pages for drawing on a bitmap, a rainbow gradient, and separable blend modes on iOS, and 3D rotation on Android" src="images/demos-light.png">
-</picture>
+![Demo pages for drawing on a bitmap, a rainbow gradient, and separable blend modes on iOS, and 3D rotation on Android, in the light theme on the left and the dark theme on the right](images/demos.png)
 
 Every demo page is a plain `ContentPage` with an `SKCanvasView`, so its code matches the guides. `DemoPageTemplate` in `App.xaml` adds the header and the card around each demo, and `Models/DemoCatalog.cs` lists all the demos.
 

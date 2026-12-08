@@ -12,13 +12,9 @@ urlFragment: tipcalc
 
 # TipCalc
 
-TipCalc is based on an existing iOS and Android sample but has been completely rewritten for .NET MAUI using XAML and data binding. It builds for iOS, Android, Windows, and Mac Catalyst. The screenshots below follow your GitHub theme.
+TipCalc is based on an existing iOS and Android sample but has been completely rewritten for .NET MAUI using XAML and data binding. It builds for iOS, Android, Windows, and Mac Catalyst.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tipcalc-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tipcalc-light.png">
-  <img alt="TipCalc on iOS, before and after entering a bill" src="images/tipcalc-light.png">
-</picture>
+![TipCalc on iOS, before and after entering a bill, in the light theme on the left and the dark theme on the right](images/tipcalc.png)
 
 TipCalc lets you type in a food-and-drink subtotal and a post-tax total from your restaurant bill and then select a tip percentage. It applies the percentage to the food-and-drink subtotal and adds the result to the post-tax total, rounded to the nearest quarter.
 

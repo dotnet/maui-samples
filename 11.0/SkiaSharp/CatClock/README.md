@@ -12,13 +12,9 @@ urlFragment: skiasharpmaui-catclock
 
 # Cat Clock
 
-This sample demonstrates various features of SkiaSharp graphics in a .NET Multi-platform App UI (.NET MAUI) app. It draws a cat-shaped wall clock with a swinging tail. The cat, its eyes, and the clock hands are SkiaSharp paths, drawn 60 times a second on a wood-grain background that comes from a mirrored bitmap shader. The screenshots below follow your GitHub theme.
+This sample demonstrates various features of SkiaSharp graphics in a .NET Multi-platform App UI (.NET MAUI) app. It draws a cat-shaped wall clock with a swinging tail. The cat, its eyes, and the clock hands are SkiaSharp paths, drawn 60 times a second on a wood-grain background that comes from a mirrored bitmap shader.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/catclock-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/catclock-light.png">
-  <img alt="Cat Clock on iOS and Android" src="images/catclock-light.png">
-</picture>
+![Cat Clock on iOS and Android, in the light theme on the left and the dark theme on the right](images/catclock.png)
 
 ## Use SkiaSharp in an app
 

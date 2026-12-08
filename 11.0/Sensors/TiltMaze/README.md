@@ -11,13 +11,9 @@ urlFragment: sensors-tiltmaze
 
 # Tilt Maze
 
-**Tilt Maze** is a game for .NET MAUI that uses the cross-platform [`Accelerometer`](https://learn.microsoft.com/dotnet/maui/platform-integration/device/sensors/accelerometer) included in .NET MAUI Essentials. The screenshots below follow your GitHub theme.
+**Tilt Maze** is a game for .NET MAUI that uses the cross-platform [`Accelerometer`](https://learn.microsoft.com/dotnet/maui/platform-integration/device/sensors/accelerometer) included in .NET MAUI Essentials.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tiltmaze-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tiltmaze-light.png">
-  <img alt="Tilt Maze on Android" src="images/tiltmaze-light.png">
-</picture>
+![Tilt Maze on Android, in the light theme on the left and the dark theme on the right](images/tiltmaze.png)
 
 **Tilt Maze** runs on iOS, Android, and Windows, but you'll need to run the program on an actual phone, tablet, or supported desktop device rather than a simulator, ideally in Release mode. The objective is to tilt the device back and forth so that the red marble navigates through the maze and rolls down the hole. (The marble must be entirely within the hole to fall down into it.) The maze then changes for another game.
 

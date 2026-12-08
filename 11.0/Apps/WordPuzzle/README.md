@@ -12,13 +12,9 @@ urlFragment: apps-wordpuzzle
 
 # Word Puzzle
 
-This sample is a variation of the classic 15 puzzle. On the early Mac, the 15 puzzle was called PUZZLE. In early Windows, it was the only sample for Microsoft Pascal for Windows 1.0, where it was called MUZZLE (for "Microsoft Puzzle"). This is the .NET MAUI version. The screenshots below follow your GitHub theme.
+This sample is a variation of the classic 15 puzzle. On the early Mac, the 15 puzzle was called PUZZLE. In early Windows, it was the only sample for Microsoft Pascal for Windows 1.0, where it was called MUZZLE (for "Microsoft Puzzle"). This is the .NET MAUI version.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/wordpuzzle-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/wordpuzzle-light.png">
-  <img alt="Word Puzzle on iOS: the solved puzzle, a randomized puzzle, and the win animation" src="images/wordpuzzle-light.png">
-</picture>
+![Word Puzzle on iOS: the solved puzzle, a randomized puzzle, and the win animation, in the light theme on the left and the dark theme on the right](images/wordpuzzle.png)
 
 After pressing the **Randomize** button, just tap a tile to move it into an empty position. You can *tap* any tile in the row or column of the empty position to move one, two, or three tiles at once. Use the numbers in the lower-right corner of each tile as a guide.
 

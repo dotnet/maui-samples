@@ -12,13 +12,9 @@ urlFragment: skiasharpmaui-mandelbrotanimation
 
 # Mandelbrot Animation
 
-This sample demonstrates the use of SkiaSharp bitmap animations in a .NET Multi-platform App UI (.NET MAUI) app. Running the sample requires some patience because it first needs to create up to 50 bitmaps of various zoom levels of the famous Mandelbrot Set. After that's finished, however, the program animates those bitmaps to simulate a continuous zoom. The screenshots below follow your GitHub theme.
+This sample demonstrates the use of SkiaSharp bitmap animations in a .NET Multi-platform App UI (.NET MAUI) app. Running the sample requires some patience because it first needs to create up to 50 bitmaps of various zoom levels of the famous Mandelbrot Set. After that's finished, however, the program animates those bitmaps to simulate a continuous zoom.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/mandelbrot-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/mandelbrot-light.png">
-  <img alt="Mandelbrot Animation on iOS and Android" src="images/mandelbrot-light.png">
-</picture>
+![Mandelbrot Animation on iOS and Android, in the light theme on the left and the dark theme on the right](images/mandelbrot.png)
 
 As the sample is creating the 50 bitmaps, it stores them in application local storage as PNG files. This allows the sample to access those PNG files the next time that you run the program, so you don't have to wait for them to be created. However, these 50 bitmaps occupy over 20 megabytes of storage on your device.
 

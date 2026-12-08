@@ -14,13 +14,9 @@ urlFragment: skiasharpmaui-photopuzzle
 
 This sample demonstrates the use of SkiaSharp in a .NET Multi-platform App UI (.NET MAUI) app. It's a variation of the classic 15 puzzle. On the early Mac, the 15 puzzle was called PUZZLE. In early Windows, it was the only sample for Microsoft Pascal for Windows 1.0, where it was called MUZZLE (for "Microsoft Puzzle"). This is the .NET MAUI version.
 
-Pick a photo from your library, or use the sample picture that comes with the app. Rotate it if necessary, and crop it to a square. The app then cuts it into 15 tiles. The screenshots below follow your GitHub theme.
+Pick a photo from your library, or use the sample picture that comes with the app. Rotate it if necessary, and crop it to a square. The app then cuts it into 15 tiles.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/photopuzzle-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/photopuzzle-light.png">
-  <img alt="Picking and cropping a photo on iOS, and playing the shuffled puzzle on Android" src="images/photopuzzle-light.png">
-</picture>
+![Picking and cropping a photo on iOS, and playing the shuffled puzzle on Android, in the light theme on the left and the dark theme on the right](images/photopuzzle.png)
 
 After pressing the **Randomize** button, just tap a tile to move it into an empty position. You can *tap* any tile in the row or column of the empty position to move one, two, or three tiles at once. Use the numbers in the lower-right corner of each tile as a guide. The app counts your moves and tells you when the picture is back together.
 

@@ -12,13 +12,9 @@ urlFragment: weather
 
 # .NET MAUI - Weather App
 
-WeatherApp is a sample app built with .NET MAUI that retrieves weather data from OpenWeatherMap. The screenshots below follow your GitHub theme.
+WeatherApp is a sample app built with .NET MAUI that retrieves weather data from OpenWeatherMap.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/weather-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/weather-light.png">
-  <img alt="The Weather app on iOS, before and after getting the weather for Seattle" src="images/weather-light.png">
-</picture>
+![The Weather app on iOS, before and after getting the weather for Seattle, in the light theme on the left and the dark theme on the right](images/weather.png)
 
 To use this sample, you must sign up for a free API key at [https://openweathermap.org/appid](https://openweathermap.org/appid). Paste that key into the `Constants.OpenWeatherMapAPIKey` property.
 
