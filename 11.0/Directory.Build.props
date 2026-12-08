@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- Stable releases, managed centrally for all .NET 11 samples. -->
-    <MauiVersion>11.0.10</MauiVersion>
+    <MauiVersion>11.0.20</MauiVersion>
     <DotNetVersion>11.0.0</DotNetVersion>
   </PropertyGroup>
 </Project>

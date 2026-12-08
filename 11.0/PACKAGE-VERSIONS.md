@@ -7,7 +7,7 @@ This repository uses a [`Directory.Build.props`](Directory.Build.props) file to 
 The `Directory.Build.props` at the root of this folder defines:
 
 ```xml
-<MauiVersion>11.0.10</MauiVersion>    <!-- Microsoft.Maui.Controls -->
+<MauiVersion>11.0.20</MauiVersion>    <!-- Microsoft.Maui.Controls -->
 <DotNetVersion>11.0.0</DotNetVersion>  <!-- Microsoft.Extensions.* packages -->
 ```
 
@@ -23,7 +23,7 @@ Each project then references these:
 **This pattern is specific to this samples repository** to make it easy to update 100+ projects at once. In your own apps, use explicit version numbers directly in your `.csproj`:
 
 ```xml
-<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
 <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
 ```
 
