@@ -10,7 +10,7 @@ namespace TabbedPageWithNavigationPage
 			InitializeComponent ();
 		}
 
-		async void OnUpcomingAppointmentsButtonClicked (object sender, EventArgs e)
+		async void OnUpcomingAppointmentsButtonClicked (object? sender, EventArgs e)
 		{
 			await Navigation.PushAsync (new UpcomingAppointmentsPage ());
 		}
