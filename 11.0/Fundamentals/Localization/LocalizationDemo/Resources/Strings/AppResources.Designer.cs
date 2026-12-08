@@ -79,11 +79,56 @@ namespace LocalizationDemo.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Text comes from AppResources.resx and the flag from platform resources. Change the device language to translate this page..
+        /// </summary>
+        internal static string NotesLead {
+            get {
+                return ResourceManager.GetString("NotesLead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to e.g. Get Milk.
         /// </summary>
         internal static string NotesPlaceholder {
             get {
                 return ResourceManager.GetString("NotesPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notes.
+        /// </summary>
+        internal static string NotesTitle {
+            get {
+                return ResourceManager.GetString("NotesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right to left.
+        /// </summary>
+        internal static string RightToLeftLabel {
+            get {
+                return ResourceManager.GetString("RightToLeftLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn on the switch to set the page&apos;s FlowDirection to RightToLeft and mirror its layout..
+        /// </summary>
+        internal static string SettingsLead {
+            get {
+                return ResourceManager.GetString("SettingsLead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Settings.
+        /// </summary>
+        internal static string SettingsTitle {
+            get {
+                return ResourceManager.GetString("SettingsTitle", resourceCulture);
             }
         }
     }
