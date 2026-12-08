@@ -1,17 +1,19 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RadioButtonDemos.BasicRadioButtonsVisualStatePage"
-             Title="RadioButton VisualState demo">
+             Title="Visual states">
     <ContentPage.Resources>
-        <Style TargetType="RadioButton">
+        <!-- BasedOn keeps the app's RadioButton style, such as its font and minimum height. -->
+        <Style TargetType="RadioButton"
+               BasedOn="{StaticResource DefaultRadioButton}">
             <Setter Property="VisualStateManager.VisualStateGroups">
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CheckedStates">
                         <VisualState x:Name="Checked">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="Green" />
+                                        Value="{AppThemeBinding Light=Green, Dark=LightGreen}" />
                                 <Setter Property="Opacity"
                                         Value="1" />
                             </VisualState.Setters>
@@ -19,7 +21,7 @@
                         <VisualState x:Name="Unchecked">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="Red" />
+                                        Value="{AppThemeBinding Light=Red, Dark=#FFB4AB}" />
                                 <Setter Property="Opacity"
                                         Value="0.5" />
                             </VisualState.Setters>
@@ -29,17 +31,38 @@
             </Setter>
         </Style>
     </ContentPage.Resources>
-    <StackLayout Margin="10">
-        <Label Text="What's your favorite mode of transport?" />
-        <RadioButton Content="Car"
-                     CheckedChanged="OnRadioButtonCheckedChanged" />
-        <RadioButton Content="Bike"
-                     CheckedChanged="OnRadioButtonCheckedChanged" />
-        <RadioButton Content="Train"
-                     CheckedChanged="OnRadioButtonCheckedChanged" />
-        <RadioButton Content="Walking"
-                     CheckedChanged="OnRadioButtonCheckedChanged" />
-        <Label x:Name="resultLabel"
-               Text="You have chosen:" />
-    </StackLayout>
+
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Appearance" Style="{StaticResource Eyebrow}" />
+                <Label Text="Visual states" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A Style sets TextColor and Opacity in the Checked and Unchecked visual states: options are faded red until you check one, which turns green." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <VerticalStackLayout>
+                        <Label Text="What's your favorite mode of transport?"
+                               Style="{StaticResource Headline}" />
+                        <RadioButton Content="Car"
+                                     CheckedChanged="OnRadioButtonCheckedChanged" />
+                        <RadioButton Content="Bike"
+                                     CheckedChanged="OnRadioButtonCheckedChanged" />
+                        <RadioButton Content="Train"
+                                     CheckedChanged="OnRadioButtonCheckedChanged" />
+                        <RadioButton Content="Walking"
+                                     CheckedChanged="OnRadioButtonCheckedChanged" />
+                    </VerticalStackLayout>
+                    <Border Style="{StaticResource Result}">
+                        <Label x:Name="resultLabel"
+                               Text="You have chosen:"
+                               Style="{StaticResource ResultLabel}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
