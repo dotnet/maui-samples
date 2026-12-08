@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Push notifications using Azure Notification Hubs via a backend service
-description: "This sample demonstrates how to use Azure Notification Hubs via a backend service to send push notifications to Android and iOS apps built with .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: webservices-pushnotifications
----
-
 # Push notifications using Azure Notification Hubs via a backend service
 
 Push notifications deliver information from a backend system to a client app. Apple, Google, and other platforms each have their own Push Notification Service (PNS). Azure Notification Hubs enable you to centralize notifications across platforms so that your backend app can communicate with a single hub, which takes care of distributing notifications to each PNS.

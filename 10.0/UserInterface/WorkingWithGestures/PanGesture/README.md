@@ -1,14 +1,3 @@
----
-name: .NET MAUI - PanGesture
-description: "This sample demonstrates using the PanGestureRecognizer class to implement dragging functionality in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: gestures-pangesture
----
 # PanGesture
 
 This sample demonstrates using the `PanGestureRecognizer` class to implement dragging functionality in .NET MAUI.

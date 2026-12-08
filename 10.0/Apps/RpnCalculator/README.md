@@ -1,14 +1,3 @@
----
-name: .NET MAUI - RPN Calculator
-description: An RPN (Reverse Polish Notation) calculator allows numbers and operations to be entered without parentheses or an equal key. RPN (also called...
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: rpncalculator
----
 # RPN Calculator
 
 An RPN (Reverse Polish Notation) calculator allows numbers and operations to be entered without parentheses or an equal key. RPN (also called postfix notation) is described in the Wikipedia article [**Reverse Polish notation**](https://en.wikipedia.org/wiki/Reverse_Polish_notation). This sample demonstrates how to build an RPN calculator using .NET MAUI.

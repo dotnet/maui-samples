@@ -1,13 +1,3 @@
----
-name: .NET MAUI - Modal Pages
-description: "This sample demonstrates how to navigate to modal pages (navigation)"
-page_type: sample
-languages:
-- csharp
-products:
-- dotnet-maui
-urlFragment: navigation-modal
----
 # Modal Pages
 
 This sample demonstrates how to navigate to modal pages.

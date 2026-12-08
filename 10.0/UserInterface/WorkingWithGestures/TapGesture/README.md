@@ -1,14 +1,3 @@
----
-name: .NET MAUI - TapGesture
-description: "This sample demonstrates using the TapGestureRecognizer class to implement tap gesture recognition in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: gestures-tapgesture
----
 # TapGesture
 
 This sample demonstrates using the `TapGestureRecognizer` class to implement tap gesture recognition in .NET MAUI.
