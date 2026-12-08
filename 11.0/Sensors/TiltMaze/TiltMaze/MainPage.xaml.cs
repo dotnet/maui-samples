@@ -80,7 +80,9 @@ namespace TiltMaze
         protected override void OnDisappearing()
         {
             base.OnDisappearing();
-            Accelerometer.Stop();
+            // Stop throws on devices without an accelerometer, so only stop it if it started.
+            if (Accelerometer.IsMonitoring)
+                Accelerometer.Stop();
             stopwatch.Stop();
         }
 
