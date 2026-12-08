@@ -2,24 +2,50 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GameOfLife.AboutPage"
+             SafeAreaEdges="Container"
              Title="About">
-    <VerticalStackLayout Padding="20"
-                         BackgroundColor="White">
-        <Label Text="The Game of Life"
-               FontSize="22"
-               HorizontalTextAlignment="Center" />
-        <Label Text="This is an implementation of the Game of Life for .NET MAUI. Life is a cellular automaton invented by mathematician John Conway in 1970 and popularized in Scientific American." />
-        <Label Text="Tap cells to make them &quot;alive&quot;. A clustered population of live cells works the best. Then press the Run! button. Rules are applied to the live cells to generate successive populations. A population might grow, or shrink, or stagnate, or disappear." />
-        <Label Text="For more information, see the Wikipedia article:" />
-        <Label Text="https://en.wikipedia.org/wiki/Conway's_Game_of_Life"
-                TextColor="Blue"
-                FontAttributes="Italic"
-                HorizontalTextAlignment="Center">
-            <Label.GestureRecognizers>
-                <TapGestureRecognizer Tapped="OnHyperlinkTapped" />
-            </Label.GestureRecognizers>
-        </Label>
-        <Button Text="OK"
-                Clicked="OnCloseButtonClicked" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,20"
+                             Spacing="18">
+            <Image Source="microbe.png"
+                   WidthRequest="72"
+                   HeightRequest="72"
+                   HorizontalOptions="Center" />
+            <Label Text="The Game of Life"
+                   Style="{StaticResource AppTitle}"
+                   HorizontalTextAlignment="Center"
+                   SemanticProperties.HeadingLevel="Level1" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="This is an implementation of the Game of Life for .NET MAUI. Life is a cellular automaton invented by mathematician John Conway in 1970 and popularized in Scientific American." />
+                    <Label Text="Tap cells to make them &quot;alive&quot;. A clustered population of live cells works the best. Then press the Run! button. Rules are applied to the live cells to generate successive populations. A population might grow, or shrink, or stagnate, or disappear." />
+                    <Label Text="For more information, see the Wikipedia article:"
+                           Style="{StaticResource Hint}" />
+                    <Label Text="https://en.wikipedia.org/wiki/Conway's_Game_of_Life"
+                           FontFamily="InterSemiBold"
+                           TextColor="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}"
+                           TextDecorations="Underline">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHyperlinkTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="OK"
+                    Style="{StaticResource RunButton}"
+                    Clicked="OnCloseButtonClicked" />
+
+            <HorizontalStackLayout Spacing="8"
+                                   HorizontalOptions="Center">
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="24"
+                       SemanticProperties.Description="The .NET bot on a rocket" />
+                <Label Text="Made with .NET MAUI"
+                       Style="{StaticResource Hint}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

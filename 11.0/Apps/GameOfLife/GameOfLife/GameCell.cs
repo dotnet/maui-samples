@@ -1,4 +1,4 @@
-﻿namespace GameOfLife
+namespace GameOfLife
 {
     class GameCell : BoxView
     {
@@ -17,16 +17,27 @@
                 if (isAlive != value)
                 {
                     isAlive = value;
-                    BackgroundColor = isAlive ? Colors.Black : Colors.White;
+                    UpdateColor();
                 }
             }
         }
 
         public event EventHandler Tapped;
 
+        // Live and dead cell colors come in Light/Dark pairs from Resources/Styles/Colors.xaml.
+        void UpdateColor()
+        {
+            string key = isAlive ? "LiveCell" : "DeadCell";
+            this.SetAppThemeColor(ColorProperty, GetColor(key + "Light"), GetColor(key + "Dark"));
+        }
+
+        static Color GetColor(string key) =>
+            Application.Current!.Resources.TryGetValue(key, out object value) ? (Color)value : Colors.Gray;
+
         public GameCell()
         {
-            BackgroundColor = Colors.White;
+            CornerRadius = 4;
+            UpdateColor();
 
             TapGestureRecognizer tapGesture = new TapGestureRecognizer();
             tapGesture.Tapped += (sender, args) =>
