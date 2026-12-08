@@ -14,7 +14,7 @@ urlFragment: userinterface-material3
 
 .NET Multi-platform App UI (.NET MAUI) apps can enable Material 3 styling on Android by setting the `UseMaterial3` build property to `true` in the project file. This sample is a health profile app that enables Material 3 and shows how common controls render in light and dark themes.
 
-![The Profile page of the Material3 sample on Android in the light theme](Screenshots/LightTheme.png)
+![The Profile page of the Material3 sample on Android, in the light theme on the left and the dark theme on the right](images/healthprofile.png)
 
 ## What's in the sample
 
@@ -22,8 +22,6 @@ The app is a `TabbedPage` with two tabs:
 
 - **Dashboard**: A health summary for today, with `ProgressBar` controls for steps taken and a health score.
 - **Profile**: A health profile form that shows how common controls render with Material 3, including `SearchBar`, `Entry`, `DatePicker`, `Picker`, `Slider`, `ProgressBar`, `RadioButton`, `CheckBox`, `Switch`, `Button`, and `ImageButton`.
-
-![The Profile page of the Material3 sample on Android in the dark theme](Screenshots/DarkTheme.png)
 
 ## Run the sample
 
