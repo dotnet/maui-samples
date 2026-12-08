@@ -1,23 +1,34 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StackLayoutDemos.Views.XAML.HorizontalStackLayoutPage"
-             Title="Horizontal StackLayout demo">
-    <StackLayout Margin="20"
-                 Orientation="Horizontal"
-                 HorizontalOptions="Center">
-        <BoxView Color="Red"
-                 WidthRequest="40" />
-        <BoxView Color="Yellow"
-                 WidthRequest="40" />
-        <BoxView Color="Blue"
-                 WidthRequest="40" />
-        <BoxView Color="Green"
-                 WidthRequest="40" />
-        <BoxView Color="Orange"
-                 WidthRequest="40" />
-        <BoxView Color="Purple"
-                 WidthRequest="40" />
-    </StackLayout>
-</ContentPage>
+             Title="Horizontal stack">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="StackLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Horizontal stack" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Orientation=&quot;Horizontal&quot; stacks children from left to right, and HorizontalOptions=&quot;Center&quot; centers the stack." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <StackLayout Margin="20"
+                         Orientation="Horizontal"
+                         HorizontalOptions="Center">
+                <BoxView Color="{StaticResource Rose}"
+                         WidthRequest="40" />
+                <BoxView Color="{StaticResource Yellow}"
+                         WidthRequest="40" />
+                <BoxView Color="{StaticResource Blue}"
+                         WidthRequest="40" />
+                <BoxView Color="{StaticResource Green}"
+                         WidthRequest="40" />
+                <BoxView Color="{StaticResource Orange}"
+                         WidthRequest="40" />
+                <BoxView Color="{StaticResource Violet}"
+                         WidthRequest="40" />
+            </StackLayout>
+        </Border>
+    </Grid>
+</ContentPage>
