@@ -20,13 +20,9 @@ The app functionality is:
 - Add, edit, and delete tasks.
 - Set a task's status to 'done'.
 
-In all cases the tasks are stored in an in-memory collection that's accessed through a REST-based web service. The [TodoSQLite](../../Data/TodoSQLite) sample is the same app, with a local SQLite database as its data layer. The screenshots below follow your GitHub theme.
+In all cases the tasks are stored in an in-memory collection that's accessed through a REST-based web service. The [TodoSQLite](../../Data/TodoSQLite) sample is the same app, with a local SQLite database as its data layer.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/todorest-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/todorest-light.png">
-  <img alt="The todo list and item editor on iOS, and the list on Android" src="images/todorest-light.png">
-</picture>
+![The todo list and item editor on iOS, and the list on Android, in the light theme on the left and the dark theme on the right](images/todorest.png)
 
 ## Run the web service
 

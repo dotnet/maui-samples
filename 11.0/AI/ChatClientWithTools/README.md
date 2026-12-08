@@ -14,11 +14,7 @@ urlFragment: chat-client-with-tools
 
 A .NET MAUI sample showing how to enhance using an LLM via `Microsoft.Extensions.AI` with function calling. This can improve reliability and repeatability of responses, as well as enable the LLM to answer queries it otherwise could not.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/chatclientwithtools-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/chatclientwithtools-light.png">
-  <img alt="A weather tool call on Mac Catalyst, and the empty state on iOS" src="images/chatclientwithtools-light.png">
-</picture>
+![A weather tool call on Mac Catalyst, and the empty state on iOS, in the light theme on the left and the dark theme on the right](images/chatclientwithtools.png)
 
 ## What you'll learn
 

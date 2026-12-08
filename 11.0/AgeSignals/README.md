@@ -2,13 +2,9 @@
 
 This .NET Multi-platform App UI (.NET MAUI) sample shows how to ask the platform for a user's age range with one interface and a native implementation per platform: Google Play Age Signals on Android, Declared Age Range on iOS, and the age consent API on Windows.
 
-Tap **Verify age** to request the user's age range with a minimum age of 13. The result card shows whether the user is verified, declined, or whether age signals are unavailable (with the platform's message), plus the age range, verification method, and user status that the platform returns. The app supports light and dark themes, and the screenshots below follow your GitHub theme.
+Tap **Verify age** to request the user's age range with a minimum age of 13. The result card shows whether the user is verified, declined, or whether age signals are unavailable (with the platform's message), plus the age range, verification method, and user status that the platform returns. The app supports light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/agesignals-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/agesignals-light.png">
-  <img alt="Age verification results on iOS and Android" src="images/agesignals-light.png">
-</picture>
+![Age verification results on iOS and Android, in the light theme on the left and the dark theme on the right](images/agesignals.png)
 
 ## Platform support
 

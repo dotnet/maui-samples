@@ -14,13 +14,9 @@ urlFragment: platformintegration-nativeembedding
 
 Typically, a .NET Multi-platform App UI (.NET MAUI) app includes pages that contain layouts, such as `Grid`, and layouts that contain views, such as `Button`. Pages, layouts, and views all derive from `Element`. Native embedding enables any .NET MAUI controls that derive from `Element` to be consumed in .NET Android, .NET iOS, .NET Mac Catalyst, and WinUI native apps.
 
-This sample embeds one .NET MAUI view, `MyMauiContent`, below a native button in each native app. Tap the .NET MAUI button or the rocket to count clicks, and tap the native button to spin the rocket from native code. The screenshots below follow your GitHub theme.
+This sample embeds one .NET MAUI view, `MyMauiContent`, below a native button in each native app. Tap the .NET MAUI button or the rocket to count clicks, and tap the native button to spin the rocket from native code.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/nativeembedding-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/nativeembedding-light.png">
-  <img alt="The .NET MAUI card embedded in the native iOS and Android apps" src="images/nativeembedding-light.png">
-</picture>
+![The .NET MAUI card embedded in the native iOS and Android apps, in the light theme on the left and the dark theme on the right](images/nativeembedding.png)
 
 The process for consuming a .NET MAUI control in a native app is as follows:
 

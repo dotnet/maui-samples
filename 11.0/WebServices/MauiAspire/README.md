@@ -27,11 +27,7 @@ Each client shows a five-day forecast from the same API, built with a different 
 | `MauiApp.ServiceDefaults` | Service discovery, resilience, and OpenTelemetry for the .NET MAUI apps |
 | `MauiAspire.ServiceDefaults` | The same defaults for the web API |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/mauiaspire-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/mauiaspire-light.png">
-  <img alt="The weather dashboard in SampleMauiApp, SampleBlazorHybridApp and SampleHybridWebViewApp on iOS" src="images/mauiaspire-light.png">
-</picture>
+![The weather dashboard in SampleMauiApp, SampleBlazorHybridApp and SampleHybridWebViewApp on iOS, in the light theme on the left and the dark theme on the right](images/mauiaspire.png)
 
 > [!IMPORTANT]
 > The .NET MAUI integration with Aspire is in preview. Some features are still being implemented, and integration with Visual Studio 2026 is not complete yet.

@@ -27,11 +27,7 @@ The app is a single page, in light and dark themes. Sign in with a test account,
 sign out and sign back in with only the passkey. A status bar at the bottom shows each step of the
 ceremony and any error, and the relying-party card shows which server URL the app was built with.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/passkeys-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/passkeys-light.png">
-  <img alt="The passkeys sign-in page on iOS and Android" src="images/passkeys-light.png">
-</picture>
+![The passkeys sign-in page on iOS and Android, in the light theme on the left and the dark theme on the right](images/passkeys.png)
 
 ## Security boundary
 

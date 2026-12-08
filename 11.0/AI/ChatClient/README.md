@@ -14,11 +14,7 @@ urlFragment: simple-chat-client
 
 A minimal .NET MAUI sample that wires Microsoft.Extensions.AI into a chat UI. It registers an IChatClient via a Host Builder extension using Azure AI Foundry (OpenAI-compatible) and demonstrates MVVM command binding, a CollectionView EmptyView, and a simple "typing" placeholder while awaiting responses.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/chatclient-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/chatclient-light.png">
-  <img alt="A conversation on Mac Catalyst, and the empty state on iOS" src="images/chatclient-light.png">
-</picture>
+![A conversation on Mac Catalyst, and the empty state on iOS, in the light theme on the left and the dark theme on the right](images/chatclient.png)
 
 ## What you'll learn
 

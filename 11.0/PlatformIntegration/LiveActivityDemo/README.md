@@ -19,11 +19,7 @@ This sample shows how a .NET MAUI app (`LiveActivityDemo`) starts, updates, and 
 
 The page lists the steps to try, shows the status of the Live Activity, and has **Start**, **Update (+10%)**, and **End** buttons. It supports light and dark themes. Live Activities need iOS 16.1 or later; on Android, Mac Catalyst, and Windows the app shows the page, and the buttons report "iOS only".
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/liveactivity-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/liveactivity-light.png">
-  <img alt="The Live Activity page on iOS after an update, and on Android" src="images/liveactivity-light.png">
-</picture>
+![The Live Activity page on iOS after an update, and on Android, in the light theme on the left and the dark theme on the right](images/liveactivity.png)
 
 The sample includes prebuilt copies of the Swift bridge (`Platforms/iOS/LiveActivityBridge.xcframework`) and the widget extension for the iOS simulator (`Platforms/iOS/PlugIns/iphonesimulator/`) and devices (`Platforms/iOS/PlugIns/`), so you can build and run it without opening Xcode or rebuilding the Swift artifacts. You still need Xcode installed, because the .NET MAUI iOS build uses its SDK and tools. Rebuild the artifacts only when you change the Swift code, or to sign the widget extension with your own team for a device.
 

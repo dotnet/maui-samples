@@ -18,11 +18,7 @@ This sample demonstrates the use of Azure Notification Hubs via a backend servic
 
 The app shows whether this device is registered (including a registration from an earlier session), the result of the last Register or Deregister request (including any error), and how a notification travels from the app to PushNotificationsAPI, Azure Notification Hubs, and FCM or APNs. Until you configure the backend, it shows a **Setup needed** status that explains what's missing.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/pushnotifications-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/pushnotifications-light.png">
-  <img alt="The registration status and how-it-works cards on iOS and Android" src="images/pushnotifications-light.png">
-</picture>
+![The registration status and how-it-works cards on iOS and Android, in the light theme on the left and the dark theme on the right](images/pushnotifications.png)
 
 Notifications appear in the notification center when the app is stopped or in the background:
 

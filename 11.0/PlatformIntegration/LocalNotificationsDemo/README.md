@@ -22,11 +22,7 @@ Each platform requires its own native code implementation to create, display, an
 
 This sample demonstrates how to create and use a cross-platform interface to send and receive local notifications in a .NET MAUI app. Its page has two actions: send a notification right away, or schedule one for 10 seconds from now. Notifications that the app receives are listed below the two actions. The app runs on Android, iOS, and Mac Catalyst, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/localnotifications-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/localnotifications-light.png">
-  <img alt="The local notifications page with a received notification on iOS, and on Android" src="images/localnotifications-light.png">
-</picture>
+![The local notifications page with a received notification on iOS, and on Android, in the light theme on the left and the dark theme on the right](images/localnotifications.png)
 
 ## Try it
 

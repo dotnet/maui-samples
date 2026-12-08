@@ -14,13 +14,9 @@ urlFragment: database-sqlite
 
 This sample demonstrates how to store data in a local database using SQLite in .NET MAUI applications.
 
-The app is a small todo list. You can add tasks, edit their names and notes, mark them as done, and delete them. The `TodoItemDatabase` class saves the tasks with [sqlite-net](https://github.com/praeclarum/sqlite-net) in a database file on the device, so they're still there after you restart the app. The [TodoREST](../../WebServices/TodoREST) sample is the same app, with a REST web service as its data layer. The screenshots below follow your GitHub theme.
+The app is a small todo list. You can add tasks, edit their names and notes, mark them as done, and delete them. The `TodoItemDatabase` class saves the tasks with [sqlite-net](https://github.com/praeclarum/sqlite-net) in a database file on the device, so they're still there after you restart the app. The [TodoREST](../../WebServices/TodoREST) sample is the same app, with a REST web service as its data layer.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/todosqlite-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/todosqlite-light.png">
-  <img alt="The todo list and item editor on iOS, and the list on Android" src="images/todosqlite-light.png">
-</picture>
+![The todo list and item editor on iOS, and the list on Android, in the light theme on the left and the dark theme on the right](images/todosqlite.png)
 
 For more information about the sample see [Local databases with SQLite](https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite).
 

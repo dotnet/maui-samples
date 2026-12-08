@@ -14,13 +14,9 @@ urlFragment: cross-platform-billing-service
 
 This .NET Multi-platform App UI (.NET MAUI) sample shows how to add in-app purchases with one interface and a store-specific implementation per platform: Google Play Billing on Android, StoreKit on iOS and Mac Catalyst, and the Microsoft Store on Windows.
 
-The app is a small license marketplace. It lists the products, shows their price and whether you own them, buys a product with the platform purchase flow, and restores earlier purchases. A shimmer placeholder shows while the billing service starts, and a "Store unavailable" view appears when no products load. The app supports light and dark themes, and the screenshots below follow your GitHub theme.
+The app is a small license marketplace. It lists the products, shows their price and whether you own them, buys a product with the platform purchase flow, and restores earlier purchases. A shimmer placeholder shows while the billing service starts, and a "Store unavailable" view appears when no products load. The app supports light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/billingservice-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/billingservice-light.png">
-  <img alt="The license marketplace on iOS and Android" src="images/billingservice-light.png">
-</picture>
+![The license marketplace on iOS and Android, in the light theme on the left and the dark theme on the right](images/billingservice.png)
 
 ## What's in the sample
 
