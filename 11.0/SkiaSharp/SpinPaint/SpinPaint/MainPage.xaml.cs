@@ -103,7 +103,9 @@ public partial class MainPage : ContentPage
         // Determine the current color.
         float tColor = stopwatch.ElapsedMilliseconds % 10000 / 10000f;
         fingerPaint.Color = SKColor.FromHsl(360 * tColor, 100, 50);
-        titleLabel.TextColor = fingerPaint.Color.ToMauiColor();
+        // Show the color in the title, darker or lighter so that it stays readable
+        float titleLightness = Application.Current?.RequestedTheme == AppTheme.Dark ? 66 : 25;
+        titleLabel.TextColor = SKColor.FromHsl(360 * tColor, 100, titleLightness).ToMauiColor();
         
         // Determine the rotation angle.
         float tAngle = stopwatch.ElapsedMilliseconds % 5000 / 5000f;
@@ -234,6 +236,19 @@ public partial class MainPage : ContentPage
 
         // Color the bitmap background
         bitmapCanvas.Clear(backgroundColor);
+    }
+
+    // Keep the deck square, and as large as the space between the title and the button
+    void OnDeckHostSizeChanged(object sender, EventArgs args)
+    {
+        View host = (View)sender;
+        double size = Math.Min(host.Width, host.Height);
+
+        if (size > 0)
+        {
+            deck.WidthRequest = size;
+            deck.HeightRequest = size;
+        }
     }
 
     // Clear the bitmap of all user drawings.
