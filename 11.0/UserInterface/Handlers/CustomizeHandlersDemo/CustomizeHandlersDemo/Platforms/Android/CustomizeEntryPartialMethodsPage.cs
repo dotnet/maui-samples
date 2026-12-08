@@ -7,6 +7,9 @@ namespace CustomizeHandlersDemo.Views
         partial void ChangedHandler(object sender, EventArgs e)
         {
             Entry entry = sender as Entry;
+            if (entry.Handler is null)
+                return;
+
             (entry.Handler.PlatformView as AppCompatEditText).SetSelectAllOnFocus(true);
         }
     }

@@ -1,3 +1,6 @@
+using System.Windows.Input;
+using WorkingWithColors.Models;
+
 namespace WorkingWithColors;
 
 public partial class MainPage : ContentPage
@@ -5,15 +8,21 @@ public partial class MainPage : ContentPage
 	public MainPage()
 	{
 		InitializeComponent();
+
+		NavigateCommand = new Command<Type>(async pageType =>
+		{
+			var page = (Page)Activator.CreateInstance(pageType)!;
+			await Navigation.PushAsync(page);
+		});
+
+		BindingContext = this;
 	}
 
-	private async void OnColorDemoClicked(object sender, EventArgs e)
-	{
-		await Shell.Current.GoToAsync($"///{nameof(ColorDemo)}");
-	}
+	public IReadOnlyList<DemoInfo> Demos { get; } =
+	[
+		new("Colors in C#", "Colors fields, Color.FromRgb, FromHsla, FromArgb, and app resources", MaterialIcons.Code, typeof(ColorDemo)),
+		new("Colors in XAML", "Named colors, hex values, and colors in a ResourceDictionary", MaterialIcons.Palette, typeof(ColorsInXaml)),
+	];
 
-	private async void OnColorsInXamlClicked(object sender, EventArgs e)
-	{
-		await Shell.Current.GoToAsync($"///{nameof(ColorsInXaml)}");
-	}
+	public ICommand NavigateCommand { get; }
 }

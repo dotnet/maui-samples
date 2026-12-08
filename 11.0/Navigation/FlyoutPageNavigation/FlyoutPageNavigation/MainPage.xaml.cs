@@ -16,11 +16,13 @@ public partial class MainPage : FlyoutPage
 
     void OnSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        if (e.CurrentSelection.FirstOrDefault() is FlyoutPageItem item)
+        var item = e.CurrentSelection.FirstOrDefault() as FlyoutPageItem;
+        if (item != null)
         {
             Detail = new NavigationPage((Page)Activator.CreateInstance(item.TargetType)!);
             flyoutPage.collectionView.SelectedItem = null;
-            IsPresented = false;
+            if (!((IFlyoutPageController)this).ShouldShowSplitMode)
+                IsPresented = false;
         }
     }
 }

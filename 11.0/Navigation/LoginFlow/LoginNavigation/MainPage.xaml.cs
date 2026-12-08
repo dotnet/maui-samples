@@ -7,7 +7,7 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
-    async void OnLogoutButtonClicked(object sender, EventArgs e)
+    async void OnLogoutButtonClicked(object? sender, EventArgs e)
     {
         App.IsUserLoggedIn = false;
         Navigation.InsertPageBefore(new LoginPage(), this);

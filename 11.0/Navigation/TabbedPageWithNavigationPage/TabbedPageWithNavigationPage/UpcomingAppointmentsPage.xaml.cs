@@ -10,7 +10,7 @@ namespace TabbedPageWithNavigationPage
 			InitializeComponent ();
 		}
 
-		async void OnBackButtonClicked (object sender, EventArgs e)
+		async void OnBackButtonClicked (object? sender, EventArgs e)
 		{
 			await Navigation.PopAsync ();
 		}

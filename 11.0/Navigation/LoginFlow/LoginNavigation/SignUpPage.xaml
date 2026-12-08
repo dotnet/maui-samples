@@ -1,18 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LoginNavigation"
              x:Class="LoginNavigation.SignUpPage"
              Title="Sign Up">
-    <ContentPage.Content>
-        <StackLayout VerticalOptions="Start" Padding="20">
-            <Label Text="Username" />
-            <Entry x:Name="usernameEntry" Placeholder="username" />
-            <Label Text="Password" />
-            <Entry x:Name="passwordEntry" IsPassword="true" />
-            <Label Text="Email address" />
-            <Entry x:Name="emailEntry" />
-            <Button Text="Sign Up" Clicked="OnSignUpButtonClicked" />
-            <Label x:Name="messageLabel" />
-        </StackLayout>
-    </ContentPage.Content>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="NavigationPage · PopToRootAsync" Style="{StaticResource Eyebrow}" />
+                <Label Text="Sign Up" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Create an account to sign in. The app inserts the main page at the root of the stack, then pops to it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Username" Style="{StaticResource SectionHeader}" />
+                    <Entry x:Name="usernameEntry" Placeholder="username" />
+                    <Label Text="Password" Style="{StaticResource SectionHeader}" Margin="0,8,0,0" />
+                    <Entry x:Name="passwordEntry" IsPassword="true" Placeholder="password" />
+                    <Label Text="Email address" Style="{StaticResource SectionHeader}" Margin="0,8,0,0" />
+                    <Entry x:Name="emailEntry" Keyboard="Email" Placeholder="name@example.com" />
+                    <Button Text="Sign Up" Clicked="OnSignUpButtonClicked" Margin="0,12,0,0" />
+                    <Label x:Name="messageLabel" Style="{StaticResource ErrorLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="Any username and password work, as long as the email address contains @."
+                           Style="{StaticResource HintLabel}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

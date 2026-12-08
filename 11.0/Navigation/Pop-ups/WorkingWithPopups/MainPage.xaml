@@ -1,11 +1,13 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-			xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-			xmlns:local="clr-namespace:WorkingWithPopups;assembly=WorkingWithPopups"
-			x:Class="WorkingWithPopups.MainPage">
-	<TabbedPage.Children>
-		<local:AlertPage Title="Alerts" IconImageSource="csharp.png" />
-		<local:ActionSheetPage Title="ActionSheets" IconImageSource="csharp.png" />
-        <local:PromptPage Title="Prompts" IconImageSource="csharp.png" />
-	</TabbedPage.Children>
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:local="clr-namespace:WorkingWithPopups"
+            xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+            x:Class="WorkingWithPopups.MainPage"
+            android:TabbedPage.ToolbarPlacement="Bottom">
+    <TabbedPage.Children>
+        <local:AlertPage Title="Alerts" IconImageSource="notification_important.png" />
+        <local:ActionSheetPage Title="ActionSheets" IconImageSource="list.png" />
+        <local:PromptPage Title="Prompts" IconImageSource="edit_note.png" />
+    </TabbedPage.Children>
 </TabbedPage>

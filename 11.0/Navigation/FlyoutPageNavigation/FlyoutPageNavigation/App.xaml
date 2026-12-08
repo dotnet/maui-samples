@@ -8,15 +8,6 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            
-            <!-- Preserve Xamarin.Forms default spacing -->
-            <Style TargetType="Grid">
-                <Setter Property="ColumnSpacing" Value="6"/>
-                <Setter Property="RowSpacing" Value="6"/>
-            </Style>
-            <Style TargetType="StackLayout">
-                <Setter Property="Spacing" Value="6"/>
-            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

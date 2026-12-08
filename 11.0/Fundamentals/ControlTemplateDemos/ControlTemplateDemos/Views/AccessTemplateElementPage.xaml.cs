@@ -15,7 +15,7 @@ namespace ControlTemplateDemos
         {
             base.OnApplyTemplate();
             themeLabel = (Label)GetTemplateChild("changeThemeLabel");
-            themeLabel.Text = OriginalTemplate ? "Tertiary Theme" : "Secondary Theme";
+            themeLabel.Text = OriginalTemplate ? "Teal Theme" : "Violet Theme";
         }
     }
 }

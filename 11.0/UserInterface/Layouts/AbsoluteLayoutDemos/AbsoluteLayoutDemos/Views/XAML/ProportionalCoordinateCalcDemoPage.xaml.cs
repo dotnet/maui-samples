@@ -34,7 +34,7 @@ namespace AbsoluteLayoutDemos.Views.XAML
 
                 absoluteLayout.Add(new BoxView
                 {
-                    Color = Colors.DarkBlue
+                    Color = AppResources.Color("Blue")
                 }, layoutBounds, AbsoluteLayoutFlags.All);
             }
         }

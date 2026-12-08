@@ -4,23 +4,46 @@
              xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
              x:Class="CustomLayoutDemos.Views.CascadeLayoutPage"
              Title="Cascade layout">
-    <layouts:CascadeLayout Margin="20"
-                           Spacing="30">
-        <Image Source="img_0074.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0078.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0308.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0437.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0475.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0613.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0718.jpg"
-                WidthRequest="150" />
-        <Image Source="img_0866.jpg"
-                WidthRequest="150" />
-    </layouts:CascadeLayout>
+    <!-- The cascade needs more width than the other layout demos, so the page has less padding. -->
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
+            <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Cascade layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="CascadeLayout offsets each child from the previous one, right and down, by Spacing=&quot;30&quot;." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <layouts:CascadeLayout Margin="20"
+                                   Spacing="30">
+                <Image Source="sunrise_over_mountains.png"
+                       Background="{StaticResource Blue}"
+                       WidthRequest="150" />
+                <Image Source="fox.png"
+                       Background="{StaticResource Teal}"
+                       WidthRequest="150" />
+                <Image Source="watermelon.png"
+                       Background="{StaticResource Violet}"
+                       WidthRequest="150" />
+                <Image Source="desert_island.png"
+                       Background="{StaticResource Rose}"
+                       WidthRequest="150" />
+                <Image Source="panda.png"
+                       Background="{StaticResource Green}"
+                       WidthRequest="150" />
+                <Image Source="pizza.png"
+                       Background="{StaticResource Sky}"
+                       WidthRequest="150" />
+                <Image Source="volcano.png"
+                       Background="{StaticResource Amber}"
+                       WidthRequest="150" />
+                <Image Source="butterfly.png"
+                       Background="{StaticResource Pink}"
+                       WidthRequest="150" />
+            </layouts:CascadeLayout>
+        </Border>
+    </Grid>
 </ContentPage>

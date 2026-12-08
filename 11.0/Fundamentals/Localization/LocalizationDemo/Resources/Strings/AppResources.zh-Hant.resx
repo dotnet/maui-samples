@@ -25,4 +25,19 @@
 	    <value>添加新項</value>
 	    <comment>this string appears on a button to add a new item to the list</comment>
 	</data>
+	<data name="NotesTitle" xml:space="preserve">
+	    <value>筆記</value>
+	</data>
+	<data name="NotesLead" xml:space="preserve">
+	    <value>文字來自 AppResources.resx，國旗來自平台資源。變更裝置語言即可翻譯此頁面。</value>
+	</data>
+	<data name="SettingsTitle" xml:space="preserve">
+	    <value>設定</value>
+	</data>
+	<data name="SettingsLead" xml:space="preserve">
+	    <value>開啟開關，將頁面的 FlowDirection 設為 RightToLeft 並鏡像其版面配置。</value>
+	</data>
+	<data name="RightToLeftLabel" xml:space="preserve">
+	    <value>從右到左</value>
+	</data>
 </root>

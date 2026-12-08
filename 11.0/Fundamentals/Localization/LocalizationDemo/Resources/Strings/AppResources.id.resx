@@ -129,4 +129,19 @@
     <value>tambah baru</value>
     <comment>this string appears on a button to add a new item to the list</comment>
   </data>
+  <data name="NotesTitle" xml:space="preserve">
+    <value>Catatan</value>
+  </data>
+  <data name="NotesLead" xml:space="preserve">
+    <value>Teks berasal dari AppResources.resx dan bendera dari sumber daya platform. Ubah bahasa perangkat untuk menerjemahkan halaman ini.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="SettingsLead" xml:space="preserve">
+    <value>Aktifkan sakelar untuk mengatur FlowDirection halaman ke RightToLeft dan mencerminkan tata letaknya.</value>
+  </data>
+  <data name="RightToLeftLabel" xml:space="preserve">
+    <value>Kanan ke kiri</value>
+  </data>
 </root>

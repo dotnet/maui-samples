@@ -4,23 +4,28 @@
     {
         public AttachedNumericValidationPageCode()
         {
-            Title = "Numeric";
-            IconImageSource = "csharp.png";
+            Title = "Attached behavior";
 
             var entry = new Entry { Placeholder = "Enter a System.Double" };
             AttachedNumericValidationBehavior.SetAttachBehavior(entry, true);
 
-            Content = new StackLayout
+            var layout = new VerticalStackLayout
             {
-                Padding = new Thickness(0, 20, 0, 0),
+                Spacing = 8,
                 Children = {
                     new Label {
                         Text = "Red when the number isn't valid",
-                        FontSize = 12
+                        Style = AppResources.Style("Caption")
                     },
                     entry
                 }
             };
+
+            Content = DemoChrome.Create(
+                "Attached behavior",
+                "Attached behavior",
+                "Setting the AttachBehavior attached property hooks up TextChanged. Type a number, then a letter: the text turns red.",
+                layout);
         }
     }
 }

@@ -3,48 +3,66 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ControlTemplateDemos.Controls"
              x:Class="ControlTemplateDemos.ReplaceTemplateCardViewPage"
-             Title="Redefine CardView UI">
+             Title="Redefine a control's UI">
     <ContentPage.Resources>
         <ControlTemplate x:Key="CardViewCompressed"
-                         x:DataType="controls:CardView">
-            <Grid RowDefinitions="100" ColumnDefinitions="100,*">
-                <Image Source="{TemplateBinding IconImageSource}"
-                        BackgroundColor="{TemplateBinding IconBackgroundColor}"
+                         x:DataType="controls:CardViewUI">
+            <Grid RowDefinitions="100" ColumnDefinitions="100,*" ColumnSpacing="16">
+                <Border Background="{TemplateBinding IconBackgroundColor}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="12"
                         WidthRequest="100"
                         HeightRequest="100"
-                        Aspect="AspectFill"
                         HorizontalOptions="Center"
-                        VerticalOptions="Center" />
-                <VerticalStackLayout Grid.Column="1" Spacing="12">
+                        VerticalOptions="Center">
+                    <Image Source="{TemplateBinding IconImageSource}"
+                           Aspect="AspectFit" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
                     <Label Text="{TemplateBinding CardTitle}"
                            FontSize="22"
                            FontAttributes="Bold" />
-                    <Label Text="{TemplateBinding CardDescription}" />
+                    <Label Text="{TemplateBinding CardDescription}"
+                           Style="{StaticResource Caption}"
+                           MaxLines="3"
+                           LineBreakMode="TailTruncation" />
                 </VerticalStackLayout>
             </Grid>
         </ControlTemplate>
     </ContentPage.Resources>
     <ScrollView>
-        <VerticalStackLayout Margin="30"
-                             Spacing="30">
-            <controls:CardViewUI BorderColor="DarkGray"
-                                 CardTitle="John Doe"
-                                 CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
-                                 IconBackgroundColor="SlateGray"
-                                 IconImageSource="user.png"
-                                 ControlTemplate="{StaticResource CardViewCompressed}" />
-            <controls:CardViewUI BorderColor="DarkGray"
-                                 CardTitle="Jane Doe"
-                                 CardDescription="Phasellus eu convallis mi. In tempus augue eu dignissim fermentum. Morbi ut lacus vitae eros lacinia."
-                                 IconBackgroundColor="SlateGray"
-                                 IconImageSource="user.png"
-                                 ControlTemplate="{StaticResource CardViewCompressed}" />
-            <controls:CardViewUI BorderColor="DarkGray"
-                                 CardTitle=".NET Bot"
-                                 CardDescription="Aliquam sagittis, odio lacinia fermentum dictum, mi erat scelerisque erat, quis aliquet arcu."
-                                 IconBackgroundColor="SlateGray"
-                                 IconImageSource="user.png"
-                                 ControlTemplate="{StaticResource CardViewCompressed}" />
-        </VerticalStackLayout>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="ControlTemplate" Style="{StaticResource Eyebrow}" />
+                <Label Text="Redefine a control's UI" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="CardViewUI defines its own card UI in XAML. A ControlTemplate replaces it with a compact row for dense lists." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="20">
+                    <controls:CardViewUI BorderColor="{StaticResource Sky}"
+                                         CardTitle="John Doe"
+                                         CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
+                                         IconBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                         IconImageSource="man.png"
+                                         ControlTemplate="{StaticResource CardViewCompressed}" />
+                    <controls:CardViewUI BorderColor="{StaticResource Pink}"
+                                         CardTitle="Jane Doe"
+                                         CardDescription="Phasellus eu convallis mi. In tempus augue eu dignissim fermentum. Morbi ut lacus vitae eros lacinia."
+                                         IconBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                         IconImageSource="woman.png"
+                                         ControlTemplate="{StaticResource CardViewCompressed}" />
+                    <controls:CardViewUI BorderColor="{StaticResource Violet}"
+                                         CardTitle=".NET Bot"
+                                         CardDescription="Aliquam sagittis, odio lacinia fermentum dictum, mi erat scelerisque erat, quis aliquet arcu."
+                                         IconBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                         IconImageSource="dotnet_bot.png"
+                                         ControlTemplate="{StaticResource CardViewCompressed}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
     </ScrollView>
 </ContentPage>

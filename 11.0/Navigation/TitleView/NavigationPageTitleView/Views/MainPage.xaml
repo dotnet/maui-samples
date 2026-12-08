@@ -5,20 +5,78 @@
              x:Class="NavigationPageTitleView.MainPage"
              Title="Menu"
              x:DataType="local:MainPage">
-    <ContentPage.Resources>
-        <Style TargetType="Button">
-            <Setter Property="Margin" Value="0,10,0,0" />
-        </Style>
-    </ContentPage.Resources>
-    <StackLayout Margin="20">
-        <Button Text="Cross-Platform TitleView"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type local:TitleViewPage}" />
-        <Button Text="iOS Extended TitleView"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type local:iOSExtendedTitleViewPage}" />
-        <Button Text="Android Extended TitleView"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type local:AndroidExtendedTitleViewPage}" />
-    </StackLayout>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="NavigationPage · TitleView" Style="{StaticResource Eyebrow}" />
+                <Label Text="Title views" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Any view can take the place of the title in the navigation bar. Pick a demo to try one." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1" Spacing="12">
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}" VerticalOptions="Start">
+                            <Label Text="{x:Static local:MaterialIcons.WebAsset}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Cross-platform" Style="{StaticResource Headline}" />
+                            <Label Text="All platforms. Swap 15 different views into the navigation bar." Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Text="Cross-Platform TitleView"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="{x:Type local:TitleViewPage}" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}" VerticalOptions="Start">
+                            <Label Text="{x:Static local:MaterialIcons.PhoneIphone}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="iOS extended" Style="{StaticResource Headline}" />
+                            <Label Text="iOS only. A large title, no separator, and a search bar under the bar. Android shows a standard bar." Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Style="{StaticResource TonalButton}"
+                                Text="iOS Extended TitleView"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="{x:Type local:iOSExtendedTitleViewPage}" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}" VerticalOptions="Start">
+                            <Label Text="{x:Static local:MaterialIcons.Android}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Android extended" Style="{StaticResource Headline}" />
+                            <Label Text="Android only. A title and a search bar in a 70-high TitleView. iOS clips it to its 44-point bar." Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Style="{StaticResource TonalButton}"
+                                Text="Android Extended TitleView"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="{x:Type local:AndroidExtendedTitleViewPage}" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
 </ContentPage>

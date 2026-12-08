@@ -1,79 +1,25 @@
-# Picker Dialog Customization Sample
+# Picker dialog customization
 
-This .NET MAUI sample demonstrates how to create a custom Picker control with full dialog customization across all platforms (Android, iOS, macOS, Windows). It showcases platform-specific handler implementations to customize the native picker dialog's background color, text colors, and selected item styling.
+This .NET Multi-platform App UI (.NET MAUI) sample shows how to extend the `Picker` with a custom handler. `CustomPicker` adds `DialogBackgroundColor`, `DialogTextColor`, and `SelectedTextColor` properties, and `CustomPickerHandler` applies them to the native list on each platform.
 
-## 🎨 Features
+Tap the picker to choose a country and see the colored list, then switch between the light and dark themes: the colors are set with `AppThemeBinding`, so the dialog follows the theme. The screenshots below follow your GitHub theme.
 
-- **Custom Picker Control**: Extends the standard MAUI `Picker` with dialog styling capabilities
-- **Dialog Background Color**: Customize the background color of the picker dialog/dropdown
-- **Text Color Customization**: Set different colors for unselected and selected items
-- **Multi-Platform Support**: Consistent API across Android, iOS, macOS, and Windows
-- **Null-Safe Handling**: Gracefully falls back to platform-specific default colors when not specified
-- **Platform-Specific Handlers**: Custom handlers for each platform using native controls
-- **Instant Visual Feedback**: Optimized for smooth, delay-free color updates during selection
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/pickerdemo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/pickerdemo-light.png">
+  <img alt="The picker dialog colors page on iOS" src="images/pickerdemo-light.png">
+</picture>
 
-## 📁 Project Structure
+For more information about this sample, see [Picker](https://learn.microsoft.com/dotnet/maui/user-interface/controls/picker) and [Customize controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize).
 
-```
-PickerDemo/
-├── Control/
-│   ├── CustomPicker.cs              # Custom picker control with bindable properties
-│   └── ICustomPicker.cs             # Interface definition
-├── Handlers/
-│   ├── CustomPickerHandler.cs       # Base handler with property mappers
-│   ├── CustomPickerHandler.Android.cs   # Android implementation (AlertDialog)
-│   ├── CustomPickerHandler.iOS.cs       # iOS/macOS implementation (UIPickerView)
-│   └── CustomPickerHandler.Windows.cs   # Windows implementation (ComboBox)
-├── MainPage.xaml                    # Demo page with picker examples
-├── MauiProgram.cs                   # Handler registration
-└── README.md
-```
+## How the handler works
 
-## 📱 Platform-Specific Implementations
+- **Android**: colors the `AlertDialog` window, and gives each list row a `ColorStateList` so the checked item uses the selected color.
+- **iOS**: colors the `UIPickerView` and uses a custom delegate to color the selected row.
+- **Mac Catalyst**: finds the presented `UIAlertController` and colors its embedded `UIPickerView`.
+- **Windows**: styles the `ComboBox` items through `ComboBox.Resources`.
 
-### Android
+## Styling and assets
 
-- **Native Control**: `AppCompatAlertDialog` with custom adapter
-- **Approach**: Reflection-based dialog access + adapter wrapping pattern
-- **Key Feature**: `ColoredPickerAdapter` wraps original adapter to control item appearance
-
-### iOS
-
-- **Native Control**: `UIPickerView`
-- **Approach**: Custom delegate with pending selection state
-- **Key Feature**: Instant color updates with `CustomPickerViewDelegate`
-
-### macOS (Catalyst)
-
-- **Native Control**: `UIAlertController` with embedded `UIPickerView`
-- **Approach**: Async alert controller interception
-- **Key Feature**: Scene-based alert discovery and customization
-
-### Windows
-
-- **Native Control**: `ComboBox`
-- **Approach**: XAML resource-based styling
-- **Key Feature**: Dynamic style application via `ComboBox.Resources`
-
-## Getting Started
-
-### Prerequisites
-
-- .NET 10.0 SDK or later
-- Visual Studio 2022 (17.13+) or VS Code with .NET MAUI extension
-- Platform workloads: Android SDK (API 21+), Xcode 15.0+ (macOS), Windows 10.0.17763.0+
-
-## 📚 Related Resources
-
-- [.NET MAUI Picker Control](https://learn.microsoft.com/dotnet/maui/user-interface/controls/picker)
-- [Customizing Controls with Handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize)
-
-## 🎯 What You'll Learn
-
-**Core Concepts**:
-
-- Extending MAUI controls with custom bindable properties
-- Platform-specific handler implementation with partial classes
-- Native control access and customization (`AlertDialog`, `UIPickerView`, `ComboBox`)
-- Property mapper configuration with conditional compilation
-- Color conversion between MAUI and platform-specific types
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the colors and styles, in light and dark pairs.
+- The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License), [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0), and [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT License) for the theme switch. Their license files are in `Resources/Fonts`.

@@ -7,7 +7,7 @@ public partial class SignUpPage : ContentPage
         InitializeComponent();
     }
 
-    async void OnSignUpButtonClicked(object sender, EventArgs e)
+    async void OnSignUpButtonClicked(object? sender, EventArgs e)
     {
         var user = new User() 
         {

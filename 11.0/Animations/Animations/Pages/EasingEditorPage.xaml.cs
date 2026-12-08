@@ -16,7 +16,13 @@ public partial class EasingEditorPage : ContentPage, INotifyPropertyChanged
     private uint _duration = 3000;
     private bool _isLooping;
     
-    public EasingCard Card { get; set; }
+    private EasingCard _card;
+
+    public EasingCard Card
+    {
+        get => _card;
+        set { _card = value; NotifyPropertyChanged(); }
+    }
 
     public Matrix PathMatrix
     {
@@ -70,6 +76,21 @@ public partial class EasingEditorPage : ContentPage, INotifyPropertyChanged
         EasingPath.Stroke = ((Path) Card.Content).Stroke;
         CalculateScale();
         
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        // Stop a looping animation when leaving the page.
+        this.AbortAnimation("Tween");
+        IsPlaying = false;
+    }
+
+    // The path and its container have no size yet in OnAppearing, so scale again once they're laid out.
+    private void EasingPath_OnSizeChanged(object sender, EventArgs e)
+    {
+        CalculateScale();
     }
 
     void CalculateScale()
@@ -127,6 +148,11 @@ public partial class EasingEditorPage : ContentPage, INotifyPropertyChanged
         var boxAnim = new Animation (v => Box.TranslationX = v, 0, (AnimationTrack.Width - Box.Width - AnimationTrack.Padding.Left - AnimationTrack.Padding.Right), Card.EasingStyle);
         timeline.Add(0,1,pacerAnim);
         timeline.Add(0,1,boxAnim);
+
+        // The rate is the time between frames in milliseconds; 0 would divide by zero.
+        if (Rate == 0)
+            Rate = 1;
+
         timeline.Commit(this, "Tween", _rate, _duration, null, (v, c) =>
         {
             if(!_isLooping)

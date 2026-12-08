@@ -1,11 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithNavigation"
              x:Class="WorkingWithNavigation.Page1Xaml"
              Title="Page 1">
-    <ContentPage.Content>
-        <StackLayout Spacing="20" Padding="20">
-            <Button x:Name="button" Text="Next Page" Clicked="OnNextPageButtonClicked" VerticalOptions="Center" />
-        </StackLayout>
-    </ContentPage.Content>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="NavigationPage · PushAsync" Style="{StaticResource Eyebrow}" />
+                <Label Text="Page 1" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="This is the root page of the NavigationPage. Tap Next Page to push Page 2 onto the navigation stack." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Button x:Name="button" Text="Next Page" Clicked="OnNextPageButtonClicked" />
+            </Border>
+
+            <local:NavigationStackView x:Name="stackView"
+                                       Grid.Row="2" />
+        </Grid>
+    </ScrollView>
 </ContentPage>

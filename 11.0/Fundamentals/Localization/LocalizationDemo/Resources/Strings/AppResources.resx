@@ -126,4 +126,19 @@
   <data name="NotesPlaceholder" xml:space="preserve">
     <value>e.g. Get Milk</value>
   </data>
+  <data name="NotesTitle" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="NotesLead" xml:space="preserve">
+    <value>Text comes from AppResources.resx and the flag from platform resources. Change the device language to translate this page.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsLead" xml:space="preserve">
+    <value>Turn on the switch to set the page's FlowDirection to RightToLeft and mirror its layout.</value>
+  </data>
+  <data name="RightToLeftLabel" xml:space="preserve">
+    <value>Right to left</value>
+  </data>
 </root>

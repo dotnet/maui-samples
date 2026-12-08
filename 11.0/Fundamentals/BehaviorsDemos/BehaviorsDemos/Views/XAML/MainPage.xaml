@@ -1,34 +1,148 @@
-﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:BehaviorsDemos"
+             xmlns:models="clr-namespace:BehaviorsDemos.Models"
              x:Class="BehaviorsDemos.MainPage"
-             Title="Behavior demos"
-             Padding="10"
-             x:DataType="local:MainPage">
-    <StackLayout Padding="10">
-        <Label Text="Behaviors" 
-           FontAttributes="Bold" 
-           HorizontalOptions="Start"
-           Margin="0,0,0,10" />
-        <Button Text="Attached behavior"
-            Command="{Binding NavigateCommand}" 
-            CommandParameter="{x:Type local:AttachedNumericValidationPage}" 
-            HorizontalOptions="Fill" />
-        <Button Text=".NET MAUI behavior"
-            Command="{Binding NavigateCommand}" 
-            CommandParameter="{x:Type local:NumericValidationPage}" 
-            HorizontalOptions="Fill" />
-        <Button Text=".NET MAUI behavior with a style"
-            Command="{Binding NavigateCommand}" 
-            CommandParameter="{x:Type local:NumericValidationStylePage}" 
-            HorizontalOptions="Fill" />
-        <Button Text="Event to command behavior"
-            Command="{Binding NavigateCommand}" 
-            CommandParameter="{x:Type local:EventToCommandBehaviorPage}" 
-            HorizontalOptions="Fill" />
-        <Button Text="Platform behavior"
-            Command="{Binding NavigateCommand}" 
-            CommandParameter="{x:Type local:PlatformBehaviorPage}" 
-            HorizontalOptions="Fill" />
-    </StackLayout>
+             x:DataType="local:MainPage"
+             Title="Behaviors"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <!-- A demo card. Every demo has a XAML page; most also have an equivalent C# page. -->
+        <DataTemplate x:Key="DemoCardTemplate"
+                      x:DataType="models:DemoInfo">
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="12">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Violet}"
+                            VerticalOptions="Start">
+                        <Label Text="{Binding Glyph}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="{Binding Title}"
+                               Style="{StaticResource Headline}"
+                               SemanticProperties.HeadingLevel="Level3" />
+                        <Label Text="{Binding Description}"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <HorizontalStackLayout Grid.Row="1"
+                                           Grid.Column="1"
+                                           Spacing="8">
+                        <Button Text="XAML"
+                                Style="{StaticResource ChipButton}"
+                                Command="{Binding NavigateCommand, Source={RelativeSource AncestorType={x:Type local:MainPage}}, x:DataType=local:MainPage}"
+                                CommandParameter="{Binding XamlPage}"
+                                SemanticProperties.Description="{Binding Title, StringFormat='{0}, XAML version'}" />
+                        <Button Text="C#"
+                                Style="{StaticResource ChipButton}"
+                                IsVisible="{Binding HasCodePage}"
+                                Command="{Binding NavigateCommand, Source={RelativeSource AncestorType={x:Type local:MainPage}}, x:DataType=local:MainPage}"
+                                CommandParameter="{Binding CodePage}"
+                                SemanticProperties.Description="{Binding Title, StringFormat='{0}, C# version'}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12,20,24"
+                             Spacing="10">
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="0"
+                    Margin="0,0,0,10">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <!-- Decorative circles -->
+                    <Ellipse Fill="#1AFFFFFF"
+                             WidthRequest="240"
+                             HeightRequest="240"
+                             HorizontalOptions="End"
+                             VerticalOptions="Start"
+                             Margin="0,-110,-80,0" />
+                    <Ellipse Fill="#12FFFFFF"
+                             WidthRequest="160"
+                             HeightRequest="160"
+                             HorizontalOptions="Start"
+                             VerticalOptions="End"
+                             Margin="-60,0,0,-90" />
+
+                    <Grid Padding="22,16,18,18"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="4">
+                        <Border Background="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,4"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center">
+                            <Label Text=".NET MAUI FUNDAMENTALS"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="12"
+                                   CharacterSpacing="0.6"
+                                   TextColor="White" />
+                        </Border>
+                        <Image Grid.Column="1"
+                               Source="dotnet_bot.png"
+                               HeightRequest="64"
+                               Aspect="AspectFit"
+                               SemanticProperties.Description="The .NET bots riding a rocket" />
+                        <Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="Behaviors"
+                               Style="{StaticResource Title1}"
+                               TextColor="White"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Grid.Row="2"
+                               Grid.ColumnSpan="2"
+                               Text="Add functionality to controls without subclassing them."
+                               Style="{StaticResource Body}"
+                               TextColor="#E6FFFFFF" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Label Text="Attached behaviors"
+                   Style="{StaticResource SectionHeader}"
+                   Margin="4,0"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding AttachedDemos}"
+                                 BindableLayout.ItemTemplate="{StaticResource DemoCardTemplate}"
+                                 Spacing="10" />
+
+            <Label Text=".NET MAUI behaviors"
+                   Style="{StaticResource SectionHeader}"
+                   Margin="4,10,4,0"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding BehaviorDemos}"
+                                 BindableLayout.ItemTemplate="{StaticResource DemoCardTemplate}"
+                                 Spacing="10" />
+
+            <Label Text="Platform behaviors"
+                   Style="{StaticResource SectionHeader}"
+                   Margin="4,10,4,0"
+                   SemanticProperties.HeadingLevel="Level2" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding PlatformDemos}"
+                                 BindableLayout.ItemTemplate="{StaticResource DemoCardTemplate}"
+                                 Spacing="10" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

@@ -50,10 +50,17 @@
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,187" />
 
-		<!-- Custom Fonts -->
-		<MauiFont Include="Resources\Fonts\*" />
+		<!-- Fluent Emoji by Microsoft (MIT), the vector "Color" style. The large BaseSize keeps
+		     the map sharp when it fills the demo surface and when it's zoomed in. -->
+		<MauiImage Include="Resources\Images\Emoji\world_map.svg" BaseSize="768,768" />
+
+		<!-- Custom Fonts: Inter (SIL OFL 1.1) and Material Icons Round (Apache 2.0) -->
+		<MauiFont Include="Resources\Fonts\*.ttf;Resources\Fonts\*.otf" />
+
+		<!-- Font and image licenses, shipped with the app as their licenses require -->
+		<MauiAsset Include="Resources\Fonts\*-LICENSE.txt;Resources\Images\Emoji\*-LICENSE.txt" LogicalName="Licenses\%(Filename)%(Extension)" />
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />

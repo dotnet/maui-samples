@@ -1,47 +1,78 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SwitchDemos.SwitchVisualStatesPage"
-             Title="IsToggled Visual States">
-    <Grid Margin="20">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0.75*" />
-            <ColumnDefinition Width="0.25*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Label Text="Switch without any visual states:"
-               VerticalOptions="Center" />
-        <Switch Grid.Column="1"
-                IsToggled="True"
-                HorizontalOptions="End" />
-        <Label Grid.Row="1"
-               Text="Switch with on/off visual states:"
-               VerticalOptions="Center" />
-        <Switch Grid.Row="1"
-                Grid.Column="1"
-                IsToggled="True"
-                HorizontalOptions="End">
-            <VisualStateManager.VisualStateGroups>
-                <VisualStateGroupList>
-                    <VisualStateGroup x:Name="CommonStates">
-                        <VisualState x:Name="On">
-                            <VisualState.Setters>
-                                <Setter Property="ThumbColor"
-                                        Value="MediumSpringGreen" />
-                            </VisualState.Setters>
-                        </VisualState>
-                        <VisualState x:Name="Off">
-                            <VisualState.Setters>
-                                <Setter Property="ThumbColor"
-                                        Value="Red" />
-                            </VisualState.Setters>
-                        </VisualState>
-                    </VisualStateGroup>
-                </VisualStateGroupList>
-            </VisualStateManager.VisualStateGroups>
-        </Switch>
-    </Grid>
+             Title="Visual states">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Visual states and triggers" Style="{StaticResource Eyebrow}" />
+                <Label Text="Visual states" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The second Switch sets ThumbColor in its On and Off visual states: the thumb is medium spring green when it's on and red when it's off." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Without visual states"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="Uses the app's Switch style"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1"
+                            IsToggled="True"
+                            HorizontalOptions="End"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="Without visual states" />
+                    <BoxView Grid.Row="1"
+                             Grid.ColumnSpan="2"
+                             Style="{StaticResource Divider}" />
+                    <VerticalStackLayout Grid.Row="2"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="With On and Off visual states"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="MediumSpringGreen thumb when on, red when off"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Row="2"
+                            Grid.Column="1"
+                            IsToggled="True"
+                            HorizontalOptions="End"
+                            VerticalOptions="Center"
+                            SemanticProperties.Description="With On and Off visual states">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="On">
+                                        <VisualState.Setters>
+                                            <Setter Property="ThumbColor"
+                                                    Value="MediumSpringGreen" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Off">
+                                        <VisualState.Setters>
+                                            <Setter Property="ThumbColor"
+                                                    Value="Red" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+                    </Switch>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Turn both switches off to compare: only the second thumb changes color."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

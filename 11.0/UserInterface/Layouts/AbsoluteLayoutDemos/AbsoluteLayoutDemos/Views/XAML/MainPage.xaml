@@ -1,79 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:AbsoluteLayoutDemos"
-             xmlns:views="clr-namespace:AbsoluteLayoutDemos.Views.XAML"
-             xmlns:codeViews="clr-namespace:AbsoluteLayoutDemos.Views.Code"
+             xmlns:models="clr-namespace:AbsoluteLayoutDemos.Models"
              x:Class="AbsoluteLayoutDemos.MainPage"
-             Title="AbsoluteLayout demos"
-             x:DataType="local:MainPage">
+             x:Name="page"
+             x:DataType="local:MainPage"
+             Title="AbsoluteLayout"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
     <ScrollView>
-        <StackLayout Padding="10" Spacing="15">
-            <!-- XAML Section -->
-            <Label Text="XAML" FontSize="17" FontAttributes="Bold" />
-         
-            <Label Text="Absolute positioning and sizing" FontSize="14" />
-            <Button Text="Stylish header demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type views:StylishHeaderDemoPage}" />
+        <VerticalStackLayout Padding="20,12,20,24"
+                             Spacing="10">
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 28"
+                    Padding="0"
+                    Margin="0,0,0,10">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <!-- Decorative circles -->
+                    <Ellipse Fill="#1AFFFFFF"
+                             WidthRequest="240"
+                             HeightRequest="240"
+                             HorizontalOptions="End"
+                             VerticalOptions="Start"
+                             Margin="0,-110,-80,0" />
+                    <Ellipse Fill="#12FFFFFF"
+                             WidthRequest="160"
+                             HeightRequest="160"
+                             HorizontalOptions="Start"
+                             VerticalOptions="End"
+                             Margin="-60,0,0,-90" />
 
-            <Label Text="Position proportional, sizing absolute" FontSize="14" />
-            <Button Text="Proportional demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type views:ProportionalDemoPage}" />
+                    <Grid Padding="22,16,18,18"
+                          RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,Auto"
+                          RowSpacing="4">
+                        <Border Background="#26FFFFFF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,4"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center">
+                            <Label Text=".NET MAUI LAYOUTS"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="12"
+                                   CharacterSpacing="0.6"
+                                   TextColor="White" />
+                        </Border>
+                        <Image Grid.Column="1"
+                               Source="dotnet_bot.png"
+                               HeightRequest="64"
+                               Aspect="AspectFit"
+                               SemanticProperties.Description="The .NET bots riding a rocket" />
+                        <Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               Text="AbsoluteLayout"
+                               Style="{StaticResource Title1}"
+                               TextColor="White"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Grid.Row="2"
+                               Grid.ColumnSpan="2"
+                               Text="Position and size views with absolute or proportional values."
+                               Style="{StaticResource Body}"
+                               TextColor="#E6FFFFFF" />
+                    </Grid>
+                </Grid>
+            </Border>
 
-            <Label Text="Fully proportional" FontSize="14" />
-            <Button Text="Chessboard demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type views:ChessboardDemoPage}" />
+            <Label Text="Demos"
+                   Style="{StaticResource SectionHeader}"
+                   Margin="4,0"
+                   SemanticProperties.HeadingLevel="Level2" />
 
-            <Label Text="Fractional to proportional coordinate conversion" FontSize="14" />
-            <Button Text="Proportional coordinate calculations demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type views:ProportionalCoordinateCalcDemoPage}" />
-
-            <Label Text="Overlap child views" FontSize="14" />
-            <Button Text="Simple overlay demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type views:SimpleOverlayDemoPage}" />
-
-            <Label Text="Animate child views" FontSize="14" />
-            <Button Text="Bouncing text demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type views:BouncingTextDemoPage}" />
-          
-            <!-- C# Section -->
-            <Label Text="C#" FontSize="17" FontAttributes="Bold" Margin="20,0,0,0" />
-            
-            <Label Text="Absolute positioning and sizing" FontSize="14" />
-            <Button Text="Stylish header demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type codeViews:StylishHeaderDemoPage}" />
-  
-            <Label Text="Position proportional, sizing absolute" FontSize="14" />
-            <Button Text="Proportional demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type codeViews:ProportionalDemoPage}" />
-
-            <Label Text="Fully proportional" FontSize="14" />
-            <Button Text="Chessboard demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type codeViews:ChessboardDemoPage}" />
-
-            <Label Text="Fractional to proportional coordinate conversion" FontSize="14" />
-            <Button Text="Proportional coordinate calculations demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type codeViews:ProportionalCoordinateCalcDemoPage}" />
-
-            <Label Text="Overlap child views" FontSize="14" />
-            <Button Text="Simple overlay demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type codeViews:SimpleOverlayDemoPage}" />
-
-            <Label Text="Animate child views" FontSize="14" />
-            <Button Text="Bouncing text demo"
-                Command="{Binding NavigateCommand}"
-                CommandParameter="{x:Type codeViews:BouncingTextDemoPage}" />
-        </StackLayout>
+            <!-- Each demo has a XAML page and an equivalent C# page. -->
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Demos}"
+                                 Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:DemoInfo">
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="14"
+                                  RowSpacing="12">
+                                <Border Style="{StaticResource IconTile}"
+                                        Background="{StaticResource Blue}"
+                                        VerticalOptions="Start">
+                                    <Label Text="{Binding Glyph}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="22"
+                                           TextColor="White" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Title}"
+                                           Style="{StaticResource Headline}"
+                                           SemanticProperties.HeadingLevel="Level3" />
+                                    <Label Text="{Binding Description}"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       Spacing="8">
+                                    <Button Text="XAML"
+                                            Style="{StaticResource ChipButton}"
+                                            Command="{Binding NavigateCommand, Source={x:Reference page}, x:DataType=local:MainPage}"
+                                            CommandParameter="{Binding XamlPage}"
+                                            SemanticProperties.Description="{Binding Title, StringFormat='{0}, XAML version'}" />
+                                    <Button Text="C#"
+                                            Style="{StaticResource ChipButton}"
+                                            Command="{Binding NavigateCommand, Source={x:Reference page}, x:DataType=local:MainPage}"
+                                            CommandParameter="{Binding CodePage}"
+                                            SemanticProperties.Description="{Binding Title, StringFormat='{0}, C# version'}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

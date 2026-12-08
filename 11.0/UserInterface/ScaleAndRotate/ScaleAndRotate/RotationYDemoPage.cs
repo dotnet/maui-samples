@@ -10,7 +10,8 @@ class RotationYDemoPage : ContentPage
         Label label = new Label
         {
             Text = "ROTATIONY",
-            FontSize = 50,
+            Style = AppResources.Style("TransformTarget"),
+            FontSize = 36,
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center
         };
@@ -18,6 +19,7 @@ class RotationYDemoPage : ContentPage
         // Label and Slider for RotationY property.
         Label rotationSliderValue = new Label
         {
+            Style = AppResources.Style("TransformValue"),
             VerticalTextAlignment = TextAlignment.Center
         };
         Grid.SetRow(rotationSliderValue, 0);
@@ -43,6 +45,7 @@ class RotationYDemoPage : ContentPage
         // Label and Slider for AnchorX property.
         Label anchorxStepperValue = new Label
         {
+            Style = AppResources.Style("TransformValue"),
             VerticalTextAlignment = TextAlignment.Center
         };
         Grid.SetRow(anchorxStepperValue, 1);
@@ -70,6 +73,7 @@ class RotationYDemoPage : ContentPage
         // Label and Slider for AnchorY property.
         Label anchoryStepperValue = new Label
         {
+            Style = AppResources.Style("TransformValue"),
             VerticalTextAlignment = TextAlignment.Center
         };
         Grid.SetRow(anchoryStepperValue, 2);
@@ -97,7 +101,7 @@ class RotationYDemoPage : ContentPage
         // Create controls grid
         Grid controlsGrid = new Grid
         {
-            Padding = 10,
+            Style = AppResources.Style("TransformControls"),
             RowDefinitions = {
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = GridLength.Auto },
@@ -118,20 +122,25 @@ class RotationYDemoPage : ContentPage
         };
 
         // Assemble the page with proper layout.
-        this.Content = new Grid
+        Grid stage = DemoChrome.WithOutline(label);
+        Grid demo = new Grid
         {
             RowDefinitions = {
                 new RowDefinition { Height = GridLength.Star },
                 new RowDefinition { Height = GridLength.Auto }
             },
             Children = {
-                label,
+                stage,
                 controlsGrid
             }
         };
 
         // Set grid positions
-        Grid.SetRow(label, 0);
+        Grid.SetRow(stage, 0);
         Grid.SetRow(controlsGrid, 1);
+
+        this.Content = DemoChrome.Create("VisualElement.RotationY", "RotationY",
+            "Drag the slider to rotate the label in 3D around the y-axis. The steppers move the anchor point.",
+            demo);
     }
 }

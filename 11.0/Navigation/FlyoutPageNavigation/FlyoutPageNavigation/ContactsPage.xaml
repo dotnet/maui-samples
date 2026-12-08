@@ -1,13 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-			 x:Class="FlyoutPageNavigation.ContactsPage"
-			 Title="Contacts Page">
-	<ContentPage.Content>
-		<StackLayout>
-			<Label Text="Contacts data goes here" 
-				   HorizontalOptions="Center" 
-				   VerticalOptions="Center" />
-		</StackLayout>
-	</ContentPage.Content>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FlyoutPageNavigation"
+             x:Class="FlyoutPageNavigation.ContactsPage"
+             Title="Contacts Page">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="FlyoutPage · Detail"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Contacts"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Selecting Contacts in the flyout sets the Detail to a NavigationPage that shows this page."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource ListSurface}">
+                <VerticalStackLayout Padding="0,8"
+                                     BindableLayout.ItemsSource="{x:Static local:SampleData.Contacts}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="local:Contact">
+                            <Grid Padding="20,10"
+                                  ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="14">
+                                <Border WidthRequest="44"
+                                        HeightRequest="44"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 22"
+                                        Background="{Binding Accent}">
+                                    <Label Text="{Binding Initials}"
+                                           FontFamily="InterSemiBold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource Headline}" />
+                                    <Label Text="{Binding Phone}"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.SwipeRight}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="Tap the menu button, or swipe from the left edge, to open the flyout."
+                           Style="{StaticResource HintLabel}"
+                           VerticalOptions="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

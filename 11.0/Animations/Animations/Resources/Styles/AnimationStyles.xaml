@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!-- Resources specific to this sample: the stage glow behind animated views, the easing curve
+     cards and their gradients, and the icons of the easing editor. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:local="clr-namespace:Animations"
+                    xmlns:controls="clr-namespace:Animations.Controls">
+
+    <!-- Soft spotlight behind the view that a demo page animates. -->
+    <RadialGradientBrush x:Key="StageGlow">
+        <GradientStop Color="#59EC4899" Offset="0" />
+        <GradientStop Color="#00EC4899" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- Easing curve strokes. The accent color marks the part of the curve where the value changes fastest. -->
+    <LinearGradientBrush x:Key="InGradient" StartPoint="0,1" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <GradientStop Offset="0.5" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <GradientStop Offset="0.7" Color="{StaticResource Pink}" />
+        <GradientStop Offset="1" Color="{StaticResource Pink}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="OutGradient" StartPoint="0,1" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{StaticResource Pink}" />
+        <GradientStop Offset="0.3" Color="{StaticResource Pink}" />
+        <GradientStop Offset="0.5" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <GradientStop Offset="1" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="InOutGradient" StartPoint="0,1" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <GradientStop Offset="0.2" Color="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        <GradientStop Offset="0.8" Color="{StaticResource Pink}" />
+        <GradientStop Offset="1" Color="{StaticResource Pink}" />
+    </LinearGradientBrush>
+
+    <!-- Uniform fits each curve (about 124 x 84 units) into the 100 x 100 card. -->
+    <Style TargetType="Path">
+        <Setter Property="Aspect" Value="Uniform" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+        <Setter Property="StrokeThickness" Value="2.5" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="HeightRequest" Value="100" />
+        <Setter Property="WidthRequest" Value="100" />
+    </Style>
+
+    <ControlTemplate x:Key="EasingBox"
+                     x:DataType="controls:EasingCard">
+        <Border Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+                Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 16"
+                Margin="4"
+                Padding="6">
+            <Grid RowDefinitions="*,40">
+                <Grid x:Name="AxisGrid" Opacity="0">
+                    <Path Data="M1 0v84h124"
+                          x:Name="AxisPath"
+                          StrokeThickness="1.5"
+                          Stroke="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}" />
+                    <Label Text="x"
+                           FontSize="10"
+                           Margin="8,0"
+                           TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                    <Label Text="t"
+                           FontSize="10"
+                           Margin="0,-10,0,0"
+                           VerticalOptions="End"
+                           HorizontalOptions="End"
+                           TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+                    <BoxView WidthRequest="10"
+                             HeightRequest="10"
+                             CornerRadius="5"
+                             x:Name="Box"
+                             VerticalOptions="End"
+                             HorizontalOptions="End"
+                             Color="{StaticResource Pink}" />
+                </Grid>
+                <ContentPresenter />
+                <Label Text="{TemplateBinding CardTitle}"
+                       Grid.Row="1"
+                       FontFamily="InterMedium"
+                       FontSize="13"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Grid>
+        </Border>
+    </ControlTemplate>
+
+    <Style TargetType="controls:EasingCard">
+        <Setter Property="ControlTemplate" Value="{StaticResource EasingBox}" />
+    </Style>
+
+    <!-- Easing editor buttons -->
+    <FontImageSource x:Key="PlayIcon"
+                     FontFamily="MaterialIcons"
+                     Glyph="{x:Static local:MaterialIcons.PlayArrow}"
+                     Color="White"
+                     Size="24" />
+
+    <FontImageSource x:Key="PauseIcon"
+                     FontFamily="MaterialIcons"
+                     Glyph="{x:Static local:MaterialIcons.Pause}"
+                     Color="White"
+                     Size="24" />
+
+    <FontImageSource x:Key="ResetIcon"
+                     FontFamily="MaterialIcons"
+                     Glyph="{x:Static local:MaterialIcons.Replay}"
+                     Color="White"
+                     Size="24" />
+
+</ResourceDictionary>

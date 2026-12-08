@@ -8,9 +8,9 @@ public class GeocoderPageCode : ContentPage
 
     public GeocoderPageCode()
     {
-        Title = "Geocoder demo";
+        Title = "Geocoding";
 
-        var b1 = new Button { Text = "Reverse geocode '37.808, -122.432'" };
+        var b1 = new Button { Text = "Reverse geocode '37.808, -122.432'", Style = AppResources.Style("TonalButton") };
         b1.Clicked += async (sender, e) =>
         {
             Location fortMasonLocation = new Location(37.8044866, -122.4324132);
@@ -32,10 +32,14 @@ public class GeocoderPageCode : ContentPage
             }
         };
 
-        StackLayout sl = new StackLayout { Padding = new Thickness(0, 20, 0, 0) };
+        VerticalStackLayout sl = new VerticalStackLayout { Spacing = 12 };
         sl.Add(b2);
         sl.Add(b1);
         sl.Add(l);
-        Content = sl;
+        Content = DemoChrome.CreateForm(
+            "Geocoding",
+            "Geocoding",
+            "Geocoding.GetLocationsAsync turns an address into coordinates, and GetPlacemarksAsync turns coordinates into addresses. Results appear below the buttons.",
+            sl);
     }
 }

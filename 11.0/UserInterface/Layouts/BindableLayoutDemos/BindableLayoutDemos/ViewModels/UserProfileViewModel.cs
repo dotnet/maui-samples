@@ -16,12 +16,12 @@ namespace BindableLayoutDemos.ViewModels
                 Email = "daortin@microsoft.com",
                 TopFollowers = new string[]
                 {
-                    "https://avatars0.githubusercontent.com/u/36863?s=400&v=4",
-                    "https://avatars2.githubusercontent.com/u/7827070?s=460&v=4",
-                    "https://avatars0.githubusercontent.com/u/313003?s=400&v=4",
-                    "https://avatars0.githubusercontent.com/u/538025?s=400&v=4",
-                    "https://avatars2.githubusercontent.com/u/5375137?s=400&v=4",
-                    "https://avatars3.githubusercontent.com/u/1235097?s=400&v=4",
+                    "woman_curly_hair.png",
+                    "man_beard.png",
+                    "woman_red_hair.png",
+                    "person_blonde_hair.png",
+                    "old_woman.png",
+                    "woman_technologist.png",
                 },
                 FavoriteTech = new string[]
                 {
@@ -29,7 +29,7 @@ namespace BindableLayoutDemos.ViewModels
                 },
                 Achievements = new string[]
                 {
-                    "\uf2d2", "\uf2ba", "\uf30c"
+                    "trophy.png", "sports_medal.png", "glowing_star.png"
                 }
             };
 

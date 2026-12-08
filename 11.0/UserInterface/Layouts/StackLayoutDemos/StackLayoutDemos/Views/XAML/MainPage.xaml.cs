@@ -1,24 +1,36 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
+using StackLayoutDemos.Models;
 
-namespace StackLayoutDemos
+namespace StackLayoutDemos;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
-	{
-        public ICommand NavigateCommand { get; private set; }
+    public MainPage()
+    {
+        InitializeComponent();
 
-        public MainPage()
-		{
-			InitializeComponent();
+        NavigateCommand = new Command<Type>(async pageType =>
+        {
+            var page = (Page)Activator.CreateInstance(pageType)!;
+            await Navigation.PushAsync(page);
+        });
 
-            NavigateCommand = new Command<Type>(
-                async (Type pageType) =>
-                {
-                    Page page = (Page)Activator.CreateInstance(pageType);
-                    await Navigation.PushAsync(page);
-                });
-
-            BindingContext = this;
-
-        }
+        BindingContext = this;
     }
+
+    public IReadOnlyList<DemoInfo> Demos { get; } =
+    [
+        new("Vertical stack", "Children stack from top to bottom", MaterialIcons.ViewStream,
+            typeof(Views.XAML.VerticalStackLayoutPage), typeof(Views.Code.VerticalStackLayoutPage)),
+        new("Horizontal stack", "The Orientation property", MaterialIcons.ViewColumn,
+            typeof(Views.XAML.HorizontalStackLayoutPage), typeof(Views.Code.HorizontalStackLayoutPage)),
+        new("Child spacing", "The Spacing property", MaterialIcons.FormatLineSpacing,
+            typeof(Views.XAML.StackLayoutSpacingPage), typeof(Views.Code.StackLayoutSpacingPage)),
+        new("Nested stacks", "Horizontal stacks inside a vertical stack", MaterialIcons.Dashboard,
+            typeof(Views.XAML.CombinedStackLayoutPage), typeof(Views.Code.CombinedStackLayoutPage)),
+        new("Alignment", "HorizontalOptions in a vertical stack", MaterialIcons.AlignHorizontalCenter,
+            typeof(Views.XAML.AlignmentPage), typeof(Views.Code.AlignmentPage)),
+    ];
+
+    public ICommand NavigateCommand { get; }
 }

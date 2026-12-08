@@ -19,6 +19,10 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
     void OnEntryHandlerChanged(object sender, EventArgs e)
     {
         Entry entry = sender as Entry;
+        // HandlerChanged is also raised with a null Handler when the page is left and the handler disconnects.
+        if (entry.Handler is null)
+            return;
+
 #if ANDROID
         (entry.Handler.PlatformView as AppCompatEditText).SetSelectAllOnFocus(true);
 #elif IOS || MACCATALYST
@@ -30,7 +34,7 @@ public partial class CustomizeEntryHandlerLifecyclePage : ContentPage
 
     void OnEntryHandlerChanging(object sender, HandlerChangingEventArgs e)
     {
-        if (e.OldHandler != null)
+        if (e.OldHandler?.PlatformView != null)
         {
 #if IOS || MACCATALYST
 			(e.OldHandler.PlatformView as UITextField).EditingDidBegin -= OnEditingDidBegin;

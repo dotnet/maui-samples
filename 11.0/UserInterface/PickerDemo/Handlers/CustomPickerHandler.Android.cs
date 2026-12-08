@@ -1,5 +1,6 @@
 using System.Reflection;
 using Microsoft.Maui.Handlers;
+using Android.Content.Res;
 using Android.Widget;
 using AppCompatAlertDialog = AndroidX.AppCompat.App.AlertDialog;
 using MauiPicker = Microsoft.Maui.Platform.MauiPicker;
@@ -56,75 +57,50 @@ public partial class CustomPickerHandler : PickerHandler
         }
 
         var dialogListView = dialog?.ListView;
-        if (dialogListView?.Adapter is not null)
+        if (dialogListView is null)
         {
-            // Wrap the original adapter with custom adapter
-            var customAdapter = new ColoredPickerAdapter(
-                dialogListView.Adapter,
-                customPicker.DialogTextColor,
-                customPicker.SelectedTextColor,
-                VirtualView?.SelectedIndex ?? -1);
-
-            // Set the custom adapter - this ensures GetView() is called for each item
-            dialogListView.Adapter = customAdapter;
-            if (VirtualView?.SelectedIndex >= 0)
-            {
-                dialogListView.SetItemChecked(VirtualView.SelectedIndex, true);
-            }
+            return;
         }
+
+        // Color the rows as the list adds them. Checked rows use SelectedTextColor, the others DialogTextColor.
+        // (Wrapping ListView.Adapter isn't possible: the dialog's adapter is an AppCompat internal type that
+        // .NET for Android can't create a managed object for.)
+        var textColors = CreateTextColors(customPicker.DialogTextColor, customPicker.SelectedTextColor);
+        if (textColors is not null)
+        {
+            dialogListView.SetOnHierarchyChangeListener(new RowColorListener(textColors));
+        }
+    }
+
+    static ColorStateList? CreateTextColors(Color? textColor, Color? selectedTextColor)
+    {
+        if (textColor is null && selectedTextColor is null)
+        {
+            return null;
+        }
+
+        var normal = (textColor ?? selectedTextColor)!.ToPlatform();
+        var selected = (selectedTextColor ?? textColor)!.ToPlatform();
+        return new ColorStateList(
+            [[Android.Resource.Attribute.StateChecked], []],
+            [selected.ToArgb(), normal.ToArgb()]);
     }
 }
 
 /// <summary>
-/// Custom adapter that wraps the original picker adapter and applies custom text colors.
-/// This ensures colors are applied during view creation.
+/// Applies the picker's text colors to each row (a CheckedTextView) when the dialog's ListView adds it.
 /// </summary>
-internal class ColoredPickerAdapter : BaseAdapter
+internal class RowColorListener(ColorStateList textColors) : Java.Lang.Object, AndroidViewGroup.IOnHierarchyChangeListener
 {
-    private readonly IListAdapter _baseAdapter;
-    private readonly Color? _textColor;
-    private readonly Color? _selectedTextColor;
-    private readonly int _selectedPosition;
-
-    public ColoredPickerAdapter(
-        IListAdapter baseAdapter,
-        Color? textColor,
-        Color? selectedTextColor,
-        int selectedPosition)
+    public void OnChildViewAdded(AndroidView? parent, AndroidView? child)
     {
-        _baseAdapter = baseAdapter ?? throw new ArgumentNullException(nameof(baseAdapter));
-        _textColor = textColor;
-        _selectedTextColor = selectedTextColor;
-        _selectedPosition = selectedPosition;
+        if (child is TextView row)
+        {
+            row.SetTextColor(textColors);
+        }
     }
 
-    // Return the total number of items from the original adapter
-    public override int Count => _baseAdapter.Count;
-
-    // Return the data item at the specified position
-    public override Java.Lang.Object? GetItem(int position) => _baseAdapter.GetItem(position);
-
-    // Return the unique identifier for the item at the specified position
-    public override long GetItemId(int position) => _baseAdapter.GetItemId(position);
-
-    public override AndroidView? GetView(int position, AndroidView? convertView, AndroidViewGroup? parent)
+    public void OnChildViewRemoved(AndroidView? parent, AndroidView? child)
     {
-        // Get the view from the original adapter.
-        var view = _baseAdapter.GetView(position, convertView, parent);
-
-        // Customize the view if it's a CheckedTextView
-        if (view is CheckedTextView textView)
-        {
-            var isSelected = position == _selectedPosition;
-
-            // Apply the appropriate text color based on selection state
-            var color = isSelected ? _selectedTextColor : _textColor;
-            if (color is not null)
-            {
-                textView.SetTextColor(color.ToPlatform());
-            }
-        }
-
-        return view;
     }
 }

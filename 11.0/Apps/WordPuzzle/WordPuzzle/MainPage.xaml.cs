@@ -1,4 +1,4 @@
-﻿namespace WordPuzzle;
+namespace WordPuzzle;
 
 public partial class MainPage : ContentPage
 {
@@ -82,7 +82,8 @@ public partial class MainPage : ContentPage
         foreach (View view in absoluteLayout)
         {
             GameSquare square = (GameSquare)view;
-            square.SetLabelFont(multiplier * squareSize, FontAttributes.Bold);
+            // Archivo Black is a heavy font already, so the letters don't need Bold.
+            square.SetLabelFont(multiplier * squareSize, FontAttributes.None);
 
             AbsoluteLayout.SetLayoutBounds(square, new Rect(square.Col * squareSize,
                                                             square.Row * squareSize,
