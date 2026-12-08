@@ -54,6 +54,27 @@ Key ideas:
 - The **Widget Extension** (WidgetKit) uses the same attributes and state model to render Lock Screen and Dynamic Island content.
 - The **.appex** bundle must end up at `LiveActivityDemo.app/PlugIns/<YourWidget>.appex` inside the final iOS app bundle.
 
+## Run the sample
+
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and Xcode on a Mac for iOS.
+1. The prebuilt Swift bridge and widget extension are already in `Platforms/iOS`, so you don't need Xcode setup to run the sample. To change them, see [One-time manual setup in Xcode](#one-time-manual-setup-in-xcode).
+1. Open `LiveActivityDemo.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder with the iOS target framework and the runtime for your simulator or device:
+
+   ```bash
+   dotnet build LiveActivityDemo/LiveActivityDemo.csproj -t:Run -f net11.0-ios -r iossimulator-arm64  # Simulator
+   dotnet build LiveActivityDemo/LiveActivityDemo.csproj -t:Run -f net11.0-ios -r ios-arm64           # Device (adjust runtime if needed)
+   ```
+
+   The app also builds for `net11.0-android`, `net11.0-maccatalyst`, and `net11.0-windows10.0.19041.0`, where the buttons only report "iOS only".
+
+Buttons on the main page:
+
+- **Start**: Creates a new Live Activity.
+- **Update (+10%)**: Pushes updated progress and state.
+- **End**: Terminates the Live Activity.
+
+If deployment succeeds, lock the device or simulator to view the Live Activity on the Lock Screen (and the Dynamic Island on supported hardware).
+
 ## How it works
 
 1. User taps **Start** in the MAUI UI.
@@ -146,26 +167,6 @@ That lets you optionally keep a dedicated simulator build of the widget separate
 4. Build and run the MAUI app, and use the UI buttons to drive the Live Activity.
 
 This process keeps each moving part explicit so you can adapt it to more complex scenarios (multiple activities, richer state models, or APNs integration).
-
-## Run the sample
-
-1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and Xcode on a Mac for iOS.
-1. Open `LiveActivityDemo.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder with the iOS target framework and the runtime for your simulator or device:
-
-   ```bash
-   dotnet build LiveActivityDemo/LiveActivityDemo.csproj -t:Run -f net11.0-ios -r iossimulator-arm64  # Simulator
-   dotnet build LiveActivityDemo/LiveActivityDemo.csproj -t:Run -f net11.0-ios -r ios-arm64           # Device (adjust runtime if needed)
-   ```
-
-   The app also builds for `net11.0-android`, `net11.0-maccatalyst`, and `net11.0-windows10.0.19041.0`, where the buttons only report "iOS only".
-
-Buttons on the main page:
-
-- **Start**: Creates a new Live Activity.
-- **Update (+10%)**: Pushes updated progress and state.
-- **End**: Terminates the Live Activity.
-
-If deployment succeeds, lock the device or simulator to view the Live Activity on the Lock Screen (and the Dynamic Island on supported hardware).
 
 ## Notes
 

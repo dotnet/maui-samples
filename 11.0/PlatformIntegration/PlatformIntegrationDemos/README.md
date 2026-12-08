@@ -29,7 +29,7 @@ Each demo page names the API it uses, then shows a card with the controls and th
 - **Media**: Media Picker (`MediaPicker`), Screenshot (`Screenshot`), Text to Speech (`TextToSpeech`), Unit Converters (`UnitConverters`), and Color Converters (`Color` methods such as `WithHue` and `GetComplementary`).
 - **Storage**: File Picker (`FilePicker`), File System (`FileSystem`), Preferences (`Preferences`), and Secure Storage (`SecureStorage`).
 
-The home page also uses `VersionTracking` to welcome you on first launch, and the sensor and contacts pages update the UI with `MainThread`.
+The home page also uses `VersionTracking` to welcome you on first launch, and the sensor and contacts pages update the UI with `MainThread`. The app registers App Info and Battery Info app actions, the shortcuts on the app icon, with `AddAppAction` and `OnAppAction`.
 
 ![The Accelerometer, Geolocation, Color Converters, and Permissions pages, in the light theme on the left and the dark theme on the right](images/api-pages.png)
 

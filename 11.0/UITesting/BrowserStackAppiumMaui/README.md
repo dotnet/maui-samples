@@ -38,6 +38,21 @@ BrowserStack's [App Automate](https://www.browserstack.com/docs/app-automate/app
 - **Run test suites on BrowserStack in minutes**: The BrowserStack SDK integrates your test suites with App Automate in minutes. Install the SDK, set up a YAML file, and trigger your tests to get started. The SDK also makes it easy to use features like parallel orchestration and local testing, with no code changes.
 - **Test apps in real-world user conditions**: BrowserStack lets you test the behavior of your app on different devices under different network conditions. App Automate offers several presets, and also lets you define your own custom network conditions to check your app's behavior. You can also change the network conditions midway through the test run, just like in the real world, where the end user's network varies.
 
+## Run the sample
+
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation), and create a BrowserStack account.
+1. Set the `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` environment variables, or add your credentials to the `browserstack.yml` file in the test project.
+1. From this folder, publish the app that `browserstack.yml` points to, then run the tests on BrowserStack. For Android:
+
+   ```bash
+   dotnet publish BasicAppiumNunitSample/MauiApp/BasicAppiumNunitSample.csproj -f net11.0-android -c Release
+   dotnet test BasicAppiumNunitSample/UITests.Android/UITests.Android.csproj -c Release
+   ```
+
+   For iOS, publish with `-f net11.0-ios -p:BuildIpa=true`, and run `UITests.iOS`. On a Mac with Apple silicon, use the x64 .NET that the BrowserStack tool sets up, as described in [GitHub Actions workflow](#github-actions-workflow).
+
+> **Note:** The sample's `.github/workflows/browserStackTests.yml` still uses .NET 8. Update its `DOTNETVERSION` and target frameworks to .NET 11 before you use it.
+
 ## Add BrowserStack to existing UI tests
 
 1. **Sign up for BrowserStack**:
@@ -113,7 +128,7 @@ The GitHub Actions workflow file [`.github/workflows/browserStackTests.yml`](.gi
   ```bash
   cd BasicAppiumNunitSample/UITests.iOS
   dotnet tool install browserstack-sdk --version 1.16.3 --create-manifest-if-needed
-  dotnet browserstack-sdk setup-dotnet --dotnet-path "." --dotnet-version "8.0.403" --yes
+  dotnet browserstack-sdk setup-dotnet --dotnet-path "." --dotnet-version "11.0.100" --yes
   ```
 
 - **Build Appium BrowserStack tests**: Builds the Appium tests for Android or iOS.
