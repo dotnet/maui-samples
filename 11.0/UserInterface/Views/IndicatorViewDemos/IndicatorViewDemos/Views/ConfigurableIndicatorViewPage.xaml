@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:IndicatorViewDemos.Controls"
+             xmlns:models="clr-namespace:IndicatorViewDemos.Models"
+             xmlns:viewmodels="clr-namespace:IndicatorViewDemos.ViewModels"
+             x:Class="IndicatorViewDemos.Views.ConfigurableIndicatorViewPage"
+             Title="Configurable"
+             x:DataType="viewmodels:MonkeysViewModel">
+    <ContentPage.BindingContext>
+        <viewmodels:MonkeysViewModel />
+    </ContentPage.BindingContext>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Appearance" Style="{StaticResource Eyebrow}" />
+                <Label Text="Configurable IndicatorView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Pick values below to set IndicatorColor, SelectedIndicatorColor, IndicatorsShape, MaximumVisible, and IndicatorSize on the IndicatorView." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <CarouselView Grid.Row="1"
+                          HeightRequest="180"
+                          ItemsSource="{Binding Monkeys}"
+                          IndicatorView="indicatorView">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Monkey">
+                        <Border Style="{StaticResource ItemCard}"
+                                Padding="16">
+                            <Grid ColumnDefinitions="96,*"
+                                  ColumnSpacing="16">
+                                <Image Source="{Binding ImageUrl}"
+                                       HeightRequest="96"
+                                       WidthRequest="96"
+                                       VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="4"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           Style="{StaticResource Headline}" />
+                                    <Label Text="{Binding Location}"
+                                           Style="{StaticResource Caption}" />
+                                    <Label Text="{Binding Details}"
+                                           Style="{StaticResource BodySecondary}"
+                                           FontSize="14"
+                                           MaxLines="3"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+            <!-- On iOS and Mac Catalyst, the IndicatorView fills the width, so there's room for more
+                 indicators when MaximumVisible grows. Android centers it. -->
+            <IndicatorView x:Name="indicatorView"
+                           Grid.Row="2"
+                           HorizontalOptions="{OnPlatform Default=Center, iOS=Fill, MacCatalyst=Fill}" />
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource DemoSurface}">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      ColumnDefinitions="Auto,*"
+                      RowSpacing="10"
+                      ColumnSpacing="16">
+                    <Label Text="IndicatorColor"
+                           Style="{StaticResource SettingLabel}" />
+                    <Picker x:Name="indicatorColorPicker"
+                            SemanticProperties.Description="IndicatorColor"
+                            Grid.Column="1"
+                            SelectedIndexChanged="OnIndicatorColorChanged" />
+                    <Label Grid.Row="1"
+                           Text="SelectedIndicatorColor"
+                           Style="{StaticResource SettingLabel}" />
+                    <Picker x:Name="selectedIndicatorColorPicker"
+                            SemanticProperties.Description="SelectedIndicatorColor"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            SelectedIndexChanged="OnIndicatorColorChanged" />
+                    <Label Grid.Row="2"
+                           Text="IndicatorsShape"
+                           Style="{StaticResource SettingLabel}" />
+                    <controls:EnumPicker Grid.Row="2"
+                                         SemanticProperties.Description="IndicatorsShape"
+                                         Grid.Column="1"
+                                         EnumType="{x:Type IndicatorShape}"
+                                         SelectedIndex="0"
+                                         SelectedIndexChanged="OnIndicatorShapeChanged" />
+                    <Label Grid.Row="3"
+                           Text="MaximumVisible"
+                           Style="{StaticResource SettingLabel}" />
+                    <Picker x:Name="maximumVisiblePicker"
+                            SemanticProperties.Description="MaximumVisible"
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            SelectedIndexChanged="OnMaximumVisibleChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>5</x:String>
+                                <x:String>10</x:String>
+                                <x:String>15</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Label Grid.Row="4"
+                           Text="IndicatorSize"
+                           Style="{StaticResource SettingLabel}" />
+                    <Picker x:Name="indicatorSizePicker"
+                            SemanticProperties.Description="IndicatorSize"
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            SelectedIndexChanged="OnIndicatorSizeChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>6</x:String>
+                                <x:String>12</x:String>
+                                <x:String>18</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

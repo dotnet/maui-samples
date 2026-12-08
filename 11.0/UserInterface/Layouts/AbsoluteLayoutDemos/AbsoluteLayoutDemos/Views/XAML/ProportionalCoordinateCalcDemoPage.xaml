@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AbsoluteLayoutDemos.Views.XAML.ProportionalCoordinateCalcDemoPage"
+             Title="Proportional coordinates">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="AbsoluteLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Proportional coordinates" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The code-behind converts each fractional rectangle to proportional LayoutBounds with X = x / (1 - width) and Y = y / (1 - height)." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- The card is drawn behind the ContentView rather than around it: on iOS, inside a Border,
+             the size requests that SizeChanged sets on the figure aren't applied.
+             See https://github.com/dotnet/maui/issues/40808 -->
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}" />
+        <ContentView Grid.Row="1"
+                     Margin="20"
+                     SizeChanged="OnContentViewSizeChanged">
+            <AbsoluteLayout x:Name="absoluteLayout"
+                            Style="{StaticResource TintedLayout}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+        </ContentView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ShapesDemos.Controls"
+             x:Class="ShapesDemos.Views.CatDemoPage"
+             Title="Cat">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Drawings" Style="{StaticResource Eyebrow}" />
+            <Label Text="Cat" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="One Path draws the whole cat. Its PathGeometry starts a new figure with each M, and combines straight lines (L) with elliptical arcs (A)." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource Artboard}"
+                VerticalOptions="Start">
+            <controls:ScaleToFitView>
+                <Grid WidthRequest="480"
+                      HeightRequest="340">
+                    <Path Stroke="Black"
+                          StrokeThickness="4">
+                        <Path.Data>
+                            <PathGeometry Figures="M 160 140 L 150 50 220 103
+                                                   M 320 140 L 330 50 260 103
+                                                   M 215 230 L 40 200
+                                                   M 215 240 L 40 240
+                                                   M 215 250 L 40 280
+                                                   M 265 230 L 440 200
+                                                   M 265 240 L 440 240
+                                                   M 265 250 L 440 280
+                                                   M 240 100
+                                                   A 100 100 0 0 1 240 300
+                                                   A 100 100 0 0 1 240 100
+                                                   M 180 170
+                                                   A 40 40 0 0 1 220 170
+                                                   A 40 40 0 0 1 180 170
+                                                   M 300 170
+                                                   A 40 40 0 0 1 260 170
+                                                   A 40 40 0 0 1 300 170" />
+                        </Path.Data>
+                    </Path>
+                </Grid>
+            </controls:ScaleToFitView>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkingWithMaps.Views.MapAppPage"
+             Title="Native maps app">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Launcher · XAML" Style="{StaticResource Eyebrow}" />
+                <Label Text="Native maps app" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Launcher.OpenAsync opens a maps URI, so the platform's Maps app shows a location or directions." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="These buttons launch the built-in Maps app for the platform."
+                           Style="{StaticResource BodySecondary}" />
+                    <Button Text="Open location using Maps app"
+                            Clicked="OnLocationButtonClicked" />
+                    <Button Text="Get directions using Maps app"
+                            Style="{StaticResource TonalButton}"
+                            Clicked="OnDirectionButtonClicked" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

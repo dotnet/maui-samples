@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Passkeys.Client"
+             xmlns:converters="clr-namespace:Passkeys.Client.Converters"
+             xmlns:viewModels="clr-namespace:Passkeys.Client.ViewModels"
+             x:Class="Passkeys.Client.MainPage"
+             x:DataType="viewModels:PasskeysViewModel"
+             Title="Passkeys"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <converters:StatusToneConverter x:Key="StatusToneConverter" />
+
+        <!-- Status colors. Text on each container has at least 4.5:1 contrast. -->
+        <Color x:Key="SuccessContainerLight">#DCFCE7</Color>
+        <Color x:Key="SuccessContainerDark">#12301F</Color>
+        <Color x:Key="OnSuccessContainerLight">#14532D</Color>
+        <Color x:Key="OnSuccessContainerDark">#BBF7D0</Color>
+        <Color x:Key="SuccessIconLight">#15803D</Color>
+        <Color x:Key="SuccessIconDark">#4ADE80</Color>
+        <Color x:Key="WarningContainerLight">#FEF3C7</Color>
+        <Color x:Key="WarningContainerDark">#33270A</Color>
+        <Color x:Key="OnWarningContainerLight">#78350F</Color>
+        <Color x:Key="OnWarningContainerDark">#FDE68A</Color>
+        <Color x:Key="WarningIconLight">#B45309</Color>
+        <Color x:Key="WarningIconDark">#FBBF24</Color>
+        <Color x:Key="ErrorContainerLight">#FFE4E6</Color>
+        <Color x:Key="ErrorContainerDark">#3B1420</Color>
+        <Color x:Key="OnErrorContainerLight">#9F1239</Color>
+        <Color x:Key="OnErrorContainerDark">#FECDD3</Color>
+        <Color x:Key="ErrorIconLight">#BE123C</Color>
+        <Color x:Key="ErrorIconDark">#FB7185</Color>
+
+        <OnPlatform x:Key="MonospaceFont" x:TypeArguments="x:String">
+            <On Platform="iOS, MacCatalyst" Value="Menlo" />
+            <On Platform="Android" Value="monospace" />
+            <On Platform="WinUI" Value="Consolas" />
+        </OnPlatform>
+
+        <Style x:Key="Divider" TargetType="BoxView">
+            <Setter Property="HeightRequest" Value="1" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        </Style>
+
+        <Style x:Key="TonalIconTile" TargetType="Border" BasedOn="{StaticResource IconTile}">
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+
+        <Style x:Key="TonalIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                  Style="{StaticResource DemoLayout}">
+
+                <!-- Header -->
+                <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="6"
+                                             VerticalOptions="Center">
+                            <Label Text="Passkeys"
+                                   Style="{StaticResource Eyebrow}" />
+                            <Label Text="Sign in without a password"
+                                   AutomationId="page-title"
+                                   Style="{StaticResource Title1}"
+                                   SemanticProperties.HeadingLevel="Level1" />
+                        </VerticalStackLayout>
+                        <Image Grid.Column="1"
+                               Source="locked_with_key.png"
+                               WidthRequest="72"
+                               HeightRequest="72"
+                               VerticalOptions="Center"
+                               SemanticProperties.Description="Padlock with a key">
+                            <Image.Triggers>
+                                <DataTrigger TargetType="Image"
+                                             Binding="{Binding IsSignedIn}"
+                                             Value="True">
+                                    <Setter Property="Source" Value="unlocked.png" />
+                                    <Setter Property="SemanticProperties.Description" Value="Open padlock" />
+                                </DataTrigger>
+                            </Image.Triggers>
+                        </Image>
+                    </Grid>
+                    <Label Text="Create a test account, add a passkey with Face ID, Touch ID, Windows Hello, or your screen lock, then sign back in with just the passkey."
+                           Style="{StaticResource Lead}" />
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="8"
+                          Margin="0,4,0,0">
+                        <Label Text="{x:Static local:MaterialIcons.CheckCircle}"
+                               Style="{StaticResource Icon}"
+                               FontSize="18"
+                               TextColor="{AppThemeBinding Light={StaticResource SuccessIconLight}, Dark={StaticResource SuccessIconDark}}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsSupported}"
+                                             Value="False">
+                                    <Setter Property="Text" Value="{x:Static local:MaterialIcons.Warning}" />
+                                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningIconLight}, Dark={StaticResource WarningIconDark}}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Grid.Column="1"
+                               Text="{Binding SupportedText}"
+                               Style="{StaticResource Caption}"
+                               FontFamily="InterMedium"
+                               VerticalTextAlignment="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Signed out: password account and passkey sign-in -->
+                <Border Grid.Row="1"
+                        Style="{StaticResource DemoSurface}"
+                        IsVisible="{Binding IsLoggedOut}">
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+                            <Border Style="{StaticResource TonalIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.Person}"
+                                       Style="{StaticResource TonalIcon}" />
+                            </Border>
+                            <Label Grid.Column="1"
+                                   Text="Test account"
+                                   Style="{StaticResource Title2}"
+                                   VerticalOptions="Center"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                        </Grid>
+                        <Label Text="Create or sign in to a test account. Account and passkey data is discarded whenever the sample server stops."
+                               Style="{StaticResource Caption}" />
+                        <Entry Text="{Binding Username}"
+                               Placeholder="Email"
+                               SemanticProperties.Hint="Email"
+                               Keyboard="Email" />
+                        <Entry Text="{Binding Password}"
+                               Placeholder="Password"
+                               SemanticProperties.Hint="Password"
+                               IsPassword="True" />
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="12">
+                            <Button Text="Sign in"
+                                    AutomationId="password-sign-in-button"
+                                    Style="{StaticResource TonalButton}"
+                                    Padding="8,12"
+                                    Command="{Binding SignInPasswordCommand}"
+                                    IsEnabled="{Binding IsNotBusy}" />
+                            <Button Grid.Column="1"
+                                    Text="Create account"
+                                    AutomationId="create-account-button"
+                                    Style="{StaticResource TonalButton}"
+                                    Padding="8,12"
+                                    Command="{Binding SignUpCommand}"
+                                    IsEnabled="{Binding IsNotBusy}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto,*"
+                              ColumnSpacing="12">
+                            <BoxView Style="{StaticResource Divider}" />
+                            <Label Grid.Column="1"
+                                   Text="or"
+                                   Style="{StaticResource Caption}" />
+                            <BoxView Grid.Column="2"
+                                     Style="{StaticResource Divider}" />
+                        </Grid>
+                        <Button Text="Sign in with a passkey"
+                                AutomationId="passkey-sign-in-button"
+                                Command="{Binding LoginCommand}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                        <Label Text="No email is sent for passkey sign-in. The platform account picker identifies the account from its discoverable credential."
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Signed in: account and its passkeys -->
+                <Border Grid.Row="1"
+                        Style="{StaticResource DemoSurface}"
+                        IsVisible="{Binding IsSignedIn}">
+                    <VerticalStackLayout Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+                            <Border Style="{StaticResource IconTile}"
+                                    Background="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}"
+                                    VerticalOptions="Center">
+                                <Label Text="{x:Static local:MaterialIcons.VerifiedUser}"
+                                       Style="{StaticResource Icon}"
+                                       TextColor="{AppThemeBinding Light={StaticResource SuccessIconLight}, Dark={StaticResource SuccessIconDark}}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding AccountStatusText}"
+                                       Style="{StaticResource Headline}"
+                                       FontSize="18"
+                                       SemanticProperties.HeadingLevel="Level2" />
+                                <Label Text="{Binding PasskeyStatusText}"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label Text="Your passkeys"
+                               Style="{StaticResource SectionHeader}" />
+                        <VerticalStackLayout Spacing="8"
+                                             BindableLayout.ItemsSource="{Binding Passkeys}">
+                            <BindableLayout.EmptyView>
+                                <Border Style="{StaticResource Hint}">
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="12">
+                                        <Image Source="key.png"
+                                               WidthRequest="40"
+                                               HeightRequest="40"
+                                               VerticalOptions="Center"
+                                               SemanticProperties.Description="Key" />
+                                        <Label Grid.Column="1"
+                                               Text="No passkeys yet. Create one, sign out, then sign back in with it."
+                                               Style="{StaticResource HintLabel}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="viewModels:PasskeyItem">
+                                    <Border Style="{StaticResource Card}">
+                                        <Grid ColumnDefinitions="Auto,*"
+                                              ColumnSpacing="12">
+                                            <Border Style="{StaticResource TonalIconTile}">
+                                                <Label Text="{x:Static local:MaterialIcons.Key}"
+                                                       Style="{StaticResource TonalIcon}" />
+                                            </Border>
+                                            <VerticalStackLayout Grid.Column="1"
+                                                                 Spacing="2"
+                                                                 VerticalOptions="Center">
+                                                <Label Text="{Binding DisplayName}"
+                                                       Style="{StaticResource Headline}" />
+                                                <Label Text="{Binding ShortId}"
+                                                       FontFamily="{StaticResource MonospaceFont}"
+                                                       Style="{StaticResource Caption}"
+                                                       FontSize="12" />
+                                                <Label Text="{Binding CreatedAtText}"
+                                                       Style="{StaticResource Caption}" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Button Text="{Binding CreatePasskeyButtonText}"
+                                AutomationId="create-passkey-button"
+                                Command="{Binding RegisterCommand}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                        <Button Text="Sign out"
+                                AutomationId="sign-out-button"
+                                Style="{StaticResource TonalButton}"
+                                Command="{Binding SignOutCommand}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Relying party requirements -->
+                <Border Grid.Row="2"
+                        Style="{StaticResource Hint}">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="8">
+                            <Label Text="{x:Static local:MaterialIcons.Dns}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="18"
+                                   TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                            <Label Grid.Column="1"
+                                   Text="Relying party"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="14"
+                                   VerticalTextAlignment="Center" />
+                        </Grid>
+                        <Label Text="{Binding ServerBaseUrl}"
+                               FontFamily="{StaticResource MonospaceFont}"
+                               FontSize="13"
+                               LineBreakMode="CharacterWrap" />
+                        <Label Text="Passkeys need the sample server (Passkeys.Server) running and reachable at this URL. The domain must also be associated with the app: Associated Domains on iOS and Mac Catalyst, Digital Asset Links on Android. Run Configure-Passkeys.ps1 to set both up, then rebuild the app."
+                               Style="{StaticResource HintLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </ScrollView>
+
+        <!-- Status of the last operation, pinned so that results and errors are always visible -->
+        <Border Grid.Row="1"
+                Margin="20,4,20,8"
+                Padding="14,10"
+                StrokeShape="RoundRectangle 14"
+                StrokeThickness="1"
+                Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+                Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                             Value="{x:Static converters:StatusTone.None}">
+                    <Setter Property="IsVisible" Value="False" />
+                </DataTrigger>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                             Value="{x:Static converters:StatusTone.Success}">
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}" />
+                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource SuccessContainerLight}, Dark={StaticResource SuccessContainerDark}}" />
+                </DataTrigger>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                             Value="{x:Static converters:StatusTone.Warning}">
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource WarningContainerLight}, Dark={StaticResource WarningContainerDark}}" />
+                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource WarningContainerLight}, Dark={StaticResource WarningContainerDark}}" />
+                </DataTrigger>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                             Value="{x:Static converters:StatusTone.Error}">
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}" />
+                    <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10">
+                <Label Text="{x:Static local:MaterialIcons.Info}"
+                       Style="{StaticResource Icon}"
+                       FontSize="20"
+                       VerticalOptions="Start"
+                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                       IsVisible="{Binding IsNotBusy}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                                     Value="{x:Static converters:StatusTone.Success}">
+                            <Setter Property="Text" Value="{x:Static local:MaterialIcons.CheckCircle}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SuccessIconLight}, Dark={StaticResource SuccessIconDark}}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                                     Value="{x:Static converters:StatusTone.Warning}">
+                            <Setter Property="Text" Value="{x:Static local:MaterialIcons.Warning}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource WarningIconLight}, Dark={StaticResource WarningIconDark}}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                                     Value="{x:Static converters:StatusTone.Error}">
+                            <Setter Property="Text" Value="{x:Static local:MaterialIcons.Error}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ErrorIconLight}, Dark={StaticResource ErrorIconDark}}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <ActivityIndicator WidthRequest="20"
+                                   HeightRequest="20"
+                                   VerticalOptions="Start"
+                                   IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}" />
+                <Label Grid.Column="1"
+                       Text="{Binding Status}"
+                       FontFamily="InterMedium"
+                       FontSize="14"
+                       LineBreakMode="WordWrap"
+                       MaxLines="5"
+                       VerticalTextAlignment="Center">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                                     Value="{x:Static converters:StatusTone.Success}">
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnSuccessContainerLight}, Dark={StaticResource OnSuccessContainerDark}}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                                     Value="{x:Static converters:StatusTone.Warning}">
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnWarningContainerLight}, Dark={StaticResource OnWarningContainerDark}}" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Status, Converter={StaticResource StatusToneConverter}}"
+                                     Value="{x:Static converters:StatusTone.Error}">
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnErrorContainerLight}, Dark={StaticResource OnErrorContainerDark}}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

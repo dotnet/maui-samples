@@ -1,0 +1,6 @@
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ChatClientWithTools")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ChatClientWithTools.Models")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ChatClientWithTools.Controls")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ChatClientWithTools.Converters")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ChatClientWithTools.Pages")]
+[assembly: XmlnsDefinition("http://schemas.microsoft.com/dotnet/maui/global", "ChatClientWithTools.ViewModels")]

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkingWithTriggers.AdaptiveTriggerDemoPage"
+             Title="Adaptive trigger">
+    <ContentPage.Resources>
+        <Style TargetType="StackLayout">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup>
+                        <VisualState x:Name="Vertical">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Property="Orientation"
+                                        Value="Vertical" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Horizontal">
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="800" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Property="Orientation"
+                                        Value="Horizontal" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+        <Style x:Key="AdaptiveTag"
+               TargetType="Label"
+               BasedOn="{StaticResource Tag}">
+            <Setter Property="Padding" Value="14,10" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="AdaptiveTrigger" Style="{StaticResource Eyebrow}" />
+                <Label Text="Adaptive trigger" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="When the window is at least 800 wide, an AdaptiveTrigger switches this StackLayout of four Labels to horizontal." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource LayoutSurface}">
+                <StackLayout Margin="20"
+                             Spacing="8">
+                    <Label Text="Label 1" Style="{StaticResource AdaptiveTag}" />
+                    <Label Text="Label 2" Style="{StaticResource AdaptiveTag}" />
+                    <Label Text="Label 3" Style="{StaticResource AdaptiveTag}" />
+                    <Label Text="Label 4" Style="{StaticResource AdaptiveTag}" />
+                </StackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="widthLabel"
+                           Style="{StaticResource HintLabel}"
+                           FontFamily="InterSemiBold" />
+                    <Label Text="Rotate the device to landscape, or resize the window on Windows or Mac, to cross the 800 threshold."
+                           Style="{StaticResource HintLabel}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

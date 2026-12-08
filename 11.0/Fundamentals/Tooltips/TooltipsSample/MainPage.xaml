@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TooltipsSample"
+             x:Class="TooltipsSample.MainPage"
+             Title="Tooltips"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+
+    <ContentPage.Resources>
+        <!-- A pill under each view that shows the text of its tooltip. -->
+        <Style x:Key="TooltipTag" TargetType="Border">
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="TooltipTagIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+        </Style>
+        <Style x:Key="TooltipTagLabel" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterMedium" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="ToolTipProperties" Style="{StaticResource Eyebrow}" />
+                <Label Text="Tooltips" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Each view sets ToolTipProperties.Text. Hover over a view, or long-press it on Android, to see its tooltip." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="20">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Image
+                            Source="dotnet_bot.png"
+                            ToolTipProperties.Text="The .NET bots riding a rocket"
+                            SemanticProperties.Description="The .NET bots riding a rocket"
+                            HeightRequest="120"
+                            HorizontalOptions="Center" />
+                        <Border Style="{StaticResource TooltipTag}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.ChatBubble}" Style="{StaticResource TooltipTagIcon}" />
+                                <Label Text="The .NET bots riding a rocket" Style="{StaticResource TooltipTagLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Hello, World!"
+                            ToolTipProperties.Text="This Label has a tooltip"
+                            SemanticProperties.HeadingLevel="Level2"
+                            Style="{StaticResource Title2}"
+                            HorizontalOptions="Center" />
+                        <Border Style="{StaticResource TooltipTag}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.ChatBubble}" Style="{StaticResource TooltipTagIcon}" />
+                                <Label Text="This Label has a tooltip" Style="{StaticResource TooltipTagLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Welcome to .NET Multi-platform App UI"
+                            ToolTipProperties.Text="Tooltips work on any view"
+                            SemanticProperties.HeadingLevel="Level3"
+                            SemanticProperties.Description="Welcome to dot net Multi platform App U I"
+                            Style="{StaticResource BodySecondary}"
+                            HorizontalTextAlignment="Center"
+                            HorizontalOptions="Center" />
+                        <Border Style="{StaticResource TooltipTag}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.ChatBubble}" Style="{StaticResource TooltipTagIcon}" />
+                                <Label Text="Tooltips work on any view" Style="{StaticResource TooltipTagLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Button
+                            x:Name="CounterBtn"
+                            ToolTipProperties.Text="Click to count your clicks"
+                            Text="Click me"
+                            SemanticProperties.Hint="Counts the number of times you click"
+                            Clicked="OnCounterClicked"
+                            HorizontalOptions="Center" />
+                        <Border Style="{StaticResource TooltipTag}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.ChatBubble}" Style="{StaticResource TooltipTagIcon}" />
+                                <Label Text="Click to count your clicks" Style="{StaticResource TooltipTagLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="Tooltips appear on hover on Windows and Mac Catalyst, and on long-press on Android. On iOS, they appear only when the app runs on a Mac with Apple silicon."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

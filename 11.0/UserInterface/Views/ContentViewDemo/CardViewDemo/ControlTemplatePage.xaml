@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:CardViewDemo.Controls"
+             x:Class="CardViewDemo.ControlTemplatePage"
+             Title="ControlTemplate">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ControlTemplate x:Key="CardViewCompressed">
+                <Grid ColumnSpacing="14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="72" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- A compact thumbnail: the icon on its background color, with rounded corners. -->
+                    <Border BackgroundColor="{TemplateBinding IconBackgroundColor}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            WidthRequest="72"
+                            HeightRequest="72"
+                            Padding="12"
+                            VerticalOptions="Center">
+                        <Image Source="{TemplateBinding IconImageSource}"
+                               Aspect="AspectFit" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="4"
+                                         VerticalOptions="Center">
+                        <Label Text="{TemplateBinding CardTitle}"
+                               FontAttributes="Bold" />
+                        <Label Text="{TemplateBinding CardDescription}"
+                               Style="{StaticResource BodySecondary}"
+                               FontSize="14" />
+                    </VerticalStackLayout>
+                </Grid>
+            </ControlTemplate>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Customize appearance" Style="{StaticResource Eyebrow}" />
+                <Label Text="ControlTemplate" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Setting the ControlTemplate property replaces the layout of a CardView. TemplateBinding connects the template to the card's bindable properties." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1"
+                                 Spacing="8">
+                <Label Text="Standard CardView"
+                       Style="{StaticResource SectionHeader}"
+                       SemanticProperties.HeadingLevel="Level2" />
+                <Label Text="A standard CardView control is suitable for grid layouts."
+                       Style="{StaticResource Caption}"
+                       Margin="0,0,0,4" />
+                <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                   CardTitle="Slavko Vlasic"
+                                   CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
+                                   IconBackgroundColor="SlateGray"
+                                   IconImageSource="user.png" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="2"
+                                 Spacing="8">
+                <Label Text="Compressed CardView"
+                       Style="{StaticResource SectionHeader}"
+                       SemanticProperties.HeadingLevel="Level2" />
+                <Label Text="A ControlTemplate overrides the standard view, creating a more compact view suitable for lists."
+                       Style="{StaticResource Caption}"
+                       Margin="0,0,0,4" />
+                <Border Style="{StaticResource DemoSurface}"
+                        Padding="14">
+                    <VerticalStackLayout Spacing="14">
+                        <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                           CardTitle="Carolina Pena"
+                                           CardDescription="Phasellus eu convallis mi. In tempus augue eu dignissim fermentum. Morbi ut lacus vitae eros lacinia."
+                                           IconBackgroundColor="SlateGray"
+                                           IconImageSource="user.png"
+                                           ControlTemplate="{StaticResource CardViewCompressed}" />
+                        <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                           CardTitle="Wade Blanks"
+                                           CardDescription="Aliquam sagittis, odio lacinia fermentum dictum, mi erat scelerisque erat, quis aliquet arcu."
+                                           IconBackgroundColor="SlateGray"
+                                           IconImageSource="user.png"
+                                           ControlTemplate="{StaticResource CardViewCompressed}" />
+                        <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                           CardTitle="Colette Quint"
+                                           CardDescription="In pellentesque odio eget augue elementum lobortis. Sed augue massa, rhoncus eu nisi vitae, egestas."
+                                           IconBackgroundColor="SlateGray"
+                                           IconImageSource="user.png"
+                                           ControlTemplate="{StaticResource CardViewCompressed}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

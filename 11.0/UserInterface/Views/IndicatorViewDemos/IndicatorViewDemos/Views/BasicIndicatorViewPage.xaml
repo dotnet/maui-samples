@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:IndicatorViewDemos"
+             xmlns:models="clr-namespace:IndicatorViewDemos.Models"
+             xmlns:viewmodels="clr-namespace:IndicatorViewDemos.ViewModels"
+             x:Class="IndicatorViewDemos.Views.BasicIndicatorViewPage"
+             Title="Basic"
+             x:DataType="viewmodels:MonkeysViewModel">
+    <ContentPage.BindingContext>
+        <viewmodels:MonkeysViewModel />
+    </ContentPage.BindingContext>
+    <Grid Style="{StaticResource DemoLayout}"
+          RowDefinitions="Auto,*">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Basics" Style="{StaticResource Eyebrow}" />
+            <Label Text="Basic IndicatorView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="CarouselView.IndicatorView links the carousel to the indicators below, with one indicator per monkey. Swipe the cards and the selected indicator follows." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="*,Auto"
+              RowSpacing="16">
+            <CarouselView ItemsSource="{Binding Monkeys}"
+                          IndicatorView="indicatorView">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Monkey">
+                        <Border Style="{StaticResource ItemCard}">
+                            <VerticalStackLayout Spacing="10"
+                                                 VerticalOptions="Center">
+                                <Image Source="{Binding ImageUrl}"
+                                       HeightRequest="150"
+                                       WidthRequest="150" />
+                                <Label Text="{Binding Name}"
+                                       Style="{StaticResource Title2}"
+                                       HorizontalTextAlignment="Center" />
+                                <HorizontalStackLayout Spacing="4"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.Place}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="16"
+                                           TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                    <Label Text="{Binding Location}"
+                                           Style="{StaticResource Caption}"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Details}"
+                                       Style="{StaticResource BodySecondary}"
+                                       HorizontalTextAlignment="Center"
+                                       MaxLines="4"
+                                       LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+            <IndicatorView x:Name="indicatorView"
+                           Grid.Row="1"
+                           IndicatorColor="{AppThemeBinding Light=Gray, Dark=DimGray}"
+                           SelectedIndicatorColor="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}"
+                           HorizontalOptions="Center" />
+        </Grid>
+    </Grid>
+</ContentPage>

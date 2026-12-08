@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DragAndDropGesture.ImageDragDemoPage"
+             Title="Drag an image">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="DropGestureRecognizer" Style="{StaticResource Eyebrow}" />
+                <Label Text="Drag an image" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Drag the animal to its category. The Cat target's DragOver handler sets AcceptedOperation to None, so it rejects the drop." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <!-- Drag source: a DragGestureRecognizer on the Image -->
+                    <Border Style="{StaticResource DragSource}"
+                            HorizontalOptions="Center"
+                            Padding="20,12,20,14">
+                        <Grid>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="What animal is this?"
+                                       Style="{StaticResource Caption}"
+                                       Margin="0,0,16,0"
+                                       TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                       HorizontalOptions="Center" />
+                                <Image Source="monkeyface.png"
+                                       HeightRequest="112"
+                                       WidthRequest="112"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"
+                                       SemanticProperties.Description="A monkey face">
+                                    <Image.GestureRecognizers>
+                                        <DragGestureRecognizer />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </VerticalStackLayout>
+                            <Label Style="{StaticResource DragHandle}"
+                                   Margin="0,0,-8,0" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Drop targets: a DropGestureRecognizer on each Border -->
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="16">
+                        <Border Style="{StaticResource DropZone}"
+                                HeightRequest="170">
+                            <Border.GestureRecognizers>
+                                <DropGestureRecognizer Drop="OnCorrectDrop" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout VerticalOptions="Center"
+                                                 Spacing="4">
+                                <Image Source="monkeyface.png"
+                                       HeightRequest="48"
+                                       WidthRequest="48"
+                                       Margin="0,0,0,4" />
+                                <Label Text="Monkey"
+                                       Style="{StaticResource DropZoneLabel}" />
+                                <Label Text="Drop here if it's a monkey"
+                                       Style="{StaticResource Caption}"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Style="{StaticResource DropZone}"
+                                HeightRequest="170">
+                            <Border.GestureRecognizers>
+                                <DropGestureRecognizer DragOver="OnIncorrectDragOver" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout VerticalOptions="Center"
+                                                 Spacing="4">
+                                <Image Source="cat_face.png"
+                                       HeightRequest="48"
+                                       WidthRequest="48"
+                                       Margin="0,0,0,4" />
+                                <Label Text="Cat"
+                                       Style="{StaticResource DropZoneLabel}" />
+                                <Label Text="Drop here if it's a cat"
+                                       Style="{StaticResource Caption}"
+                                       HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:CardViewDemo.Controls"
+             x:Name="this"
+             x:Class="CardViewDemo.Controls.CardView"
+             x:DataType="local:CardView">
+    <Border BindingContext="{x:Reference this}"
+            BackgroundColor="{Binding CardColor}"
+            Stroke="{Binding BorderColor}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 18"
+            Padding="16">
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              ColumnDefinitions="Auto,*"
+              RowSpacing="12"
+              ColumnSpacing="14">
+            <Border Stroke="{Binding BorderColor, FallbackValue='Black'}"
+                    BackgroundColor="{Binding IconBackgroundColor, FallbackValue='Gray'}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 30"
+                    HeightRequest="60"
+                    WidthRequest="60">
+                <Image Source="{Binding IconImageSource}"
+                       WidthRequest="42"
+                       HeightRequest="42"
+                       Aspect="AspectFit" />
+            </Border>
+            <Label Grid.Column="1"
+                   Text="{Binding CardTitle, FallbackValue='Card Title'}"
+                   Style="{StaticResource Title2}"
+                   VerticalTextAlignment="Center" />
+            <BoxView Grid.Row="1"
+                     Grid.ColumnSpan="2"
+                     Color="{Binding BorderColor, FallbackValue='Black'}"
+                     HeightRequest="1" />
+            <Label Grid.Row="2"
+                   Grid.ColumnSpan="2"
+                   Text="{Binding CardDescription, FallbackValue='Card description text.'}"
+                   Style="{StaticResource BodySecondary}" />
+        </Grid>
+    </Border>
+</ContentView>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ControlTemplateDemos.Controls"
+             x:Class="ControlTemplateDemos.TemplateBindingCardViewPage"
+             Title="TemplateBinding">
+    <ContentPage.Resources>
+        <ControlTemplate x:Key="CardViewControlTemplate"
+                         x:DataType="controls:CardView">
+            <!--
+            In this example, the TemplateBinding markup extension resolves binding expressions against the properties of each CardView object.
+            -->
+            <Border Background="{TemplateBinding CardColor}"
+                    Stroke="{TemplateBinding BorderColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="16"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                            Offset="0,6"
+                            Radius="16"
+                            Opacity="0.12" />
+                </Border.Shadow>
+                <Grid RowDefinitions="75,4,Auto"
+                      ColumnDefinitions="75,*"
+                      RowSpacing="8"
+                      ColumnSpacing="12">
+                    <Border Stroke="{TemplateBinding BorderColor}"
+                            StrokeThickness="2"
+                            Background="{TemplateBinding IconBackgroundColor}"
+                            StrokeShape="RoundRectangle 30"
+                            HeightRequest="60"
+                            WidthRequest="60"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                        <Image Source="{TemplateBinding IconImageSource}"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               Aspect="AspectFit" />
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="{TemplateBinding CardTitle}"
+                           FontAttributes="Bold"
+                           FontSize="20"
+                           VerticalTextAlignment="Center"
+                           HorizontalTextAlignment="Start" />
+                    <BoxView Grid.Row="1"
+                             Grid.ColumnSpan="2"
+                             Color="{TemplateBinding BorderColor}"
+                             HeightRequest="2"
+                             HorizontalOptions="Fill" />
+                    <Label Grid.Row="2"
+                           Grid.ColumnSpan="2"
+                           Text="{TemplateBinding CardDescription}"
+                           Style="{StaticResource BodySecondary}"
+                           VerticalTextAlignment="Start"
+                           VerticalOptions="Fill"
+                           HorizontalOptions="Fill" />
+                </Grid>
+            </Border>
+        </ControlTemplate>
+    </ContentPage.Resources>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="ControlTemplate" Style="{StaticResource Eyebrow}" />
+                <Label Text="TemplateBinding" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The template binds to each CardView's properties with TemplateBinding, so every card shows its own title, colors, and avatar." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1"
+                                 Spacing="20">
+                <controls:CardView BorderColor="{StaticResource Sky}"
+                                   CardTitle="John Doe"
+                                   CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
+                                   IconBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                   IconImageSource="man.png"
+                                   ControlTemplate="{StaticResource CardViewControlTemplate}" />
+                <controls:CardView BorderColor="{StaticResource Pink}"
+                                   CardTitle="Jane Doe"
+                                   CardDescription="Phasellus eu convallis mi. In tempus augue eu dignissim fermentum. Morbi ut lacus vitae eros lacinia."
+                                   IconBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                   IconImageSource="woman.png"
+                                   ControlTemplate="{StaticResource CardViewControlTemplate}" />
+                <controls:CardView BorderColor="{StaticResource Violet}"
+                                   CardTitle=".NET Bot"
+                                   CardDescription="Aliquam sagittis, odio lacinia fermentum dictum, mi erat scelerisque erat, quis aliquet arcu."
+                                   IconBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                   IconImageSource="dotnet_bot.png"
+                                   ControlTemplate="{StaticResource CardViewControlTemplate}" />
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

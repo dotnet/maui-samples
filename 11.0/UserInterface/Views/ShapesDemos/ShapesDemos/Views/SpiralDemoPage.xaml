@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShapesDemos.Views.SpiralDemoPage"
+             Title="Spiral">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Drawings" Style="{StaticResource Eyebrow}" />
+            <Label x:Name="titleLabel"
+                   Text="Spiral"
+                   Style="{StaticResource Title1}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label x:Name="leadLabel"
+                   Text="The code-behind adds a point to the Points of a Polyline for every degree of ten turns, each a little farther from the center."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- The code-behind adds the Polyline to this Grid and sizes the spiral to fit it. -->
+        <Border Grid.Row="1"
+                Style="{StaticResource Artboard}">
+            <Grid x:Name="canvas" />
+        </Border>
+    </Grid>
+</ContentPage>

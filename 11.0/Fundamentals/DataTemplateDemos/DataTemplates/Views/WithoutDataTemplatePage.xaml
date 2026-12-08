@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:DataTemplates"
+             x:Class="DataTemplates.WithoutDataTemplatePage"
+             Title="No data template">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="CollectionView" Style="{StaticResource Eyebrow}" />
+            <Label Text="No data template" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Without an ItemTemplate, CollectionView displays each Person's ToString(), which returns only the Name." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView Margin="20,12">
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type local:Person}">
+                        <local:Person Name="Steve"
+                                      Age="21"
+                                      Location="USA" />
+                        <local:Person Name="John"
+                                      Age="37"
+                                      Location="USA" />
+                        <local:Person Name="Tom"
+                                      Age="42"
+                                      Location="UK" />
+                        <local:Person Name="Lucas"
+                                      Age="29"
+                                      Location="Germany" />
+                        <local:Person Name="Tariq"
+                                      Age="39"
+                                      Location="UK" />
+                        <local:Person Name="Jane"
+                                      Age="30"
+                                      Location="USA" />
+                    </x:Array>
+                </CollectionView.ItemsSource>
+            </CollectionView>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Age and Location are hidden. The next demos add a DataTemplate to show them."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

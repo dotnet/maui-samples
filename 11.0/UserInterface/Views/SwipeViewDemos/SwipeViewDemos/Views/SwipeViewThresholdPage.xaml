@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SwipeViewDemos.SwipeViewThresholdPage"
+             Title="Swipe threshold">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Swipe behavior" Style="{StaticResource Eyebrow}" />
+                <Label Text="Swipe threshold" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Threshold is the number of device-independent units a swipe must travel to fully reveal the swipe items. Use the Slider to change it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}"
+                    Padding="20,16,20,12">
+                <Grid ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto,Auto">
+                    <Label Text="Threshold"
+                           Style="{StaticResource SectionHeader}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           x:DataType="Slider"
+                           Text="{Binding Source={x:Reference slider}, Path=Value, StringFormat='{0:F0}'}"
+                           Style="{StaticResource Value}" />
+                    <Slider x:Name="slider"
+                            SemanticProperties.Description="Threshold"
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Maximum="200"
+                            Minimum="50"
+                            Value="100"
+                            ValueChanged="OnSliderValueChanged" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <Border Style="{StaticResource SwipeRow}">
+                    <SwipeView x:Name="swipeView"
+                               x:DataType="Slider"
+                               Threshold="{Binding Source={x:Reference slider}, Path=Value}">
+                        <SwipeView.LeftItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Favorite"
+                                           IconImageSource="favorite.png"
+                                           BackgroundColor="LightGreen" />
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                        <Grid Style="{StaticResource SwipeContent}">
+                            <Label Text="Swipe right"
+                                   HorizontalOptions="Start"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </SwipeView>
+                </Border>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

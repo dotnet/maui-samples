@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:NavigationPageTitleView"
+             x:Class="NavigationPageTitleView.TitleViewPage"
+             Title="Page Title">
+    <NavigationPage.TitleView>
+        <Slider HeightRequest="44"
+                WidthRequest="300" />
+    </NavigationPage.TitleView>
+
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="NavigationPage.TitleView" Style="{StaticResource Eyebrow}" />
+                <Label Text="Cross-platform TitleView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Starts with a Slider set in XAML. Tap Cycle TitleView to replace it from code with each of 15 views." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Now in the navigation bar" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}">
+                            <Label Text="{x:Static local:MaterialIcons.WebAsset}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label x:Name="currentViewLabel" Text="Slider" Style="{StaticResource Headline}" />
+                            <Label x:Name="positionLabel" Text="Set in XAML" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border Style="{StaticResource CodeChip}">
+                        <Label Text="NavigationPage.SetTitleView(this, view)" Style="{StaticResource Code}" />
+                    </Border>
+                    <Button Text="Cycle TitleView" Clicked="OnButtonClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Many views won't appear in the navigation bar unless you set their WidthRequest and HeightRequest."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

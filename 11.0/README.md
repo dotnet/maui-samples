@@ -1,43 +1,43 @@
-# .NET MAUI 11 Preview Samples
+# .NET MAUI 11 Samples
 
-This folder contains samples that demonstrate **features specific to .NET MAUI 11** (currently in preview). For the full set of .NET MAUI samples, see the [10.0/](../10.0/) folder.
+Sample applications demonstrating .NET MAUI controls, platform features, and common app development scenarios for .NET 11.
 
-## Testing preview SDKs safely
+## Getting started
 
-.NET 10+ supports [`sdk.paths`](https://learn.microsoft.com/dotnet/core/tools/test-prerelease-sdk-locally) in `global.json`, which lets you install a preview SDK into a project-local folder without modifying your system-wide installation.
+- Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) and the .NET MAUI workload for your development platform. See [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation).
+- For iOS and Mac Catalyst development, use a Mac with Xcode 27.2. Windows apps require Windows.
+- Open a sample's solution or project and follow its README for any additional setup, such as service credentials, signing, or test devices.
 
-### Quick start
+[`global.json`](global.json) selects a stable .NET 11 SDK. It supports both a local `.dotnet/` installation and the system installation.
+
+For example, to build the CollectionView sample for Mac Catalyst from this folder:
 
 ```bash
-# 1. Install the preview SDK locally (does NOT modify your system PATH)
-./dotnet-install.sh --version 11.0.100-preview.3.26207.106 --install-dir ./.dotnet
-
-# 2. The global.json in this folder already has sdk.paths configured:
-cat global.json
+dotnet build UserInterface/Views/CollectionViewDemos/CollectionViewDemos/CollectionViewDemos.csproj \
+  -f net11.0-maccatalyst -p:TargetFrameworks=net11.0-maccatalyst
 ```
 
-The `global.json` in this folder uses `sdk.paths` to point to a local `.dotnet/` directory:
+The `TargetFrameworks` override limits restore and build to the selected platform. To launch the sample on the Mac, add `-t:Run`.
 
-```json
-{
-  "sdk": {
-    "version": "11.0.100-preview.3.26207.106",
-    "paths": [".dotnet"]
-  }
-}
-```
+## Explore the samples
 
-This means:
-- Your system-wide `dotnet` host (must be .NET 10+) reads this file
-- It finds the preview SDK in `./.dotnet/` and uses it for this project only
-- No other projects on your machine are affected
-- To undo: just delete the `.dotnet/` folder
+| Folder | Samples |
+| ------ | ------- |
+| [Apps](Apps/) | Complete apps, including Calculator, Weather '21, and Point of Sale. |
+| [AI](AI/) | Chat clients with Microsoft.Extensions.AI and tool calling. |
+| [Fundamentals](Fundamentals/) | Data binding, behaviors, templates, and localization. |
+| [Navigation](Navigation/) | Navigation patterns, Shell, and route templates. |
+| [PlatformIntegration](PlatformIntegration/) | Native platform features, including passkeys. |
+| [UserInterface](UserInterface/) | Controls, layouts, gestures, styles, and maps. |
+| [WebServices](WebServices/) | REST APIs, push notifications, and Aspire integration. |
+| [XAML](XAML/) | XAML fundamentals and markup extensions. |
 
-### Learn more
+For list scenarios, see [CollectionViewDemos](UserInterface/Views/CollectionViewDemos/README.md#coming-from-listviewdemos), including equivalents of the earlier ListView demos.
 
-- [Test prerelease SDK locally - Microsoft Learn](https://learn.microsoft.com/dotnet/core/tools/test-prerelease-sdk-locally)
-- [global.json overview - Microsoft Learn](https://learn.microsoft.com/dotnet/core/tools/global-json)
+## More information
 
-## Centralized package versions
-
-Like the `10.0/` folder, this folder uses a [`Directory.Build.props`](Directory.Build.props) to manage NuGet versions centrally. See [10.0/PACKAGE-VERSIONS.md](../10.0/PACKAGE-VERSIONS.md) for details.
+- [.NET MAUI documentation](https://learn.microsoft.com/dotnet/maui/)
+- [What's new in .NET MAUI 11](https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11?view=net-maui-11.0)
+- [Centralized package versions](PACKAGE-VERSIONS.md)
+- [Repository overview and sample highlights](../README.md)
+- [.NET 10 samples](../10.0/)

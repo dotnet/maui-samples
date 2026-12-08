@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithNavigation"
+             x:Class="WorkingWithNavigation.Page2aXaml"
+             Title="Page 2a">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="NavigationPage · InsertPageBefore" Style="{StaticResource Eyebrow}" />
+                <Label Text="Page 2a" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Page 3 inserted this page into the stack with InsertPageBefore. Tap Next Page to push Page 3, or Previous Page to pop this page." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Button x:Name="nextButton" Text="Next Page" Clicked="OnNextPageButtonClicked" />
+                    <Button x:Name="previousButton" Text="Previous Page" Clicked="OnPreviousPageButtonClicked" Style="{StaticResource TonalButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <local:NavigationStackView x:Name="stackView"
+                                       Grid.Row="2" />
+        </Grid>
+    </ScrollView>
+</ContentPage>
