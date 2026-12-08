@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:a="clr-namespace:PointOfSale"
              xmlns:system="clr-namespace:System;assembly=netstandard"
-             xmlns:views="clr-namespace:PointOfSale.Pages.Views"
+             xmlns:microcharts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
              xmlns:pages="clr-namespace:PointOfSale.Pages"
              x:Class="PointOfSale.Pages.DashboardPage"
              x:DataType="pages:DashboardViewModel"
@@ -272,7 +272,7 @@
                     </Border>
                     <BoxView Style="{StaticResource HRule}" Grid.Row="1"/>
 
-                    <views:ChartView
+                    <microcharts:ChartView
                         x:Name="TypesChart"
                         Grid.Row="2"
                         MinimumHeightRequest="300"
