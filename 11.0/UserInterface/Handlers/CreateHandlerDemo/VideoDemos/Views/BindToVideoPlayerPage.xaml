@@ -1,17 +1,55 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:VideoDemos.Controls"
+             xmlns:app="clr-namespace:VideoDemos"
              x:Class="VideoDemos.Views.BindToVideoPlayerPage"
              Title="Bind to Video control">
-    <Grid RowDefinitions="0.8*,0.2*">
-        <controls:Video x:Name="video"
-                        x:DataType="controls:VideoInfo"
-                        BindingContext="{Binding x:DataType='CollectionView', Source={x:Reference collectionView}, Path=SelectedItem}"
-                        Source="{Binding VideoSource}" />
+    <Grid RowDefinitions="Auto,3*,2*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Video · Data binding" Style="{StaticResource Eyebrow}" />
+            <Label Text="Bind to Video control" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Tap a movie. The Video control's Source is bound to the selected VideoInfo, with no code-behind." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid>
+                <controls:Video x:Name="video"
+                                x:DataType="controls:VideoInfo"
+                                BindingContext="{Binding x:DataType='CollectionView', Source={x:Reference collectionView}, Path=SelectedItem}"
+                                Source="{Binding VideoSource}" />
+                <!-- Shown until a movie is selected. -->
+                <Border x:DataType="controls:Video"
+                        Style="{StaticResource VideoPlaceholder}"
+                        IsVisible="False">
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding Source={x:Reference video}, Path=Source}"
+                                     Value="{x:Null}">
+                            <Setter Property="IsVisible"
+                                    Value="True" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="{x:Static app:MaterialIcons.PlaylistPlay}"
+                               Style="{StaticResource Icon}"
+                               FontSize="20"
+                               TextColor="White" />
+                        <Label Text="Choose a movie below"
+                               FontFamily="InterMedium"
+                               FontSize="14"
+                               TextColor="White"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
         <CollectionView x:Name="collectionView"
                         SelectionMode="Single"
-                        Grid.Row="1">
+                        Grid.Row="2">
             <CollectionView.ItemsSource>
                 <x:Array Type="{x:Type controls:VideoInfo}">
                     <controls:VideoInfo DisplayName="Elephant's Dream"
@@ -22,6 +60,33 @@
                                         VideoSource="{StaticResource Sintel}" />
                 </x:Array>
             </CollectionView.ItemsSource>
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="controls:VideoInfo">
+                    <Border Style="{StaticResource VideoListItem}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+                            <Border Style="{StaticResource VideoListItemIcon}">
+                                <Label Text="{x:Static app:MaterialIcons.Movie}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="20"
+                                       TextColor="White" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding DisplayName}"
+                                       Style="{StaticResource Headline}" />
+                                <Label Text="Blender open movie · archive.org"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
         </CollectionView>
     </Grid>
 </ContentPage>
