@@ -1,5 +1,3 @@
-﻿using Microsoft.Maui.Controls.Shapes;
-
 namespace BugSweeper
 {
     enum TileStatus
@@ -58,6 +56,8 @@ namespace BugSweeper
                             break;
                     }
 
+                    UpdateColors();
+
                     if (!doNotFireEvent && TileStatusChanged != null)
                         TileStatusChanged(this, tileStatus);
                 }
@@ -69,27 +69,22 @@ namespace BugSweeper
             this.Row = row;
             this.Col = col;
 
-            this.BackgroundColor = Color.FromArgb("#512BD4");
-            this.Stroke = Colors.Black;
-            this.StrokeThickness = 2;
-            this.StrokeShape = new RoundRectangle
-            {
-                CornerRadius = 4
-            };
-            this.Padding = 2;
+            this.StrokeThickness = 0;
+            this.Padding = 5;
 
             label = new Label
             {
                 Text = " ",
-                TextColor = Colors.Black,
-                BackgroundColor = Colors.Gold,
-                FontSize = 24,
+                FontFamily = "TitanOne",
+                FontSize = 22,
                 HorizontalTextAlignment = TextAlignment.Center,
                 VerticalTextAlignment = TextAlignment.Center,
             };
 
-            flagImage = new Image { Source = ImageSource.FromFile("dotnet_logo.png") };
-            bugImage = new Image { Source = ImageSource.FromFile("redbug.png") };
+            flagImage = new Image { Source = ImageSource.FromFile("flag.png") };
+            bugImage = new Image { Source = ImageSource.FromFile("ladybug.png") };
+
+            UpdateColors();
 
             TapGestureRecognizer singleTap = new TapGestureRecognizer
             {
@@ -107,6 +102,26 @@ namespace BugSweeper
             this.GestureRecognizers.Add(doubleTap);
 #endif
         }
+
+        // Hidden tiles are grass and exposed tiles are soil, in a checkerboard pattern.
+        // The colors come in Light/Dark pairs from Resources/Styles/Colors.xaml.
+        void UpdateColors()
+        {
+            string ground = tileStatus != TileStatus.Exposed ? "Grass" : this.IsBug ? "BugTile" : "Soil";
+            string shade = (ground != "BugTile" && (this.Row + this.Col) % 2 == 1) ? "Alt" : "";
+            this.SetAppTheme<Brush>(BackgroundProperty,
+                new SolidColorBrush(GetColor(ground + shade + "Light")),
+                new SolidColorBrush(GetColor(ground + shade + "Dark")));
+
+            if (tileStatus == TileStatus.Exposed && this.SurroundingBugCount > 0)
+            {
+                string count = "Count" + this.SurroundingBugCount;
+                label.SetAppThemeColor(Label.TextColorProperty, GetColor(count + "Light"), GetColor(count + "Dark"));
+            }
+        }
+
+        static Color GetColor(string key) =>
+            Application.Current!.Resources.TryGetValue(key, out object value) ? (Color)value : Colors.Gray;
 
         // Does not fire TileStatusChanged events.
         public void Initialize()
