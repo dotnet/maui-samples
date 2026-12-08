@@ -12,9 +12,20 @@ urlFragment: skiasharpmaui-mandelbrotanimation
 
 # Mandelbrot Animation
 
-This sample demonstrates the use of SkiaSharp bitmap animations in a .NET Multi-platform App UI (.NET MAUI) app. Running the sample requires some patience because it first needs to create up to 50 bitmaps of various zoom levels of the famous Mandelbrot Set. After that's finished, however, the program animates those bitmaps to simulate a continuous zoom.
+This sample demonstrates the use of SkiaSharp bitmap animations in a .NET Multi-platform App UI (.NET MAUI) app. It creates bitmaps of various zoom levels of the famous Mandelbrot Set, and then animates those bitmaps to simulate a continuous zoom.
 
 ![Mandelbrot Animation on iOS and Android, in the light theme on the left and the dark theme on the right](images/mandelbrot.png)
+
+## What's in the sample
+
+- **Bitmap creation**: `Mandelbrot.CalculateAsync` runs the Mandelbrot algorithm on a background thread with `Task.Run`, and reports its progress through `IProgress<double>` to a `ProgressBar`. `MainPage.xaml.cs` then colors the pixels of an `SKBitmap` directly through the pointer from `GetPixels`.
+- **Local storage**: Each bitmap is encoded with `SKImage.Encode` and saved as a PNG file in local application storage, so the next run loads it with `SKBitmap.Decode` instead of creating it again.
+- **Animation**: `Dispatcher.StartTimer` redraws the `SKCanvasView` about 60 times a second, and `DrawBitmap` scales a part of each bitmap to zoom in and out smoothly.
+- **Delete All**: A `Button` deletes the saved bitmaps.
+
+## How it works
+
+Running the sample requires some patience because it first needs to create up to 50 bitmaps. After that's finished, however, the program animates those bitmaps to simulate a continuous zoom.
 
 As the sample is creating the 50 bitmaps, it stores them in application local storage as PNG files. This allows the sample to access those PNG files the next time that you run the program, so you don't have to wait for them to be created. However, these 50 bitmaps occupy over 20 megabytes of storage on your device.
 
@@ -29,9 +40,6 @@ The bitmaps that the sample saves in local application storage incorporate the `
 At any time while the program is running, you can tap the **Delete All** button at the bottom of the page to delete all the bitmaps. You can even do this as the sample is animating the bitmaps, because at that point, all the bitmaps have been loaded into memory. Uninstalling the program from the device also clears the app's local storage.
 
 When you first run the program, the panel below the animation shows which bitmap is being created. The `ProgressBar` indicates the progress of the Mandelbrot algorithm. Each successive bitmap is another level of zoom - it displays 1/2 of the width and height of a square of the complex plane as the previous bitmap. Once the sample has all the bitmaps created and loaded into memory, the `Label` and `ProgressBar` show the zoom level of the bitmap being displayed, and the degree to which that bitmap is zoomed.
-
-> [!NOTE]
-> On some devices, the animation runs smoother if the sample is not being run under control of Visual Studio's debugger.
 
 ## Use SkiaSharp in an app
 
@@ -59,7 +67,27 @@ public static class MauiProgram
 }
 ```
 
+## Run the sample
+
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Open `MandelbrotAnimation.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
+
+   ```bash
+   dotnet build MandelbrotAnimation/MandelbrotAnimation.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
+
+## Notes
+
+- On some devices, the animation runs smoother if the sample is not being run under control of Visual Studio's debugger.
+
 ## Styling and assets
 
 - `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the colors and styles, in light and dark themes.
 - The app uses the [Space Mono](https://github.com/googlefonts/spacemono) and [Inter](https://rsms.me/inter/) typefaces (SIL Open Font License). Their license files are in `Resources/Fonts`.
+
+## Learn more
+
+- [SkiaSharp guides](https://mono.github.io/SkiaSharp/docs/guides/)
+- [SkiaSharp API reference](https://learn.microsoft.com/dotnet/api/skiasharp)

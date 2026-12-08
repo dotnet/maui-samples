@@ -11,38 +11,22 @@ urlFragment: employee-directory
 
 # Employee Directory (.NET MAUI)
 
-This employee directory application demonstrates the capabilities of .NET MAUI with a comprehensive contact management system. The app showcases both C# and XAML UI implementations, platform-specific services, and data management features.
+This employee directory app is a contact management system built with .NET Multi-platform App UI (.NET MAUI). It implements the same UI twice, in C# and in XAML, and shows the MVVM pattern, platform-specific services, data binding, navigation between pages, and data persistence with the file system.
 
-![Employee Directory application screenshot](Screenshots/employee-directory.png)
+![The Employee Directory favorites list on Android, grouped by last name](Screenshots/employee-directory.png)
 
-## Features
+## What's in the sample
 
-- **Dual UI Implementation**: Switch between C# and XAML views
-- **Employee Search**: Search through employee directory with filtering
-- **Favorites System**: Mark and manage favorite employees
-- **Platform Integration**: Call, email, browse, tweet, and map functionality
-- **Data Management**: CSV-based employee data with caching
-- **Login System**: Simple authentication mechanism
-- **Cross-Platform**: Runs on Android, iOS, macOS, and Windows
+- **Employee list**: `EmployeeListXaml` and `EmployeeListView` show your favorite employees in a grouped `CollectionView`, inside a `NavigationPage`.
+- **Employee details**: `EmployeeXaml` and `EmployeeView` show an employee's details, with a `Switch` that marks the employee as a favorite.
+- **Search**: `SearchListXaml` and `SearchListView` filter the directory as you type in an `Entry`.
+- **Login**: `LoginXaml` and `LoginView` provide a simple sign-in page. The C# UI shows `LoginView` as a modal page when `LoginViewModel.ShouldShowLogin` returns `true`.
+- **Platform integration**: `IPhoneFeatureService` defines call, email, browse, tweet, and map actions, and `AndroidPhoneFeatureService` and `iOSPhoneFeatureService` implement them.
+- **Data management**: `MemoryDirectoryService.FromCsv` loads the employees from `Resources/Raw/XamarinDirectory.csv`, and `XmlFavoritesRepository` saves your favorites.
 
-## Getting Started
+## Switch between the C# and XAML UI
 
-### Prerequisites
-
-- .NET 9.0 or later
-- Visual Studio 2022 or Visual Studio Code
-- .NET MAUI workload installed
-
-### Running the Application
-
-1. Clone the repository
-2. Open the solution in Visual Studio
-3. Select your target platform
-4. Run the application
-
-## UI Implementation Switching
-
-To switch between C# and XAML UI implementations, modify the `UIImplementation` setting in `App.xaml.cs`:
+To switch between the C# and XAML UI implementations, change the `uiImplementation` field in `App.xaml.cs`. The default is the XAML UI.
 
 ```csharp
 // For C# UI
@@ -54,41 +38,46 @@ private static UIImplementation uiImplementation = UIImplementation.Xaml;
 
 ## Architecture
 
-The application follows a clean architecture pattern with:
+The app follows a clean architecture pattern. The `EmployeeDirectory.Core` project holds the shared code, and the `EmployeeDirectory` app project holds the views and the platform code:
 
-- **ViewModels**: Business logic and data binding
-- **Views**: UI implementations (both C# and XAML)
-- **Services**: Data access and platform-specific functionality
-- **Data**: Models and data management
-- **Utilities**: Helper classes and extensions
+- **ViewModels**: Business logic and data binding.
+- **Views**: The C# UI in `Views/CSharp` and the XAML UI in `Views/Xaml`.
+- **Services**: Data access and platform-specific functionality.
+- **Data**: Models and data management.
+- **Utilities**: Helper classes and extensions.
 
-## Platform-Specific Features
+## Platform-specific features
 
-The app includes platform-specific services for:
+The platform-specific services in `Platforms/Android` and `Platforms/iOS` provide:
 
-- **Phone Calls**: Direct dialing functionality
-- **Email**: Launch email client with pre-filled recipient
-- **Web Browsing**: Open URLs in default browser
-- **Social Media**: Share on Twitter
-- **Maps**: Open addresses in maps application
+- **Phone calls**: Direct dialing.
+- **Email**: Launch the email client with the recipient filled in.
+- **Web browsing**: Open URLs in the default browser.
+- **Social media**: Open Twitter for the employee's handle.
+- **Maps**: Open addresses in a maps app.
 
-## Data Management
+## Data management
 
-Employee data is loaded from a CSV file and cached for performance. The application supports:
+Employee data is loaded from a CSV file and cached for performance. The app supports:
 
-- CSV parsing and data loading
-- In-memory caching
-- Search and filtering
-- Favorites persistence using XML storage
+- CSV parsing and data loading with `CsvReader`.
+- In-memory caching in `MemoryDirectoryService`.
+- Search and filtering.
+- Favorites persistence in `XamarinFavorites.json` in the app data folder. Despite its name, `XmlFavoritesRepository` serializes the favorites as JSON.
 
-## Learning Objectives
+## Run the sample
 
-This sample demonstrates:
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Open `EmployeeDirectory.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
 
-- .NET MAUI cross-platform development
-- MVVM pattern implementation
-- Platform-specific service integration
-- Data binding and UI updates
-- File system access and data persistence
-- Navigation between pages
-- Dual UI implementation strategies
+   ```bash
+   dotnet build EmployeeDirectory/EmployeeDirectory.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
+
+## Learn more
+
+- [CollectionView](https://learn.microsoft.com/dotnet/maui/user-interface/controls/collectionview/)
+- [NavigationPage](https://learn.microsoft.com/dotnet/maui/user-interface/pages/navigationpage)
+- [Invoke platform code](https://learn.microsoft.com/dotnet/maui/platform-integration/invoke-platform-code)
