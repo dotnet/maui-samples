@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LongPressGesture"
+             xmlns:vm="clr-namespace:LongPressGesture.ViewModels"
+             x:Class="LongPressGesture.Views.TapAndLongPressPage"
+             x:DataType="vm:LongPressViewModel"
+             Title="Tap and long press">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="LongPressGestureRecognizer" Style="{StaticResource Eyebrow}" />
+                <Label Text="Tap and long press" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The image has a TapGestureRecognizer and a LongPressGestureRecognizer. Tap it for an alert, or hold it to see where you pressed."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- Combining LongPress with Tap on the same element -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Border Style="{StaticResource SettingChip}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.TouchApp}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="Tap" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource SettingChip}">
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.Timer}" Style="{StaticResource SettingChipIcon}" />
+                                <Label Text="{OnPlatform Default='Hold 500 ms', Android='System hold time'}" Style="{StaticResource SettingChipLabel}" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <!-- <docregion_combined_gestures> -->
+                    <Border StrokeThickness="0"
+                            Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                            Padding="16">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <Image Source="dotnet_bot.png"
+                               HeightRequest="150"
+                               WidthRequest="240"
+                               HorizontalOptions="Center"
+                               SemanticProperties.Description="The .NET bots riding a rocket. Tap or press and hold.">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding TapCommand}"
+                                    CommandParameter="dotnet_bot"
+                                    Tapped="OnImageTapped" />
+                                <LongPressGestureRecognizer
+                                    MinimumPressDuration="500"
+                                    LongPressed="OnImageLongPressed" />
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Border>
+                    <!-- </docregion_combined_gestures> -->
+
+                    <Border Style="{StaticResource Readout}">
+                        <Label Text="{Binding ImageStatus}"
+                               Style="{StaticResource Headline}"
+                               HorizontalTextAlignment="Center" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="On iOS and Mac Catalyst, the tap waits for the long press to fail: a quick tap still reaches the TapGestureRecognizer, and a successful hold doesn't also count as a tap."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
