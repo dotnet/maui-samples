@@ -19,11 +19,14 @@ public partial class AttributableResultPage : ContentPage, IQueryAttributable
 			&& query.TryGetValue(example.ParameterName, out var parameterValue)
 				? parameterValue?.ToString()
 				: null;
-		var actualLabel = new Label();
+		var actualLabel = new Label
+		{
+			LineBreakMode = LineBreakMode.CharacterWrap,
+			Style = AppResources.Style("Title2")
+		};
 		var statusLabel = new Label
 		{
-			FontAttributes = FontAttributes.Bold,
-			FontSize = 24
+			Style = AppResources.Style("StatusPillLabel")
 		};
 
 		if (example is not null)
@@ -43,7 +46,8 @@ public partial class AttributableResultPage : ContentPage, IQueryAttributable
 			DeliveryLabel,
 			ExpectedLabel,
 			actualLabel,
-			statusLabel);
+			statusLabel,
+			StatusHost);
 	}
 
 	async void OnBackToMatrix(object? sender, EventArgs e) =>

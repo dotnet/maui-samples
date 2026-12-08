@@ -14,6 +14,14 @@ urlFragment: navigation-shell-route-templates
 
 This .NET MAUI 11 sample is a small trip-planning route lab. Its route matrix runs every route-template form introduced by [dotnet/maui#35110](https://github.com/dotnet/maui/pull/35110), navigates to a result page, and compares the delivered parameter with the expected value.
 
+The route matrix lists one card per route-template form, with its registered template and the absolute URI that **Run** navigates to. Each result page shows the value that the destination page received, the expected value, and a **PASS** or **FAIL** badge. The screenshots below follow your GitHub theme.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/shellroutetemplates-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/shellroutetemplates-light.png">
+  <img alt="The route matrix and a route result page with a PASS badge on iOS and Android" src="images/shellroutetemplates-light.png">
+</picture>
+
 > [!IMPORTANT]
 > Route templates support **absolute navigation only** in this release. Every example uses a URI beginning with `//routes`. Do not use these templates with relative navigation.
 
@@ -72,6 +80,14 @@ dotnet build -t:Run -f net11.0-maccatalyst src/ShellRouteTemplates.csproj
 ```
 
 You can also select the `net11.0-ios` target and an iOS simulator in Visual Studio Code or Visual Studio. On the route matrix, choose **Run** for each row. The destination page displays `PASS` when the actual path parameter matches the expected value.
+
+## Styling and assets
+
+All styling lives in resource dictionaries, so the pages contain little more than the route data they display:
+
+- `src/Resources/Styles/Colors.xaml` defines the color tokens. Most come in `Light` and `Dark` pairs, plus a shared accent palette.
+- `src/Resources/Styles/Styles.xaml` defines implicit styles that theme every control, including the Shell navigation bar, and explicit styles such as `Title1`, `Card`, `Hint`, and `StatusPill` that pages opt into. `RouteResultView` colors the PASS and FAIL badge with the `DeepGreen` and `DeepRose` tokens.
+- The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `src/Resources/Fonts`.
 
 ## Resources
 
