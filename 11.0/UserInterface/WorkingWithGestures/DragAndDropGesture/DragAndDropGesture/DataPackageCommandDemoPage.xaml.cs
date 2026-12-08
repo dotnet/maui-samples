@@ -1,5 +1,3 @@
-
-
 using CommunityToolkit.Mvvm.Messaging;
 
 namespace DragAndDropGesture
@@ -9,16 +7,24 @@ namespace DragAndDropGesture
         public DataPackageCommandDemoPage()
         {
             InitializeComponent();
+        }
 
-            WeakReferenceMessenger.Default.Register<DataPackageViewModel, string>(this, "Correct", (s, e) =>
-            {
-                DisplayAlertAsync("Correct", e.ToString(), "OK");
-            });
+        // The view model sends a Message when something is dropped.
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
 
-            WeakReferenceMessenger.Default.Register<DataPackageViewModel, string>(this, "Incorrect", (s, e) =>
+            WeakReferenceMessenger.Default.Register<Message>(this, (recipient, message) =>
             {
-                DisplayAlertAsync("Incorrect", e.ToString(), "OK");
+                DisplayAlertAsync(message.Title, message.Content, "OK");
             });
+        }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+
+            WeakReferenceMessenger.Default.Unregister<Message>(this);
         }
     }
 }
