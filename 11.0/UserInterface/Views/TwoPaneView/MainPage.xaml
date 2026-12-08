@@ -1,53 +1,340 @@
-<?xml version="1.0" ?><ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:foldable="clr-namespace:Microsoft.Maui.Controls.Foldable;assembly=Microsoft.Maui.Controls.Foldable" x:Class="MauiTwoPaneViewDemo.MainPage">
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiTwoPaneViewDemo"
+             xmlns:foldable="clr-namespace:Microsoft.Maui.Controls.Foldable;assembly=Microsoft.Maui.Controls.Foldable"
+             x:Class="MauiTwoPaneViewDemo.MainPage"
+             Title="TwoPaneView"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container"
+             Padding="14,8,14,18">
+    <ContentPage.Resources>
+        <!-- The name of a TwoPaneView property, above the control that sets it. -->
+        <!-- 12 on phones, where the panes are about 150 wide, so the longest names fit on one line. -->
+        <Style x:Key="PropertyName" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterMedium" />
+            <Setter Property="FontSize" Value="{OnIdiom Phone=12, Default=14}" />
+        </Style>
 
-    <foldable:TwoPaneView x:Name="twoPaneView" MinTallModeHeight="{Binding x:DataType='Slider', Source={x:Reference MinTallModeHeight}, Path=Value}" MinWideModeWidth="{Binding x:DataType='Slider', Source={x:Reference MinWideModeWidth}, Path=Value}" TallModeConfiguration="{Binding x:DataType='Picker', Source={x:Reference TallModeConfiguration}, Path=SelectedItem}" WideModeConfiguration="{Binding x:DataType='Picker', Source={x:Reference WideModeConfiguration}, Path=SelectedItem}" PanePriority="{Binding x:DataType='Picker', Source={x:Reference PanePriority}, Path=SelectedItem, Mode=TwoWay}">
-        <foldable:TwoPaneView.Pane1 BackgroundColor="#dddddd">
-            <Border Stroke="Red">
-                <StackLayout BackgroundColor="Blue" Orientation="Vertical" VerticalOptions="Start" Padding="5">
+        <!-- The current value of a slider, next to it. -->
+        <Style x:Key="PropertyValue" TargetType="Label">
+            <Setter Property="MinimumWidthRequest" Value="40" />
+            <Setter Property="HorizontalTextAlignment" Value="End" />
+            <Setter Property="FontFamily" Value="InterSemiBold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
 
-                    <Label Text="ScreenSize" x:Name="sizeLabel"/>
-                    <Label Text="SinglePane" x:Name="spanLabel"/>
-                    <Label Text="Hinge" x:Name="hingeLabel"/>
+        <Style x:Key="DiagnosticLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+        </Style>
 
-                    <Label Text=""/>
-                    <Label Text="MinTallModeHeight"/>
-                    <Slider x:Name="MinTallModeHeight" Maximum="2000"/>
-                    <Label Text="MinWideModeWidth"/>
-                    <Slider x:Name="MinWideModeWidth" Maximum="2000"/>
+        <Style x:Key="DiagnosticCaption" TargetType="Label" BasedOn="{StaticResource Caption}">
+            <Setter Property="FontSize" Value="12" />
+        </Style>
 
-                    <Label Text=""/>
-                    <Label Text="Pane1Length"/>
-                    <Slider x:Name="Pane1Length" Maximum="1" Value="0.5"/>
-                    <Label Text="Pane2Length"/>
-                    <Slider x:Name="Pane2Length" Maximum="1" Value="0.5"/>
+        <Style x:Key="DiagnosticIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+        </Style>
 
-                    <Label Text=""/>
-                    <Picker x:Name="PanePriority" Title="PanePriority" SelectedIndex="0"/>
-                    <Picker x:Name="TallModeConfiguration" Title="TallModeConfiguration" SelectedIndex="1"/>
-                    <Picker x:Name="WideModeConfiguration" Title="WideModeConfiguration" SelectedIndex="1"/>
+        <!-- Buttons on the Pane2 gradient, which is the same in light and dark theme. -->
+        <Style x:Key="HeroButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource White}" />
+            <Setter Property="TextColor" Value="{StaticResource DeepViolet}" />
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.8" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
 
-                    <Label Text=""/>
-                    <Label Text="Jetpack Window Manager 1.0.0"/>
-                    <Button Text="Reset TwoPaneView" Clicked="OnReset" HorizontalOptions="Center"/>
-                </StackLayout>
+        <Style x:Key="HeroOutlineButton" TargetType="Button" BasedOn="{StaticResource HeroButton}">
+            <Setter Property="Background" Value="#26FFFFFF" />
+            <Setter Property="TextColor" Value="{StaticResource White}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- TwoPaneView is the page's root, so on a dual-screen device each pane fills one screen.
+         Each pane card has a 6 margin: 12 between the panes, plus the page padding at the edges. -->
+    <foldable:TwoPaneView x:Name="twoPaneView"
+                          MinTallModeHeight="{Binding x:DataType='Slider', Source={x:Reference MinTallModeHeight}, Path=Value}"
+                          MinWideModeWidth="{Binding x:DataType='Slider', Source={x:Reference MinWideModeWidth}, Path=Value}"
+                          TallModeConfiguration="{Binding x:DataType='Picker', Source={x:Reference TallModeConfiguration}, Path=SelectedItem}"
+                          WideModeConfiguration="{Binding x:DataType='Picker', Source={x:Reference WideModeConfiguration}, Path=SelectedItem}"
+                          PanePriority="{Binding x:DataType='Picker', Source={x:Reference PanePriority}, Path=SelectedItem, Mode=TwoWay}">
+        <foldable:TwoPaneView.Pane1>
+            <Border Style="{StaticResource Card}"
+                    StrokeShape="RoundRectangle 24"
+                    Margin="6"
+                    Padding="0">
+                <ScrollView>
+                    <VerticalStackLayout Padding="{OnIdiom Phone='12,16', Default='22,20'}"
+                                         Spacing="20">
+                        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                            <Border HorizontalOptions="Start"
+                                    Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="10,4"
+                                    Margin="0,0,0,6">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label Text="{x:Static local:MaterialIcons.VerticalSplit}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="16"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                    <Label Text="Pane1"
+                                           FontFamily="InterSemiBold"
+                                           FontSize="12"
+                                           CharacterSpacing="0.6"
+                                           TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
+                            <Label Text=".NET MAUI Foldable"
+                                   Style="{StaticResource Eyebrow}" />
+                            <Label Text="TwoPaneView"
+                                   Style="{StaticResource Title1}"
+                                   FontSize="{OnIdiom Phone=20, Default=28}"
+                                   SemanticProperties.HeadingLevel="Level1" />
+                            <Label Text="Shows Pane1 and Pane2 side by side, stacked, or one at a time. Change the properties below to rearrange them."
+                                   Style="{StaticResource Lead}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Mode thresholds"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8">
+                                <Label Grid.ColumnSpan="2"
+                                       Text="MinTallModeHeight"
+                                       Style="{StaticResource PropertyName}" />
+                                <Slider Grid.Row="1"
+                                        x:Name="MinTallModeHeight" Maximum="2000" />
+                                <Label Grid.Row="1"
+                                       Grid.Column="1"
+                                       Text="{Binding x:DataType='Slider', Source={x:Reference MinTallModeHeight}, Path=Value, StringFormat='{0:F0}'}"
+                                       Style="{StaticResource PropertyValue}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8">
+                                <Label Grid.ColumnSpan="2"
+                                       Text="MinWideModeWidth"
+                                       Style="{StaticResource PropertyName}" />
+                                <Slider Grid.Row="1"
+                                        x:Name="MinWideModeWidth" Maximum="2000" />
+                                <Label Grid.Row="1"
+                                       Grid.Column="1"
+                                       Text="{Binding x:DataType='Slider', Source={x:Reference MinWideModeWidth}, Path=Value, StringFormat='{0:F0}'}"
+                                       Style="{StaticResource PropertyValue}" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Pane lengths"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8">
+                                <Label Grid.ColumnSpan="2"
+                                       Text="Pane1Length"
+                                       Style="{StaticResource PropertyName}" />
+                                <Slider Grid.Row="1"
+                                        x:Name="Pane1Length" Maximum="1" Value="0.5" />
+                                <Label Grid.Row="1"
+                                       Grid.Column="1"
+                                       Text="{Binding x:DataType='Slider', Source={x:Reference Pane1Length}, Path=Value, StringFormat='{0:F2}*'}"
+                                       Style="{StaticResource PropertyValue}" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8">
+                                <Label Grid.ColumnSpan="2"
+                                       Text="Pane2Length"
+                                       Style="{StaticResource PropertyName}" />
+                                <Slider Grid.Row="1"
+                                        x:Name="Pane2Length" Maximum="1" Value="0.5" />
+                                <Label Grid.Row="1"
+                                       Grid.Column="1"
+                                       Text="{Binding x:DataType='Slider', Source={x:Reference Pane2Length}, Path=Value, StringFormat='{0:F2}*'}"
+                                       Style="{StaticResource PropertyValue}" />
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Configuration"
+                                   Style="{StaticResource SectionHeader}" />
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="PanePriority"
+                                       Style="{StaticResource PropertyName}" />
+                                <Picker x:Name="PanePriority" Title="PanePriority" SelectedIndex="0" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="TallModeConfiguration"
+                                       Style="{StaticResource PropertyName}" />
+                                <Picker x:Name="TallModeConfiguration" Title="TallModeConfiguration" SelectedIndex="1" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="WideModeConfiguration"
+                                       Style="{StaticResource PropertyName}" />
+                                <Picker x:Name="WideModeConfiguration" Title="WideModeConfiguration" SelectedIndex="1" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="Diagnostics"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Border Style="{StaticResource Hint}"
+                                    Padding="12,10">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      RowDefinitions="Auto,Auto,Auto,Auto"
+                                      ColumnSpacing="10"
+                                      RowSpacing="10">
+                                    <Label Text="{x:Static local:MaterialIcons.AspectRatio}"
+                                           Style="{StaticResource DiagnosticIcon}" />
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="Screen"
+                                               Style="{StaticResource DiagnosticCaption}" />
+                                        <Label Text="ScreenSize"
+                                               x:Name="sizeLabel"
+                                               Style="{StaticResource DiagnosticLabel}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Row="1"
+                                           Text="{x:Static local:MaterialIcons.Splitscreen}"
+                                           Style="{StaticResource DiagnosticIcon}" />
+                                    <VerticalStackLayout Grid.Row="1"
+                                                         Grid.Column="1">
+                                        <Label Text="Span mode"
+                                               Style="{StaticResource DiagnosticCaption}" />
+                                        <Label Text="SinglePane"
+                                               x:Name="spanLabel"
+                                               Style="{StaticResource DiagnosticLabel}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Row="2"
+                                           Text="{x:Static local:MaterialIcons.DevicesFold}"
+                                           Style="{StaticResource DiagnosticIcon}" />
+                                    <VerticalStackLayout Grid.Row="2"
+                                                         Grid.Column="1">
+                                        <Label Text="Hinge"
+                                               Style="{StaticResource DiagnosticCaption}" />
+                                        <Label Text="Hinge"
+                                               x:Name="hingeLabel"
+                                               Style="{StaticResource DiagnosticLabel}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Row="3"
+                                           Grid.ColumnSpan="2"
+                                           Text="Jetpack Window Manager 1.0.0"
+                                           Style="{StaticResource Caption}" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <Button Text="Reset"
+                                SemanticProperties.Hint="Resets the TwoPaneView properties"
+                                Style="{StaticResource TonalButton}"
+                                LineBreakMode="WordWrap"
+                                Clicked="OnReset" />
+                    </VerticalStackLayout>
+                </ScrollView>
             </Border>
         </foldable:TwoPaneView.Pane1>
         <foldable:TwoPaneView.Pane2>
-            <ScrollView>
-                <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24"
+                    Margin="6"
+                    Padding="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <!-- Decorative circles -->
+                    <Ellipse Fill="#1AFFFFFF"
+                             WidthRequest="280"
+                             HeightRequest="280"
+                             HorizontalOptions="End"
+                             VerticalOptions="Start"
+                             Margin="0,-120,-100,0" />
+                    <Ellipse Fill="#12FFFFFF"
+                             WidthRequest="200"
+                             HeightRequest="200"
+                             HorizontalOptions="Start"
+                             VerticalOptions="End"
+                             Margin="-80,0,0,-100" />
 
-                    <Image Source="dotnet_bot.png" SemanticProperties.Description="Cute dot net bot waving hi to you!" HeightRequest="200" HorizontalOptions="Center"/>
+                    <ScrollView>
+                        <VerticalStackLayout Padding="{OnIdiom Phone='14,20', Default='32,28'}"
+                                             Spacing="16"
+                                             VerticalOptions="Center">
+                            <Border Background="#26FFFFFF"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="10,4"
+                                    HorizontalOptions="Center">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label Text="{x:Static local:MaterialIcons.VerticalSplit}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="16"
+                                           TextColor="{StaticResource White}" />
+                                    <Label Text="Pane2"
+                                           FontFamily="InterSemiBold"
+                                           FontSize="12"
+                                           CharacterSpacing="0.6"
+                                           TextColor="{StaticResource White}"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </Border>
 
-                    <Label Text="Hello, foldable!" SemanticProperties.HeadingLevel="Level1" FontSize="32" HorizontalOptions="Center"/>
+                            <Image Source="dotnet_bot.png"
+                                   HeightRequest="{OnIdiom Phone=80, Default=140}"
+                                   Aspect="AspectFit"
+                                   HorizontalOptions="Center"
+                                   SemanticProperties.Description="The .NET bots riding a rocket" />
 
-                    <Label Text="Welcome to .NET Multi-platform App UI" SemanticProperties.HeadingLevel="Level2" SemanticProperties.Description="Welcome to dot net Multi platform App U I" FontSize="18" HorizontalOptions="Center"/>
+                            <Label Text="Pane 2"
+                                   Style="{StaticResource Display}"
+                                   TextColor="{StaticResource White}"
+                                   HorizontalTextAlignment="Center"
+                                   SemanticProperties.HeadingLevel="Level2" />
 
-                    <Button x:Name="CounterBtn" Text="Click me" SemanticProperties.Hint="Counts the number of times you click" Clicked="OnCounterClicked" HorizontalOptions="Center"/>
+                            <Label Text="Hello, foldable! Wide mode puts this pane beside Pane1; Tall mode puts it below."
+                                   Style="{StaticResource Body}"
+                                   TextColor="#E6FFFFFF"
+                                   HorizontalTextAlignment="Center"
+                                   MaximumWidthRequest="360" />
 
-                    <Button Text="Reset TwoPaneView" Clicked="OnReset" HorizontalOptions="Center"/>
-
-                </VerticalStackLayout>
-            </ScrollView>
+                            <VerticalStackLayout Spacing="10"
+                                                 HorizontalOptions="Center">
+                                <Button x:Name="CounterBtn"
+                                        Text="Click me"
+                                        Style="{StaticResource HeroButton}"
+                                        SemanticProperties.Hint="Counts the number of times you click"
+                                        Clicked="OnCounterClicked" />
+                                <Button Text="Reset"
+                                        SemanticProperties.Hint="Resets the TwoPaneView properties"
+                                        Style="{StaticResource HeroOutlineButton}"
+                                        Clicked="OnReset" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
         </foldable:TwoPaneView.Pane2>
     </foldable:TwoPaneView>
 </ContentPage>
