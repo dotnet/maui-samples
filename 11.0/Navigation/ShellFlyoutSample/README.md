@@ -13,13 +13,9 @@ urlFragment: navigation-shellflyout
 
 This sample demonstrates how to use `Shell` with a flyout and navigate between its pages of information.
 
-The app's `Shell` has four `FlyoutItem` objects, each with one `ShellContent` that shows `MainPage`. `MainPage` shows where it lives in the Shell visual hierarchy (FlyoutItem, Tab, and ShellContent, with its route), and keeps the template's counter button. The flyout has a header, and its items use Material Icons Round glyphs. The screenshots below follow your GitHub theme.
+The app's `Shell` has four `FlyoutItem` objects, each with one `ShellContent` that shows `MainPage`. `MainPage` shows where it lives in the Shell visual hierarchy (FlyoutItem, Tab, and ShellContent, with its route), and keeps the template's counter button. The flyout has a header, and its items use Material Icons Round glyphs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/shellflyoutsample-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/shellflyoutsample-light.png">
-  <img alt="The open Shell flyout with items One to Four, and MainPage showing the FlyoutItem, Tab, and ShellContent it belongs to, on iOS and Android" src="images/shellflyoutsample-light.png">
-</picture>
+![The open Shell flyout with items One to Four, and MainPage showing the FlyoutItem, Tab, and ShellContent it belongs to, on iOS and Android, in the light theme on the left and the dark theme on the right](images/shellflyoutsample.png)
 
 For more information about the sample see [Shell flyout](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/flyout).
 

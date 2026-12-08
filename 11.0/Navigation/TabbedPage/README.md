@@ -15,11 +15,7 @@ This sample demonstrates how to use a `TabbedPage` to navigate through a collect
 
 The tab icons are single-color SVG images, so the tab bar tints them to show the selected tab. On Android, the tabs move to the bottom of the screen with the `ToolbarPlacement` platform-specific. Each page shows which tab it's on, the page hierarchy behind it, and a counter that each tab keeps separately.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tabbedpage-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tabbedpage-light.png">
-  <img alt="A tab of the TabbedPage sample, showing the selected tab, its page hierarchy, and the tab bar, on iOS and Android" src="images/tabbedpage-light.png">
-</picture>
+![A tab of the TabbedPage sample, showing the selected tab, its page hierarchy, and the tab bar, on iOS and Android, in the light theme on the left and the dark theme on the right](images/tabbedpage.png)
 
 For more information about the sample see [Tabbed Page](https://learn.microsoft.com/dotnet/maui/user-interface/pages/tabbedpage).
 

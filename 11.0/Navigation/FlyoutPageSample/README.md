@@ -13,13 +13,9 @@ urlFragment: navigation-flyoutpage
 
 This sample demonstrates how to use a `FlyoutPage` and navigate between its pages of information.
 
-The flyout lists three items, and selecting one sets the `FlyoutPage.Detail` property to a new `NavigationPage` that shows `MainPage`. `MainPage` explains how the app is built and keeps the template's counter button. The screenshots below follow your GitHub theme.
+The flyout lists three items, and selecting one sets the `FlyoutPage.Detail` property to a new `NavigationPage` that shows `MainPage`. `MainPage` explains how the app is built and keeps the template's counter button.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/flyoutpagesample-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/flyoutpagesample-light.png">
-  <img alt="The FlyoutPage detail page with a rocket hero and a counter, and the open flyout with the Contacts, TodoList, and Reminders items on iOS and Android" src="images/flyoutpagesample-light.png">
-</picture>
+![The FlyoutPage detail page with a rocket hero and a counter, and the open flyout with the Contacts, TodoList, and Reminders items on iOS and Android, in the light theme on the left and the dark theme on the right](images/flyoutpagesample.png)
 
 For more information about the sample see [FlyoutPage](https://learn.microsoft.com/dotnet/maui/user-interface/pages/flyoutpage).
 

@@ -13,13 +13,9 @@ urlFragment: navigation-TitleView
 
 This sample demonstrates Custom title view in navigation bar for enhanced navigation experience in .NET MAUI applications.
 
-The menu page opens three demos. **Cross-Platform TitleView** sets a `Slider` as the `NavigationPage.TitleView` in XAML, and then cycles through 15 views with `NavigationPage.SetTitleView`. **iOS Extended TitleView** combines large titles and a hidden navigation bar separator with a search bar that looks like part of the navigation bar. **Android Extended TitleView** shows a title and a search bar together in the `TitleView`. The screenshots below follow your GitHub theme.
+The menu page opens three demos. **Cross-Platform TitleView** sets a `Slider` as the `NavigationPage.TitleView` in XAML, and then cycles through 15 views with `NavigationPage.SetTitleView`. **iOS Extended TitleView** combines large titles and a hidden navigation bar separator with a search bar that looks like part of the navigation bar. **Android Extended TitleView** shows a title and a search bar together in the `TitleView`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/titleview-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/titleview-light.png">
-  <img alt="The menu page and title views with a slider, a search bar, and an image in the navigation bar on iOS and Android" src="images/titleview-light.png">
-</picture>
+![The menu page and title views with a slider, a search bar, and an image in the navigation bar on iOS and Android, in the light theme on the left and the dark theme on the right](images/titleview.png)
 
 For more information about this sample, see [Display views in the navigation bar](https://learn.microsoft.com/dotnet/maui/user-interface/pages/navigationpage#display-views-in-the-navigation-bar).
 

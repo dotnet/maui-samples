@@ -15,13 +15,9 @@ This sample demonstrates how to pass data between pages when navigating in .NET 
 
 The sample includes both XAML and programmatic C# implementations to demonstrate different approaches to data passing and page creation in .NET MAUI applications.
 
-The main page shows the date that the app passed to its constructor. Tap **Next Page** to push a second page whose `BindingContext` is set to a `Contact`; its labels display the contact through data bindings. Each page says how its data arrived. The screenshots below follow your GitHub theme.
+The main page shows the date that the app passed to its constructor. Tap **Next Page** to push a second page whose `BindingContext` is set to a `Contact`; its labels display the contact through data bindings. Each page says how its data arrived.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/passingdata-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/passingdata-light.png">
-  <img alt="The main page showing the date passed to its constructor, and the second page showing a contact passed as its BindingContext, on iOS and Android" src="images/passingdata-light.png">
-</picture>
+![The main page showing the date passed to its constructor, and the second page showing a contact passed as its BindingContext, on iOS and Android, in the light theme on the left and the dark theme on the right](images/passingdata.png)
 
 For more information about this sample, see [Pass data during navigation](https://learn.microsoft.com/dotnet/maui/user-interface/pages/navigationpage#pass-data-during-navigation).
 

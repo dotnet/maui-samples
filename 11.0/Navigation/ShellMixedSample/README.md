@@ -13,13 +13,9 @@ urlFragment: navigation-shellmixed
 
 This sample demonstrates how to use `Shell` with both tabs and a flyout, and navigate between its pages of information (navigation).
 
-The app's `Shell` mixes flyout and tab navigation: three `FlyoutItem` objects show a single page, and the "Flyout Two" `FlyoutItem` contains four `Tab` objects, so it shows a tab bar. Every page is a `MainPage` that shows where it lives in the Shell visual hierarchy (FlyoutItem, Tab, and ShellContent, with its route), and keeps the template's counter button. The screenshots below follow your GitHub theme.
+The app's `Shell` mixes flyout and tab navigation: three `FlyoutItem` objects show a single page, and the "Flyout Two" `FlyoutItem` contains four `Tab` objects, so it shows a tab bar. Every page is a `MainPage` that shows where it lives in the Shell visual hierarchy (FlyoutItem, Tab, and ShellContent, with its route), and keeps the template's counter button.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/shellmixedsample-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/shellmixedsample-light.png">
-  <img alt="The open Shell flyout with four items, and MainPage inside the tabbed Flyout Two item showing the FlyoutItem, Tab, and ShellContent it belongs to, on iOS and Android" src="images/shellmixedsample-light.png">
-</picture>
+![The open Shell flyout with four items, and MainPage inside the tabbed Flyout Two item showing the FlyoutItem, Tab, and ShellContent it belongs to, on iOS and Android, in the light theme on the left and the dark theme on the right](images/shellmixedsample.png)
 
 For more information about the sample see [Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell).
 

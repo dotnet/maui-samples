@@ -15,11 +15,7 @@ This sample demonstrates Tabbed page navigation with SVG icons for tab items in 
 
 Each tab's icon is an SVG file in `Resources/Images`: `apple.svg`, `android.svg`, and `windows.svg`. .NET MAUI converts SVG images to PNG files at build time, so the pages set `IconImageSource` to `apple.png`, `android.png`, and `windows.png`. Each tab page names its icon files and shows the icon large. The tab bar tints the icons with the selected and unselected tab colors.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tabbedpagesvgicons-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tabbedpagesvgicons-light.png">
-  <img alt="A tab of the TabbedPage with SVG icons, showing the icon file names, a large preview of the icon, and the tab bar with the Apple, Android, and Windows icons, on iOS and Android" src="images/tabbedpagesvgicons-light.png">
-</picture>
+![A tab of the TabbedPage with SVG icons, showing the icon file names, a large preview of the icon, and the tab bar with the Apple, Android, and Windows icons, on iOS and Android, in the light theme on the left and the dark theme on the right](images/tabbedpagesvgicons.png)
 
 ## Styling and assets
 

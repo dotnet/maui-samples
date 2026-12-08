@@ -13,13 +13,9 @@ urlFragment: navigation-Pop-ups
 
 This sample demonstrates How to use alert and action sheet APIs to ask users questions and guide them through tasks in .NET MAUI applications.
 
-The app is a `TabbedPage` with one tab per pop-up. The **Alerts** tab calls `DisplayAlertAsync`, the **ActionSheets** tab calls `DisplayActionSheetAsync`, and the **Prompts** tab calls `DisplayPromptAsync`. Each tab names the overload it uses and shows the answer that the pop-up returns. The screenshots below follow your GitHub theme.
+The app is a `TabbedPage` with one tab per pop-up. The **Alerts** tab calls `DisplayAlertAsync`, the **ActionSheets** tab calls `DisplayActionSheetAsync`, and the **Prompts** tab calls `DisplayPromptAsync`. Each tab names the overload it uses and shows the answer that the pop-up returns.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/pop-ups-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/pop-ups-light.png">
-  <img alt="The Alerts, ActionSheets, and Prompts tabs with a displayed alert, action sheet, and prompt on iOS and Android" src="images/pop-ups-light.png">
-</picture>
+![The Alerts, ActionSheets, and Prompts tabs with a displayed alert, action sheet, and prompt on iOS and Android, in the light theme on the left and the dark theme on the right](images/pop-ups.png)
 
 For more information about this sample, see [Display pop-ups](https://learn.microsoft.com/dotnet/maui/user-interface/pop-ups).
 

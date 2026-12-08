@@ -15,11 +15,7 @@ This sample demonstrates Tabbed page with nested navigation page for hierarchica
 
 The app's `TabbedPage` has three tabs. Today and Settings are `ContentPage` objects, and Schedule is a `NavigationPage` that wraps `SchedulePage`. On the Schedule tab, **Upcoming Appointments** calls `PushAsync` to open a page inside the tab, so the tab bar stays visible, and **Back** calls `PopAsync`. The pages show a short list of sample appointments and settings. The `*CS.cs` files build the same pages in C#.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tabbedpagewithnavigationpage-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tabbedpagewithnavigationpage-light.png">
-  <img alt="The Today, Schedule, and Upcoming pages of the TabbedPage, with appointment lists and the Today, Schedule, and Settings tab bar, on iOS and Android" src="images/tabbedpagewithnavigationpage-light.png">
-</picture>
+![The Today, Schedule, and Upcoming pages of the TabbedPage, with appointment lists and the Today, Schedule, and Settings tab bar, on iOS and Android, in the light theme on the left and the dark theme on the right](images/tabbedpagewithnavigationpage.png)
 
 ## Styling and assets
 

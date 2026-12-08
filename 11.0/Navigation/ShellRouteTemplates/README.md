@@ -14,13 +14,9 @@ urlFragment: navigation-shell-route-templates
 
 This .NET MAUI 11 sample is a small trip-planning route lab. Its route matrix runs every route-template form introduced by [dotnet/maui#35110](https://github.com/dotnet/maui/pull/35110), navigates to a result page, and compares the delivered parameter with the expected value.
 
-The route matrix lists one card per route-template form, with its registered template and the absolute URI that **Run** navigates to. Each result page shows the value that the destination page received, the expected value, and a **PASS** or **FAIL** badge. The screenshots below follow your GitHub theme.
+The route matrix lists one card per route-template form, with its registered template and the absolute URI that **Run** navigates to. Each result page shows the value that the destination page received, the expected value, and a **PASS** or **FAIL** badge.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/shellroutetemplates-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/shellroutetemplates-light.png">
-  <img alt="The route matrix and a route result page with a PASS badge on iOS and Android" src="images/shellroutetemplates-light.png">
-</picture>
+![The route matrix and a route result page with a PASS badge on iOS and Android, in the light theme on the left and the dark theme on the right](images/shellroutetemplates.png)
 
 > [!IMPORTANT]
 > Route templates support **absolute navigation only** in this release. Every example uses a URI beginning with `//routes`. Do not use these templates with relative navigation.

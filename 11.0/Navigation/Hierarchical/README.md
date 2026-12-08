@@ -15,13 +15,9 @@ This sample demonstrates how to perform hierarchical navigation through a stack 
 
 The sample includes both programmatic C# pages and XAML-based pages to demonstrate different approaches to creating user interfaces and navigation in .NET MAUI.
 
-Each page names the navigation API it demonstrates and shows its buttons in a card. Below the buttons, a *Navigation stack* card lists the pages on the stack, top page first, so you can watch `PushAsync`, `PopAsync`, `PopToRootAsync`, `InsertPageBefore`, and `RemovePage` change it. The screenshots below follow your GitHub theme.
+Each page names the navigation API it demonstrates and shows its buttons in a card. Below the buttons, a *Navigation stack* card lists the pages on the stack, top page first, so you can watch `PushAsync`, `PopAsync`, `PopToRootAsync`, `InsertPageBefore`, and `RemovePage` change it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/hierarchical-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/hierarchical-light.png">
-  <img alt="Pages 1, 2, and 3 of the hierarchical navigation sample on iOS and Android, each with its navigation buttons and the current navigation stack" src="images/hierarchical-light.png">
-</picture>
+![Pages 1, 2, and 3 of the hierarchical navigation sample on iOS and Android, each with its navigation buttons and the current navigation stack, in the light theme on the left and the dark theme on the right](images/hierarchical.png)
 
 For more information about this sample, see [NavigationPage](https://learn.microsoft.com/dotnet/maui/user-interface/pages/navigationpage).
 

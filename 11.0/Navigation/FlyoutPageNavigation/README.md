@@ -15,13 +15,9 @@ This sample demonstrates how to use a `FlyoutPage` and navigate between its page
 
 A `FlyoutPage` manages two related pages of information: a flyout page that presents items, and a detail page that displays the details about items on the flyout page. The flyout page typically contains a header and a list, where each list item can navigate to a different detail page.
 
-The app is a small personal organiser. Its flyout lists Contacts, TodoList, and Reminders. Selecting an item sets the `FlyoutPage.Detail` property to a new `NavigationPage` that shows the matching page, and then closes the flyout. The screenshots below follow your GitHub theme.
+The app is a small personal organiser. Its flyout lists Contacts, TodoList, and Reminders. Selecting an item sets the `FlyoutPage.Detail` property to a new `NavigationPage` that shows the matching page, and then closes the flyout.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/flyoutpagenavigation-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/flyoutpagenavigation-light.png">
-  <img alt="The flyout with the Contacts, TodoList, and Reminders items, and the Contacts, to-do list, and reminders detail pages on iOS and Android" src="images/flyoutpagenavigation-light.png">
-</picture>
+![The flyout with the Contacts, TodoList, and Reminders items, and the Contacts, to-do list, and reminders detail pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/flyoutpagenavigation.png)
 
 For more information about the sample see [FlyoutPage](https://learn.microsoft.com/dotnet/maui/user-interface/pages/flyoutpage).
 

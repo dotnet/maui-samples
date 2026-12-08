@@ -14,11 +14,7 @@ This sample demonstrates how to use a `TabbedPage` to navigate through a collect
 
 The app sets the `ItemsSource` of a `TabbedPage` to three monkeys, and its `ItemTemplate` creates a `ContentPage` for each one, with the monkey's name as the tab title. Each page shows the monkey's picture and its taxonomy. The Subfamily and Tribe rows are hidden for monkeys that don't have them. `TabbedPageDemoPageCS` builds the same page in C#.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tabbedpagedemo-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tabbedpagedemo-light.png">
-  <img alt="The Chimpanzee, Orangutan, and Tamarin tabs of the TabbedPage, each with a monkey picture and its taxonomy, on iOS and Android" src="images/tabbedpagedemo-light.png">
-</picture>
+![The Chimpanzee, Orangutan, and Tamarin tabs of the TabbedPage, each with a monkey picture and its taxonomy, on iOS and Android, in the light theme on the left and the dark theme on the right](images/tabbedpagedemo.png)
 
 For more information about the sample see [Tabbed Page](https://learn.microsoft.com/dotnet/maui/user-interface/pages/tabbedpage).
 

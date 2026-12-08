@@ -15,13 +15,9 @@ This sample demonstrates how to manipulate the navigation stack in order to only
 
 The sample includes both XAML and programmatic C# implementations of the user interface to demonstrate different approaches to creating login flows in .NET MAUI.
 
-The login page shows the demo credentials, and the sign-up page accepts any details with a valid email address. After you log in or sign up, the main page replaces the login page on the navigation stack, so there's no back button; **Logout** puts the login page back. The screenshots below follow your GitHub theme.
+The login page shows the demo credentials, and the sign-up page accepts any details with a valid email address. After you log in or sign up, the main page replaces the login page on the navigation stack, so there's no back button; **Logout** puts the login page back.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/loginflow-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/loginflow-light.png">
-  <img alt="The login, sign up, and signed-in main pages on iOS and Android" src="images/loginflow-light.png">
-</picture>
+![The login, sign up, and signed-in main pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/loginflow.png)
 
 For more information about this sample, see [Manipulate the navigation stack](https://learn.microsoft.com/dotnet/maui/user-interface/pages/navigationpage#manipulate-the-navigation-stack).
 

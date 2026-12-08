@@ -14,13 +14,9 @@ This sample demonstrates how to navigate to modal pages.
 
 For more information about the sample see [Perform modal navigation](https://learn.microsoft.com/dotnet/maui/user-interface/pages/navigationpage#perform-modal-navigation).
 
-The main page lists contacts. Tap a contact to push a details page onto the modal stack with `PushModalAsync`; its **Dismiss** button calls `PopModalAsync`. The app doesn't use a `NavigationPage`, because modal navigation doesn't need one. The screenshots below follow your GitHub theme.
+The main page lists contacts. Tap a contact to push a details page onto the modal stack with `PushModalAsync`; its **Dismiss** button calls `PopModalAsync`. The app doesn't use a `NavigationPage`, because modal navigation doesn't need one.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/modalnavigation-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/modalnavigation-light.png">
-  <img alt="The contacts list and the modal contact details page on iOS and Android" src="images/modalnavigation-light.png">
-</picture>
+![The contacts list and the modal contact details page on iOS and Android, in the light theme on the left and the dark theme on the right](images/modalnavigation.png)
 
 ## Styling and assets
 
