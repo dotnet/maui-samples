@@ -8,7 +8,9 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="Transforms" Style="{StaticResource Eyebrow}" />
                 <Label Text="Render transform examples" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="Each path sets RenderTransform to a different transform. A transform changes where the path is drawn, not the space it takes up in the layout, so anything drawn outside its 100 x 100 bounds is clipped." Style="{StaticResource Lead}" />
+                <Label Text="Each path sets RenderTransform to a different transform. A transform changes where the path is drawn, not the space it takes up in the layout. Anything drawn outside its 100 x 100 bounds is currently clipped." Style="{StaticResource Lead}" />
+                <!-- VisualElement.Rotation and TranslationX don't clip, so this is tracked as a .NET MAUI bug. -->
+                <Label Text="The clipping is a .NET MAUI bug: github.com/dotnet/maui/issues/41530" Style="{StaticResource Caption}" />
             </VerticalStackLayout>
 
             <Label Text="Path with RotateTransform" Style="{StaticResource ExampleTitle}" />
