@@ -3,98 +3,384 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:TitleBarDemo"
              x:Class="TitleBarDemo.MainPage"
-             x:DataType="local:MainWindowViewModel">
+             x:DataType="local:MainWindowViewModel"
+             SafeAreaEdges="Container"
+             Title="Customize the title bar">
 
-    <Grid ColumnDefinitions="*,*">
-        <VerticalStackLayout Spacing="16"
-                             Margin="16"
-                             Grid.Column="0">
-            <Label Text="Content Options"
-                   FontSize="24" />
-            <HorizontalStackLayout>
-                <CheckBox x:Name="SetIconCheckBox"
-                          IsChecked="False"
-                          CheckedChanged="SetIconCheckBox_CheckedChanged" />
-                <Label Text="Set Icon"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+    <ContentPage.Resources>
+        <!-- A settings row: an icon, a name with a caption, and the control that changes the TitleBar. -->
+        <Style x:Key="SettingRow" TargetType="Grid">
+            <Setter Property="ColumnSpacing" Value="14" />
+            <Setter Property="RowSpacing" Value="10" />
+            <Setter Property="Padding" Value="0,14" />
+        </Style>
+        <Style x:Key="SettingIconTile" TargetType="Border" BasedOn="{StaticResource IconTile}">
+            <Setter Property="WidthRequest" Value="36" />
+            <Setter Property="HeightRequest" Value="36" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+        </Style>
+        <Style x:Key="SettingIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
+        <Style x:Key="SettingText" TargetType="VerticalStackLayout">
+            <Setter Property="Spacing" Value="2" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="SettingName" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterMedium" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style x:Key="SettingGroup" TargetType="Border" BasedOn="{StaticResource DemoSurface}">
+            <Setter Property="Padding" Value="20,0" />
+        </Style>
+        <Style x:Key="Divider" TargetType="BoxView">
+            <Setter Property="HeightRequest" Value="1" />
+            <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        </Style>
+        <!-- Shown next to each group on iOS and Android, where the window has no TitleBar. -->
+        <Style x:Key="DesktopOnlyBadge" TargetType="Border">
+            <Setter Property="IsVisible" Value="{OnPlatform Default=True, MacCatalyst=False, WinUI=False}" />
+            <Setter Property="Padding" Value="10,3" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+            <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
 
-            <Entry x:Name="TitleTextBox"
-                   Placeholder="Title Text"
-                   HorizontalOptions="Start"
-                   Text="{Binding Title, Mode=TwoWay}"
-                   WidthRequest="120" />
-            <Entry x:Name="SubtitleTextBox"
-                   Placeholder="Subtitle Text"
-                   HorizontalOptions="Start"
-                   Text="{Binding Subtitle, Mode=TwoWay}"
-                   WidthRequest="120" />
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              MaximumWidthRequest="760"
+              Style="{StaticResource DemoLayout}">
 
-            <HorizontalStackLayout>
-                <CheckBox x:Name="LeadingContentCheckBox"
-                          IsChecked="False"
-                          CheckedChanged="LeadingCheckBox_CheckedChanged" />
-                <Label Text="Leading Content"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Window.TitleBar"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Customize the title bar"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Every setting below changes a property of the window's TitleBar: its title, icon, leading, center and trailing content, height, and colors."
+                       Style="{StaticResource Lead}" />
 
-            <HorizontalStackLayout>
-                <CheckBox x:Name="ContentCheckBox"
-                          IsChecked="True"
-                          CheckedChanged="ContentCheckBox_CheckedChanged" />
-                <Label Text="Content"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+                <!-- TitleBar is only available on Mac Catalyst and Windows. -->
+                <Border Style="{StaticResource Hint}"
+                        Margin="0,10,0,0"
+                        IsVisible="{OnPlatform Default=True, MacCatalyst=False, WinUI=False}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="10">
+                        <Label Text="{x:Static local:MaterialIcons.Info}"
+                               Style="{StaticResource Icon}"
+                               FontSize="20"
+                               VerticalOptions="Start"
+                               TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Column="1"
+                               Text="TitleBar is only available on Mac Catalyst and Windows. Run the app on a desktop to see these settings change the window's title bar."
+                               Style="{StaticResource HintLabel}" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
 
-            <HorizontalStackLayout>
-                <CheckBox x:Name="TrailingContentCheckBox"
-                          IsChecked="False"
-                          CheckedChanged="TrailingCheckBox_CheckedChanged" />
-                <Label Text="Trailing Content"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+            <VerticalStackLayout Grid.Row="1"
+                                 Spacing="10">
 
-            <HorizontalStackLayout>
-                <CheckBox x:Name="TallModeCheckBox"
-                          IsChecked="True"
-                          CheckedChanged="TallModeCheckBox_CheckedChanged" />
-                <Label Text="Tall TitleBar"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
+                <!-- Title and Subtitle are bound to MainWindowViewModel, like the TitleBar in MainWindow.xaml. -->
+                <Grid ColumnDefinitions="*,Auto"
+                      Margin="4,0,0,0">
+                    <Label Text="Text"
+                           Style="{StaticResource SectionHeader}"
+                           VerticalOptions="Center" />
+                    <Border Grid.Column="1"
+                            Style="{StaticResource DesktopOnlyBadge}">
+                        <Label Text="Desktop only"
+                               Style="{StaticResource Caption}"
+                               FontSize="12" />
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource SettingGroup}">
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.Title}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Title"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="Title, bound to the view model"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Entry x:Name="TitleTextBox"
+                                   Grid.Row="1"
+                                   Grid.Column="1"
+                                   Placeholder="Title text"
+                                   Text="{Binding Title, Mode=TwoWay}"
+                                   SemanticProperties.Description="Title" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.ShortText}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Subtitle"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="Subtitle, bound to the view model"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Entry x:Name="SubtitleTextBox"
+                                   Grid.Row="1"
+                                   Grid.Column="1"
+                                   Placeholder="Subtitle text"
+                                   Text="{Binding Subtitle, Mode=TwoWay}"
+                                   SemanticProperties.Description="Subtitle" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
 
-            <HorizontalStackLayout>
-                <CheckBox IsChecked="{Binding ShowTitleBar, Mode=TwoWay}" />
-                <Label Text="Show TitleBar"
-                       VerticalOptions="Center" />
-            </HorizontalStackLayout>
-        </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,Auto"
+                      Margin="4,14,0,0">
+                    <Label Text="Content"
+                           Style="{StaticResource SectionHeader}"
+                           VerticalOptions="Center" />
+                    <Border Grid.Column="1"
+                            Style="{StaticResource DesktopOnlyBadge}">
+                        <Label Text="Desktop only"
+                               Style="{StaticResource Caption}"
+                               FontSize="12" />
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource SettingGroup}">
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.Image}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Icon"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="Icon: tb_appicon.png"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="SetIconSwitch"
+                                    Grid.Column="2"
+                                    VerticalOptions="Center"
+                                    IsToggled="False"
+                                    Toggled="SetIconSwitch_Toggled"
+                                    SemanticProperties.Description="Icon" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.AlignHorizontalLeft}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Leading content"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="LeadingContent: a Button before the icon"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="LeadingContentSwitch"
+                                    Grid.Column="2"
+                                    VerticalOptions="Center"
+                                    IsToggled="False"
+                                    Toggled="LeadingSwitch_Toggled"
+                                    SemanticProperties.Description="Leading content" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.Search}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Content"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="Content: a SearchBar in the middle"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="ContentSwitch"
+                                    Grid.Column="2"
+                                    VerticalOptions="Center"
+                                    IsToggled="True"
+                                    Toggled="ContentSwitch_Toggled"
+                                    SemanticProperties.Description="Content" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.AccountCircle}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Trailing content"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="TrailingContent: a user avatar at the end"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="TrailingContentSwitch"
+                                    Grid.Column="2"
+                                    VerticalOptions="Center"
+                                    IsToggled="False"
+                                    Toggled="TrailingSwitch_Toggled"
+                                    SemanticProperties.Description="Trailing content" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
 
-        <VerticalStackLayout Spacing="16"
-                             Margin="16"
-                             Grid.Column="1">
-            <Label Text="Color Options"
-                   FontSize="24" />
+                <Grid ColumnDefinitions="*,Auto"
+                      Margin="4,14,0,0">
+                    <Label Text="Layout"
+                           Style="{StaticResource SectionHeader}"
+                           VerticalOptions="Center" />
+                    <Border Grid.Column="1"
+                            Style="{StaticResource DesktopOnlyBadge}">
+                        <Label Text="Desktop only"
+                               Style="{StaticResource Caption}"
+                               FontSize="12" />
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource SettingGroup}">
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.Height}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Tall title bar"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="HeightRequest: 48 instead of the standard 32"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Switch x:Name="TallModeSwitch"
+                                    Grid.Column="2"
+                                    VerticalOptions="Center"
+                                    IsToggled="True"
+                                    Toggled="TallModeSwitch_Toggled"
+                                    SemanticProperties.Description="Tall title bar" />
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.Visibility}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Show title bar"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="IsVisible, bound to the view model"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="2"
+                                    VerticalOptions="Center"
+                                    IsToggled="{Binding ShowTitleBar, Mode=TwoWay}"
+                                    SemanticProperties.Description="Show title bar" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
 
-            <HorizontalStackLayout Spacing="8">
-                <Entry x:Name="ColorTextBox"
-                       Placeholder="Green"
-                       HorizontalOptions="Start"
-                       WidthRequest="120" />
-                <Button x:Name="ColorButton"
-                        Text="Set Color"
-                        Clicked="ColorButton_Clicked" />
-            </HorizontalStackLayout>
+                <Grid ColumnDefinitions="*,Auto"
+                      Margin="4,14,0,0">
+                    <Label Text="Colors"
+                           Style="{StaticResource SectionHeader}"
+                           VerticalOptions="Center" />
+                    <Border Grid.Column="1"
+                            Style="{StaticResource DesktopOnlyBadge}">
+                        <Label Text="Desktop only"
+                               Style="{StaticResource Caption}"
+                               FontSize="12" />
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource SettingGroup}">
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.FormatColorFill}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Background color"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="BackgroundColor: a color name or hex value"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Grid Grid.Row="1"
+                                  Grid.Column="1"
+                                  ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="10">
+                                <Entry x:Name="ColorTextBox"
+                                       Placeholder="Teal or #0F766E"
+                                       SemanticProperties.Description="Background color" />
+                                <Button x:Name="ColorButton"
+                                        Grid.Column="1"
+                                        Text="Apply"
+                                        Style="{StaticResource TonalButton}"
+                                        Clicked="ColorButton_Clicked"
+                                        SemanticProperties.Hint="Sets the title bar background color" />
+                            </Grid>
+                        </Grid>
+                        <BoxView Style="{StaticResource Divider}" />
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto"
+                              Style="{StaticResource SettingRow}">
+                            <Border Style="{StaticResource SettingIconTile}">
+                                <Label Text="{x:Static local:MaterialIcons.FormatColorText}"
+                                       Style="{StaticResource SettingIcon}" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Style="{StaticResource SettingText}">
+                                <Label Text="Foreground color"
+                                       Style="{StaticResource SettingName}" />
+                                <Label Text="ForegroundColor: the title and subtitle text"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Grid Grid.Row="1"
+                                  Grid.Column="1"
+                                  ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="10">
+                                <Entry x:Name="ForegroundColorTextBox"
+                                       Placeholder="Gold or #FFD700"
+                                       SemanticProperties.Description="Foreground color" />
+                                <Button x:Name="ForegroundColorButton"
+                                        Grid.Column="1"
+                                        Text="Apply"
+                                        Style="{StaticResource TonalButton}"
+                                        Clicked="ForegroundColorButton_Clicked"
+                                        SemanticProperties.Hint="Sets the title bar foreground color" />
+                            </Grid>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
 
-            <HorizontalStackLayout Spacing="8">
-                <Entry x:Name="ForegroundColorTextBox"
-                       Placeholder="Green"
-                       HorizontalOptions="Start"
-                       WidthRequest="120" />
-                <Button x:Name="ForegroundColorButton"
-                        Text="Set Foreground Color"
-                        Clicked="ForegroundColorButton_Clicked" />
-            </HorizontalStackLayout>
-        </VerticalStackLayout>
-    </Grid>
-    
 </ContentPage>
