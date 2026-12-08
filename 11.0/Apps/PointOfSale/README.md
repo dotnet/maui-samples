@@ -30,7 +30,7 @@ This demo app, from [Focus on .NET Conf: MAUI](https://focus.dotnetconf.net), de
 
 ## Local testing
 
-If you want to test the full functionality of this app locally for iOS, rename the `Platforms/iOS/EntitlementsSample.plist` file to `Platforms/iOS/Entitlements.plist`.
+If you want to test the full functionality of this app locally for iOS, rename the `src/PointOfSale/Platforms/iOS/EntitlementsSample.plist` file to `Entitlements.plist`.
 
 By doing so, you need a matching provisioning profile in your Apple Developer account for everything to work correctly.
 
