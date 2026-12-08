@@ -1,80 +1,254 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SampleMauiApp"
              x:Class="SampleMauiApp.MainPage"
-             Title="Weather Forecast">
+             x:DataType="local:MainPage"
+             Title="Weather Forecast"
+             Shell.NavBarIsVisible="False"
+             SafeAreaEdges="Container">
 
-    <Grid Padding="30,20"
-          RowSpacing="24"
-          RowDefinitions="Auto,*">
-        <VerticalStackLayout Spacing="16">
-            <Image
-                Source="dotnet_bot.png"
-                HeightRequest="120"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot under a aspire logo umbrella" />
+    <ContentPage.Resources>
+        <local:WeatherIconConverter x:Key="WeatherIconConverter" />
 
-            <Label
-                Text="Data from the Aspire Weather API"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                HorizontalOptions="Center" />
+        <!-- Dims the empty and error card while a request is in flight. -->
+        <Style x:Key="StateCard" TargetType="Border" BasedOn="{StaticResource DemoSurface}">
+            <Setter Property="Padding" Value="24" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Style.Triggers>
+                <DataTrigger TargetType="Border"
+                             x:DataType="Button"
+                             Binding="{Binding IsEnabled, Source={x:Reference LoadWeatherBtn}}"
+                             Value="False">
+                    <Setter Property="Opacity" Value="0.5" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </ContentPage.Resources>
 
-            <Button
-                x:Name="LoadWeatherBtn"
-                Text="Load Weather"
-                SemanticProperties.Hint="Loads weather data from the API"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Fill" />
+    <Grid Padding="20,12,20,0">
 
-            <Label
-                x:Name="StatusLabel"
-                Text="Click 'Load Weather' to get forecast"
-                HorizontalOptions="Center" />
-        </VerticalStackLayout>
+        <!-- Forecasts -->
+        <CollectionView x:Name="WeatherCollectionView"
+                        ItemsSource="{Binding WeatherData}"
+                        HorizontalScrollBarVisibility="Never"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
 
-     <CollectionView Grid.Row="1"
-               x:Name="WeatherCollectionView"
-               ItemsSource="{Binding WeatherData}"
-               BackgroundColor="Transparent"
-               EmptyView="No forecasts available yet."
-               HorizontalScrollBarVisibility="Never"
-               SelectionMode="None">
-         <CollectionView.ItemsLayout>
-            <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
-         </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
+            <CollectionView.Header>
+                <!-- The header scrolls with the forecasts -->
+                <VerticalStackLayout Spacing="16"
+                                     Padding="0,0,0,16">
+                    <!-- Hero -->
                     <Border StrokeThickness="0"
-                            Padding="14"
-                            BackgroundColor="{AppThemeBinding Light=#F3F6FF, Dark=#1F2633}">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="12" />
-                        </Border.StrokeShape>
-                        <Grid RowDefinitions="Auto,Auto,Auto"
-                            ColumnDefinitions="Auto,*"
-                            ColumnSpacing="12"
-                            RowSpacing="8">
-                            <Label Grid.Row="0" Grid.ColumnSpan="2"
-                                Text="{Binding Date, StringFormat='{0:MMMM dd, yyyy}'}"
-                                FontAttributes="Bold"
-                                HorizontalOptions="Start" />
-                            <Label Grid.Row="1" Grid.Column="0"
-                                Text="{Binding TemperatureC, StringFormat='{0}°C'}"
-                                FontSize="16"
-                                FontAttributes="Bold" />
-                            <Label Grid.Row="1" Grid.Column="1"
-                                Text="{Binding TemperatureF, StringFormat='({0}°F)'}"
-                                HorizontalOptions="Start"
-                                FontSize="16" />
-                            <Label Grid.Row="2" Grid.ColumnSpan="2"
-                                Text="{Binding Summary}"
-                                FontAttributes="Italic"
-                                TextColor="{AppThemeBinding Light=#394867, Dark=#C5D1EB}" />
+                            StrokeShape="RoundRectangle 28"
+                            Padding="20,18">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                                <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                                <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              ColumnSpacing="8"
+                              RowSpacing="4">
+                            <Label Text=".NET MAUI · Aspire"
+                                   Style="{StaticResource Eyebrow}"
+                                   TextColor="#D9FFFFFF" />
+                            <Label Grid.Row="1"
+                                   Text="Weather forecast"
+                                   Style="{StaticResource Title1}"
+                                   TextColor="{StaticResource White}"
+                                   SemanticProperties.HeadingLevel="Level1" />
+                            <Label Grid.Row="2"
+                                   Grid.ColumnSpan="2"
+                                   Text="Live data from SampleWebApi"
+                                   FontSize="15"
+                                   TextColor="#E6FFFFFF" />
+                            <Image Grid.Column="1"
+                                   Grid.RowSpan="2"
+                                   Source="dotnet_bot.png"
+                                   WidthRequest="104"
+                                   HeightRequest="65"
+                                   VerticalOptions="Center"
+                                   SemanticProperties.Description="The .NET bot riding a rocket" />
+
+                            <!-- The service this app talks to, as registered in MauiProgram.cs and AppHost.cs -->
+                            <Border Grid.Row="3"
+                                    Grid.ColumnSpan="2"
+                                    Margin="0,12,0,0"
+                                    Padding="10,6"
+                                    HorizontalOptions="Start"
+                                    Background="#26FFFFFF"
+                                    Stroke="#40FFFFFF"
+                                    StrokeShape="RoundRectangle 14">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label Text="{x:Static local:MaterialIcons.Hub}"
+                                           FontFamily="MaterialIcons"
+                                           FontSize="16"
+                                           TextColor="{StaticResource White}"
+                                           VerticalOptions="Center" />
+                                    <Label FontSize="13"
+                                           TextColor="{StaticResource White}"
+                                           VerticalOptions="Center">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="https+http://webapi" FontFamily="InterSemiBold" />
+                                                <Span Text=" · service discovery" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </HorizontalStackLayout>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Refresh -->
+                    <VerticalStackLayout Spacing="10">
+                        <Button x:Name="LoadWeatherBtn"
+                                Text="Load weather"
+                                SemanticProperties.Hint="Loads weather data from the API"
+                                Clicked="OnCounterClicked" />
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Spacing="8">
+                            <ActivityIndicator WidthRequest="16"
+                                               HeightRequest="16"
+                                               IsVisible="False"
+                                               IsRunning="False"
+                                               VerticalOptions="Center">
+                                <ActivityIndicator.Triggers>
+                                    <DataTrigger TargetType="ActivityIndicator"
+                                                 x:DataType="Button"
+                                                 Binding="{Binding IsEnabled, Source={x:Reference LoadWeatherBtn}}"
+                                                 Value="False">
+                                        <Setter Property="IsVisible" Value="True" />
+                                        <Setter Property="IsRunning" Value="True" />
+                                    </DataTrigger>
+                                </ActivityIndicator.Triggers>
+                            </ActivityIndicator>
+                            <Label x:Name="StatusLabel"
+                                   Text="Tap Load weather to get the forecast"
+                                   Style="{StaticResource Caption}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+
+            <CollectionView.EmptyView>
+                <ContentView>
+                    <Border Style="{StaticResource StateCard}">
+                        <VerticalStackLayout Spacing="10">
+                            <!-- Before the first request -->
+                            <VerticalStackLayout Spacing="10">
+                                <VerticalStackLayout.Triggers>
+                                    <DataTrigger TargetType="VerticalStackLayout"
+                                                 Binding="{Binding LoadFailed}"
+                                                 Value="True">
+                                        <Setter Property="IsVisible" Value="False" />
+                                    </DataTrigger>
+                                </VerticalStackLayout.Triggers>
+                                <Image Source="satellite_antenna.png"
+                                       WidthRequest="80"
+                                       HeightRequest="80"
+                                       SemanticProperties.Description="Satellite antenna" />
+                                <Label Text="Ready to call webapi"
+                                       Style="{StaticResource Title2}"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Style="{StaticResource BodySecondary}"
+                                       HorizontalTextAlignment="Center">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="The app asks for " />
+                                            <Span Text="https+http://webapi"
+                                                  FontFamily="InterSemiBold"
+                                                  TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                            <Span Text=", and Aspire service discovery resolves that name to SampleWebApi." />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+
+                            <!-- After a request that returned no forecasts -->
+                            <VerticalStackLayout Spacing="10"
+                                                 IsVisible="{Binding LoadFailed}">
+                                <Image Source="cloud_with_lightning_and_rain.png"
+                                       WidthRequest="80"
+                                       HeightRequest="80"
+                                       SemanticProperties.Description="Storm cloud" />
+                                <Label Text="Couldn't reach webapi"
+                                       Style="{StaticResource Title2}"
+                                       HorizontalTextAlignment="Center" />
+                                <Label Style="{StaticResource BodySecondary}"
+                                       HorizontalTextAlignment="Center">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Start the AppHost with " />
+                                            <Span Text="aspire run"
+                                                  FontFamily="InterSemiBold"
+                                                  TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                            <Span Text=", then launch this app from the Aspire dashboard so service discovery can find the API." />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </ContentView>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:WeatherForecast">
+                    <Border Style="{StaticResource Card}">
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="14">
+                            <Border Style="{StaticResource IconTile}"
+                                    WidthRequest="56"
+                                    HeightRequest="56"
+                                    StrokeShape="RoundRectangle 16"
+                                    Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}">
+                                <Image Source="{Binding ., Converter={StaticResource WeatherIconConverter}}"
+                                       WidthRequest="40"
+                                       HeightRequest="40" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding Date, StringFormat='{0:dddd}'}"
+                                       Style="{StaticResource Headline}" />
+                                <Label Style="{StaticResource Caption}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Date, StringFormat='{0:MMMM d}'}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Summary}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2"
+                                                 VerticalOptions="Center">
+                                <Label Text="{Binding TemperatureC, StringFormat='{0}°C'}"
+                                       FontFamily="InterBold"
+                                       FontSize="24"
+                                       HorizontalTextAlignment="End" />
+                                <Label Text="{Binding TemperatureF, StringFormat='{0}°F'}"
+                                       Style="{StaticResource Caption}"
+                                       HorizontalTextAlignment="End" />
+                            </VerticalStackLayout>
                         </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <ContentView HeightRequest="20" />
+            </CollectionView.Footer>
         </CollectionView>
     </Grid>
 </ContentPage>
