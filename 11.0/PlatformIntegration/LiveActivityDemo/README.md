@@ -25,7 +25,9 @@ The page lists the steps to try, shows the status of the Live Activity, and has 
   <img alt="The Live Activity page on iOS after an update, and on Android" src="images/liveactivity-light.png">
 </picture>
 
-The sample includes prebuilt copies of the Swift bridge (`Platforms/iOS/LiveActivityBridge.xcframework`) and the widget extension for the iOS simulator (`Platforms/iOS/PlugIns/iphonesimulator/`) and devices (`Platforms/iOS/PlugIns/`), so you can build and run it without opening Xcode or rebuilding the Swift artifacts. You still need Xcode installed, because the .NET MAUI iOS build uses its SDK and tools. Rebuild the artifacts only when you change the Swift code, or to sign the widget extension with your own team for a device.
+The sample includes prebuilt copies of the Swift bridge (`Platforms/iOS/LiveActivityBridge.xcframework`) and a Release build of the widget extension for the iOS simulator (`Platforms/iOS/PlugIns/iphonesimulator/`), so you can run it in the simulator without opening Xcode or rebuilding the Swift artifacts. You still need Xcode installed, because the .NET MAUI iOS build uses its SDK and tools.
+
+To run the sample on a device, build the widget extension for devices and sign it with your own team, as described in [Build the Widget](#34-build-the-widget). A device extension must be signed, and the .NET build doesn't sign it for you, so the sample doesn't include one. Without it, the app still runs on a device, but no Live Activity appears.
 
 The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `LiveActivityDemo/Resources/Fonts`.
 
@@ -102,7 +104,8 @@ So it will be linked automatically when present.
 2. File → New → Target… → **Widget Extension** → Check **Include Live Activity**.
 3. Name it (e.g.) `LiveActivityWidget` (must use a bundle identifier that starts with the MAUI app id: `com.simplyprofound.maui.liveactivity.`).
 4. In the new target’s Build Settings / General, add a dependency on the Swift package(s) containing your shared attributes & bridge (e.g. add the `LiveActivityBridge` package; or if you separate model code, add that specific package).
-5. Replace the template Swift files with those under: `native/LiveActivityAppHost/LiveActivityWidget/`.
+5. Replace the template Swift files with those under: `native/LiveActivityAppHost/LiveActivityWidget/`, and delete the other template files, such as the control widget and app intent.
+6. Set the target's **Minimum Deployments** to iOS 16.1, the same as the app's `SupportedOSPlatformVersion`. If the extension requires a newer iOS version than the app, the Live Activity doesn't appear on older versions.
 
 ### 3.3 Ensure Attributes & State Types Match
 
@@ -110,14 +113,19 @@ Both the bridge and the widget must refer to the *same* ActivityKit attributes t
 
 ### 3.4 Build the Widget
 
-1. Select the widget scheme.
-2. Choose a destination:
+Build the extension in the Release configuration. From `native/LiveActivityAppHost`, run:
 
-* Any iOS Simulator (for testing in simulator)
-* Any iOS Device (for physical device)
+```bash
+# Simulator
+xcodebuild build -project LiveActivityAppHost.xcodeproj -scheme LiveActivityWidgetExtension \
+  -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath build/DerivedData
 
-3. Product → Build.
-4. In the Product group, right‑click `LiveActivityWidget.appex` → Show in Finder.
+# Device: first select your team on the extension target's Signing & Capabilities tab in Xcode
+xcodebuild build -project LiveActivityAppHost.xcodeproj -scheme LiveActivityWidgetExtension \
+  -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/DerivedData
+```
+
+The extensions are in `build/DerivedData/Build/Products/Release-iphonesimulator/` and `Release-iphoneos/`. A device build must be signed with your team, and the bundle identifiers must start with an app ID that your team owns, so change `com.simplyprofound.maui.liveactivity` in the Xcode project and in `ApplicationId` in the project file. The .NET build copies the extension as it is and doesn't sign it again.
 
 ### 3.5 Place the `.appex` Into the MAUI Project
 
@@ -127,10 +135,12 @@ Copy the widget extension bundle **itself** (the `.appex` directory) into:
 LiveActivityDemo/Platforms/iOS/PlugIns/
 ```
 
-Simulator and device appex binaries are not interchangeable. If you build both, you can choose either strategy:
+Simulator and device appex binaries are not interchangeable. Put each build in its own folder:
 
-* Overwrite the same path depending on what you are about to run.
-* OR create a subfolder for simulator: `LiveActivityDemo/Platforms/iOS/PlugIns/iphonesimulator/LiveActivityWidget.appex` (the project file has a conditional include that looks for an `iphonesimulator` path when building with an iOS simulator `RuntimeIdentifier`).
+| Build | Folder |
+|-------|--------|
+| Simulator | `LiveActivityDemo/Platforms/iOS/PlugIns/iphonesimulator/LiveActivityWidgetExtension.appex` |
+| Device | `LiveActivityDemo/Platforms/iOS/PlugIns/LiveActivityWidgetExtension.appex` |
 
 ### 3.6 Info.plist Settings (Already Present)
 
@@ -164,12 +174,12 @@ If deployment succeeds, lock the device / simulator to view the Live Activity on
 
 ## 5. Simulator vs Device Bundling
 
-The project file conditionally bundles either:
+For iOS builds, the project file bundles either:
 
 * `Platforms/iOS/PlugIns/iphonesimulator/**` when the `RuntimeIdentifier` starts with `iossimulator`.
-* Otherwise `Platforms/iOS/PlugIns/**`.
+* Otherwise `Platforms/iOS/PlugIns/**`, excluding the `iphonesimulator` folder.
 
-That lets you optionally keep a dedicated simulator build of the widget separate from a device build. If you only manage one appex at a time, you can ignore the `iphonesimulator` subfolder and just copy the correct flavor before each run.
+That keeps the simulator build of the widget separate from a device build, and keeps the extension out of Mac Catalyst builds.
 
 ---
 
@@ -180,7 +190,7 @@ That lets you optionally keep a dedicated simulator build of the widget separate
 | No Live Activity appears | Wrong appex location | Ensure `.../LiveActivityDemo.app/PlugIns/LiveActivityWidget.appex` exists in the built app bundle. |
 | Live Activity starts but widget UI blank | Attributes type mismatch | Verify the attributes struct name & module are identical in bridge & widget extension. |
 | Build succeeds but runtime fails to load widget | Using simulator appex on device (or vice versa) | Rebuild the widget for the correct destination and recopy. |
-| Multiple simultaneous activities unexpected | Start called repeatedly without End | Add guard logic in C# or bridge to track active activity. |
+| Multiple simultaneous activities unexpected | Start called repeatedly without End | The sample's **Start** button ends the previous activity first. Do the same wherever you call `LA_Start`. |
 | Updates lag / infrequent | System throttling; FrequentUpdates entitlement missing | Add `NSSupportsLiveActivitiesFrequentUpdates` if appropriate. |
 
 Additional debugging tips:
