@@ -15,21 +15,21 @@ namespace GraphicsViewDemos.Drawables
                 image = PlatformImage.FromStream(stream);
             }
 
-            //if (image != null)
-            //{
-            //    ImagePaint imagePaint = new ImagePaint
-            //    {
-            //        Image = image.Downsize(100)
-            //    };
-            //    canvas.SetFillPaint(imagePaint, RectF.Zero);
-            //    canvas.FillRectangle(0, 0, 240, 300);
-            //}
-
             if (image != null)
             {
-                canvas.SetFillImage(image.Downsize(100));
+                ImagePaint imagePaint = new ImagePaint
+                {
+                    Image = image.Downsize(100)
+                };
+                canvas.SetFillPaint(imagePaint, RectF.Zero);
                 canvas.FillRectangle(0, 0, 240, 300);
             }
+
+            //if (image != null)
+            //{
+            //    canvas.SetFillImage(image.Downsize(100));
+            //    canvas.FillRectangle(0, 0, 240, 300);
+            //}
         }
     }
 }

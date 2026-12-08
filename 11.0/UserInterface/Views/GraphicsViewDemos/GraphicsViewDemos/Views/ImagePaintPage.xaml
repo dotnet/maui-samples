@@ -1,15 +1,25 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
              x:Class="GraphicsViewDemos.Views.ImagePaintPage"
-             Title="Image paint demo">
+             Title="Image paint">
     <ContentPage.Resources>
         <drawables:ImagePaintDrawable x:Key="drawable" />
     </ContentPage.Resources>
-    <VerticalStackLayout Margin="15">
-        <GraphicsView Drawable="{StaticResource drawable}"
-                      HeightRequest="500"
-                      WidthRequest="400" />
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="16">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Paint" Style="{StaticResource Eyebrow}" />
+                <Label Text="Image paint" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="An ImagePaint fills a shape with a repeating image. This rectangle is tiled with a copy of the .NET bot image that is downsized to 100 pixels wide." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Artboard}">
+                <GraphicsView Drawable="{StaticResource drawable}"
+                              HeightRequest="500" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
