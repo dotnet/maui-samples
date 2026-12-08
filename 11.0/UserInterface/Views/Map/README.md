@@ -1,6 +1,6 @@
 ---
 name: .NET MAUI - Map Features
-description: Demonstrates Maps features in .NET MAUI 11, including pin clustering, custom pin icons, overlay click events, long press to drop pins, and MapElement visibility toggling.
+description: Shows the .NET MAUI Map control, with map types, pins, shapes, and geocoding, plus .NET 11 pin clustering, custom pin icons, and map events.
 page_type: sample
 languages:
 - csharp
@@ -12,20 +12,24 @@ urlFragment: userinterface-map-features
 
 # Map
 
+These .NET Multi-platform App UI (.NET MAUI) samples show the `Map` control: map types, regions, pins, shapes, and geocoding, plus the Map features that are new in .NET 11, such as pin clustering and custom pin icons.
+
 > [!IMPORTANT]
 > On Android and Windows, the map stays blank until you add a map API key. This is how Google Maps and Azure Maps work, not a .NET MAUI issue. See [Before you run](#before-you-run).
 
-These samples show the .NET Multi-platform App UI (.NET MAUI) `Map` control. [WorkingWithMaps](MapDemo/WorkingWithMaps) covers map types, regions, map properties, pins, data-bound pins, polygons, polylines, and circles, plus geocoding and opening the platform's Maps app, with XAML and C# versions of most demos.
+![The WorkingWithMaps home page, the Pins and Polygons and polylines pages, and the MapClustering page on iOS, in the light theme on the left and the dark theme on the right](images/map-hero.png)
 
-[MapClustering](MapClustering) shows the Map features that are new in .NET 11: pin clustering, custom pin icons, long press to drop pins, tappable overlays, and toggling overlay visibility. The screenshots below follow your GitHub theme.
+## What's in the sample
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/map-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/map-light.png">
-  <img alt="The WorkingWithMaps home page, map demo pages, and the MapClustering page on iOS" src="images/map-light.png">
-</picture>
-
-For more information about this sample, see [Map](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map).
+- **[WorkingWithMaps](MapDemo/WorkingWithMaps)**: map types, regions, map properties, pins, data-bound pins, polygons, polylines, and circles, plus geocoding and opening the platform's Maps app. Most demos have a XAML and a C# version.
+- **[MapClustering](MapClustering)**: the Map features that are new in .NET 11:
+  - **Pin clustering**: set `Map.IsClusteringEnabled` to group nearby pins into cluster markers, with `Pin.ClusteringIdentifier` for separate clustering groups.
+  - **Cluster tap handling**: handle the `Map.ClusterClicked` event to display cluster details.
+  - **Custom pin icons**: set `Pin.ImageSource` to use any image as a pin marker.
+  - **Long press to drop pins**: handle the `Map.MapLongClicked` event to add pins interactively.
+  - **Overlay click events**: handle `Circle.CircleClicked` and `Polygon.PolygonClicked` to respond to overlay taps.
+  - **Overlay visibility and layering**: toggle `MapElement.IsVisible` to show or hide overlays without removing them, and set `MapElement.ZIndex` to control their draw order.
+  - **Animated map navigation**: call `Map.MoveToRegion` with `MapSpan.FromCenterAndRadius` for smooth camera transitions.
 
 ## Before you run
 
@@ -39,11 +43,7 @@ The `Map` control uses each platform's own maps. Google Maps on Android and Azur
 
 Until you add a key, the apps show a notice on the map that explains what's missing. The notice only appears on Android and Windows, and goes away once the app finds your key.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/map-key-notice-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/map-key-notice-light.png">
-  <img alt="The API key notice on the WorkingWithMaps home page, the Map types page, and the MapClustering page on Android" src="images/map-key-notice-light.png">
-</picture>
+![The API key notice on the WorkingWithMaps home page, the Map types page, and the MapClustering page on Android, in the light theme on the left and the dark theme on the right](images/map-key-notice-hero.png)
 
 Each app has its own key placeholders, so add your keys to WorkingWithMaps and MapClustering separately. Don't commit your keys to source control.
 
@@ -79,18 +79,26 @@ No key or extra setup is needed.
 
 For more information, see [Platform configuration](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map#platform-configuration) in the .NET MAUI Map documentation.
 
-## MapClustering features
+## Run the sample
 
-- **Pin clustering**: set `Map.IsClusteringEnabled` to group nearby pins into cluster markers, with `Pin.ClusteringIdentifier` for separate clustering groups.
-- **Cluster tap handling**: handle the `Map.ClusterClicked` event to display cluster details.
-- **Custom pin icons**: set `Pin.ImageSource` to use any image as a pin marker.
-- **Long press to drop pins**: handle the `Map.MapLongClicked` event to add pins interactively.
-- **Overlay click events**: handle `Circle.CircleClicked` and `Polygon.PolygonClicked` to respond to overlay taps.
-- **Overlay visibility and layering**: toggle `MapElement.IsVisible` to show or hide overlays without removing them, and set `MapElement.ZIndex` to control their draw order.
-- **Animated map navigation**: call `Map.MoveToRegion` with `MapSpan.FromCenterAndRadius` for smooth camera transitions.
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Add your map API keys as described in [Before you run](#before-you-run).
+1. Open `MapDemo/WorkingWithMaps.sln` or `MapClustering.sln` in Visual Studio or Visual Studio Code, or run an app from this folder:
+
+   ```bash
+   dotnet build MapDemo/WorkingWithMaps/WorkingWithMaps.csproj -t:Run -f net11.0-android
+   dotnet build MapClustering/MapClustering.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
 
 ## Styling and assets
 
 - `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` in each app define the colors and styles, in light and dark pairs.
 - The apps use the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
 - The MapClustering custom pin icons are [3D Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License). The license file is in `Resources/Images/Emoji`.
+
+## Learn more
+
+- [Map](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map)
+- [Map platform configuration](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map#platform-configuration)
