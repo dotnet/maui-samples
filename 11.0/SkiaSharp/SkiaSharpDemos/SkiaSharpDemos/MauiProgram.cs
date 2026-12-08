@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace SkiaSharpDemos;
@@ -13,8 +13,11 @@ public static class MauiProgram
 			.UseSkiaSharp()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				fonts.AddFont("Inter-Regular.ttf", "InterRegular");
+				fonts.AddFont("Inter-Medium.ttf", "InterMedium");
+				fonts.AddFont("Inter-SemiBold.ttf", "InterSemiBold");
+				fonts.AddFont("Inter-Bold.ttf", "InterBold");
+				fonts.AddFont("MaterialIconsRound-Regular.otf", "MaterialIcons");
 			});
 
 #if DEBUG
@@ -24,4 +27,3 @@ public static class MauiProgram
 		return builder.Build();
 	}
 }
-

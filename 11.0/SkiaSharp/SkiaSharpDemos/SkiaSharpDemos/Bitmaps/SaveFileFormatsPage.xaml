@@ -19,16 +19,16 @@
             </Picker.ItemsSource>
         </Picker>
         <Slider x:Name="qualitySlider" Grid.Row="2" Maximum="100" Value="50"/>
-        <Label x:DataType="Slider" Text="{Binding Source={x:Reference qualitySlider},                               Path=Value,                               StringFormat='Quality = {0:F0}'}" HorizontalTextAlignment="Center"/>
-        <HorizontalStackLayout Grid.Row="3">
+        <Label x:DataType="Slider" Grid.Row="3" Text="{Binding Source={x:Reference qualitySlider},                               Path=Value,                               StringFormat='Quality = {0:F0}'}" HorizontalTextAlignment="Center"/>
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,*">
             <Label Text="Folder Name: " VerticalOptions="Center"/>
-            <Entry x:Name="folderNameEntry" Text="SaveFileFormats" HorizontalOptions="Fill"/>
-        </HorizontalStackLayout>
-        <HorizontalStackLayout Grid.Row="4">
+            <Entry x:Name="folderNameEntry" Grid.Column="1" Text="SaveFileFormats"/>
+        </Grid>
+        <Grid Grid.Row="5" ColumnDefinitions="Auto,*">
             <Label Text="File Name: " VerticalOptions="Center"/>
-            <Entry x:Name="fileNameEntry" Text="Sample.xxx" HorizontalOptions="Fill"/>
-        </HorizontalStackLayout>
-        <Button Grid.Row="5" Text="Save" Clicked="OnButtonClicked">
+            <Entry x:Name="fileNameEntry" Grid.Column="1" Text="Sample.xxx"/>
+        </Grid>
+        <Button Grid.Row="6" Text="Save" Clicked="OnButtonClicked">
             <!--<Button.Triggers>
                 <DataTrigger TargetType="Button"
                              Binding="{Binding Source={x:Reference formatPicker},
@@ -44,6 +44,6 @@
                 </DataTrigger>
             </Button.Triggers>-->
         </Button>
-        <Label x:Name="statusLabel" Grid.Row="6" Text="OK" Margin="10, 0"/>
+        <Label x:Name="statusLabel" Grid.Row="7" Text="OK" Margin="10, 0"/>
     </Grid>
 </ContentPage>
