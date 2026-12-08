@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Tilt Maze colors: a wooden labyrinth game with a glossy red marble.
+    Birch with walnut walls by day, walnut with honey-colored walls in dark mode.
+    Styles.xaml and MainPage.xaml.cs combine each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Table -->
+    <Color x:Key="TableTopLight">#F3ECE1</Color>
+    <Color x:Key="TableBottomLight">#E4D7C3</Color>
+    <Color x:Key="TableTopDark">#1A1511</Color>
+    <Color x:Key="TableBottomDark">#0F0C09</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkLight">#3A2616</Color>
+    <Color x:Key="InkDark">#F4E7D3</Color>
+    <Color x:Key="InkSecondaryLight">#7A644E</Color>
+    <Color x:Key="InkSecondaryDark">#AE9C86</Color>
+
+    <!-- The game: frame, board, and walls -->
+    <Color x:Key="FrameLight">#7A4A26</Color>
+    <Color x:Key="FrameDark">#7D5632</Color>
+    <Color x:Key="BoardTopLight">#EED6AA</Color>
+    <Color x:Key="BoardBottomLight">#DDBD86</Color>
+    <Color x:Key="BoardTopDark">#4D3420</Color>
+    <Color x:Key="BoardBottomDark">#3B2716</Color>
+    <Color x:Key="WallLight">#8A5630</Color>
+    <Color x:Key="WallDark">#B8834E</Color>
+
+    <!-- The marble and the hole -->
+    <Color x:Key="Ball">#D3302A</Color>
+    <Color x:Key="BallShine">#FFC2B8</Color>
+    <Color x:Key="Hole">#080402</Color>
+    <Color x:Key="HoleRim">#2E1C0E</Color>
+
+</ResourceDictionary>

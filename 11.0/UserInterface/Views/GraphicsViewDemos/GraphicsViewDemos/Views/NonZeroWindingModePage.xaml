@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
+             x:Class="GraphicsViewDemos.Views.NonZeroWindingModePage"
+             Title="Non zero">
+    <ContentPage.Resources>
+        <drawables:NonZeroWindingModeDrawable x:Key="drawable" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="16">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Winding modes" Style="{StaticResource Eyebrow}" />
+                <Label Text="Non zero" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="FillPath uses WindingMode.NonZero by default. It fills every area that the path winds around a nonzero number of times, including the center of the star." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Artboard}">
+                <GraphicsView Drawable="{StaticResource drawable}"
+                              HeightRequest="500" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

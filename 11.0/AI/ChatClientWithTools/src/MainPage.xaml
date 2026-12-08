@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/maui/global"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ChatClientWithTools.MainPage"
+             xmlns:vm="clr-namespace:ChatClientWithTools.ViewModels"
+             xmlns:models="clr-namespace:ChatClientWithTools.Models"
+             x:DataType="vm:ChatViewModel"
+             Title="Chat with Tools"
+             SafeAreaEdges="All">
+
+    <ContentPage.Resources>
+        <ToolIconConverter x:Key="ToolIcon" />
+        <WeatherIconConverter x:Key="WeatherIcon" />
+        <BytesToTextConverter x:Key="BytesToText" />
+        <WeatherLocationConverter x:Key="WeatherLocation" />
+
+        <DataTemplate x:Key="UserMessageTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="64,0,16,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource UserBubble}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Text}"
+                               Style="{StaticResource UserMessageText}" />
+                        <Label Text="{Binding Timestamp, StringFormat='{0:t}'}"
+                               Style="{StaticResource UserTimestamp}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="AssistantMessageTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="16,0,48,0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource Avatar}"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Image Source="robot.png" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource AssistantBubble}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Text}"
+                               Style="{StaticResource MessageText}" />
+                        <Label Text="{Binding Timestamp, StringFormat='{0:t}'}"
+                               Style="{StaticResource Timestamp}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Shown for the "Thinking..." placeholder message while the model (and its tools) work -->
+        <DataTemplate x:Key="TypingTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="16,0,48,0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource Avatar}"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Image Source="robot.png" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource AssistantBubble}"
+                        Padding="18,10">
+                    <HorizontalStackLayout Spacing="10">
+                        <TypingIndicator />
+                        <Label Text="Thinking…"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ErrorMessageTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="16,0,48,0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource Avatar}"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Image Source="robot.png" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource ErrorBubble}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="8">
+                        <Label Text="{x:Static MaterialIcons.ErrorOutline}"
+                               Style="{StaticResource Icon}"
+                               FontSize="20"
+                               VerticalOptions="Start"
+                               TextColor="{AppThemeBinding Light={StaticResource OnErrorContainerLight}, Dark={StaticResource OnErrorContainerDark}}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Text}"
+                               Style="{StaticResource ErrorMessageText}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- A function call the model made, such as get_weather(location: Seattle) -->
+        <DataTemplate x:Key="ToolCallTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolChip}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="8">
+                        <Image Source="{Binding ToolName, Converter={StaticResource ToolIcon}}"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               FontSize="13"
+                               VerticalOptions="Center"
+                               LineBreakMode="WordWrap">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Called "
+                                          TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                    <Span Text="{Binding ToolName}"
+                                          FontFamily="InterSemiBold"
+                                          TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                    <Span Text="{Binding Text, StringFormat='({0})'}"
+                                          TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- get_weather result -->
+        <DataTemplate x:Key="WeatherTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolCard}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Weather"
+                               Style="{StaticResource SectionHeader}" />
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding AsWeatherResult.Location, Converter={StaticResource WeatherLocation}}"
+                                       Style="{StaticResource Headline}" />
+                                <!-- WeatherTool returned fallback data instead of live weather -->
+                                <Border Style="{StaticResource SampleBadge}"
+                                        Margin="0,2,0,4"
+                                        IsVisible="{Binding AsWeatherResult.Location, Converter={StaticResource WeatherLocation}, ConverterParameter=IsSample}">
+                                    <Label Text="{Binding AsWeatherResult.Location, Converter={StaticResource WeatherLocation}, ConverterParameter=Badge}"
+                                           Style="{StaticResource SampleBadgeText}" />
+                                </Border>
+                                <Label Style="{StaticResource ToolValue}">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0:F0}{1}">
+                                            <Binding Path="AsWeatherResult.Temperature" />
+                                            <Binding Path="AsWeatherResult.TemperatureUnit" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding AsWeatherResult.Description}"
+                                       Style="{StaticResource BodySecondary}" />
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1"
+                                   Source="{Binding AsWeatherResult.Condition, Converter={StaticResource WeatherIcon}}"
+                                   WidthRequest="72"
+                                   HeightRequest="72"
+                                   VerticalOptions="Center"
+                                   SemanticProperties.Description="{Binding AsWeatherResult.Condition}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="10">
+                            <Border Style="{StaticResource StatTile}">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="8">
+                                    <Label Text="{x:Static MaterialIcons.WaterDrop}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="20"
+                                           TextColor="{StaticResource Sky}" />
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="Humidity"
+                                               Style="{StaticResource Caption}" />
+                                        <Label Text="{Binding AsWeatherResult.Humidity, StringFormat='{0:F0}%'}"
+                                               Style="{StaticResource StatValue}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Column="1"
+                                    Style="{StaticResource StatTile}">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="8">
+                                    <Label Text="{x:Static MaterialIcons.Air}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="20"
+                                           TextColor="{StaticResource Teal}" />
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="Wind"
+                                               Style="{StaticResource Caption}" />
+                                        <!-- WeatherTool requests imperial units (mph) for Fahrenheit, and metric or standard units (m/s) otherwise -->
+                                        <Label Text="{Binding AsWeatherResult.WindSpeed, StringFormat='{0:F1} m/s'}"
+                                               Style="{StaticResource StatValue}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding AsWeatherResult.TemperatureUnit}"
+                                                             Value="°F">
+                                                    <Setter Property="Text"
+                                                            Value="{Binding AsWeatherResult.WindSpeed, StringFormat='{0:F1} mph'}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- calculate result -->
+        <DataTemplate x:Key="CalculatorTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolCard}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Calculator"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Label Text="{Binding AsCalculationResult.Expression}"
+                                   Style="{StaticResource BodySecondary}"
+                                   Margin="0,6,0,0" />
+                            <Label Text="{Binding AsCalculationResult.Result, StringFormat='= {0}'}"
+                                   Style="{StaticResource ToolValue}" />
+                            <Label Text="{Binding AsCalculationResult.Steps}"
+                                   Style="{StaticResource Caption}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding AsCalculationResult.Steps}"
+                                                 Value="{x:Null}">
+                                        <Setter Property="IsVisible"
+                                                Value="False" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding AsCalculationResult.Steps}"
+                                                 Value="">
+                                        <Setter Property="IsVisible"
+                                                Value="False" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                        <Image Grid.Column="1"
+                               Source="abacus.png"
+                               WidthRequest="48"
+                               HeightRequest="48"
+                               VerticalOptions="Start" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- list_files result -->
+        <DataTemplate x:Key="FileListTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Files"
+                                       Style="{StaticResource SectionHeader}" />
+                                <Label Text="{Binding AsFileListResult.Path}"
+                                       Style="{StaticResource Caption}"
+                                       LineBreakMode="MiddleTruncation" />
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1"
+                                   Source="file_folder.png"
+                                   WidthRequest="40"
+                                   HeightRequest="40"
+                                   VerticalOptions="Start" />
+                        </Grid>
+                        <VerticalStackLayout Spacing="2"
+                                             BindableLayout.ItemsSource="{Binding AsFileListResult.Files}">
+                            <BindableLayout.EmptyView>
+                                <Label Text="No files or folders found here."
+                                       Style="{StaticResource Caption}" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:FileListResult+FileInfo">
+                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                          ColumnSpacing="10"
+                                          Padding="0,4">
+                                        <Label Text="{x:Static MaterialIcons.Description}"
+                                               Style="{StaticResource Icon}"
+                                               FontSize="20"
+                                               TextColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding IsDirectory}"
+                                                             Value="True">
+                                                    <Setter Property="Text"
+                                                            Value="{x:Static MaterialIcons.Folder}" />
+                                                    <Setter Property="TextColor"
+                                                            Value="{StaticResource Amber}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Name}"
+                                               FontSize="15"
+                                               VerticalOptions="Center"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="2"
+                                               Text="{Binding Size, Converter={StaticResource BytesToText}}"
+                                               Style="{StaticResource Caption}"
+                                               VerticalOptions="Center">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label"
+                                                             Binding="{Binding IsDirectory}"
+                                                             Value="True">
+                                                    <Setter Property="IsVisible"
+                                                            Value="False" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- get_system_info result -->
+        <DataTemplate x:Key="SystemInfoTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolCard}">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="System info"
+                                       Style="{StaticResource SectionHeader}" />
+                                <Label Text="{Binding AsSystemInfoResult.DeviceName}"
+                                       Style="{StaticResource Headline}" />
+                                <Label Style="{StaticResource Caption}">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} {1}">
+                                            <Binding Path="AsSystemInfoResult.Platform" />
+                                            <Binding Path="AsSystemInfoResult.Version" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1"
+                                   Source="battery.png"
+                                   WidthRequest="40"
+                                   HeightRequest="40"
+                                   VerticalOptions="Start" />
+                        </Grid>
+                        <Border Style="{StaticResource StatTile}">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="10">
+                                <Label Text="{x:Static MaterialIcons.BatteryFull}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="20"
+                                       TextColor="{StaticResource Green}" />
+                                <Label Grid.Column="1"
+                                       Text="Battery"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource StatValue}"
+                                       VerticalOptions="Center">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0:F0}% · {1}">
+                                            <Binding Path="AsSystemInfoResult.BatteryLevel" />
+                                            <Binding Path="AsSystemInfoResult.BatteryState" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource StatTile}">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="10">
+                                <Label Text="{x:Static MaterialIcons.Storage}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="20"
+                                       TextColor="{StaticResource Blue}" />
+                                <Label Grid.Column="1"
+                                       Text="Storage free"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource StatValue}"
+                                       VerticalOptions="Center">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} of {1}">
+                                            <Binding Path="AsSystemInfoResult.AvailableStorage"
+                                                     Converter="{StaticResource BytesToText}" />
+                                            <Binding Path="AsSystemInfoResult.TotalStorage"
+                                                     Converter="{StaticResource BytesToText}" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource StatTile}">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="10">
+                                <Label Text="{x:Static MaterialIcons.Memory}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="20"
+                                       TextColor="{StaticResource Violet}" />
+                                <Label Grid.Column="1"
+                                       Text="Memory free"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource StatValue}"
+                                       VerticalOptions="Center">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} of {1}">
+                                            <Binding Path="AsSystemInfoResult.AvailableMemory"
+                                                     Converter="{StaticResource BytesToText}" />
+                                            <Binding Path="AsSystemInfoResult.TotalMemory"
+                                                     Converter="{StaticResource BytesToText}" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- set_timer result -->
+        <DataTemplate x:Key="TimerTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolCard}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Timer"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Label Text="{Binding AsTimerResult.Title}"
+                                   Style="{StaticResource Headline}"
+                                   Margin="0,6,0,0" />
+                            <Label Text="{Binding AsTimerResult.DurationMinutes, StringFormat='{0} min'}"
+                                   Style="{StaticResource ToolValue}" />
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="{x:Static MaterialIcons.Schedule}"
+                                       Style="{StaticResource Icon}"
+                                       FontSize="16"
+                                       TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                                <Label Text="{Binding AsTimerResult.EndTime, StringFormat='Ends at {0:t}'}"
+                                       Style="{StaticResource Caption}"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <Image Grid.Column="1"
+                               Source="timer_clock.png"
+                               WidthRequest="56"
+                               HeightRequest="56"
+                               VerticalOptions="Start" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Any other tool result (for example, an error returned by a tool) -->
+        <DataTemplate x:Key="ToolResultTemplate"
+                      x:DataType="models:ChatMessage">
+            <Grid Padding="62,0,48,0"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Border Style="{StaticResource ToolCard}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <Image Source="{Binding ToolName, Converter={StaticResource ToolIcon}}"
+                               WidthRequest="32"
+                               HeightRequest="32"
+                               VerticalOptions="Start" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="4">
+                            <Label Text="{Binding ToolName}"
+                                   Style="{StaticResource SectionHeader}" />
+                            <Label Text="{Binding Text}"
+                                   Style="{StaticResource BodySecondary}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <ChatMessageTemplateSelector x:Key="MessageTemplateSelector"
+                                     UserTemplate="{StaticResource UserMessageTemplate}"
+                                     AssistantTemplate="{StaticResource AssistantMessageTemplate}"
+                                     TypingTemplate="{StaticResource TypingTemplate}"
+                                     ErrorTemplate="{StaticResource ErrorMessageTemplate}"
+                                     ToolCallTemplate="{StaticResource ToolCallTemplate}"
+                                     WeatherTemplate="{StaticResource WeatherTemplate}"
+                                     CalculatorTemplate="{StaticResource CalculatorTemplate}"
+                                     FileListTemplate="{StaticResource FileListTemplate}"
+                                     SystemInfoTemplate="{StaticResource SystemInfoTemplate}"
+                                     TimerTemplate="{StaticResource TimerTemplate}"
+                                     ToolResultTemplate="{StaticResource ToolResultTemplate}"
+                                     TypingText="🤔 Thinking..." />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+        <!-- Header -->
+        <Grid Padding="16,10"
+              ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="12"
+              MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+            <Border Style="{StaticResource Avatar}"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    StrokeShape="RoundRectangle 20"
+                    VerticalOptions="Center"
+                    AutomationProperties.IsInAccessibleTree="False">
+                <Image Source="robot.png" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="2"
+                                 VerticalOptions="Center">
+                <Label Text="Chat with Tools"
+                       Style="{StaticResource ChatTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <HorizontalStackLayout Spacing="6">
+                    <Ellipse Style="{StaticResource StatusDot}">
+                        <Ellipse.Triggers>
+                            <DataTrigger TargetType="Ellipse"
+                                         Binding="{Binding IsConfigured}"
+                                         Value="False">
+                                <Setter Property="Fill"
+                                        Value="{StaticResource Amber}" />
+                            </DataTrigger>
+                        </Ellipse.Triggers>
+                    </Ellipse>
+                    <Label Text="Azure OpenAI · 5 tools"
+                           Style="{StaticResource ChatSubtitle}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding IsConfigured}"
+                                         Value="False">
+                                <Setter Property="Text"
+                                        Value="Not configured" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+            <!-- Clears the conversation and brings back the sample prompts -->
+            <Button Grid.Column="2"
+                    Text="Clear"
+                    Style="{StaticResource ChipButton}"
+                    Command="{Binding ClearChatCommand}"
+                    VerticalOptions="Center">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="MaterialIcons"
+                                     Glyph="{x:Static MaterialIcons.DeleteSweep}"
+                                     Size="18"
+                                     Color="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                </Button.ImageSource>
+                <Button.Triggers>
+                    <DataTrigger TargetType="Button"
+                                 Binding="{Binding Messages.Count}"
+                                 Value="0">
+                        <Setter Property="IsVisible"
+                                Value="False" />
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
+        </Grid>
+
+        <BoxView Grid.Row="1"
+                 Style="{StaticResource HeaderDivider}" />
+
+        <!-- Setup note, shown whenever no IChatClient is registered -->
+        <Border Grid.Row="2"
+                Style="{StaticResource SetupBanner}"
+                IsVisible="False">
+            <Border.Triggers>
+                <DataTrigger TargetType="Border"
+                             Binding="{Binding IsConfigured}"
+                             Value="False">
+                    <Setter Property="IsVisible"
+                            Value="True" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Grid Padding="16,8"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10"
+                  MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+                <Image Source="key.png"
+                       WidthRequest="22"
+                       HeightRequest="22"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource SetupBannerText}">
+                    <Label.Text>
+                        <OnPlatform x:TypeArguments="x:String"
+                                    Default="Chat isn't set up on this platform. This sample talks to Azure OpenAI on Windows and Mac Catalyst, with AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY set.">
+                            <On Platform="WinUI, MacCatalyst"
+                                Value="Chat isn't set up. Set AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY (and optionally AZURE_OPENAI_MODEL), then restart the app." />
+                        </OnPlatform>
+                    </Label.Text>
+                </Label>
+            </Grid>
+        </Border>
+
+        <!-- Chat messages -->
+        <CollectionView Grid.Row="3"
+                        x:Name="MessagesView"
+                        ItemsSource="{Binding Messages}"
+                        ItemTemplate="{StaticResource MessageTemplateSelector}"
+                        ItemsUpdatingScrollMode="KeepLastItemInView"
+                        Background="Transparent"
+                        SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <ContentView HeightRequest="12" />
+            </CollectionView.Header>
+            <CollectionView.Footer>
+                <ContentView HeightRequest="12" />
+            </CollectionView.Footer>
+
+            <!-- Empty view with tool-specific sample prompts -->
+            <CollectionView.EmptyView>
+                <ScrollView>
+                    <VerticalStackLayout Padding="20,12,20,24"
+                                         Spacing="12"
+                                         MaximumWidthRequest="640">
+                        <Grid HorizontalOptions="Center"
+                              AutomationProperties.IsInAccessibleTree="False">
+                            <Border Style="{StaticResource HeroAvatar}">
+                                <Image Source="robot.png" />
+                            </Border>
+                            <Border Style="{StaticResource EmojiTile}"
+                                    WidthRequest="34"
+                                    HeightRequest="34"
+                                    Padding="6"
+                                    StrokeShape="RoundRectangle 17"
+                                    StrokeThickness="3"
+                                    Stroke="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}"
+                                    Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="End">
+                                <Image Source="hammer_and_wrench.png" />
+                            </Border>
+                        </Grid>
+                        <Label Text="AI Chat with Tools"
+                               Style="{StaticResource Title1}"
+                               Margin="0,4,0,0"
+                               HorizontalTextAlignment="Center"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="The model can call .NET functions to check the weather, do math, list files, read system info, and set timers."
+                               Style="{StaticResource Lead}"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="Try a tool"
+                               Style="{StaticResource SectionHeader}"
+                               Margin="4,12,0,0" />
+
+                        <!-- Weather Tool Examples -->
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="sun_behind_cloud.png" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center">
+                                        <Label Text="Weather"
+                                               Style="{StaticResource Headline}" />
+                                        <Label Text="get_weather"
+                                               Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <FlexLayout Direction="Row"
+                                            Wrap="Wrap"
+                                            AlignItems="Start"
+                                            Margin="-4">
+                                    <Button Text="What's the weather in Seattle?"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="What's the weather in Seattle?" />
+                                    <Button Text="Check the weather in Tokyo and London"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="Check the current weather in Tokyo and London" />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Calculator Tool Examples -->
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="abacus.png" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center">
+                                        <Label Text="Calculator"
+                                               Style="{StaticResource Headline}" />
+                                        <Label Text="calculate"
+                                               Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <FlexLayout Direction="Row"
+                                            Wrap="Wrap"
+                                            AlignItems="Start"
+                                            Margin="-4">
+                                    <Button Text="Calculate 15% tip on $47.50"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="Calculate 15% tip on $47.50" />
+                                    <Button Text="What's 25 × 18 + 150?"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="What's 25 * 18 + 150?" />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- File Operations Examples -->
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="file_folder.png" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center">
+                                        <Label Text="Files"
+                                               Style="{StaticResource Headline}" />
+                                        <Label Text="list_files"
+                                               Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <FlexLayout Direction="Row"
+                                            Wrap="Wrap"
+                                            AlignItems="Start"
+                                            Margin="-4">
+                                    <Button Text="List files in my Documents folder"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="List the files in my Documents folder" />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- System Info Examples -->
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="battery.png" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center">
+                                        <Label Text="System information"
+                                               Style="{StaticResource Headline}" />
+                                        <Label Text="get_system_info"
+                                               Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <FlexLayout Direction="Row"
+                                            Wrap="Wrap"
+                                            AlignItems="Start"
+                                            Margin="-4">
+                                    <Button Text="Show me system battery and storage info"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="Show me current battery level and available storage space" />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Timer Examples -->
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      ColumnSpacing="12">
+                                    <Border Style="{StaticResource EmojiTile}">
+                                        <Image Source="timer_clock.png" />
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center">
+                                        <Label Text="Timers"
+                                               Style="{StaticResource Headline}" />
+                                        <Label Text="set_timer"
+                                               Style="{StaticResource Caption}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <FlexLayout Direction="Row"
+                                            Wrap="Wrap"
+                                            AlignItems="Start"
+                                            Margin="-4">
+                                    <Button Text="Set a 5-minute timer for my coffee"
+                                            Style="{StaticResource PromptChip}"
+                                            Margin="4"
+                                            Command="{Binding SendPromptCommand}"
+                                            CommandParameter="Set a 5-minute timer for my coffee break" />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <BoxView Grid.Row="4"
+                 Style="{StaticResource HeaderDivider}"
+                 VerticalOptions="Start" />
+
+        <!-- Composer: Enter (or the Send key) sends the message -->
+        <Grid Grid.Row="4"
+              Padding="16,10,16,10"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="6"
+              MaximumWidthRequest="{StaticResource ChatMaxWidth}">
+            <Border Style="{StaticResource Composer}">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8">
+                    <Entry x:Name="PromptEditor"
+                           Placeholder="Ask something or try a tool…"
+                           Text="{Binding InputText, Mode=TwoWay}"
+                           Completed="OnCompleted"
+                           TextChanged="OnTextChanged"
+                           Keyboard="Chat"
+                           ReturnType="Send"
+                           MaxLength="4000"
+                           Background="Transparent"
+                           VerticalOptions="Center"
+                           SemanticProperties.Description="Message" />
+                    <Button Grid.Column="1"
+                            Text="{x:Static MaterialIcons.ArrowUpward}"
+                            Style="{StaticResource SendButton}"
+                            Command="{Binding SendCommand}"
+                            SemanticProperties.Description="Send"
+                            ToolTipProperties.Text="Send" />
+                </Grid>
+            </Border>
+            <Label Grid.Row="1"
+                   Text="AI-generated answers can be wrong. Check important information."
+                   Style="{StaticResource ComposerCaption}" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

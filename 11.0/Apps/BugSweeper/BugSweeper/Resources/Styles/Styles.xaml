@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    BugSweeper styles. Fonts (registered in MauiProgram.cs):
+      TitanOne                               - SIL Open Font License 1.1
+      InterRegular, InterSemiBold, InterBold - Inter, SIL Open Font License 1.1
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <LinearGradientBrush x:Key="MeadowLight" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource MeadowTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource MeadowBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="MeadowDark" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource MeadowTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource MeadowBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource MeadowLight}, Dark={StaticResource MeadowDark}}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+    </Style>
+
+    <Style x:Key="AppTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="TitanOne" />
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="Hint" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkSecondaryLight}, Dark={StaticResource InkSecondaryDark}}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="HintEmphasis" TargetType="Label" BasedOn="{StaticResource Hint}">
+        <Setter Property="FontFamily" Value="InterBold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+    </Style>
+
+    <!-- The flag counter and the timer -->
+    <Style x:Key="StatPill" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PillLight}, Dark={StaticResource PillDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Padding" Value="12,6,16,6" />
+        <Setter Property="HeightRequest" Value="40" />
+    </Style>
+
+    <Style x:Key="StatText" TargetType="Label">
+        <Setter Property="FontFamily" Value="TitanOne" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- The garden bed: a wooden frame around the board -->
+    <Style x:Key="BoardFrame" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource FrameLight}, Dark={StaticResource FrameDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Padding" Value="7" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Offset="0,10" Radius="20" Opacity="0.25" />
+        </Setter>
+    </Style>
+
+    <!-- Rounds the corners of the board inside the frame -->
+    <Style x:Key="BoardClip" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 13" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- The animated CONGRATULATIONS! and TOO BAD! letters on a ladybug-red ribbon -->
+    <Style x:Key="Ribbon" TargetType="HorizontalStackLayout">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource AccentLight}, Dark={StaticResource AccentDark}}" />
+        <Setter Property="Padding" Value="10,2" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Margin" Value="0,0,0,110" />
+    </Style>
+
+    <Style x:Key="BannerLetter" TargetType="Label">
+        <Setter Property="FontFamily" Value="TitanOne" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="TextColor" Value="White" />
+    </Style>
+
+    <Style x:Key="PlayAgainButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="TitanOne" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource InkLight}" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="Padding" Value="20,0" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.3" />
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

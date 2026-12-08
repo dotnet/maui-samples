@@ -1,6 +1,6 @@
 ---
 name: .NET MAUI - Map Features
-description: Demonstrates new Maps features in .NET MAUI 11 Preview 3, including pin clustering, custom pin icons, overlay click events, long press to drop pins, and MapElement visibility toggling.
+description: Demonstrates Maps features in .NET MAUI 11, including pin clustering, custom pin icons, overlay click events, long press to drop pins, and MapElement visibility toggling.
 page_type: sample
 languages:
 - csharp
@@ -10,55 +10,38 @@ products:
 urlFragment: userinterface-map-features
 ---
 
-# Map Features
+# Map
 
-This sample demonstrates the Maps features introduced in .NET MAUI 11 for the Map control.
+These samples show the .NET Multi-platform App UI (.NET MAUI) `Map` control. [WorkingWithMaps](MapDemo/WorkingWithMaps) covers map types, regions, map properties, pins, data-bound pins, polygons, polylines, and circles, plus geocoding and opening the platform's Maps app, with XAML and C# versions of most demos.
 
-![.NET MAUI Map with pin clustering](images/clustering.png)
+[MapClustering](MapClustering) shows the Map features that are new in .NET 11: pin clustering, custom pin icons, long press to drop pins, tappable overlays, and toggling overlay visibility. The screenshots below follow your GitHub theme.
 
-## Features
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/map-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/map-light.png">
+  <img alt="The WorkingWithMaps home page, map demo pages, and the MapClustering page on iOS" src="images/map-light.png">
+</picture>
 
-- **Pin clustering** — Set `Map.IsClusteringEnabled` to group nearby pins into cluster markers, with `Pin.ClusteringIdentifier` for separate clustering groups.
-- **Cluster tap handling** — Handle the `Map.ClusterClicked` event to display cluster details or suppress the default zoom behavior.
-- **Custom pin icons** — Use `Pin.ImageSource` to set any image as a pin marker.
-- **Long press to drop pins** — Handle the `Map.MapLongClicked` event to add pins interactively.
-- **Circle and Polygon overlay click events** — Handle `Circle.CircleClicked` and `Polygon.PolygonClicked` to respond to overlay taps.
-- **Overlay visibility** — Toggle `MapElement.IsVisible` to show/hide overlays without removing them.
-- **ZIndex layering** — Control overlay draw order with `MapElement.ZIndex`.
-- **Animated map navigation** — Use `Map.MoveToRegion` with `MapSpan.FromCenterAndRadius` for smooth camera transitions.
+For more information about this sample, see [Map](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map).
 
-## Prerequisites
+## Requirements
 
-- .NET 11 Preview 3 or later
-- .NET MAUI workload installed
-- Android: Google Maps API key configured in `AndroidManifest.xml`
-- iOS/Mac Catalyst: No additional configuration required
+- Android: add your Google Maps API key to `Platforms/Android/AndroidManifest.xml` (replace `INSERT_MAP_API_KEY_HERE`). Without a key, the map is blank.
+- iOS and Mac Catalyst: no additional configuration is required.
+- MapClustering doesn't support Windows yet.
 
-## Build and run
+## MapClustering features
 
-1. Open `MapClustering.sln` in Visual Studio 2022 or later.
-2. For Android, add your Google Maps API key to `Platforms/Android/AndroidManifest.xml`.
-3. Select a target platform and run.
+- **Pin clustering**: set `Map.IsClusteringEnabled` to group nearby pins into cluster markers, with `Pin.ClusteringIdentifier` for separate clustering groups.
+- **Cluster tap handling**: handle the `Map.ClusterClicked` event to display cluster details.
+- **Custom pin icons**: set `Pin.ImageSource` to use any image as a pin marker.
+- **Long press to drop pins**: handle the `Map.MapLongClicked` event to add pins interactively.
+- **Overlay click events**: handle `Circle.CircleClicked` and `Polygon.PolygonClicked` to respond to overlay taps.
+- **Overlay visibility and layering**: toggle `MapElement.IsVisible` to show or hide overlays without removing them, and set `MapElement.ZIndex` to control their draw order.
+- **Animated map navigation**: call `Map.MoveToRegion` with `MapSpan.FromCenterAndRadius` for smooth camera transitions.
 
-## Key APIs
+## Styling and assets
 
-- [`Map.IsClusteringEnabled`](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map)
-- [`Pin.ClusteringIdentifier`](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map)
-- [`Map.ClusterClicked`](https://learn.microsoft.com/dotnet/maui/user-interface/controls/map)
-- `Pin.ImageSource`
-- `Map.MapLongClicked`
-- `Circle.CircleClicked`
-- `Polygon.PolygonClicked`
-- `MapElement.IsVisible`
-- `MapElement.ZIndex`
-- `Map.MoveToRegion`
-- `MapSpan.FromCenterAndRadius`
-
-## Platform support
-
-| Platform | Supported |
-|----------|-----------|
-| Android | ✅ |
-| iOS | ✅ |
-| Mac Catalyst | ✅ |
-| Windows | ❌ Not yet supported |
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` in each app define the colors and styles, in light and dark pairs.
+- The apps use the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
+- The MapClustering custom pin icons are [3D Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License). The license file is in `Resources/Images/Emoji`.

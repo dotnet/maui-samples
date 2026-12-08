@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AbsoluteLayoutDemos.Views.XAML.StylishHeaderDemoPage"
+             Title="Stylish header">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="AbsoluteLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Stylish header" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Each child's AbsoluteLayout.LayoutBounds sets an absolute position and size in device-independent units. The Labels set only a position, so they size themselves." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <AbsoluteLayout Margin="20">
+                <BoxView Color="{StaticResource Violet}"
+                         AbsoluteLayout.LayoutBounds="0, 10, 200, 5" />
+                <BoxView Color="{StaticResource Violet}"
+                         AbsoluteLayout.LayoutBounds="0, 20, 200, 5" />
+                <BoxView Color="{StaticResource Violet}"
+                         AbsoluteLayout.LayoutBounds="10, 0, 5, 65" />
+                <BoxView Color="{StaticResource Violet}"
+                         AbsoluteLayout.LayoutBounds="20, 0, 5, 65" />
+                <Label Text="Stylish Header"
+                       FontSize="24"
+                       FontFamily="InterBold"
+                       AbsoluteLayout.LayoutBounds="30, 25" />
+
+                <Label AbsoluteLayout.LayoutBounds="0, 80">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Although " />
+                            <Span Text="AbsoluteLayout"
+                                  FontAttributes="Italic"
+                                  FontFamily="InterItalic" />
+                            <Span Text=" is usually employed for purposes other than the display of text using " />
+                            <Span Text="Label"
+                                  FontAttributes="Italic"
+                                  FontFamily="InterItalic" />
+                            <Span Text=", obviously it can be used in that way. The text continues to wrap nicely within the bounds of the container and any margin that might be applied." />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </AbsoluteLayout>
+        </Border>
+    </Grid>
+</ContentPage>

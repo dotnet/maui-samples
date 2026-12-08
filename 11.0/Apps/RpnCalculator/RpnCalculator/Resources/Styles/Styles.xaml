@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    RPN Calculator styles. Fonts (registered in MauiProgram.cs):
+      ShareTechMono                          - Share Tech Mono, SIL Open Font License 1.1
+      InterRegular, InterSemiBold, InterBold - Inter, SIL Open Font License 1.1
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <LinearGradientBrush x:Key="BodyLight" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource BodyTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource BodyBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BodyDark" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource BodyTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource BodyBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource BodyLight}, Dark={StaticResource BodyDark}}" />
+    </Style>
+
+    <Style TargetType="Grid">
+        <Setter Property="RowSpacing" Value="8" />
+        <Setter Property="ColumnSpacing" Value="8" />
+    </Style>
+
+    <!-- The LCD display -->
+    <Style x:Key="Display" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DisplayLight}, Dark={StaticResource DisplayDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource DisplayBezelLight}, Dark={StaticResource DisplayBezelDark}}" />
+        <Setter Property="StrokeThickness" Value="6" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="14,8,14,10" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+
+    <Style x:Key="DisplayText" TargetType="Label">
+        <Setter Property="FontFamily" Value="ShareTechMono" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource DisplayInkLight}, Dark={StaticResource DisplayInkDark}}" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="LineBreakMode" Value="HeadTruncation" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+
+    <Style x:Key="DisplayEntry" TargetType="Label" BasedOn="{StaticResource DisplayText}">
+        <Setter Property="FontSize" Value="36" />
+    </Style>
+
+    <Style x:Key="DisplayTag" TargetType="Label">
+        <Setter Property="FontFamily" Value="ShareTechMono" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource DisplayInkDimLight}, Dark={StaticResource DisplayInkDimDark}}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Keys: function keys are the default; digits, operators, ENTER, and clear keys have their own colors. -->
+    <Style x:Key="FunctionKey" TargetType="Button">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FunctionKeyTextLight}, Dark={StaticResource FunctionKeyTextDark}}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource FunctionKeyLight}, Dark={StaticResource FunctionKeyDark}}" />
+        <Setter Property="BorderColor" Value="{StaticResource KeyEdge}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="40" />
+        <Setter Property="MinimumWidthRequest" Value="44" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Offset="0,2" Radius="2" Opacity="0.3" />
+        </Setter>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.5" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Scale" Value="0.94" />
+                            <Setter Property="Opacity" Value="0.85" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button" BasedOn="{StaticResource FunctionKey}" />
+
+    <Style x:Key="DigitKey" TargetType="Button" BasedOn="{StaticResource FunctionKey}">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource DigitKeyTextLight}, Dark={StaticResource DigitKeyTextDark}}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DigitKeyLight}, Dark={StaticResource DigitKeyDark}}" />
+    </Style>
+
+    <Style x:Key="OperatorKey" TargetType="Button" BasedOn="{StaticResource FunctionKey}">
+        <Setter Property="FontFamily" Value="InterBold" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="TextColor" Value="{StaticResource OperatorKeyText}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource OperatorKeyLight}, Dark={StaticResource OperatorKeyDark}}" />
+    </Style>
+
+    <Style x:Key="EnterKey" TargetType="Button" BasedOn="{StaticResource OperatorKey}">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="CharacterSpacing" Value="3" />
+    </Style>
+
+    <Style x:Key="ClearKey" TargetType="Button" BasedOn="{StaticResource FunctionKey}">
+        <Setter Property="FontFamily" Value="InterBold" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource ClearKeyLight}, Dark={StaticResource ClearKeyDark}}" />
+    </Style>
+
+</ResourceDictionary>

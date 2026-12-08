@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:local="clr-namespace:BindableLayoutDemos"
+             xmlns:templates="clr-namespace:BindableLayoutDemos.Templates"
+             xmlns:viewmodels="clr-namespace:BindableLayoutDemos.ViewModels"
+             x:Class="BindableLayoutDemos.Views.UserProfileEmptyViewLoadSimulationPage"
+             Title="Load data later"
+             x:DataType="viewmodels:UserProfileViewModel">
+    <ContentPage.BindingContext>
+        <viewmodels:UserProfileViewModel />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <!-- Global Sizes -->
+        <x:Double x:Key="mediumTextSize">18</x:Double>
+        <x:Double x:Key="smallTextSize">14</x:Double>
+
+        <!-- Explicit Styles -->
+        <Style x:Key="labelHeading" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterSemiBold" />
+            <Setter Property="FontSize" Value="{StaticResource mediumTextSize}" />
+        </Style>
+
+        <!-- 40 tall plus a 10 margin above and below fills the 60 tall bar. -->
+        <Style x:Key="nakedButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="TextColor" Value="{StaticResource White}" />
+            <Setter Property="BorderColor" Value="Transparent" />
+            <Setter Property="BorderWidth" Value="0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="MinimumHeightRequest" Value="40" />
+            <Setter Property="HeightRequest" Value="40" />
+        </Style>
+
+        <DataTemplate x:Key="defaultTemplate"
+                      x:DataType="sys:String">
+            <Label Text="{Binding}"
+                   FontFamily="InterMedium"
+                   FontSize="{StaticResource smallTextSize}"
+                   Margin="0,0,7,0" />
+        </DataTemplate>
+
+        <DataTemplate x:Key="mauiTemplate"
+                      x:DataType="sys:String">
+            <Label FontSize="{StaticResource smallTextSize}"
+                   Margin="0,0,7,0">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="{Binding}"
+                              TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                              FontFamily="InterSemiBold" />
+                        <Span Text="{x:Static local:MaterialIcons.Favorite}"
+                              TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                              FontFamily="MaterialIcons" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </DataTemplate>
+
+        <templates:TechItemTemplateSelector x:Key="TechItemTemplateSelector"
+                                            DefaultTemplate="{StaticResource defaultTemplate}"
+                                            MAUITemplate="{StaticResource mauiTemplate}" />
+    </ContentPage.Resources>
+
+    <!-- The profile screen needs more width than the other layout demos, so the page has less padding. -->
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
+            <Label Text="BindableLayout · EmptyView" Style="{StaticResource Eyebrow}" />
+            <Label Text="Load data later" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="BindableLayout.EmptyView shows until the page sets the achievements, two seconds after it appears." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}"
+                VerticalOptions="Start">
+            <StackLayout>
+                <AbsoluteLayout HeightRequest="60">
+                    <AbsoluteLayout.Background>
+                        <LinearGradientBrush StartPoint="0,0"
+                                             EndPoint="1,1">
+                            <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                            <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                            <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                        </LinearGradientBrush>
+                    </AbsoluteLayout.Background>
+                    <Button Text="Cancel"
+                            Margin="10,10"
+                            Style="{StaticResource nakedButton}" />
+                    <Image AbsoluteLayout.LayoutBounds="0.5, 0.5, 0.36, 0.7"
+                           AbsoluteLayout.LayoutFlags="All"
+                           HeightRequest="36"
+                           Source="office_building.png"
+                           SemanticProperties.Description="Office building" />
+                    <Button Text="Logout"
+                            Margin="10,10"
+                            AbsoluteLayout.LayoutBounds="1, 0, AutoSize, AutoSize"
+                            AbsoluteLayout.LayoutFlags="PositionProportional"
+                            Style="{StaticResource nakedButton}" />
+                </AbsoluteLayout>
+
+                <Label Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                       HeightRequest="22"
+                       Style="{StaticResource SectionHeader}"
+                       FontSize="12"
+                       VerticalTextAlignment="Center"
+                       HorizontalTextAlignment="Center"
+                       Text="PROFILE" />
+
+                <StackLayout Margin="20">
+                    <StackLayout Spacing="20"
+                                 Orientation="Horizontal">
+                        <Image Source="man_technologist.png"
+                               Aspect="AspectFill"
+                               WidthRequest="104"
+                               HeightRequest="104"
+                               Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                            <Image.Clip>
+                                <EllipseGeometry Center="52,52"
+                                                 RadiusX="52"
+                                                 RadiusY="52" />
+                            </Image.Clip>
+                        </Image>
+                        <StackLayout Spacing="5"
+                                     Margin="0,10,0,0">
+                            <Label Text="{Binding UserWithoutAchievements.Username}"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   HeightRequest="40"
+                                   VerticalTextAlignment="Center" />
+                            <Label Text="{Binding UserWithoutAchievements.Email}"
+                                   Style="{StaticResource Caption}"
+                                   FontSize="{StaticResource smallTextSize}" />
+                        </StackLayout>
+                    </StackLayout>
+
+                    <Label Text="Top Followers"
+                           Margin="0,20,0,0"
+                           Style="{StaticResource labelHeading}" />
+                    <StackLayout BindableLayout.ItemsSource="{Binding UserWithoutAchievements.TopFollowers}"
+                                 Orientation="Horizontal"
+                                 Margin="13,10,0,0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="sys:String">
+                                <Image Source="{Binding}"
+                                       Aspect="AspectFill"
+                                       WidthRequest="44"
+                                       HeightRequest="44"
+                                       Margin="10,0,0,0" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </StackLayout>
+
+                    <Label Text="Favorite Tech"
+                           Margin="0,10,0,0"
+                           Style="{StaticResource labelHeading}" />
+                    <StackLayout Orientation="Horizontal"
+                                 BindableLayout.ItemsSource="{Binding UserWithoutAchievements.FavoriteTech}"
+                                 BindableLayout.ItemTemplateSelector="{StaticResource TechItemTemplateSelector}"
+                                 Margin="0,10,0,0" />
+                    <!--<FlexLayout BindableLayout.ItemsSource="{Binding User.FavoriteTech}"
+                                BindableLayout.ItemTemplateSelector="{StaticResource TechItemTemplateSelector}"
+                                Wrap="Wrap"
+                                JustifyContent="Start"
+                                Margin="0,10,0,0" />-->
+                    <Label Text="Achievements"
+                           Margin="0,10,0,0"
+                           Style="{StaticResource labelHeading}" />
+                    <StackLayout BindableLayout.ItemsSource="{Binding UserWithoutAchievements.ObservableAchievements}"
+                                 BindableLayout.EmptyView="No achievements"
+                                 Orientation="Horizontal"
+                                 Margin="0,10,0,0"
+                                 Spacing="20">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="sys:String">
+                                <Border Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        WidthRequest="44"
+                                        HeightRequest="44">
+                                    <Image Source="{Binding}"
+                                           WidthRequest="32"
+                                           HeightRequest="32" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

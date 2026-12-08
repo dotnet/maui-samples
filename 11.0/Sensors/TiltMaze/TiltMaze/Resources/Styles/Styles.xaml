@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Tilt Maze styles. Fonts (registered in MauiProgram.cs):
+      AlfaSlabOne                            - Alfa Slab One, SIL Open Font License 1.1
+      InterRegular, InterSemiBold, InterBold - Inter, SIL Open Font License 1.1
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <LinearGradientBrush x:Key="TableLight" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource TableTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource TableBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="TableDark" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource TableTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource TableBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BoardLight" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource BoardTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource BoardBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BoardDark" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource BoardTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource BoardBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource TableLight}, Dark={StaticResource TableDark}}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+    </Style>
+
+    <Style x:Key="AppTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="AlfaSlabOne" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Subtitle" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkSecondaryLight}, Dark={StaticResource InkSecondaryDark}}" />
+    </Style>
+
+    <!-- The wooden frame around the maze -->
+    <Style x:Key="MazeFrame" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource FrameLight}, Dark={StaticResource FrameDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 22" />
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black" Offset="0,10" Radius="22" Opacity="0.3" />
+        </Setter>
+    </Style>
+
+    <Style x:Key="Board" TargetType="AbsoluteLayout">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource BoardLight}, Dark={StaticResource BoardDark}}" />
+    </Style>
+
+</ResourceDictionary>

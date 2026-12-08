@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    TipCalc styles. Fonts (registered in MauiProgram.cs):
+      Lobster                                - SIL Open Font License 1.1
+      CourierPrime, CourierPrimeBold         - Courier Prime, SIL Open Font License 1.1
+      InterRegular, InterSemiBold, InterBold - Inter, SIL Open Font License 1.1
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <LinearGradientBrush x:Key="CounterLight" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource CounterTopLight}" Offset="0" />
+        <GradientStop Color="{StaticResource CounterBottomLight}" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="CounterDark" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource CounterTopDark}" Offset="0" />
+        <GradientStop Color="{StaticResource CounterBottomDark}" Offset="1" />
+    </LinearGradientBrush>
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource CounterLight}, Dark={StaticResource CounterDark}}" />
+    </Style>
+
+    <!-- Everything on the check is typed in Courier Prime. -->
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="CourierPrime" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AppTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="Lobster" />
+        <Setter Property="FontSize" Value="44" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource RedLight}, Dark={StaticResource RedDark}}" />
+    </Style>
+
+    <Style x:Key="CheckHeading" TargetType="Label">
+        <Setter Property="FontFamily" Value="CourierPrimeBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="CharacterSpacing" Value="3" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Small" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkSecondaryLight}, Dark={StaticResource InkSecondaryDark}}" />
+    </Style>
+
+    <!-- A printed dashed rule across the check -->
+    <Style x:Key="Rule" TargetType="Label" BasedOn="{StaticResource Small}">
+        <Setter Property="Text" Value="- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -" />
+        <Setter Property="LineBreakMode" Value="NoWrap" />
+        <Setter Property="MaxLines" Value="1" />
+    </Style>
+
+    <Style x:Key="Amount" TargetType="Label">
+        <Setter Property="FontFamily" Value="CourierPrimeBold" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+    </Style>
+
+    <Style x:Key="TotalAmount" TargetType="Label" BasedOn="{StaticResource Amount}">
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource RedLight}, Dark={StaticResource RedDark}}" />
+    </Style>
+
+    <!-- The paper check -->
+    <Style x:Key="Check" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PaperLight}, Dark={StaticResource PaperDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 6,6,0,0" />
+        <Setter Property="Padding" Value="20,18,20,6" />
+    </Style>
+
+    <!-- The torn, zigzag bottom edge of the check -->
+    <Style x:Key="TornEdge" TargetType="Path">
+        <Setter Property="Fill" Value="{AppThemeBinding Light={StaticResource PaperLight}, Dark={StaticResource PaperDark}}" />
+        <Setter Property="Aspect" Value="Fill" />
+        <Setter Property="HeightRequest" Value="10" />
+        <Setter Property="Data" Value="M0,0 L240,0 L235,10 L230,0 L225,10 L220,0 L215,10 L210,0 L205,10 L200,0 L195,10 L190,0 L185,10 L180,0 L175,10 L170,0 L165,10 L160,0 L155,10 L150,0 L145,10 L140,0 L135,10 L130,0 L125,10 L120,0 L115,10 L110,0 L105,10 L100,0 L95,10 L90,0 L85,10 L80,0 L75,10 L70,0 L65,10 L60,0 L55,10 L50,0 L45,10 L40,0 L35,10 L30,0 L25,10 L20,0 L15,10 L10,0 L5,10 L0,0 Z" />
+    </Style>
+
+    <Style x:Key="Field" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource FieldLight}, Dark={StaticResource FieldDark}}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="WidthRequest" Value="165" />
+        <Setter Property="HorizontalOptions" Value="End" />
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="FontFamily" Value="CourierPrimeBold" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource InkSecondaryLight}, Dark={StaticResource InkSecondaryDark}}" />
+    </Style>
+
+    <Style TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{AppThemeBinding Light={StaticResource RedLight}, Dark={StaticResource RedDark}}" />
+        <Setter Property="MaximumTrackColor" Value="{AppThemeBinding Light={StaticResource TrackLight}, Dark={StaticResource TrackDark}}" />
+        <Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource RedLight}, Dark={StaticResource RedDark}}" />
+    </Style>
+
+</ResourceDictionary>

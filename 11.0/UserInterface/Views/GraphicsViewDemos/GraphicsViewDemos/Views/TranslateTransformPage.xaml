@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
+             x:Class="GraphicsViewDemos.Views.TranslateTransformPage"
+             Title="Translate">
+    <ContentPage.Resources>
+        <drawables:TranslateTransformDrawable x:Key="drawable" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="16">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Transforms" Style="{StaticResource Eyebrow}" />
+                <Label Text="Translate" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="canvas.Translate moves the origin. The star path is centered on (0, 0), so Translate(150, 150) moves it into view." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Artboard}">
+                <GraphicsView Drawable="{StaticResource drawable}"
+                              HeightRequest="500" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

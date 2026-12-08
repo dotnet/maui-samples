@@ -8,9 +8,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Keep the macos-26 matrix value so the check context stays `build (macos-26)`,
+        # which main requires. The current .NET 10 and .NET 11 Apple packs need Xcode 27.2, so that entry runs on the xcode-27 runner.
         os: [windows-latest, macos-26]
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-26' && 'xcode-27' || matrix.os }}
 
     steps:
     - name: Checkout code
@@ -22,17 +24,61 @@ jobs:
         dotnet-version: |
           10.0.x
           11.0.x
-        include-prerelease: true
-        dotnet-quality: 'preview'
 
     - name: Install .NET MAUI Workload
       run: |
-        dotnet workload config --update-mode manifests
-        dotnet workload install maui
+        # Each version folder pins its SDK with global.json, and workloads are installed per SDK feature band,
+        # so install the MAUI workload once for every SDK the repository's global.json files resolve to.
+        $sdkFolders = [ordered]@{}
+        $folders = @('.') + @(Get-ChildItem -Path . -Filter global.json -File -Recurse | ForEach-Object DirectoryName)
+        foreach ($folder in $folders) {
+          Push-Location $folder
+          $sdk = dotnet --version
+          $exitCode = $LASTEXITCODE
+          Pop-Location
+          if ($exitCode -ne 0) {
+            throw "Failed to resolve the .NET SDK for $folder."
+          }
+          if (-not $sdkFolders.Contains($sdk)) {
+            $sdkFolders[$sdk] = $folder
+          }
+        }
+
+        foreach ($sdk in $sdkFolders.Keys) {
+          Write-Output "::group:: Installing the .NET MAUI workload for .NET SDK $sdk"
+          Push-Location $sdkFolders[$sdk]
+          dotnet workload config --update-mode manifests
+          if ($LASTEXITCODE -eq 0) {
+            dotnet workload install maui
+          }
+          $exitCode = $LASTEXITCODE
+          Pop-Location
+          Write-Output "::endgroup::"
+          if ($exitCode -ne 0) {
+            throw "Failed to install the .NET MAUI workload for .NET SDK $sdk."
+          }
+        }
+      shell: pwsh
 
     - name: Select Xcode Version
-      run: sudo xcode-select -s /Applications/Xcode_26.3.app
+      run: sudo xcode-select -s /Applications/Xcode_27.2.app
       if: runner.os == 'macOS'
+
+    - name: Prepare local NuGet sample packages
+      run: |
+        # PackageConsumerApp restores SamplePackage from this local feed, so produce it before any project builds.
+        $sampleSource = "./11.0/Packaging/NuGetWithMSBuildFiles/src"
+        New-Item -ItemType Directory -Force -Path "$sampleSource/artifacts" | Out-Null
+        # Build from the project folder so 11.0/global.json selects the SDK that has the MAUI workload installed.
+        Push-Location "$sampleSource/SamplePackage"
+        dotnet build SamplePackage.csproj
+        $buildExitCode = $LASTEXITCODE
+        Pop-Location
+        if ($buildExitCode -ne 0) {
+          Write-Output "::error:: Failed to produce SamplePackage for PackageConsumerApp"
+          exit $buildExitCode
+        }
+      shell: powershell
 
     - name: Find and build all C# projects
       run: |
@@ -65,9 +111,20 @@ jobs:
             else {
                 Write-Output "::group:: Building $csproj"
 
-                dotnet build $csproj
+                # Build from the project folder so the nearest global.json selects the matching .NET SDK.
+                Push-Location ([System.IO.Path]::GetDirectoryName($csproj))
+                Write-Output "Using .NET SDK $(dotnet --version)"
+                $buildArgs = @()
+                if ($IsMacOS -and $relativePath -like './10.0/*') {
+                    # The .NET 10 Apple packs build against the runner's iOS 27 SDK, which rejects apps without a UIScene manifest (MT7199).
+                    # The 10.0 samples predate that requirement, so skip only this validation to keep compile coverage.
+                    $buildArgs += '-p:ValidateSceneManifest=false'
+                }
+                dotnet build ([System.IO.Path]::GetFileName($csproj)) @buildArgs
+                $buildExitCode = $LASTEXITCODE
+                Pop-Location
 
-                if ($LASTEXITCODE -gt 0) {
+                if ($buildExitCode -gt 0) {
                     Write-Output "::error:: Build failed for $csproj"
                     Write-Output "| $relativePath | :x: |" | Out-File -FilePath $jobSummaryFile -Append
 

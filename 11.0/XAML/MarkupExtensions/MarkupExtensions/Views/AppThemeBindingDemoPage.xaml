@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.AppThemeBindingDemoPage"
+             Title="Theme-aware values">
+    <ContentPage.Resources>
+        <Style x:Key="labelStyle"
+               TargetType="Label"
+               BasedOn="{StaticResource Body}">
+            <Setter Property="TextColor"
+                    Value="{AppThemeBinding Black, Light=Blue, Dark=#2DD4BF}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="AppThemeBinding" Style="{StaticResource Eyebrow}" />
+            <Label Text="Theme-aware values" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="AppThemeBinding picks a value for the current system theme. Here it sets each label's TextColor, directly and in a style." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <StackLayout Spacing="16">
+                <Label Text="This text is green in light mode, and red in dark mode."
+                       TextColor="{AppThemeBinding Light=Green, Dark=#F87171}" />
+                <Label Text="This text is black by default, blue in light mode, and teal in dark mode."
+                       Style="{StaticResource labelStyle}" />
+            </StackLayout>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Switch your device between light and dark mode: the colors change right away."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

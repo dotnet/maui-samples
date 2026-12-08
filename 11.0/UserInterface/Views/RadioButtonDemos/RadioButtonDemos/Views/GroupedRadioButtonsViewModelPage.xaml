@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:RadioButtonDemos"
+             x:Class="RadioButtonDemos.GroupedRadioButtonsViewModelPage"
+             Title="Bind the selection"
+             x:DataType="local:AnimalViewModel">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Grouping" Style="{StaticResource Eyebrow}" />
+                <Label Text="Bind the selection" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="RadioButtonGroup.GroupName and RadioButtonGroup.SelectedValue are bound to a view model. Checking a RadioButton sets Selection to its Value, with no event handlers." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout RadioButtonGroup.GroupName="{Binding GroupName}"
+                                     RadioButtonGroup.SelectedValue="{Binding Selection}">
+                    <Label Text="What's your favorite animal?"
+                           Style="{StaticResource Headline}" />
+                    <RadioButton Content="Cat"
+                                 Value="Cat" />
+                    <RadioButton Content="Dog"
+                                 Value="Dog" />
+                    <RadioButton Content="Elephant"
+                                 Value="Elephant" />
+                    <RadioButton Content="Monkey"
+                                 Value="Monkey"/>
+                    <Border Style="{StaticResource Result}"
+                            Margin="0,12,0,0">
+                        <Label x:Name="animalLabel"
+                               Style="{StaticResource ResultLabel}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="You have chosen: " />
+                                    <Span Text="{Binding Selection}"
+                                          FontFamily="InterBold" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

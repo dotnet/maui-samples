@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    RPN Calculator colors: a vintage scientific calculator. A brushed champagne
+    body with a green LCD by day, a charcoal body with a glowing display by night.
+    Styles.xaml combines each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Calculator body -->
+    <Color x:Key="BodyTopLight">#ECE7DD</Color>
+    <Color x:Key="BodyBottomLight">#D9D2C4</Color>
+    <Color x:Key="BodyTopDark">#232428</Color>
+    <Color x:Key="BodyBottomDark">#141517</Color>
+
+    <!-- Display -->
+    <Color x:Key="DisplayLight">#C5D0AE</Color>
+    <Color x:Key="DisplayDark">#0D1A12</Color>
+    <Color x:Key="DisplayBezelLight">#4A4A44</Color>
+    <Color x:Key="DisplayBezelDark">#050607</Color>
+    <Color x:Key="DisplayInkLight">#1D2716</Color>
+    <Color x:Key="DisplayInkDark">#7DFFA3</Color>
+    <Color x:Key="DisplayInkDimLight">#5C6A4C</Color>
+    <Color x:Key="DisplayInkDimDark">#56B076</Color>
+
+    <!-- Keys -->
+    <Color x:Key="FunctionKeyLight">#3C3F46</Color>
+    <Color x:Key="FunctionKeyDark">#34373E</Color>
+    <Color x:Key="FunctionKeyTextLight">#F1EEE7</Color>
+    <Color x:Key="FunctionKeyTextDark">#E6E3DC</Color>
+    <Color x:Key="DigitKeyLight">#FBF9F4</Color>
+    <Color x:Key="DigitKeyDark">#4A4D55</Color>
+    <Color x:Key="DigitKeyTextLight">#1E1F22</Color>
+    <Color x:Key="DigitKeyTextDark">#FFFFFF</Color>
+    <Color x:Key="ClearKeyLight">#B8463A</Color>
+    <Color x:Key="ClearKeyDark">#C9574A</Color>
+    <Color x:Key="OperatorKeyLight">#E8962E</Color>
+    <Color x:Key="OperatorKeyDark">#F2A33A</Color>
+    <Color x:Key="OperatorKeyText">#2A1A05</Color>
+    <Color x:Key="KeyEdge">#40000000</Color>
+
+</ResourceDictionary>

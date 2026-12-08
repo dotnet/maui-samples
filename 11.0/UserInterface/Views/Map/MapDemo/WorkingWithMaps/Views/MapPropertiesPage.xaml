@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="WorkingWithMaps.Views.MapPropertiesPage"
+             Title="Map properties">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Map properties" Style="{StaticResource Eyebrow}" />
+            <Label Text="Map properties" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Check the boxes to set IsScrollEnabled, IsZoomEnabled, IsShowingUser, and IsTrafficEnabled, then pan and pinch the map." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <maps:Map x:Name="map"
+                      MapClicked="OnMapClicked" />
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Card}"
+                Padding="6,4">
+            <Grid ColumnDefinitions="Auto,*,Auto,*"
+                  RowDefinitions="Auto,Auto">
+                <CheckBox x:Name="scrollEnabledCheckBox"
+                          SemanticProperties.Description="Scroll enabled"
+                          IsChecked="True" />
+                <Label Grid.Column="1"
+                       Text="Scroll enabled"
+                       VerticalTextAlignment="Center" />
+                <CheckBox Grid.Column="2"
+                          x:Name="zoomEnabledCheckBox"
+                          SemanticProperties.Description="Zoom enabled"
+                          IsChecked="True" />
+                <Label Grid.Column="3"
+                       Text="Zoom enabled"
+                       VerticalTextAlignment="Center" />
+                <CheckBox Grid.Row="1"
+                          x:Name="showUserCheckBox"
+                          SemanticProperties.Description="Show user"
+                          CheckedChanged="OnCheckBoxCheckedChanged" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="Show user"
+                       VerticalTextAlignment="Center" />
+                <CheckBox Grid.Row="1"
+                          Grid.Column="2"
+                          x:Name="showTrafficCheckBox"
+                          SemanticProperties.Description="Show traffic"
+                          CheckedChanged="OnCheckBoxCheckedChanged" />
+                <Label Grid.Row="1"
+                       Grid.Column="3"
+                       Text="Show traffic"
+                       VerticalTextAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

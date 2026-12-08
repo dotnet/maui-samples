@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkingWithTriggers.OrientationStateTriggerDemoPage"
+             Title="Orientation trigger"
+             Style="{StaticResource OrientationStateTriggerPageStyle}"
+             Background="{x:Null}">
+    <!-- The page background is the demo, so the text sits on cards.
+         Background="{x:Null}" clears the Background from the implicit Page style in Styles.xaml,
+         because Background takes precedence over the BackgroundColor that the visual states set. -->
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <Border Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                    <Label Text="OrientationStateTrigger" Style="{StaticResource Eyebrow}" />
+                    <Label Text="Orientation trigger" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="OrientationStateTriggerPageStyle (in App.xaml) sets the page BackgroundColor for portrait and landscape." Style="{StaticResource Lead}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}"
+                    Margin="0,24"
+                    HorizontalOptions="Center">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="orientationLabel"
+                           Style="{StaticResource Headline}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="The page background color depends upon the device orientation."
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Rotate the device to switch between the Portrait and Landscape visual states, each with its own page color."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

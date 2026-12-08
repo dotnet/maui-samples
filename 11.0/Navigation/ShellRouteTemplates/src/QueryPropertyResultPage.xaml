@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ShellRouteTemplates.QueryPropertyResultPage"
+    Title="Route result">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}" RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Style="{StaticResource Eyebrow}" Text="Shell · QueryProperty" />
+                <Label
+                    SemanticProperties.HeadingLevel="Level1"
+                    Style="{StaticResource Title1}"
+                    Text="QueryProperty result" />
+                <Label x:Name="FormLabel" Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1" Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Style="{StaticResource Caption}" Text="Actual value" />
+                            <Label
+                                x:Name="ActualLabel"
+                                LineBreakMode="CharacterWrap"
+                                Style="{StaticResource Title2}" />
+                        </VerticalStackLayout>
+                        <Border
+                            x:Name="StatusPill"
+                            Grid.Column="1"
+                            Style="{StaticResource StatusPill}">
+                            <Label x:Name="StatusLabel" Style="{StaticResource StatusPillLabel}" />
+                        </Border>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource Caption}" Text="Expected value" />
+                        <Label
+                            x:Name="ExpectedLabel"
+                            AutomationId="ExpectedValue"
+                            LineBreakMode="CharacterWrap"
+                            Style="{StaticResource Headline}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Style="{StaticResource Caption}" Text="Template" />
+                        <Border Style="{StaticResource CodeChip}">
+                            <Label x:Name="TemplateLabel" Style="{StaticResource Code}" />
+                        </Border>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource Caption}" Text="Delivery" />
+                        <Label x:Name="DeliveryLabel" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Grid.Row="2"
+                AutomationId="BackToMatrix"
+                Clicked="OnBackToMatrix"
+                Text="Back to route matrix" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

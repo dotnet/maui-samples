@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:CardViewDemo.Controls"
+             x:Class="CardViewDemo.CardViewXamlPage"
+             Title="CardView in XAML">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Create a custom control" Style="{StaticResource Eyebrow}" />
+                <Label Text="CardView in XAML" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="CardView derives from ContentView and defines bindable properties such as CardTitle, CardDescription, and IconImageSource. Each card below sets them in XAML." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="1"
+                                 Spacing="12">
+                <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                   CardTitle="Slavko Vlasic"
+                                   CardDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla elit dolor, convallis non interdum."
+                                   IconBackgroundColor="SlateGray"
+                                   IconImageSource="user.png" />
+                <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                   CardTitle="Carolina Pena"
+                                   CardDescription="Phasellus eu convallis mi. In tempus augue eu dignissim fermentum. Morbi ut lacus vitae eros lacinia."
+                                   IconBackgroundColor="SlateGray"
+                                   IconImageSource="user.png" />
+                <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                   CardTitle="Wade Blanks"
+                                   CardDescription="Aliquam sagittis, odio lacinia fermentum dictum, mi erat scelerisque erat, quis aliquet arcu."
+                                   IconBackgroundColor="SlateGray"
+                                   IconImageSource="user.png" />
+                <controls:CardView BorderColor="{AppThemeBinding Light=DarkGray, Dark=DimGray}"
+                                   CardTitle="Colette Quint"
+                                   CardDescription="In pellentesque odio eget augue elementum lobortis. Sed augue massa, rhoncus eu nisi vitae, egestas."
+                                   IconBackgroundColor="SlateGray"
+                                   IconImageSource="user.png" />
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShapesDemos.Views.EllipseDemoPage"
+             Title="Ellipse">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource DemoStack}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Shapes" Style="{StaticResource Eyebrow}" />
+                <Label Text="Ellipse" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="An Ellipse fills the size you give it. Set the same WidthRequest and HeightRequest to draw a circle." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Label Text="Filled ellipse" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Ellipse Fill="Red"
+                         WidthRequest="150"
+                         HeightRequest="50"
+                         HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Circle" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Ellipse Stroke="Red"
+                         StrokeThickness="4"
+                         WidthRequest="150"
+                         HeightRequest="150"
+                         HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Ellipse with stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Ellipse Stroke="Red"
+                         StrokeThickness="4"
+                         WidthRequest="150"
+                         HeightRequest="50"
+                         HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Filled ellipse with stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Ellipse Fill="DarkBlue"
+                         Stroke="Red"
+                         StrokeThickness="4"
+                         WidthRequest="150"
+                         HeightRequest="50"
+                         HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Filled ellipse with dashed stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Ellipse Fill="DarkBlue"
+                         Stroke="Red"
+                         StrokeThickness="4"
+                         StrokeDashArray="1,1"
+                         StrokeDashOffset="6"
+                         WidthRequest="150"
+                         HeightRequest="50"
+                         HorizontalOptions="Start" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

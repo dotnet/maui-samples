@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:layouts="clr-namespace:CustomLayoutDemos.Layouts"
+             x:Class="CustomLayoutDemos.Views.HorizontalWrapLayoutPage"
+             Title="Horizontal wrap layout">
+    <!-- Two 150-wide columns need more width than the other layout demos, so the page has less padding. -->
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}"
+          Padding="8,8,8,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                             Margin="12,0">
+            <Label Text="Custom layout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Horizontal wrap layout" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="HorizontalWrapLayout starts a new row when the next child doesn't fit. Spacing=&quot;20&quot; separates the children." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <ScrollView Margin="20">
+                <layouts:HorizontalWrapLayout Spacing="20">
+                    <Image Source="sunrise_over_mountains.png"
+                           WidthRequest="150" />
+                    <Image Source="fox.png"
+                           WidthRequest="150" />
+                    <Image Source="watermelon.png"
+                           WidthRequest="150" />
+                    <Image Source="desert_island.png"
+                           WidthRequest="150" />
+                    <Image Source="panda.png"
+                           WidthRequest="150" />
+                    <Image Source="pizza.png"
+                           WidthRequest="150" />
+                    <Image Source="volcano.png"
+                           WidthRequest="150" />
+                    <Image Source="butterfly.png"
+                           WidthRequest="150" />
+                    <Image Source="avocado.png"
+                           WidthRequest="150" />
+                    <Image Source="camping.png"
+                           WidthRequest="150" />
+                    <Image Source="tropical_fish.png"
+                           WidthRequest="150" />
+                    <Image Source="doughnut.png"
+                           WidthRequest="150" />
+                    <Image Source="ferris_wheel.png"
+                           WidthRequest="150" />
+                    <Image Source="octopus.png"
+                           WidthRequest="150" />
+                    <Image Source="red_apple.png"
+                           WidthRequest="150" />
+                    <Image Source="rainbow.png"
+                           WidthRequest="150" />
+                    <Image Source="unicorn.png"
+                           WidthRequest="150" />
+                    <Image Source="cherry_blossom.png"
+                           WidthRequest="150" />
+                    <Image Source="sailboat.png"
+                           WidthRequest="150" />
+                    <Image Source="cactus.png"
+                           WidthRequest="150" />
+                </layouts:HorizontalWrapLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

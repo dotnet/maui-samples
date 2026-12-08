@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:Animations.Controls"
+             xmlns:local="clr-namespace:Animations"
+             Title="{Binding Card.CardTitle}"
+             x:Class="Animations.EasingEditorPage"
+             x:DataType="local:EasingEditorPage">
+    <ContentPage.Resources>
+        <toolkit:BoolToObjectConverter
+            x:Key="BoolToPlayPause"
+            x:TypeArguments="FontImageSource"
+                                          TrueObject="{StaticResource PauseIcon}"
+                                          FalseObject="{StaticResource PlayIcon}"
+                                          />
+    </ContentPage.Resources>
+    
+    <ContentPage.Content>
+        <!-- The Grid is at least as tall as the ScrollView, so the graph fills the screen in portrait,
+             and the page scrolls when the graph's minimum height doesn't fit (phone landscape). -->
+        <ScrollView x:Name="Scroller">
+        <Grid RowDefinitions="Auto,*,Auto"
+              MinimumHeightRequest="{Binding Height, Source={x:Reference Scroller}, x:DataType=ScrollView}"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Animation · Easing editor" Style="{StaticResource Eyebrow}" />
+                <Label Text="{Binding Card.CardTitle}" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="An Animation with two child animations moves the tile using this easing. Tap play, then try another duration, rate, or looping."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource LayoutSurface}">
+                <Grid RowDefinitions="*,80" RowSpacing="0">
+
+                    <Grid x:Name="PathContainer"
+                          MinimumHeightRequest="160">
+                        <Path Data="M1 84c44 1 81.5 48.6 123-83"
+                              x:Name="EasingPath"
+                              SizeChanged="EasingPath_OnSizeChanged"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center"
+                              ScaleX="{Binding ScaleFactor}"
+                              ScaleY="{Binding ScaleFactor}"
+                              Stroke="{StaticResource InGradient}">
+
+                        </Path>
+
+                    </Grid>
+                    <Grid Grid.Row="1" x:Name="AnimationTrack"
+                          Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                          Padding="8">
+                        <BoxView x:Name="Pacer" WidthRequest="0" HorizontalOptions="Start"
+                                 Margin="-8" Color="{StaticResource Pink}" Opacity="0.2" />
+                        <BoxView Color="{StaticResource Pink}"
+                                 x:Name="Box"
+                                 HeightRequest="60" WidthRequest="60"
+                                 HorizontalOptions="Start"
+                                 VerticalOptions="Center"
+                                 CornerRadius="14"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}"
+                    Padding="16,12">
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout HorizontalOptions="Center"
+                                           Spacing="16">
+                        <ImageButton x:Name="ResetBtn" Source="{StaticResource ResetIcon}"
+                                     Background="{StaticResource DeepViolet}"
+                                     CornerRadius="24"
+                                     WidthRequest="48"
+                                     HeightRequest="48"
+                                     Padding="12"
+                                     SemanticProperties.Description="Reset"
+                                     Clicked="ResetBtn_OnClicked"/>
+                        <ImageButton x:Name="PlayBtn"
+                                     Background="{StaticResource DeepPink}"
+                                     Source="{Binding IsPlaying, 
+                                        Converter={StaticResource BoolToPlayPause}}" 
+                                     CornerRadius="24"
+                                     WidthRequest="48"
+                                     HeightRequest="48"
+                                     Padding="12"
+                                     SemanticProperties.Description="Play or pause"
+                                     Clicked="PlayBtn_OnClicked"/>
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="80,*,Auto"
+                          RowDefinitions="48,48,48"
+                          ColumnSpacing="12">
+                        <!-- Duration -->
+                        <Label Text="Duration" VerticalOptions="Center"/>
+                        <Slider Grid.Column="1" 
+                                VerticalOptions="Center"
+                                Value="{Binding Duration, Mode=TwoWay, FallbackValue=250}"
+                                Maximum="3000" />
+                        <Label Text="{Binding Duration, StringFormat='{0} ms'}"
+                               Grid.Column="2"
+                               Style="{StaticResource Caption}"
+                               WidthRequest="64"
+                               HorizontalTextAlignment="End"
+                               VerticalOptions="Center"/>
+
+                        <!-- Rate -->
+                        <Label Grid.Row="1" Text="Rate" VerticalOptions="Center" />
+                        <Entry Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                               Text="{Binding Rate, Mode=TwoWay}" 
+                               Keyboard="Numeric" 
+                               VerticalOptions="Center" />
+
+                        <!-- Loop -->
+                        <Label Grid.Row="2" Text="Loop" VerticalOptions="Center"/>
+                        <Switch Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding IsLooping, Mode=TwoWay}" 
+                                OnColor="{StaticResource Pink}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FlyoutPageSample"
+             x:Class="FlyoutPageSample.FlyoutMenuPage"
+             Padding="0,40,0,0"
+             SafeAreaEdges="Container"
+             IconImageSource="hamburger.png"
+             Title="FlyoutMenuPage"
+             Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+    <CollectionView x:Name="collectionView"
+                    x:FieldModifier="public"
+                    SelectionMode="Single">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20,0,20,20"
+                                 Spacing="4">
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="72"
+                       HorizontalOptions="Start"
+                       Margin="0,0,0,12"
+                       SemanticProperties.Description="The .NET bots riding a rocket" />
+                <Label Text="FlyoutPage"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Flyout menu"
+                       Style="{StaticResource Title2}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Every item shows MainPage as the detail."
+                       Style="{StaticResource Caption}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.ItemsSource>
+            <x:Array Type="{x:Type local:FlyoutPageItem}">
+                <local:FlyoutPageItem Title="Contacts"
+                                      IconSource="contacts.png"
+                                      TargetType="{x:Type local:MainPage}" />
+                <local:FlyoutPageItem Title="TodoList"
+                                      IconSource="todo.png"
+                                      TargetType="{x:Type local:MainPage}" />
+                <local:FlyoutPageItem Title="Reminders"
+                                      IconSource="reminders.png"
+                                      TargetType="{x:Type local:MainPage}" />
+            </x:Array>
+        </CollectionView.ItemsSource>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="local:FlyoutPageItem">
+                <Grid Padding="20,14"
+                      Style="{StaticResource SelectableItem}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Image Source="{Binding IconSource}" />
+                    <Label Grid.Column="1"
+                           Margin="20,0"
+                           Text="{Binding Title}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
