@@ -1,47 +1,112 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ContextMenuSample.MainPage">
+             xmlns:local="clr-namespace:ContextMenuSample"
+             x:Class="ContextMenuSample.MainPage"
+             Title="Add a comment"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
 
     <ScrollView>
-        <VerticalStackLayout
-            Spacing="25"
-            Padding="15"
-            VerticalOptions="Start">
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}"
+              Padding="20,16,20,24">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="6"
+                                         VerticalOptions="End">
+                        <Label Text="ContextFlyout"
+                               Style="{StaticResource Eyebrow}" />
+                        <Label Text="Add a comment"
+                               Style="{StaticResource Title1}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                    </VerticalStackLayout>
+                    <Image Grid.Column="1"
+                           Source="dotnet_bot.png"
+                           HeightRequest="56"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"
+                           SemanticProperties.Description="The .NET bots riding a rocket" />
+                </Grid>
+                <Label Text="Right-click the editor to open its MenuFlyout, then make the text bigger or smaller, or clear it."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
 
-            <Label
-                Text="Add a Comment!"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="32"/>
-
-            <Border Padding="15"
-                    HorizontalOptions="Start"                    >
-                <Editor
-                    x:Name="commentField"
-                    HorizontalOptions="Start"
-                    Placeholder="Type here. Right-click for options."
-                    ToolTipProperties.Text="Right-click for options"
-                    SemanticProperties.Hint="An editor text field with a right click context menu"
-                    FontSize="14"
-                    MinimumHeightRequest="100"
-                    MinimumWidthRequest="320">
-                    <FlyoutBase.ContextFlyout>
-                        <MenuFlyout>
-                            <MenuFlyoutItem Text="Increase font" Clicked="OnIncrease"/>
-                            <MenuFlyoutItem Text="Decrease font" Clicked="OnDecrease"/>
-                            <MenuFlyoutItem Text="Clear" Clicked="OnClear"/>
-                        </MenuFlyout>
-                    </FlyoutBase.ContextFlyout>
-                </Editor>
+            <Border Grid.Row="1"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Mouse}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="Context menus appear on Windows and Mac Catalyst. Menu item icons show on Windows only. Hover over Save to see its tooltip."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
             </Border>
-            <Button
-                Text="Save"
-                HorizontalOptions="Start"
-                ToolTipProperties.Text="This button does nothing"
-                SemanticProperties.Hint="A button that does nothing for this sample"/>
 
-        </VerticalStackLayout>
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Border Padding="8,4"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
+                            Background="{AppThemeBinding Light={StaticResource FieldLight}, Dark={StaticResource FieldDark}}">
+                        <Editor
+                            x:Name="commentField"
+                            Background="Transparent"
+                            Placeholder="Type here. Right-click for options."
+                            ToolTipProperties.Text="Right-click for options"
+                            SemanticProperties.Hint="An editor text field with a right click context menu"
+                            FontSize="16"
+                            MinimumHeightRequest="120">
+                            <FlyoutBase.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="Increase font" Clicked="OnIncrease">
+                                        <MenuFlyoutItem.IconImageSource>
+                                            <FontImageSource Glyph="{x:Static local:MaterialIcons.TextIncrease}"
+                                                             FontFamily="MaterialIcons"
+                                                             Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                                        </MenuFlyoutItem.IconImageSource>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="Decrease font" Clicked="OnDecrease">
+                                        <MenuFlyoutItem.IconImageSource>
+                                            <FontImageSource Glyph="{x:Static local:MaterialIcons.TextDecrease}"
+                                                             FontFamily="MaterialIcons"
+                                                             Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                                        </MenuFlyoutItem.IconImageSource>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="Clear" Clicked="OnClear">
+                                        <MenuFlyoutItem.IconImageSource>
+                                            <FontImageSource Glyph="{x:Static local:MaterialIcons.ClearAll}"
+                                                             FontFamily="MaterialIcons"
+                                                             Color="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+                                        </MenuFlyoutItem.IconImageSource>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout>
+                            </FlyoutBase.ContextFlyout>
+                        </Editor>
+                    </Border>
+                    <Button
+                        Text="Save"
+                        HorizontalOptions="Start"
+                        ContentLayout="Left,8"
+                        ToolTipProperties.Text="This button does nothing"
+                        SemanticProperties.Hint="A button that does nothing for this sample">
+                        <Button.ImageSource>
+                            <FontImageSource Glyph="{x:Static local:MaterialIcons.Save}"
+                                             FontFamily="MaterialIcons"
+                                             Size="20"
+                                             Color="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                        </Button.ImageSource>
+                    </Button>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
     </ScrollView>
 
 </ContentPage>
-
