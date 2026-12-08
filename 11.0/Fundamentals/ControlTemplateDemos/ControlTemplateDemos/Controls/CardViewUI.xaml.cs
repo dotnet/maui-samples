@@ -47,6 +47,11 @@
 
         public CardViewUI()
         {
+            // Theme-aware default colors. A color set on the control in XAML replaces its default.
+            this.SetAppThemeColor(CardColorProperty, AppResources.Color("SurfaceLight"), AppResources.Color("SurfaceDark"));
+            this.SetAppThemeColor(BorderColorProperty, AppResources.Color("OutlineStrongLight"), AppResources.Color("OutlineStrongDark"));
+            this.SetAppThemeColor(IconBackgroundColorProperty, AppResources.Color("SurfaceVariantLight"), AppResources.Color("SurfaceVariantDark"));
+
             InitializeComponent();
         }
     }

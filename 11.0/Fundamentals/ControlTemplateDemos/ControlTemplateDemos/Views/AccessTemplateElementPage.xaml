@@ -1,17 +1,33 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <controls:HeaderFooterPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:ControlTemplateDemos.Controls"
              x:Class="ControlTemplateDemos.AccessTemplateElementPage"
-             Title="Access template element demo"
+             Title="Change template at runtime"
              HeaderText="MyApp"
              ControlTemplate="{StaticResource SecondaryColorTemplate}">
 
-    <StackLayout Margin="10">
-        <Entry Placeholder="Enter username" />
-        <Entry Placeholder="Enter password"
-                IsPassword="True" />
-        <Button Text="Login" />
-    </StackLayout>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="GetTemplateChild" Style="{StaticResource Eyebrow}" />
+                <Label Text="Change template at runtime" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Tap the theme button in the footer to swap templates. OnApplyTemplate gets the footer label with GetTemplateChild and changes its text." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="10">
+                <StackLayout Margin="10"
+                             Spacing="12">
+                    <Entry Placeholder="Enter username" />
+                    <Entry Placeholder="Enter password"
+                            IsPassword="True" />
+                    <Button Text="Login" />
+                </StackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 
 </controls:HeaderFooterPage>
