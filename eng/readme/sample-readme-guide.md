@@ -25,15 +25,23 @@ Learn follows the operating system's light or dark theme unless the reader picks
   - `urlFragment` is lowercase and unique across the whole repository, including other version folders. If two READMEs share one, Learn rejects all but one. Today it keeps the `10.0` copy and rejects the `11.0` one.
 - **Images.** Use Markdown image syntax, not HTML, and keep images in the sample's `images` folder.
   - Capture each screenshot in the light and dark themes, and keep both captures as `images/<name>-light.png` and `images/<name>-dark.png`.
-  - Combine each pair into one image with [make_hero.py](make_hero.py). It puts the light capture on the left and the dark capture on the right, split along a diagonal, on a rounded card that reads well on light and dark pages.
+  - Combine each pair into one image with [make_hero.py](make_hero.py), and name it after the pair without the `-light` or `-dark` suffix. The script puts the light capture on the left and the dark capture on the right, split along a diagonal, on a rounded card that reads well on light and dark pages. Show this composite in the README, not the separate captures.
 
     ```bash
-    python3 eng/readme/make_hero.py images/foo-light.png images/foo-dark.png images/foo-hero.png
+    python3 eng/readme/make_hero.py images/foo-light.png images/foo-dark.png images/foo.png
     ```
+
+  - Don't use `<picture>`, `<img>`, or other HTML in a README. Learn breaks them.
 
   - Use alt text that describes what the image shows, including the platforms and themes.
   - Don't write "the screenshots follow your GitHub theme". It isn't true on Learn.
 - **Links.** Link to `https://learn.microsoft.com/dotnet/maui/...`, without a locale such as `en-us`. Don't use `docs.microsoft.com`.
+- **Check.** Run [validate_readme.py](validate_readme.py) on the READMEs you change. It checks the front matter, image paths, relative links, HTML, and outdated wording.
+
+    ```bash
+    python3 eng/readme/validate_readme.py 11.0/UserInterface/ControlGallery/README.md
+    ```
+
 - **Tone.** Write for someone deciding whether to open the sample. Keep the summary short, and lead with what the reader gets.
 
 ## Template
@@ -57,7 +65,7 @@ urlFragment: <area>-<sample>
 
 <One or two sentences: what the sample is, and what you learn from it. Mention .NET Multi-platform App UI (.NET MAUI) and the main API.>
 
-![<What the image shows, for example: The home page on iOS in the light theme and on Android in the dark theme>](images/<sample>-hero.png)
+![<What the image shows, for example: The home page on iOS in the light theme and on Android in the dark theme>](images/<sample>.png)
 
 ## What's in the sample
 

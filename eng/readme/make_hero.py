@@ -62,7 +62,7 @@ def antialiased_mask(size, draw_shape):
 
 
 def compose(light_path, dark_path, out_path, split, tilt, radius, max_width,
-            light_canvas, dark_canvas):
+            light_canvas, dark_canvas, colors=256):
     light = Image.open(light_path).convert("RGBA")
     dark = Image.open(dark_path).convert("RGBA")
     if light.size != dark.size:
@@ -90,6 +90,10 @@ def compose(light_path, dark_path, out_path, split, tilt, radius, max_width,
     if width > max_width:
         hero = hero.resize((max_width, round(height * max_width / width)), Image.LANCZOS)
 
+    if colors:
+        # A 256-color palette keeps screenshots visually identical at about a fifth of the file size.
+        hero = hero.quantize(colors=colors, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.FLOYDSTEINBERG)
+
     hero.save(out_path, optimize=True)
     print(f"{out_path}: {hero.size[0]}x{hero.size[1]}")
 
@@ -105,15 +109,19 @@ def main():
                         help="How far the split leans, as a fraction of the width (default 0.12, 0 for vertical).")
     parser.add_argument("--radius", type=non_negative_int, default=28, help="Corner radius in pixels (default 28).")
     parser.add_argument("--max-width", type=positive_int, default=1600, help="Downscale wider images (default 1600).")
+    parser.add_argument("--colors", type=non_negative_int, default=256,
+                        help="Reduce the image to this many colors, up to 256, to keep it small (default 256, 0 for full color).")
     parser.add_argument("--light-canvas", type=parse_color, default="#E6E5EE",
                         help="Background behind transparent light captures (default #E6E5EE).")
     parser.add_argument("--dark-canvas", type=parse_color, default="#050507",
                         help="Background behind transparent dark captures (default #050507).")
     args = parser.parse_args()
+    if args.colors > 256:
+        parser.error("--colors can't be more than 256.")
     if not (0 <= args.split - args.tilt / 2 and args.split + args.tilt / 2 <= 1):
         parser.error("The split line must stay inside the image: keep --split minus and plus half of --tilt between 0 and 1.")
     compose(args.light, args.dark, args.output, args.split, args.tilt, args.radius,
-            args.max_width, args.light_canvas, args.dark_canvas)
+            args.max_width, args.light_canvas, args.dark_canvas, args.colors)
 
 
 if __name__ == "__main__":
