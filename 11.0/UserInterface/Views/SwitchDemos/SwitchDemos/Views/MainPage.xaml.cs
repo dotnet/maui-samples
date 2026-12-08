@@ -1,10 +1,15 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
+using SwitchDemos.Models;
 
 namespace SwitchDemos;
 
 public partial class MainPage : ContentPage
 {
     public ICommand NavigateCommand { get; private set; }
+
+    public IReadOnlyList<DemoGroup> Groups => DemoCatalog.Groups;
+
+    public int DemoCount => DemoCatalog.DemoCount;
 
     public MainPage()
     {
@@ -15,8 +20,6 @@ public partial class MainPage : ContentPage
             Page page = (Page)Activator.CreateInstance(pageType);
             await Navigation.PushAsync(page);
         });
-
         BindingContext = this;
     }
 }
-
