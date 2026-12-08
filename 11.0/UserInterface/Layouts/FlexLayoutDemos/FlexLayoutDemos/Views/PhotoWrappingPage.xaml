@@ -1,17 +1,23 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FlexLayoutDemos.Views.PhotoWrappingPage"
-             Title="Photo Wrapping">
-    <Grid>
-        <ScrollView>
-            <FlexLayout x:Name="flexLayout"
-                        Wrap="Wrap"
-                        JustifyContent="SpaceAround" />
-        </ScrollView>
+             Title="Photo wrapping">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FlexLayout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Photo wrapping" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Wrap=&quot;Wrap&quot; moves images that don't fit onto a new row, and JustifyContent=&quot;SpaceAround&quot; spaces out each row." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
-        <ActivityIndicator x:Name="activityIndicator"
-                           IsRunning="True"
-                           VerticalOptions="Center" />
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <ScrollView>
+                <FlexLayout x:Name="flexLayout"
+                            Wrap="Wrap"
+                            JustifyContent="SpaceAround" />
+            </ScrollView>
+        </Border>
     </Grid>
 </ContentPage>
