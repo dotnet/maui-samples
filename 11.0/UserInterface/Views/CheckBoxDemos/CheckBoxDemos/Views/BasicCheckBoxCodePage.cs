@@ -1,31 +1,18 @@
-﻿namespace CheckBoxDemos
+namespace CheckBoxDemos
 {
     public class BasicCheckBoxCodePage : ContentPage
     {
         public BasicCheckBoxCodePage()
         {
-            Grid grid = new Grid { Margin = new Thickness(20) };
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.25, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.20, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.35, GridUnitType.Star) });
-            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(0.20, GridUnitType.Star) });
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Auto) });
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Auto) });
-            grid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Auto) });
-
-            ScrollView scrollView = new ScrollView();
             Label label = new Label
             {
-                FontSize = 20,
-                Text = "Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam, felis iaculis auctor amet curabitur justo faucibus, voluptate mollis, ipsum arcu in fusce. Felis per commodo tempus, in velit lacinia duis lacinia porttitor volutpat. Praesent eros incidunt. Eros purus arcu in suscipit urna. Condimentum eu, mauris sagittis mauris, augue nulla morbi, vehicula mattis cras vulputate sed. Metus amet, bibendum eget nulla consectetuer. Ipsum eget fusce, sapien aenean a. Sit id pellentesque tincidunt pulvinar ac, justo lacus enim. Consectetuer libero, mi aenean dui rhoncus, rutrum dolor lectus amet, praesent porttitor a varius tempor lorem et. Velit at auctor dolore, purus tellus mauris, magna eu ac erat orci ridiculus, leo luctus ultricies sapien in purus ipsum."
+                FontSize = 18,
+                LineHeight = 1.25,
+                Text = "Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede."
             };
-            scrollView.Content = label;
 
-            Label italicLabel = new Label { Text = "Italic:", VerticalOptions = LayoutOptions.Center };
-            Label boldLabel = new Label { Text = "Bold:", VerticalOptions = LayoutOptions.Center };
-            Label underlineLabel = new Label { Text = "Underline:", VerticalOptions = LayoutOptions.Center };
-            Label strikethroughLabel = new Label { Text = "Strikethrough:", VerticalOptions = LayoutOptions.Center };
             CheckBox italicCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            SemanticProperties.SetDescription(italicCheckBox, "Italic");
             italicCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -38,7 +25,9 @@
                 }
             };
 
-            CheckBox boldCheckBox = new CheckBox { Color = Colors.Red, VerticalOptions = LayoutOptions.Center };
+            CheckBox boldCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            boldCheckBox.SetAppThemeColor(CheckBox.ColorProperty, Colors.Crimson, Colors.LightCoral);
+            SemanticProperties.SetDescription(boldCheckBox, "Bold");
             boldCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -51,7 +40,9 @@
                 }
             };
 
-            CheckBox underlineCheckBox = new CheckBox { Color = Colors.Green, VerticalOptions = LayoutOptions.Center };
+            CheckBox underlineCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            underlineCheckBox.SetAppThemeColor(CheckBox.ColorProperty, Colors.SeaGreen, Colors.MediumSeaGreen);
+            SemanticProperties.SetDescription(underlineCheckBox, "Underline");
             underlineCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -64,7 +55,9 @@
                 }
             };
 
-            CheckBox strikethroughCheckBox = new CheckBox { Color = Colors.Blue, VerticalOptions = LayoutOptions.Center };
+            CheckBox strikethroughCheckBox = new CheckBox { VerticalOptions = LayoutOptions.Center };
+            strikethroughCheckBox.SetAppThemeColor(CheckBox.ColorProperty, Colors.RoyalBlue, Colors.CornflowerBlue);
+            SemanticProperties.SetDescription(strikethroughCheckBox, "Strikethrough");
             strikethroughCheckBox.CheckedChanged += (sender, e) =>
             {
                 if (e.Value)
@@ -77,19 +70,83 @@
                 }
             };
 
-            grid.Add(italicLabel, 0, 0);
-            grid.Add(italicCheckBox, 1, 0);
-            grid.Add(boldLabel, 2, 0);
-            grid.Add(boldCheckBox, 3, 0);
-            grid.Add(underlineLabel, 0, 1);
-            grid.Add(underlineCheckBox, 1, 1);
-            grid.Add(strikethroughLabel, 2, 1);
-            grid.Add(strikethroughCheckBox, 3, 1);
-            grid.Add(scrollView, 0, 2);
-            Grid.SetColumnSpan(scrollView, 4);
+            Grid options = new Grid
+            {
+                ColumnDefinitions =
+                {
+                    new ColumnDefinition(GridLength.Auto),
+                    new ColumnDefinition(GridLength.Star),
+                    new ColumnDefinition(GridLength.Auto),
+                    new ColumnDefinition(GridLength.Star)
+                },
+                RowDefinitions =
+                {
+                    new RowDefinition(GridLength.Auto),
+                    new RowDefinition(GridLength.Auto)
+                }
+            };
+            options.Add(italicCheckBox, 0, 0);
+            options.Add(new Label { Text = "Italic", FontAttributes = FontAttributes.Italic, VerticalOptions = LayoutOptions.Center }, 1, 0);
+            options.Add(boldCheckBox, 2, 0);
+            options.Add(new Label { Text = "Bold", FontAttributes = FontAttributes.Bold, VerticalOptions = LayoutOptions.Center }, 3, 0);
+            options.Add(underlineCheckBox, 0, 1);
+            options.Add(new Label { Text = "Underline", TextDecorations = TextDecorations.Underline, VerticalOptions = LayoutOptions.Center }, 1, 1);
+            options.Add(strikethroughCheckBox, 2, 1);
+            options.Add(new Label { Text = "Strikethrough", TextDecorations = TextDecorations.Strikethrough, VerticalOptions = LayoutOptions.Center }, 3, 1);
 
-            Title = "Basic CheckBox (Code)";
-            Content = grid;
+            // The header and cards use styles from Resources/Styles/Styles.xaml.
+            Label title = new Label { Text = "CheckBox in code", Style = AppStyle("Title1") };
+            SemanticProperties.SetHeadingLevel(title, SemanticHeadingLevel.Level1);
+
+            VerticalStackLayout header = new VerticalStackLayout
+            {
+                Style = AppStyle("DemoHeader"),
+                Children =
+                {
+                    new Label { Text = "Event handlers", Style = AppStyle("Eyebrow") },
+                    title,
+                    new Label { Text = "The same page as CheckBox in XAML, built in C#. Each CheckedChanged handler adds or removes a font attribute or text decoration.", Style = AppStyle("Lead") }
+                }
+            };
+
+            Label previewHeader = new Label { Text = "Preview", Style = AppStyle("SectionHeader") };
+            SemanticProperties.SetHeadingLevel(previewHeader, SemanticHeadingLevel.Level2);
+
+            Border optionsSurface = new Border { Style = AppStyle("DemoSurface"), Padding = new Thickness(12, 8), Content = options };
+
+            Border previewCard = new Border
+            {
+                Style = AppStyle("Card"),
+                Padding = new Thickness(20, 16, 20, 20),
+                Content = new VerticalStackLayout
+                {
+                    Spacing = 10,
+                    Children =
+                    {
+                        previewHeader,
+                        label
+                    }
+                }
+            };
+
+            Grid grid = new Grid
+            {
+                Style = AppStyle("DemoLayout"),
+                RowDefinitions =
+                {
+                    new RowDefinition(GridLength.Auto),
+                    new RowDefinition(GridLength.Auto),
+                    new RowDefinition(GridLength.Auto)
+                }
+            };
+            grid.Add(header, 0, 0);
+            grid.Add(optionsSurface, 0, 1);
+            grid.Add(previewCard, 0, 2);
+
+            Title = "CheckBox in code";
+            Content = new ScrollView { Content = grid };
         }
+
+        static Style AppStyle(string key) => (Style)Application.Current!.Resources[key];
     }
 }

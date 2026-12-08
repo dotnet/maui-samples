@@ -2,37 +2,57 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CheckBoxDemos.BasicCheckBoxBindingsPage"
-             Title="Basic CheckBox (Bindings)">
-    <Grid Margin="20,35,20,20">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0.25*" />
-            <ColumnDefinition Width="0.75*" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Label Text="Style text:"
-               VerticalOptions="Center" />
-        <CheckBox x:Name="styleCheckBox"
-                  Grid.Column="1"
-                  VerticalOptions="Center" />
-        <ScrollView Grid.Row="1"
-                    Grid.ColumnSpan="2">
-            <Label FontSize="14"
-                   Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede, lacus sodales sed condimentum senectus nunc donec, neque pellentesque curabitur velit eleifend et pulvinar. Dapibus in libero volutpat libero. Condimentum hac nec eget, in aliquet sodales orci duis mauris diam, felis iaculis auctor amet curabitur justo faucibus, voluptate mollis, ipsum arcu in fusce. Felis per commodo tempus, in velit lacinia duis lacinia porttitor volutpat. Praesent eros incidunt. Eros purus arcu in suscipit urna. Condimentum eu, mauris sagittis mauris, augue nulla morbi, vehicula mattis cras vulputate sed. Metus amet, bibendum eget nulla consectetuer. Ipsum eget fusce, sapien aenean a. Sit id pellentesque tincidunt pulvinar ac, justo lacus enim. Consectetuer libero, mi aenean dui rhoncus, rutrum dolor lectus amet, praesent porttitor a varius tempor lorem et. Velit at auctor dolore, purus tellus mauris, magna eu ac erat orci ridiculus, leo luctus ultricies sapien in purus ipsum.">
-                <Label.Triggers>
-                    <DataTrigger x:DataType="CheckBox"
-                                 TargetType="Label"
-                                 Binding="{Binding Source={x:Reference styleCheckBox}, Path=IsChecked}"
-                                 Value="true">
-                        <Setter Property="FontAttributes"
-                                Value="Italic, Bold" />
-                        <Setter Property="FontSize"
-                                Value="20" />
-                    </DataTrigger>
-                </Label.Triggers>
-            </Label>
-        </ScrollView>
-    </Grid>
+             Title="Data binding">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Visual states and triggers" Style="{StaticResource Eyebrow}" />
+                <Label Text="Data binding" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A DataTrigger binds to the IsChecked property of the CheckBox. When it's true, the text becomes bold, italic, and larger, with no event handler." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="12,12">
+                <Grid ColumnDefinitions="Auto,*">
+                    <CheckBox x:Name="checkBox"
+                              SemanticProperties.Description="Style text"
+                              VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Style text"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="Italic, bold, and 18 point when checked"
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}"
+                    Padding="20,16,20,20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Preview"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Label LineHeight="1.25"
+                           Text="Lorem ipsum dolor sit amet, elit rutrum, enim hendrerit augue vitae praesent sed non, lorem aenean quis praesent pede.">
+                        <Label.Triggers>
+                            <DataTrigger x:DataType="CheckBox"
+                                         TargetType="Label"
+                                         Binding="{Binding Source={x:Reference checkBox}, Path=IsChecked}"
+                                         Value="true">
+                                <Setter Property="FontAttributes"
+                                        Value="Italic, Bold" />
+                                <Setter Property="FontSize"
+                                        Value="18" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
