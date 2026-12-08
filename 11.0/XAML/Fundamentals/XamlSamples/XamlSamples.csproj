@@ -19,6 +19,9 @@
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 
+		<!-- x:Code (Views/XCodePage.xaml) is a preview feature in .NET 11. Without this, the build fails with MAUIX2012. -->
+		<EnablePreviewFeatures>true</EnablePreviewFeatures>
+
 		<!-- Display name -->
 		<ApplicationTitle>XamlSamples</ApplicationTitle>
 
