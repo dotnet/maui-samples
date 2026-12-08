@@ -1,15 +1,3 @@
----
-name: .NET MAUI - UI testing with Appium and NUnit
-description: Sample solution that demonstrates how to setup your .NET MAUI app for UI testing with Appium and NUnit.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: uitest-appium-nunit
----
-
 # .NET MAUI UI testing with Appium and NUnit
 
 This project serves as a bare bones project structure that can be used as an example on how to get started with UI tests using Appium and .NET Multi-platform App UI (.NET MAUI).
