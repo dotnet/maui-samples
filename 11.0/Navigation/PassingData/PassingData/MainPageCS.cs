@@ -4,31 +4,40 @@ public class MainPageCS : ContentPage
 {
     public MainPageCS(string date)
     {
-        var navigateButton = new Button { Text = "Next Page", HorizontalOptions = LayoutOptions.Center };
+        var navigateButton = new Button { Text = "Next Page" };
         navigateButton.Clicked += OnNavigateButtonClicked;
 
         Title = "Main Page";
-        Content = new StackLayout 
-        {
-            VerticalOptions = LayoutOptions.Center,
-            Children =
+        Content = DemoChrome.Create(
+            "Pass data · Page constructor",
+            "Main Page",
+            "The app passed the launch time to this page's constructor. Tap Next Page to pass a contact to the next page as its BindingContext.",
+            new Border
             {
-                new StackLayout 
+                Style = AppResources.Style("DemoSurface"),
+                Content = new VerticalStackLayout
                 {
-                    Orientation = StackOrientation.Horizontal,
-                    HorizontalOptions = LayoutOptions.Center,
+                    Spacing = 16,
                     Children =
                     {
-                        new Label { Text = "Date: ", FontSize = 18 },
-                        new Label { Text = date, FontSize = 18 }
+                        DemoChrome.Source(MaterialIcons.Schedule, "Passed to the constructor", "new MainPageCS(string date)"),
+                        DemoChrome.Divider(),
+                        new VerticalStackLayout
+                        {
+                            Spacing = 4,
+                            Children =
+                            {
+                                new Label { Text = "Date", Style = AppResources.Style("Caption") },
+                                new Label { Text = date, FontFamily = "InterSemiBold", FontSize = 22 }
+                            }
+                        }
                     }
-                },
-                navigateButton
-            }
-        };
+                }
+            },
+            navigateButton);
     }
 
-    async void OnNavigateButtonClicked(object sender, EventArgs e)
+    async void OnNavigateButtonClicked(object? sender, EventArgs e)
     {
         var contact = new Contact 
         {
