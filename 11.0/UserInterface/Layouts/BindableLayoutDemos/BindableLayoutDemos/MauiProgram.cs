@@ -9,11 +9,13 @@ public static class MauiProgram
 			.UseMauiApp<App>()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                fonts.AddFont("ionicons.ttf", "Ionicons");
-                fonts.AddFont("fa-solid-900.ttf", "fa-solid-900");
-            });
+				fonts.AddFont("Inter-Regular.ttf", "InterRegular");
+				fonts.AddFont("Inter-Medium.ttf", "InterMedium");
+				fonts.AddFont("Inter-SemiBold.ttf", "InterSemiBold");
+				fonts.AddFont("Inter-Bold.ttf", "InterBold");
+				fonts.AddFont("Inter-Italic.ttf", "InterItalic");
+				fonts.AddFont("MaterialIconsRound-Regular.otf", "MaterialIcons");
+			});
 
 		return builder.Build();
 	}
