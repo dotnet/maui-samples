@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mauiLayout="clr-namespace:Microsoft.Maui.Layouts;assembly=Microsoft.Maui"
+             xmlns:local="clr-namespace:FlexLayoutDemos"
+             x:Class="FlexLayoutDemos.Views.ExperimentPage"
+             Title="Experiment">
+    <Grid RowDefinitions="Auto,Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FlexLayout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Experiment" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Change the number of items and the FlexLayout properties, and watch the items move." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- Control Panel -->
+        <Border Grid.Row="1"
+                Style="{StaticResource Card}">
+            <Grid x:DataType="FlexLayout"
+                  BindingContext="{x:Reference flexLayout}"
+                  ColumnSpacing="12"
+                  RowSpacing="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid.Resources>
+                    <ResourceDictionary>
+                        <Style TargetType="Label" BasedOn="{StaticResource ControlLabel}">
+                            <Setter Property="VerticalOptions" Value="Center" />
+                        </Style>
+                    </ResourceDictionary>
+                </Grid.Resources>
+
+                <Label Text="Number of items:"
+                       Grid.Row="0" Grid.Column="0" />
+
+                <StackLayout Orientation="Horizontal"
+                             Spacing="12"
+                             Grid.Row="0" Grid.Column="1">
+
+                    <Label x:DataType="Stepper"
+                           Text="{Binding Source={x:Reference numberStepper},
+                                          Path=Value,
+                                          StringFormat='{0:F0}'}"
+                           FontFamily="InterSemiBold"
+                           FontSize="16"
+                           TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                           MinimumWidthRequest="24" />
+
+                    <Stepper x:Name="numberStepper"
+                             Minimum="0"
+                             Maximum="99"
+                             Increment="1"
+                             Value="3"
+                             ValueChanged="OnNumberStepperValueChanged" />
+                </StackLayout>
+
+                <Label Text="Direction:"
+                       Grid.Row="1" Grid.Column="0" />
+
+                <local:EnumPicker EnumType="{x:Type mauiLayout:FlexDirection}"
+                                  SelectedItem="{Binding Direction}"
+                                  Grid.Row="1" Grid.Column="1" />
+
+                <Label Text="Wrap:"
+                       Grid.Row="2" Grid.Column="0" />
+
+                <local:EnumPicker EnumType="{x:Type mauiLayout:FlexWrap}"
+                                  SelectedItem="{Binding Wrap}"
+                                  Grid.Row="2" Grid.Column="1" />
+
+                <Label Text="JustifyContent:"
+                       Grid.Row="3" Grid.Column="0" />
+
+                <local:EnumPicker EnumType="{x:Type mauiLayout:FlexJustify}"
+                                  SelectedItem="{Binding JustifyContent}"
+                                  Grid.Row="3" Grid.Column="1" />
+
+                <Label Text="AlignItems:"
+                       Grid.Row="4" Grid.Column="0" />
+
+                <local:EnumPicker EnumType="{x:Type mauiLayout:FlexAlignItems}"
+                                  SelectedItem="{Binding AlignItems}"
+                                  Grid.Row="4" Grid.Column="1" />
+
+                <Label Text="AlignContent:"
+                       Grid.Row="5" Grid.Column="0" />
+
+                <local:EnumPicker EnumType="{x:Type mauiLayout:FlexAlignContent}"
+                                  SelectedItem="{Binding AlignContent}"
+                                  Grid.Row="5" Grid.Column="1" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource LayoutSurface}"
+                Padding="12">
+            <FlexLayout x:Name="flexLayout" />
+        </Border>
+    </Grid>
+</ContentPage>

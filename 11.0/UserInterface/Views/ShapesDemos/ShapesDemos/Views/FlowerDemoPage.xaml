@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ShapesDemos.Controls"
+             x:Class="ShapesDemos.Views.FlowerDemoPage"
+             Title="Flower">
+    <ContentPage.Resources>
+        <Style x:Key="petal"
+               TargetType="Path">
+            <Setter Property="Stroke" Value="Black" />
+            <Setter Property="Fill" Value="Red" />
+            <Setter Property="Data" Value="M 120 120 C 132.5 132.5, 167.5 132.5, 180 120
+                                           C 167.5 107.5, 132.5 107.5, 120 120 Z" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Drawings" Style="{StaticResource Eyebrow}" />
+            <Label Text="Flower" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Every petal uses the same Style and a different Rotation. Each Path fills the Grid, and a view rotates around its center, which is the center of the flower." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource Artboard}"
+                VerticalOptions="Start">
+            <controls:ScaleToFitView>
+                <Grid WidthRequest="240"
+                      HeightRequest="240">
+                    <Path Stroke="Green"
+                          StrokeThickness="5"
+                          Data="M 20 220 C 20 170, 70 70, 120 120" />
+                    <Path Style="{StaticResource petal}" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="45" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="90" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="135" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="180" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="225" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="270" />
+                    <Path Style="{StaticResource petal}"
+                          Rotation="315" />
+                    <Path Fill="Yellow"
+                          Stroke="Black">
+                        <Path.Data>
+                            <EllipseGeometry Center="120,120"
+                                             RadiusX="15"
+                                             RadiusY="15" />
+                        </Path.Data>
+                    </Path>
+                </Grid>
+            </controls:ScaleToFitView>
+        </Border>
+    </Grid>
+</ContentPage>

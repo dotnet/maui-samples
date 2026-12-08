@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:CollectionViewDemos.Controls"
+             xmlns:models="clr-namespace:CollectionViewDemos.Models"
+             xmlns:viewmodels="clr-namespace:CollectionViewDemos.ViewModels"
+             x:Class="CollectionViewDemos.Views.VerticalGridSpacingPage"
+             Title="Vertical grid spacing"
+             x:DataType="viewmodels:MonkeysViewModel">
+    <Grid RowDefinitions="Auto,Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Spacing" Style="{StaticResource Eyebrow}" />
+            <Label Text="Vertical grid spacing" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="A GridItemsLayout has VerticalItemSpacing and HorizontalItemSpacing. Enter both, such as &quot;10,20&quot;, and tap Update." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- Declared before the SpacingModifier so Android doesn't focus its Entry and open the keyboard on launch. -->
+        <Border Grid.Row="2"
+                Style="{StaticResource ListSurface}"
+                Padding="8">
+            <CollectionView x:Name="collectionView"
+                            ItemsSource="{Binding Monkeys}"
+                            ItemsLayout="VerticalGrid, 2">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Monkey">
+                        <!-- Tinted tiles make the space between items easy to see. -->
+                        <Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}">
+                            <Grid Padding="12"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  RowSpacing="2">
+                                <Image Source="{Binding ImageUrl}"
+                                       HeightRequest="56"
+                                       WidthRequest="56" />
+                                <Label Grid.Row="1"
+                                       Text="{Binding Name}"
+                                       Style="{StaticResource Headline}"
+                                       FontSize="15"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Grid.Row="2"
+                                       Text="{Binding Location}"
+                                       Style="{StaticResource Caption}"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="TailTruncation" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+
+        <controls:SpacingModifier Grid.Row="1"
+                                  CV="{x:Reference collectionView}"
+                                  SpacingText="0,0" />
+    </Grid>
+</ContentPage>

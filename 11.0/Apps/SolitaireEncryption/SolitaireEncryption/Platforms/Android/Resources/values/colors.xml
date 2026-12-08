@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match the page color in Resources/Styles/Colors.xaml. -->
+    <color name="colorPrimary">#F6F0E1</color>
+    <color name="colorPrimaryDark">#F6F0E1</color>
+    <color name="colorAccent">#B3261E</color>
+</resources>

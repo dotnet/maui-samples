@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LocalizationDemo"
+             xmlns:strings="clr-namespace:LocalizationDemo.Resources.Strings"
+             x:Class="LocalizationDemo.LocalizedPage"
+             Title="{x:Static strings:AppResources.NotesTitle}"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}"
+              Padding="20,20,20,24">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="{x:Static local:MaterialIcons.Language}"
+                           Style="{StaticResource Icon}"
+                           FontSize="16"
+                           TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                    <!-- The current UI culture, for example "English (United States)" or "Deutsch (Schweiz)". -->
+                    <Label x:Name="CultureLabel"
+                           Style="{StaticResource Eyebrow}"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Label Text="{x:Static strings:AppResources.NotesTitle}"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="{x:Static strings:AppResources.NotesLead}"
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <!-- Each platform loads its own localized flag.png for the device language. -->
+                    <Border StrokeShape="RoundRectangle 8"
+                            HorizontalOptions="Center"
+                            Margin="0,0,0,8">
+                        <Image Source="flag.png"
+                               WidthRequest="100" />
+                    </Border>
+                    <Label Text="{x:Static strings:AppResources.NotesLabel}"
+                           Style="{StaticResource Headline}" />
+                    <Entry Placeholder="{x:Static strings:AppResources.NotesPlaceholder}" />
+                    <Button Text="{x:Static strings:AppResources.AddButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Grid.Row="2"
+                    Text="{x:Static strings:AppResources.SettingsTitle}"
+                    Style="{StaticResource TonalButton}"
+                    Clicked="OnSettingsClicked">
+                <Button.ImageSource>
+                    <FontImageSource FontFamily="MaterialIcons"
+                                     Glyph="{x:Static local:MaterialIcons.FormatTextdirectionRToL}"
+                                     Size="20"
+                                     Color="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                </Button.ImageSource>
+            </Button>
+        </Grid>
+    </ScrollView>
+</ContentPage>

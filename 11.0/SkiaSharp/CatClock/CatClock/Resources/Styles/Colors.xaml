@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Cat Clock colors: a cream kitchen wall by day and a plum evening by night.
+    Styles.xaml combines each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Wall -->
+    <Color x:Key="WallTopLight">#FBF4EA</Color>
+    <Color x:Key="WallBottomLight">#F2E2CC</Color>
+    <Color x:Key="WallTopDark">#221828</Color>
+    <Color x:Key="WallBottomDark">#140E18</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkLight">#3A2417</Color>
+    <Color x:Key="InkDark">#F7E9DA</Color>
+    <Color x:Key="InkSecondaryLight">#6E4F3B</Color>
+    <Color x:Key="InkSecondaryDark">#C7AE9B</Color>
+
+    <!-- Time pill -->
+    <Color x:Key="PillLight">#14000000</Color>
+    <Color x:Key="PillDark">#1FFFFFFF</Color>
+
+    <!-- The cat's eyes (SKColors.PaleGreen) and a brass nail -->
+    <Color x:Key="CatEye">#98FB98</Color>
+    <Color x:Key="BrassLight">#F2C76B</Color>
+    <Color x:Key="BrassDark">#A8741F</Color>
+    <Color x:Key="WireLight">#8A6A4A</Color>
+    <Color x:Key="WireDark">#B39878</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+</ResourceDictionary>

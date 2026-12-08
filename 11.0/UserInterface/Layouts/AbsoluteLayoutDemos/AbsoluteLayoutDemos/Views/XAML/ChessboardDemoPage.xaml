@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AbsoluteLayoutDemos.Views.XAML.ChessboardDemoPage"
+             Title="Chessboard">
+    <ContentPage.Resources>
+        <Style TargetType="BoxView">
+            <Setter Property="Color"
+                    Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            <Setter Property="AbsoluteLayout.LayoutFlags"
+                    Value="All" />
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="AbsoluteLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Chessboard" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="LayoutFlags=&quot;All&quot; makes position and size proportional. Each square is 0.125 of the board, and the board stays square as the page resizes." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- The card is drawn behind the ContentView rather than around it: on iOS, inside a Border,
+             the size requests that SizeChanged sets on the board aren't applied.
+             See https://github.com/dotnet/maui/issues/40808 -->
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}" />
+        <ContentView Grid.Row="1"
+                     Margin="20"
+                     SizeChanged="OnContentViewSizeChanged">
+            <AbsoluteLayout x:Name="absoluteLayout"
+                            Style="{StaticResource TintedLayout}"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                <BoxView AbsoluteLayout.LayoutBounds="0.00, 0.00, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.29, 0.00, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.57, 0.00, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.86, 0.00, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.14, 0.14, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.43, 0.14, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.71, 0.14, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="1.00, 0.14, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.00, 0.29, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.29, 0.29, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.57, 0.29, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.86, 0.29, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.14, 0.43, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.43, 0.43, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.71, 0.43, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="1.00, 0.43, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.00, 0.57, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.29, 0.57, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.57, 0.57, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.86, 0.57, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.14, 0.71, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.43, 0.71, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.71, 0.71, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="1.00, 0.71, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.00, 0.86, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.29, 0.86, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.57, 0.86, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.86, 0.86, 0.125, 0.125" />
+
+                <BoxView AbsoluteLayout.LayoutBounds="0.14, 1.00, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.43, 1.00, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="0.71, 1.00, 0.125, 0.125" />
+                <BoxView AbsoluteLayout.LayoutBounds="1.00, 1.00, 0.125, 0.125" />
+            </AbsoluteLayout>
+        </ContentView>
+    </Grid>
+</ContentPage>

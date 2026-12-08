@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+             x:Class="NavigationPageTitleView.AndroidExtendedTitleViewPage">
+    <NavigationPage.TitleView>
+        <VerticalStackLayout HeightRequest="70" Padding="5" Background="Transparent">
+            <Label Text="My TitleView" 
+                   TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center" />
+            <SearchBar Background="Transparent"
+                       TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+        </VerticalStackLayout>
+    </NavigationPage.TitleView>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Android · NavigationPage.TitleView" Style="{StaticResource Eyebrow}" />
+                <Label Text="Extended TitleView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The TitleView on the NavigationPage demonstrates Android-specific customization." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="In the navigation bar" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
+                    <VerticalStackLayout Spacing="6">
+                        <Border Style="{StaticResource CodeChip}">
+                            <Label Text="NavigationPage.TitleView" Style="{StaticResource Code}" />
+                        </Border>
+                        <Label Text="A layout with a Label and a SearchBar, 70 units high." Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="6">
+                        <Border Style="{StaticResource CodeChip}">
+                            <Label Text="BarBackgroundColor, BarTextColor" Style="{StaticResource Code}" />
+                        </Border>
+                        <Label Text="Set on AndroidNavigationPage to match the bar to the page." Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Button Text="Return to Menu" Clicked="OnReturnButtonClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Designed for Android. On iOS, the navigation bar is 44 points high, so this 70-unit-high TitleView is clipped."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

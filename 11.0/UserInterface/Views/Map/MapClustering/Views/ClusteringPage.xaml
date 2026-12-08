@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             xmlns:local="clr-namespace:MapClustering"
+             x:Class="MapClustering.Views.ClusteringPage"
+             Title="Map features"
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <!-- Three equal buttons in one row, so the toolbar fits a phone. -->
+        <Style x:Key="MapToolButton"
+               TargetType="Button"
+               BasedOn="{StaticResource TonalButton}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="MinimumWidthRequest" Value="0" />
+        </Style>
+
+        <!-- The toggle buttons are filled while their feature is on. The code-behind
+             updates their Text when they're tapped. -->
+        <Style x:Key="MapToggleButton"
+               TargetType="Button"
+               BasedOn="{StaticResource MapToolButton}">
+            <Style.Triggers>
+                <Trigger TargetType="Button" Property="Text" Value="Clustering: On">
+                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                </Trigger>
+                <Trigger TargetType="Button" Property="Text" Value="Overlays: On">
+                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                    <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="New in .NET 11" Style="{StaticResource Eyebrow}" />
+            <Label Text="Map features" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Zoom out to see the pins cluster. Tap a cluster, a pin, or an overlay, and long press the map to drop a pin." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <!-- #docregion clustering_xaml -->
+            <maps:Map x:Name="map"
+                      IsClusteringEnabled="True"
+                      MapClicked="OnMapClicked"
+                      MapLongClicked="OnMapLongClicked" />
+            <!-- #enddocregion clustering_xaml -->
+        </Border>
+
+        <!-- The event handlers report what happened in statusLabel. -->
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="10">
+                <Label Text="{x:Static local:MaterialIcons.TouchApp}"
+                       Style="{StaticResource Icon}"
+                       FontSize="20"
+                       TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Label x:Name="statusLabel"
+                       Grid.Column="1"
+                       Text="Map events appear here."
+                       Style="{StaticResource HintLabel}"
+                       VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="8">
+            <Button Text="Reset pins"
+                    Style="{StaticResource MapToolButton}"
+                    Clicked="OnResetPinsClicked" />
+            <Button x:Name="clusterToggleButton"
+                    Grid.Column="1"
+                    Text="Clustering: On"
+                    Style="{StaticResource MapToggleButton}"
+                    Clicked="OnToggleClusteringClicked" />
+            <Button x:Name="overlayToggleButton"
+                    Grid.Column="2"
+                    Text="Overlays: On"
+                    Style="{StaticResource MapToggleButton}"
+                    Clicked="OnToggleOverlaysClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

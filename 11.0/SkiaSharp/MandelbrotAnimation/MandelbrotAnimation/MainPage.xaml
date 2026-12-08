@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:skia="clr-namespace:SkiaSharp.Views.Maui.Controls;assembly=SkiaSharp.Views.Maui.Controls"
+             x:Class="MandelbrotAnimation.MainPage"
+             Title="Mandelbrot Animation">
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          RowSpacing="16"
+          Padding="20,8,20,20">
+        <VerticalStackLayout Spacing="2">
+            <Label Text="Deep zoom"
+                   Style="{StaticResource Eyebrow}" />
+            <Label Text="Mandelbrot"
+                   Style="{StaticResource AppTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label x:Name="centerLabel"
+                   Style="{StaticResource ReadoutSecondary}" />
+        </VerticalStackLayout>
+
+        <!-- MainPage.xaml.cs keeps the viewport square, like the bitmaps it shows. -->
+        <ContentView Grid.Row="1"
+                     SizeChanged="OnViewportHostSizeChanged">
+            <Border x:Name="viewport"
+                    Style="{StaticResource Viewport}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <skia:SKCanvasView x:Name="canvasView"
+                                   PaintSurface="OnCanvasViewPaintSurface"
+                                   SemanticProperties.Description="Animated zoom into the Mandelbrot set" />
+            </Border>
+        </ContentView>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Panel}">
+            <VerticalStackLayout Spacing="10">
+                <Label x:Name="statusLabel"
+                       Style="{StaticResource Readout}" />
+                <ProgressBar x:Name="progressBar" />
+                <Label x:Name="storageLabel"
+                       Style="{StaticResource ReadoutSecondary}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Button x:Name="deleteButton"
+                Grid.Row="3"
+                Text="Delete All"
+                Clicked="OnDeleteButtonClicked" />
+    </Grid>
+</ContentPage>

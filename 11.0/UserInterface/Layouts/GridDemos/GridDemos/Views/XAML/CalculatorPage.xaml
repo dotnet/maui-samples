@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GridDemos.Views.XAML.CalculatorPage"
+             Title="Calculator">
+    <ContentPage.Resources>
+
+        <!-- Keys fill their cells, so they have square corners and no padding. -->
+        <Style x:Key="digitButton"
+               TargetType="Button"
+               BasedOn="{StaticResource TonalButton}">
+            <Setter Property="CornerRadius"
+                    Value="0" />
+            <Setter Property="Padding"
+                    Value="0" />
+            <Setter Property="FontFamily"
+                    Value="InterMedium" />
+            <Setter Property="FontSize"
+                    Value="32" />
+        </Style>
+        <Style x:Key="functionButton"
+               TargetType="Button"
+               BasedOn="{StaticResource NeutralButton}">
+            <Setter Property="CornerRadius"
+                    Value="0" />
+            <Setter Property="Padding"
+                    Value="0" />
+            <Setter Property="FontSize"
+                    Value="28" />
+        </Style>
+        <Style x:Key="operatorButton"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="CornerRadius"
+                    Value="0" />
+            <Setter Property="Padding"
+                    Value="0" />
+            <Setter Property="FontSize"
+                    Value="32" />
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Grid · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Calculator" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="A display row that is 150 tall sits above five star rows, and Grid.ColumnSpan=&quot;2&quot; widens the 0 key. The keys are layout only." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid RowSpacing="1"
+                  ColumnSpacing="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="150" />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Label Text="0"
+                       HorizontalTextAlignment="End"
+                       VerticalTextAlignment="End"
+                       TextColor="{StaticResource White}"
+                       FontSize="60"
+                       FontFamily="InterMedium"
+                       Padding="24,0,24,12"
+                       Grid.ColumnSpan="4">
+                    <Label.Background>
+                        <LinearGradientBrush StartPoint="0,0"
+                                             EndPoint="1,1">
+                            <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                            <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Label.Background>
+                </Label>
+                <Button Text="C"
+                        Grid.Row="1"
+                        Style="{StaticResource functionButton}" />
+                <Button Text="+/-"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource functionButton}" />
+                <Button Text="%"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Style="{StaticResource functionButton}" />
+                <Button Text="÷"
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Style="{StaticResource operatorButton}" />
+                <Button Text="7"
+                        Grid.Row="2"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="8"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="9"
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="×"
+                        Grid.Row="2"
+                        Grid.Column="3"
+                        Style="{StaticResource operatorButton}" />
+                <Button Text="4"
+                        Grid.Row="3"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="5"
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="6"
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="-"
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        Style="{StaticResource operatorButton}" />
+                <Button Text="1"
+                        Grid.Row="4"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="2"
+                        Grid.Row="4"
+                        Grid.Column="1"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="3"
+                        Grid.Row="4"
+                        Grid.Column="2"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="+"
+                        Grid.Row="4"
+                        Grid.Column="3"
+                        Style="{StaticResource operatorButton}" />
+                <Button Text="0"
+                        Grid.ColumnSpan="2"
+                        Grid.Row="5"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="."
+                        Grid.Row="5"
+                        Grid.Column="2"
+                        Style="{StaticResource digitButton}" />
+                <Button Text="="
+                        Grid.Row="5"
+                        Grid.Column="3"
+                        Style="{StaticResource operatorButton}" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

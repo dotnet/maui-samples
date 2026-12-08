@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:DragAndDropGesture"
+             x:Class="DragAndDropGesture.CustomDataPackageCommandDemoPage"
+             x:DataType="local:CustomDataPackageViewModel"
+             Title="Custom data with commands">
+    <ContentPage.BindingContext>
+        <local:CustomDataPackageViewModel />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <local:Square x:Key="bigSquare">
+            <x:Arguments>
+                <x:Double>200</x:Double>
+                <x:Double>200</x:Double>
+            </x:Arguments>
+        </local:Square>
+        <local:Square x:Key="smallSquare">
+            <x:Arguments>
+                <x:Double>150</x:Double>
+                <x:Double>150</x:Double>
+            </x:Arguments>
+        </local:Square>
+    </ContentPage.Resources>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="DragStartingCommandParameter" Style="{StaticResource Eyebrow}" />
+                <Label Text="Custom data with commands" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Drag the largest square into the box. Each Square goes to the view model as a command parameter, which compares the areas." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <!-- Large square (200x200) -->
+                    <Grid HorizontalOptions="Center">
+                        <Rectangle Stroke="{StaticResource Violet}"
+                                   Fill="{StaticResource DeepViolet}"
+                                   StrokeThickness="4"
+                                   HeightRequest="200"
+                                   WidthRequest="200"
+                                   HorizontalOptions="Center">
+                            <Rectangle.GestureRecognizers>
+                                <DragGestureRecognizer DragStartingCommand="{Binding DragStartingCommand}"
+                                                       DragStartingCommandParameter="{StaticResource bigSquare}" />
+                            </Rectangle.GestureRecognizers>
+                        </Rectangle>
+                        <Label Text="200 × 200"
+                               FontFamily="InterSemiBold"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               InputTransparent="True" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <!-- Small square (150x150) -->
+                        <Grid>
+                            <Rectangle Stroke="{StaticResource Blue}"
+                                       Fill="{StaticResource DeepBlue}"
+                                       StrokeThickness="4"
+                                       HeightRequest="150"
+                                       WidthRequest="150"
+                                       HorizontalOptions="Center">
+                                <Rectangle.GestureRecognizers>
+                                    <DragGestureRecognizer DragStartingCommand="{Binding DragStartingCommand}"
+                                                           DragStartingCommandParameter="{StaticResource smallSquare}" />
+                                </Rectangle.GestureRecognizers>
+                            </Rectangle>
+                            <Label Text="150 × 150"
+                                   FontFamily="InterSemiBold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   InputTransparent="True" />
+                        </Grid>
+
+                        <!-- Drop target: DropCommand gets the big Square to compare with -->
+                        <Border Grid.Column="1"
+                                Style="{StaticResource DropZone}"
+                                HeightRequest="150">
+                            <Border.GestureRecognizers>
+                                <DropGestureRecognizer DropCommand="{Binding DropCommand}"
+                                                       DropCommandParameter="{StaticResource bigSquare}" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout VerticalOptions="Center"
+                                                 Spacing="6">
+                                <Label Style="{StaticResource DropZoneIcon}" />
+                                <Label Text="Drop the largest square here"
+                                       Style="{StaticResource DropZoneLabel}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

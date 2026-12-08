@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlexLayoutDemos.Views.SimpleStackPage"
+             Title="Simple stack">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FlexLayout" Style="{StaticResource Eyebrow}" />
+            <Label Text="Simple stack" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Direction=&quot;Column&quot; stacks the children, AlignItems=&quot;Center&quot; centers them, and JustifyContent=&quot;SpaceEvenly&quot; spreads them out." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <FlexLayout Direction="Column"
+                        AlignItems="Center"
+                        JustifyContent="SpaceEvenly">
+                <Label Text="FlexLayout in Action"
+                       FontSize="20" />
+                <Image Source="dotnet_bot_square.png"
+                       HeightRequest="300" />
+                <Button Text="Do-Nothing Button" />
+                <Label Text="Another Label" />
+            </FlexLayout>
+        </Border>
+    </Grid>
+</ContentPage>

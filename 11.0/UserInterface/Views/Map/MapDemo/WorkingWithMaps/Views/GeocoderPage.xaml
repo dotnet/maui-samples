@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkingWithMaps.Views.GeocoderPage"
+             Title="Geocoding">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Geocoding · XAML" Style="{StaticResource Eyebrow}" />
+                <Label Text="Geocoding" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Geocoding.GetLocationsAsync turns an address into coordinates, and GetPlacemarksAsync turns coordinates back into an address." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Geocode"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Entry x:Name="geocodeEntry"
+                           Text="Pacific Ave, San Francisco, California"
+                           SemanticProperties.Description="Address to geocode" />
+                    <Button Text="Geocode"
+                            Clicked="OnGeocodeButtonClicked" />
+                    <Label x:Name="geocodedOutputLabel"
+                           Style="{StaticResource Value}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Reverse geocode"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Entry x:Name="reverseGeocodeEntry"
+                           Text="37.8044866, -122.4324132"
+                           SemanticProperties.Description="Latitude and longitude to reverse geocode" />
+                    <Button Text="Reverse Geocode"
+                            Clicked="OnReverseGeocodeButtonClicked" />
+                    <Label x:Name="reverseGeocodedOutputLabel"
+                           Style="{StaticResource Value}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource Hint}">
+                <Label Text="Geocoding uses the platform's geocoding service, so it needs a network connection."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

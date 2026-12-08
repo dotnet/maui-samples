@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StackLayoutDemos.Views.XAML.CombinedStackLayoutPage"
+             Title="Nested stacks">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="StackLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Nested stacks" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Each row is a horizontal StackLayout in a Border, and a vertical StackLayout stacks the rows." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <StackLayout Margin="20">
+                <Label Text="Primary colors" />
+                <Border StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <StackLayout Orientation="Horizontal"
+                                 Spacing="15">
+                        <BoxView Color="{StaticResource Rose}"
+                                 WidthRequest="40" />
+                        <Label Text="Red"
+                               FontSize="20"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+                <Border StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <StackLayout Orientation="Horizontal"
+                                 Spacing="15">
+                        <BoxView Color="{StaticResource Yellow}"
+                                 WidthRequest="40" />
+                        <Label Text="Yellow"
+                               FontSize="20"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+                <Border StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <StackLayout Orientation="Horizontal"
+                                 Spacing="15">
+                        <BoxView Color="{StaticResource Blue}"
+                                 WidthRequest="40" />
+                        <Label Text="Blue"
+                               FontSize="20"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+                <Label Text="Secondary colors" />
+                <Border StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <StackLayout Orientation="Horizontal"
+                                 Spacing="15">
+                        <BoxView Color="{StaticResource Green}"
+                                 WidthRequest="40" />
+                        <Label Text="Green"
+                               FontSize="20"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+                <Border StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <StackLayout Orientation="Horizontal"
+                                 Spacing="15">
+                        <BoxView Color="{StaticResource Orange}"
+                                 WidthRequest="40" />
+                        <Label Text="Orange"
+                               FontSize="20"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+                <Border StrokeShape="RoundRectangle 8"
+                        Padding="5">
+                    <StackLayout Orientation="Horizontal"
+                                 Spacing="15">
+                        <BoxView Color="{StaticResource Violet}"
+                                 WidthRequest="40" />
+                        <Label Text="Purple"
+                               FontSize="20"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

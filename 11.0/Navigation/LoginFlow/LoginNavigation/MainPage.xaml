@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LoginNavigation"
+             x:Class="LoginNavigation.MainPage"
+             Title="Main Page">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Logout" Clicked="OnLogoutButtonClicked" />
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="NavigationPage · InsertPageBefore" Style="{StaticResource Eyebrow}" />
+                <Label Text="Main Page" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The login page is no longer on the navigation stack, so there's no back button. Tap Logout to insert it before this page and pop back to it." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- Placeholder app content -->
+            <Border Grid.Row="1"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="20,18">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0"
+                                         EndPoint="1,1">
+                        <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                        <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="4"
+                                         VerticalOptions="Center">
+                        <Label Text="Welcome!" Style="{StaticResource Title2}" TextColor="White" />
+                        <Label Text="You're signed in. Here's your day at a glance." Style="{StaticResource Body}" TextColor="#E6FFFFFF" />
+                    </VerticalStackLayout>
+                    <Image Grid.Column="1"
+                           Source="dotnet_bot.png"
+                           HeightRequest="64"
+                           Aspect="AspectFit"
+                           SemanticProperties.Description="The .NET bots riding a rocket" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}"
+                    Padding="16,14">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Today" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{StaticResource Blue}">
+                            <Label Text="{x:Static local:MaterialIcons.Event}" Style="{StaticResource Icon}" FontSize="22" TextColor="White" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Design review" Style="{StaticResource Headline}" />
+                            <Label Text="10:00 – 10:45 · Room 4" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{StaticResource Teal}">
+                            <Label Text="{x:Static local:MaterialIcons.TaskAlt}" Style="{StaticResource Icon}" FontSize="22" TextColor="White" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Write the release notes" Style="{StaticResource Headline}" />
+                            <Label Text="Due today" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{StaticResource Orange}">
+                            <Label Text="{x:Static local:MaterialIcons.Mail}" Style="{StaticResource Icon}" FontSize="22" TextColor="White" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="3 unread messages" Style="{StaticResource Headline}" />
+                            <Label Text="From your team" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

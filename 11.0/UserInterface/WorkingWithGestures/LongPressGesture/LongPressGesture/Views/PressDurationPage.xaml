@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LongPressGesture"
+             x:Class="LongPressGesture.Views.PressDurationPage"
+             Title="Press duration">
+
+    <ContentPage.Resources>
+        <Style x:Key="TileGlyph" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
+        <Style x:Key="TileValue" TargetType="Label" BasedOn="{StaticResource Headline}">
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="TileCaption" TargetType="Label" BasedOn="{StaticResource Caption}">
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="LongPressGestureRecognizer" Style="{StaticResource Eyebrow}" />
+                <Label Text="Press duration" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Each tile sets a different MinimumPressDuration. Hold one until it lights up."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+
+                        <Border x:Name="QuickTile"
+                                Style="{StaticResource DurationTile}"
+                                SemanticProperties.Description="Quick tile, 250 milliseconds">
+                            <Border.GestureRecognizers>
+                                <LongPressGestureRecognizer MinimumPressDuration="250"
+                                                            CommandParameter="250 ms"
+                                                            LongPressed="OnLongPressed" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.Timer}" Style="{StaticResource TileGlyph}" />
+                                <Label Text="250 ms" Style="{StaticResource TileValue}" />
+                                <Label Text="Quick" Style="{StaticResource TileCaption}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- No MinimumPressDuration: the default is 500 ms. -->
+                        <Border x:Name="DefaultTile"
+                                Grid.Column="1"
+                                Style="{StaticResource DurationTile}"
+                                SemanticProperties.Description="Default tile, 500 milliseconds">
+                            <Border.GestureRecognizers>
+                                <LongPressGestureRecognizer CommandParameter="500 ms"
+                                                            LongPressed="OnLongPressed" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.Timer}" Style="{StaticResource TileGlyph}" />
+                                <Label Text="500 ms" Style="{StaticResource TileValue}" />
+                                <Label Text="Default" Style="{StaticResource TileCaption}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border x:Name="SlowTile"
+                                Grid.Column="2"
+                                Style="{StaticResource DurationTile}"
+                                SemanticProperties.Description="Slow tile, 1.5 seconds">
+                            <Border.GestureRecognizers>
+                                <LongPressGestureRecognizer MinimumPressDuration="1500"
+                                                            CommandParameter="1500 ms"
+                                                            LongPressed="OnLongPressed" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{x:Static local:MaterialIcons.Timer}" Style="{StaticResource TileGlyph}" />
+                                <Label Text="1500 ms" Style="{StaticResource TileValue}" />
+                                <Label Text="Slow" Style="{StaticResource TileCaption}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </Grid>
+
+                    <Border Style="{StaticResource Readout}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label x:Name="ResultLabel"
+                                   Text="Hold a tile"
+                                   Style="{StaticResource Headline}"
+                                   HorizontalTextAlignment="Center" />
+                            <Label Text="LongPressedEventArgs.Parameter carries each tile's CommandParameter."
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="Android ignores MinimumPressDuration and uses the system long-press timeout (about 400 ms) for every tile."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

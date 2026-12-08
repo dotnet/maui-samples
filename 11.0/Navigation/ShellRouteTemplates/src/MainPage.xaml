@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ShellRouteTemplates.MainPage"
+    xmlns:local="clr-namespace:ShellRouteTemplates"
+    xmlns:models="clr-namespace:ShellRouteTemplates.Models"
+    xmlns:viewModels="clr-namespace:ShellRouteTemplates.ViewModels"
+    x:DataType="viewModels:MainPageViewModel"
+    Title="Route matrix">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}" RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Style="{StaticResource Eyebrow}" Text="Shell · Route templates" />
+                <Label
+                    SemanticProperties.HeadingLevel="Level1"
+                    Style="{StaticResource Title1}"
+                    Text="Trip route lab" />
+                <Label
+                    Style="{StaticResource Lead}"
+                    Text="Run each absolute URI and verify the value delivered by its route template." />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1" Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label
+                        FontSize="20"
+                        Style="{StaticResource Icon}"
+                        Text="{x:Static local:MaterialIcons.Info}"
+                        TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}"
+                        VerticalOptions="Start" />
+                    <Label
+                        Grid.Column="1"
+                        AutomationId="AbsoluteOnlyNotice"
+                        Style="{StaticResource HintLabel}"
+                        Text="Absolute navigation only: every example starts with //routes. Relative navigation with template routes is not supported." />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout
+                Grid.Row="2"
+                BindableLayout.ItemsSource="{Binding Examples}"
+                Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:RouteExample">
+                        <Border Style="{StaticResource Card}" Padding="16">
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="12"
+                                RowDefinitions="Auto,Auto,Auto,Auto"
+                                RowSpacing="8">
+                                <Label
+                                    Grid.ColumnSpan="2"
+                                    Style="{StaticResource Headline}"
+                                    Text="{Binding Form}" />
+                                <Border
+                                    Grid.Row="1"
+                                    Grid.ColumnSpan="2"
+                                    Style="{StaticResource CodeChip}">
+                                    <Label Style="{StaticResource Code}" Text="{Binding Template}" />
+                                </Border>
+                                <Label
+                                    Grid.Row="2"
+                                    Grid.ColumnSpan="2"
+                                    FontFamily="{StaticResource MonospaceFont}"
+                                    FontSize="12"
+                                    LineBreakMode="CharacterWrap"
+                                    Style="{StaticResource Caption}"
+                                    Text="{Binding NavigationUri}" />
+                                <Label
+                                    Grid.Row="3"
+                                    Style="{StaticResource BodySecondary}"
+                                    FontSize="14"
+                                    Text="{Binding Summary}"
+                                    VerticalOptions="Center" />
+                                <Button
+                                    Grid.Row="3"
+                                    Grid.Column="1"
+                                    AutomationId="{Binding AutomationId}"
+                                    Command="{Binding BindingContext.NavigateCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                    CommandParameter="{Binding .}"
+                                    Style="{StaticResource ChipButton}"
+                                    Text="Run" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

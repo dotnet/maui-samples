@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Implicit styles for the views inside the TitleBar, including the ones MainPage adds in code.
+    MainWindow.xaml.cs sets this dictionary as the TitleBar's Resources.
+
+    The search field and the button get a fixed, opaque dark fill with white text in both themes,
+    so they stay readable whatever BackgroundColor and ForegroundColor you give the title bar.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="TitleBarDemo.TitleBarStyles">
+
+    <Style TargetType="SearchBar">
+        <Setter Property="Background" Value="#2A1077" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="PlaceholderColor" Value="White" />
+        <Setter Property="CancelButtonColor" Value="White" />
+        <Setter Property="SearchIconColor" Value="White" />
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="#2A1077" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="HeightRequest" Value="28" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+</ResourceDictionary>

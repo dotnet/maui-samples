@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:DataTemplates"
+             x:Class="DataTemplates.WithDataTemplatePageFromType"
+             Title="Template from a type">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="DataTemplate" Style="{StaticResource Eyebrow}" />
+            <Label Text="Template from a type" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The DataTemplate creates a PersonView, a ContentView whose Labels bind to each Person's Name, Age, and Location." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView Margin="0,8">
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type local:Person}">
+                        <local:Person Name="Steve"
+                                      Age="21"
+                                      Location="USA" />
+                        <local:Person Name="John"
+                                      Age="37"
+                                      Location="USA" />
+                        <local:Person Name="Tom"
+                                      Age="42"
+                                      Location="UK" />
+                        <local:Person Name="Lucas"
+                                      Age="29"
+                                      Location="Germany" />
+                        <local:Person Name="Tariq"
+                                      Age="39"
+                                      Location="UK" />
+                        <local:Person Name="Jane"
+                                      Age="30"
+                                      Location="USA" />
+                    </x:Array>
+                </CollectionView.ItemsSource>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <local:PersonView />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</ContentPage>

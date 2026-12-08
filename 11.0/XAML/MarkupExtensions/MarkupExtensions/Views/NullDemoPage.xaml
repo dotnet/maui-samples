@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.NullDemoPage"
+             Title="Null values">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="48" />
+            <Setter Property="FontFamily" Value="InterBold" />
+            <!-- This style replaces the app's implicit Label style, so it sets the theme text color too. -->
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextPrimaryLight}, Dark={StaticResource TextPrimaryDark}}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="x:Null" Style="{StaticResource Eyebrow}" />
+            <Label Text="Null values" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="An implicit style sets every label's FontFamily to InterBold. Text 3 sets its FontFamily to x:Null instead." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <StackLayout Padding="10, 0">
+                <Label Text="Text 1" />
+                <Label Text="Text 2" />
+                <Label Text="Text 3"
+                       FontFamily="{x:Null}" />
+                <Label Text="Text 4" />
+                <Label Text="Text 5" />
+            </StackLayout>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="With a null FontFamily, Text 3 ignores the style's font and uses the platform's default font, so it looks lighter than the others."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.ArrayDemoPage"
+             Title="Arrays">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="x:Array" Style="{StaticResource Eyebrow}" />
+            <Label Text="Arrays" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The CollectionView's ItemsSource is an x:Array of 17 Color values. Each item is a BoxView bound to one of them." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView SelectionMode="Single" Margin="10">
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type Color}">
+                        <Color>Aqua</Color>
+                        <Color>Black</Color>
+                        <Color>Blue</Color>
+                        <Color>Fuchsia</Color>
+                        <Color>Gray</Color>
+                        <Color>Green</Color>
+                        <Color>Lime</Color>
+                        <Color>Maroon</Color>
+                        <Color>Navy</Color>
+                        <Color>Olive</Color>
+                        <Color>Pink</Color>
+                        <Color>Purple</Color>
+                        <Color>Red</Color>
+                        <Color>Silver</Color>
+                        <Color>Teal</Color>
+                        <Color>White</Color>
+                        <Color>Yellow</Color>
+                    </x:Array>
+                </CollectionView.ItemsSource>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="Color">
+                        <!-- The outline keeps the Black and White swatches visible in both themes. -->
+                        <Border Margin="3"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}">
+                            <BoxView Color="{Binding}"
+                                     HeightRequest="40" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</ContentPage>

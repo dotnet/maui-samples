@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithTriggers;assembly=WorkingWithTriggers"
+             x:Class="WorkingWithTriggers.EventTriggerXaml"
+             Title="Event trigger">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="EventTrigger" Style="{StaticResource Eyebrow}" />
+                <Label Text="Event trigger" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Type something that isn't a number: a TriggerAction that runs on TextChanged turns the text red." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Entry Placeholder="Enter a System.Double">
+                    <Entry.Triggers>
+                        <EventTrigger Event="TextChanged">
+                            <local:NumericValidationTriggerAction />
+                        </EventTrigger>
+                    </Entry.Triggers>
+                </Entry>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="An EventTrigger has no Setters. It runs NumericValidationTriggerAction each time the event is raised."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

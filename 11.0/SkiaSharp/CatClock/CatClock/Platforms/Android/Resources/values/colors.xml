@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match the wall color in Resources/Styles/Colors.xaml. -->
+    <color name="colorPrimary">#FBF4EA</color>
+    <color name="colorPrimaryDark">#FBF4EA</color>
+    <color name="colorAccent">#3A2417</color>
+</resources>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    BugSweeper colors: a garden bed of grass and soil, with a ladybug-red accent.
+    Styles.xaml and Tile.cs combine each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Page: a spring meadow by day, a night garden in dark mode -->
+    <Color x:Key="MeadowTopLight">#F3F8E8</Color>
+    <Color x:Key="MeadowBottomLight">#DDEBC8</Color>
+    <Color x:Key="MeadowTopDark">#13211A</Color>
+    <Color x:Key="MeadowBottomDark">#0A120E</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkLight">#1E3518</Color>
+    <Color x:Key="InkDark">#EAF4E0</Color>
+    <Color x:Key="InkSecondaryLight">#516A47</Color>
+    <Color x:Key="InkSecondaryDark">#A9BF9E</Color>
+
+    <!-- Ladybug red -->
+    <Color x:Key="AccentLight">#D93A2B</Color>
+    <Color x:Key="AccentDark">#FF6F5E</Color>
+
+    <!-- Pills -->
+    <Color x:Key="PillLight">#B3FFFFFF</Color>
+    <Color x:Key="PillDark">#1AFFFFFF</Color>
+
+    <!-- The wooden frame of the garden bed -->
+    <Color x:Key="FrameLight">#9C6B3F</Color>
+    <Color x:Key="FrameDark">#5C3D25</Color>
+
+    <!-- Tiles: hidden tiles are grass, exposed tiles are soil, in a checkerboard -->
+    <Color x:Key="GrassLight">#A9D66E</Color>
+    <Color x:Key="GrassAltLight">#9CCB61</Color>
+    <Color x:Key="GrassDark">#3F7A36</Color>
+    <Color x:Key="GrassAltDark">#376E2F</Color>
+    <Color x:Key="SoilLight">#EBD9B7</Color>
+    <Color x:Key="SoilAltLight">#E2CEA8</Color>
+    <Color x:Key="SoilDark">#574431</Color>
+    <Color x:Key="SoilAltDark">#4F3D2B</Color>
+    <Color x:Key="BugTileLight">#F7B5A8</Color>
+    <Color x:Key="BugTileDark">#C95B4E</Color>
+
+    <!-- Numbers of surrounding bugs, 1 to 8 -->
+    <Color x:Key="Count1Light">#1F64C8</Color>
+    <Color x:Key="Count2Light">#2D7D32</Color>
+    <Color x:Key="Count3Light">#C62828</Color>
+    <Color x:Key="Count4Light">#6A3AB2</Color>
+    <Color x:Key="Count5Light">#A3561A</Color>
+    <Color x:Key="Count6Light">#00838F</Color>
+    <Color x:Key="Count7Light">#3A3A3A</Color>
+    <Color x:Key="Count8Light">#757575</Color>
+    <Color x:Key="Count1Dark">#8DC2FF</Color>
+    <Color x:Key="Count2Dark">#9BE39F</Color>
+    <Color x:Key="Count3Dark">#FF9A8C</Color>
+    <Color x:Key="Count4Dark">#D3B3FF</Color>
+    <Color x:Key="Count5Dark">#FFC07A</Color>
+    <Color x:Key="Count6Dark">#7FE3E8</Color>
+    <Color x:Key="Count7Dark">#F2F2F2</Color>
+    <Color x:Key="Count8Dark">#C8C8C8</Color>
+
+</ResourceDictionary>

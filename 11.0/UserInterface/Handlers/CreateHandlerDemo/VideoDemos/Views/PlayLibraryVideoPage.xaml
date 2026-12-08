@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             xmlns:app="clr-namespace:VideoDemos"
+             x:Class="VideoDemos.Views.PlayLibraryVideoPage"
+             Title="Play library video">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Video · FileVideoSource" Style="{StaticResource Eyebrow}" />
+            <Label Text="Play library video" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Pick a video with MediaPicker. Its path becomes a FileVideoSource for the Video control." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid RowDefinitions="*,Auto">
+                <controls:Video x:Name="video" />
+                <!-- Empty state, shown over the video until a video is picked. -->
+                <Grid x:DataType="controls:Video"
+                      Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}"
+                      Padding="24"
+                      InputTransparent="True"
+                      IsVisible="False">
+                    <Grid.Triggers>
+                        <DataTrigger TargetType="Grid"
+                                     Binding="{Binding Source={x:Reference video}, Path=Source}"
+                                     Value="{x:Null}">
+                            <Setter Property="IsVisible"
+                                    Value="True" />
+                        </DataTrigger>
+                    </Grid.Triggers>
+                    <VerticalStackLayout Spacing="8"
+                                         VerticalOptions="Center">
+                        <Border Style="{StaticResource IconTile}"
+                                WidthRequest="64"
+                                HeightRequest="64"
+                                StrokeShape="RoundRectangle 32"
+                                Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}"
+                                HorizontalOptions="Center"
+                                Margin="0,0,0,8">
+                            <Label Text="{x:Static app:MaterialIcons.VideoLibrary}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="32"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        </Border>
+                        <Label Text="Pick a video from your library"
+                               Style="{StaticResource Headline}"
+                               HorizontalTextAlignment="Center" />
+                        <Label Text="It plays here, with the platform's transport controls."
+                               Style="{StaticResource Caption}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+                <Button Grid.Row="1"
+                        Text="Show Video Library"
+                        Margin="16"
+                        Clicked="OnShowVideoLibraryClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

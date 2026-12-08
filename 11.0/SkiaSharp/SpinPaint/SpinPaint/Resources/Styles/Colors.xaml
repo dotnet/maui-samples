@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    SpinPaint colors: a record-player deck. Styles.xaml combines each Light/Dark pair with
+    AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="BackgroundLight">#F3EFE7</Color>
+    <Color x:Key="BackgroundDark">#131116</Color>
+
+    <Color x:Key="InkLight">#1C1A20</Color>
+    <Color x:Key="InkDark">#F5F2EC</Color>
+    <Color x:Key="InkSecondaryLight">#5E5866</Color>
+    <Color x:Key="InkSecondaryDark">#ABA5B3</Color>
+
+    <!-- The deck: warm aluminum by day, anodized charcoal by night -->
+    <Color x:Key="DeckLight">#E7E1D5</Color>
+    <Color x:Key="DeckDark">#26222D</Color>
+    <Color x:Key="DeckStrokeLight">#D6CEBF</Color>
+    <Color x:Key="DeckStrokeDark">#36313F</Color>
+
+    <!-- The Clear button: a black disc-colored pill in light, a white one in dark -->
+    <Color x:Key="ButtonLight">#1C1A20</Color>
+    <Color x:Key="ButtonDark">#F5F2EC</Color>
+    <Color x:Key="OnButtonLight">#FFFFFF</Color>
+    <Color x:Key="OnButtonDark">#1C1A20</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+</ResourceDictionary>
