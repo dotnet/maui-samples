@@ -14,7 +14,11 @@ urlFragment: simple-chat-client
 
 A minimal .NET MAUI sample that wires Microsoft.Extensions.AI into a chat UI. It registers an IChatClient via a Host Builder extension using Azure AI Foundry (OpenAI-compatible) and demonstrates MVVM command binding, a CollectionView EmptyView, and a simple "typing" placeholder while awaiting responses.
 
-![chat image](images/chat_view.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/chatclient-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="images/chatclient-light.png">
+  <img alt="A conversation on Mac Catalyst, and the empty state on iOS" src="images/chatclient-light.png">
+</picture>
 
 ## What you'll learn
 
@@ -49,10 +53,10 @@ Restart your IDE/terminal after setting variables.
 
 ## How it’s wired
 
-- `Services/HostingExtensions.cs`: Adds `AddFoundryChatClient()`, reading environment variables and registering a singleton `IChatClient` backed by `AzureOpenAIClient`.
-- `MauiProgram.cs`: On Windows, calls `AddFoundryChatClient()` and registers `ChatViewModel`.
-- `ViewModels/ChatViewModel.cs`: Injects `IChatClient`, exposes `Send`/`SendPrompt` commands, and simulates typing by inserting a temporary "..." assistant message and replacing it with the final response.
-- `MainPage.xaml`: CollectionView with EmptyView containing four sample prompts as big bordered buttons.
+- `Services/HostingExtensions.cs`: Adds `AddFoundryChatClient()`, reading environment variables and registering a singleton `IChatClient` backed by `AzureOpenAIClient`. When the endpoint or key is missing, it skips the registration so the app can show setup instructions instead of crashing.
+- `MauiProgram.cs`: On Windows and Mac Catalyst, calls `AddFoundryChatClient()` and registers `ChatViewModel`.
+- `ViewModels/ChatViewModel.cs`: Injects `IChatClient`, exposes `Send`/`SendPrompt` commands, and simulates typing by inserting a temporary "..." assistant message and replacing it with the final response. `IsConfigured` reports whether a chat client was registered.
+- `MainPage.xaml`: CollectionView whose `DataTemplateSelector` picks a user, assistant, typing, or error bubble for each message, and an EmptyView with four sample prompts as suggestion cards.
 
 ## Run (Windows desktop)
 
@@ -71,5 +75,5 @@ Build and run the Windows target. Once running, pick a sample prompt or type you
 
 ## Notes
 
-- This sample prefers environment variables for desktop development and ignores mobile configuration.
+- This sample prefers environment variables for desktop development. On iOS and Android no chat client is registered, so the app shows a setup note below the header that explains how to configure it.
 - If you change models or endpoints, restart the app after updating environment variables.

@@ -12,18 +12,19 @@ public static class HostingExtensions
     // Desktop dev: reads AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY, optional AZURE_OPENAI_MODEL (defaults gpt-4o-mini).
     public static MauiAppBuilder AddFoundryChatClient(this MauiAppBuilder builder)
     {
+        var endpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT");
+        var apiKey = Environment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY");
+        var model = Environment.GetEnvironmentVariable("AZURE_OPENAI_MODEL") ?? "gpt-4o-mini";
+
+        // Without an endpoint and key, skip the registration; the chat page then explains how to configure the app.
+        if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(apiKey))
+        {
+            return builder;
+        }
+
         builder.Services.AddSingleton<IChatClient>(sp =>
         {
             var logger = sp.GetRequiredService<ILoggerFactory>().CreateLogger("FoundryChatClient");
-
-            var endpoint = Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT");
-            var apiKey = Environment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY");
-            var model = Environment.GetEnvironmentVariable("AZURE_OPENAI_MODEL");
-
-            if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(apiKey))
-            {
-                throw new InvalidOperationException("Missing AZURE_OPENAI_ENDPOINT or AZURE_OPENAI_API_KEY environment variables.");
-            }
 
             logger.LogInformation("Initializing Azure OpenAI (Foundry) chat client for model {Model} at {Endpoint}", model, endpoint);
 
