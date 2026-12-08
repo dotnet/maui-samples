@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             x:Class="VideoDemos.Views.PlayWebVideoPage"
+             Title="Play web video">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Video · UriVideoSource" Style="{StaticResource Eyebrow}" />
+            <Label Text="Play web video" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The Source is a URL. The video starts playing once enough of it has downloaded." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <controls:Video x:Name="video"
+                            Source="https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4" />
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Tap the video to show the platform's transport controls."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

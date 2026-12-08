@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             x:Class="VideoDemos.Views.CustomPositionBarPage"
+             Title="Custom position bar">
+    <ContentPage.Resources>
+        <!-- Four columns share the width, so the buttons and times are a little smaller here. -->
+        <Style x:Key="CompactButton" TargetType="Button" BasedOn="{StaticResource TransportButton}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style x:Key="CompactTonalButton" TargetType="Button" BasedOn="{StaticResource TransportTonalButton}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style x:Key="TimeLabel" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterMedium" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+        </Style>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Video · PositionSlider" Style="{StaticResource Eyebrow}" />
+            <Label Text="Custom position bar" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The PositionSlider is bound to the video's Position and Duration. Drag it to seek." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid x:DataType="controls:Video"
+                  RowDefinitions="*,Auto,Auto">
+                <controls:Video x:Name="video"
+                                AreTransportControlsEnabled="False"
+                                Source="{StaticResource ElephantsDream}" />
+                <ActivityIndicator Color="White"
+                                   IsVisible="False">
+                    <ActivityIndicator.Triggers>
+                        <DataTrigger TargetType="ActivityIndicator"
+                                     Binding="{Binding Source={x:Reference video}, 
+                                                       Path=Status}"
+                                     Value="{x:Static controls:VideoStatus.NotReady}">
+                            <Setter Property="IsVisible"
+                                    Value="True" />
+                            <Setter Property="IsRunning"
+                                    Value="True" />
+                        </DataTrigger>
+                    </ActivityIndicator.Triggers>
+                </ActivityIndicator>
+                <Grid Grid.Row="1"
+                      Margin="10,12,10,0"
+                      ColumnSpacing="6"
+                      ColumnDefinitions="0.25*,0.25*,0.25*,0.25*"
+                      BindingContext="{x:Reference video}">
+                    <Label Text="{Binding Path=Position,
+                                          StringFormat='{0:hh\\:mm\\:ss}'}"
+                           Style="{StaticResource TimeLabel}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="&#x25B6;&#xFE0F; Play"
+                            Style="{StaticResource CompactButton}"
+                            Clicked="OnPlayPauseButtonClicked">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding Status}"
+                                         Value="{x:Static controls:VideoStatus.Playing}">
+                                <Setter Property="Text"
+                                        Value="&#x23F8; Pause" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding Status}"
+                                         Value="{x:Static controls:VideoStatus.NotReady}">
+                                <Setter Property="IsEnabled"
+                                        Value="False" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button Grid.Column="2"
+                            Text="&#x23F9; Stop"
+                            Style="{StaticResource CompactTonalButton}"
+                            Clicked="OnStopButtonClicked">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding Status}"
+                                         Value="{x:Static controls:VideoStatus.NotReady}">
+                                <Setter Property="IsEnabled"
+                                        Value="False" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Label Grid.Column="3"
+                           Text="{Binding Path=TimeToEnd,
+                                          StringFormat='{0:hh\\:mm\\:ss}'}"
+                           Style="{StaticResource TimeLabel}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Grid>
+                <controls:PositionSlider Grid.Row="2"
+                                         Margin="10,4,10,10"
+                                         BindingContext="{x:Reference video}"
+                                         Duration="{Binding Duration}"
+                                         Position="{Binding Position}">
+                    <controls:PositionSlider.Triggers>
+                        <DataTrigger TargetType="controls:PositionSlider"
+                                     Binding="{Binding Status}"
+                                     Value="{x:Static controls:VideoStatus.NotReady}">
+                            <Setter Property="IsEnabled"
+                                    Value="False" />
+                        </DataTrigger>
+                    </controls:PositionSlider.Triggers>
+                </controls:PositionSlider>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

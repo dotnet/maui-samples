@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="WorkingWithFiles.LoadResourceJsonPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithFiles"
+             xmlns:model="clr-namespace:WorkingWithFiles.Models"
+             Title="JSON Resource">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="JsonSerializer" Style="{StaticResource Eyebrow}" />
+            <Label Text="JSON Resource" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="LibJsonResource.json is an EmbeddedResource. System.Text.Json turns it into Earthquake objects for the CollectionView."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <CollectionView x:Name="EarthquakesCollectionView"
+                            VerticalOptions="Fill"
+                            HorizontalOptions="Fill"
+                            x:DataType="model:Earthquake">
+                <CollectionView.Header>
+                    <Grid Padding="16,16,16,8"
+                          ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{StaticResource Sky}">
+                            <Label Text="{x:Static local:MaterialIcons.DataObject}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="22"
+                                   TextColor="White" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Embedded Resource JSON File"
+                                   Style="{StaticResource Headline}" />
+                            <Label Text="Resources/Data/LibJsonResource.json"
+                                   Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Earthquake">
+                        <Grid Padding="16,12"
+                              ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="14"
+                              RowSpacing="2">
+                            <!-- Magnitude badge -->
+                            <Border Grid.RowSpan="2"
+                                    WidthRequest="48"
+                                    HeightRequest="48"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 14"
+                                    VerticalOptions="Center"
+                                    Background="{StaticResource DeepRose}">
+                                <Label Text="{Binding magnitude, StringFormat='{0:0.0}'}"
+                                       FontFamily="InterBold"
+                                       FontSize="17"
+                                       TextColor="White"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalTextAlignment="Center" />
+                            </Border>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Summary}"
+                                   Style="{StaticResource Headline}"
+                                   FontSize="16" />
+                            <Label Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="{Binding Data, StringFormat='lat, lng, magnitude, depth: {0}'}"
+                                   Style="{StaticResource Caption}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="8"
+                             Color="Transparent" />
+                </CollectionView.Footer>
+            </CollectionView>
+        </Border>
+    </Grid>
+</ContentPage>

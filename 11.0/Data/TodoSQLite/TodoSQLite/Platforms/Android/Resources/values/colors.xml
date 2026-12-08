@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match the todo palette (Resources/Styles/Colors.xaml). -->
+    <color name="colorPrimary">#FAF6F1</color>
+    <color name="colorPrimaryDark">#FAF6F1</color>
+    <color name="colorAccent">#C93C27</color>
+</resources>

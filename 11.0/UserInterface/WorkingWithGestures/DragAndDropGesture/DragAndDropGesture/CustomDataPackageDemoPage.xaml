@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DragAndDropGesture.CustomDataPackageDemoPage"
+             Title="Custom data">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="DataPackage.Properties" Style="{StaticResource Eyebrow}" />
+                <Label Text="Custom data" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Drag the largest square into the box. DragStarting stores a Square in the property bag, and Drop checks its area." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- The squares keep their full size: OnDragStarting reads each Rectangle's Width and Height. -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <!-- Large square (200x200) -->
+                        <Grid>
+                            <Rectangle Fill="{StaticResource DeepViolet}"
+                                       Stroke="{StaticResource Violet}"
+                                       StrokeThickness="3"
+                                       HeightRequest="200"
+                                       WidthRequest="200"
+                                       HorizontalOptions="Center">
+                                <Rectangle.GestureRecognizers>
+                                    <DragGestureRecognizer DragStarting="OnDragStarting" />
+                                </Rectangle.GestureRecognizers>
+                            </Rectangle>
+                            <Label Text="200 × 200"
+                                   FontFamily="InterSemiBold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   InputTransparent="True" />
+                        </Grid>
+
+                        <!-- Small square (100x100) -->
+                        <Grid Grid.Column="1"
+                              VerticalOptions="Center">
+                            <Rectangle Fill="{StaticResource DeepTeal}"
+                                       Stroke="{StaticResource Teal}"
+                                       StrokeThickness="3"
+                                       HeightRequest="100"
+                                       WidthRequest="100"
+                                       HorizontalOptions="Center">
+                                <Rectangle.GestureRecognizers>
+                                    <DragGestureRecognizer DragStarting="OnDragStarting" />
+                                </Rectangle.GestureRecognizers>
+                            </Rectangle>
+                            <Label Text="100 × 100"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="14"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   InputTransparent="True" />
+                        </Grid>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <!-- Medium square (150x150) -->
+                        <Grid>
+                            <Rectangle Fill="{StaticResource DeepBlue}"
+                                       Stroke="{StaticResource Blue}"
+                                       StrokeThickness="3"
+                                       HeightRequest="150"
+                                       WidthRequest="150"
+                                       HorizontalOptions="Center">
+                                <Rectangle.GestureRecognizers>
+                                    <DragGestureRecognizer DragStarting="OnDragStarting" />
+                                </Rectangle.GestureRecognizers>
+                            </Rectangle>
+                            <Label Text="150 × 150"
+                                   FontFamily="InterSemiBold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   InputTransparent="True" />
+                        </Grid>
+
+                        <!-- Drop target: Drop reads the Square from the property bag -->
+                        <Border Grid.Column="1"
+                                Style="{StaticResource DropZone}"
+                                HeightRequest="150">
+                            <Border.GestureRecognizers>
+                                <DropGestureRecognizer Drop="OnDrop" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout VerticalOptions="Center"
+                                                 Spacing="6">
+                                <Label Style="{StaticResource DropZoneIcon}" />
+                                <Label Text="Drop the largest square here"
+                                       Style="{StaticResource DropZoneLabel}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

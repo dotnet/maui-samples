@@ -1,0 +1,303 @@
+:root {
+    /* The same palette as Resources/Styles/Colors.xaml in the .NET MAUI app */
+    --background: #F6F5FA;
+    --surface: #FFFFFF;
+    --surface-variant: #EFEDF6;
+    --outline: #E3E0EC;
+    --primary: #512BD4;
+    --primary-pressed: #3E1DB0;
+    --on-primary: #FFFFFF;
+    --primary-container: #ECE7FF;
+    --text-primary: #17151F;
+    --text-secondary: #5B5670;
+    --text-disabled: #B3AEC2;
+    --error: #BE123C;
+    --hero: linear-gradient(135deg, #4521C2 0%, #6E3FF3 55%, #2563EB 100%);
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0F0E14;
+        --surface: #1D1B27;
+        --surface-variant: #2A2737;
+        --outline: #353146;
+        --primary: #A893FF;
+        --primary-pressed: #C2B3FF;
+        --on-primary: #1B0C52;
+        --primary-container: #2D2363;
+        --text-primary: #F4F2FA;
+        --text-secondary: #ADA8BF;
+        --text-disabled: #5A566B;
+        --error: #FB7185;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1:focus {
+    outline: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+code {
+    color: var(--primary);
+    font-family: ui-monospace, Menlo, Consolas, "Roboto Mono", monospace;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.weather-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 20px 24px;
+}
+
+/* Header */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 18px 20px;
+    border-radius: 28px;
+    background: var(--hero);
+    color: #FFFFFF;
+}
+
+.eyebrow {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.hero .lead {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+}
+
+.hero-art {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    width: 104px;
+    height: auto;
+}
+
+.service-chip {
+    grid-column: 1 / span 2;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+}
+
+.service-chip svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.service-chip strong {
+    font-weight: 600;
+}
+
+/* Refresh */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button.primary {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+button.primary:active {
+    background-color: var(--primary-pressed);
+}
+
+button.primary:disabled {
+    background-color: var(--surface-variant);
+    color: var(--text-disabled);
+    cursor: default;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 18px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.spinner {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--primary-container);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Forecasts */
+
+.weather-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.weather-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--outline);
+    border-radius: 18px;
+    background-color: var(--surface);
+}
+
+.icon-tile {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background-color: var(--surface-variant);
+}
+
+.icon-tile img {
+    width: 40px;
+    height: 40px;
+}
+
+.weather-card h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.caption {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.temperature {
+    text-align: right;
+}
+
+.temp-c {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.temp-f {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Empty and error states */
+
+.state-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px;
+    border: 1px solid var(--outline);
+    border-radius: 24px;
+    background-color: var(--surface);
+    text-align: center;
+}
+
+.state-card img {
+    width: 80px;
+    height: 80px;
+}
+
+.state-card h2 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.state-card p {
+    color: var(--text-secondary);
+    line-height: 1.25;
+}
+
+.state-card .error-detail {
+    color: var(--error);
+    font-size: 13px;
+}
+
+.busy {
+    opacity: 0.5;
+}

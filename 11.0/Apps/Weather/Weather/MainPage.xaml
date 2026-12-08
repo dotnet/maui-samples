@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Weather"
+             x:Class="Weather.MainPage"
+             x:DataType="local:WeatherData"
+             SafeAreaEdges="Container">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:LongToDateTimeConverter x:Key="longToDateTimeConverter" />
+            <local:WeatherIconConverter x:Key="weatherIconConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Spacing="18"
+                                 Padding="20,12,20,8">
+
+                <Label Text="Weather"
+                       Style="{StaticResource AppTitle}"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <!-- Search -->
+                <Border Style="{StaticResource SearchBox}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8">
+                        <Entry x:Name="_cityEntry"
+                               Placeholder="Enter city name"
+                               Text="Seattle" />
+                        <Button Grid.Column="1"
+                                Text="Get Weather"
+                                Clicked="OnGetWeatherButtonClicked" />
+                    </Grid>
+                </Border>
+
+                <!-- Shown until there's weather data. See OnBindingContextChanged. -->
+                <VerticalStackLayout x:Name="emptyState"
+                                     Spacing="12"
+                                     Padding="0,40,0,0">
+                    <Image Source="weather_few_clouds.png"
+                           WidthRequest="140"
+                           HeightRequest="140" />
+                    <Label Text="Search for a city to see its current weather."
+                           Style="{StaticResource Conditions}" />
+                </VerticalStackLayout>
+
+                <!-- The weather -->
+                <VerticalStackLayout x:Name="weatherView"
+                                     Spacing="18"
+                                     IsVisible="False">
+                    <VerticalStackLayout>
+                        <Image Source="{Binding Weather[0].Icon, Converter={StaticResource weatherIconConverter}}"
+                               WidthRequest="140"
+                               HeightRequest="140" />
+                        <Label Text="{Binding Title}"
+                               Style="{StaticResource City}" />
+                        <Label Text="{Binding Main.Temperature, StringFormat='{0:0}°'}"
+                               Style="{StaticResource Temperature}" />
+                        <Label Text="{Binding Weather[0].Visibility}"
+                               Style="{StaticResource Conditions}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+                        <Border Style="{StaticResource Glass}">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="12">
+                                <Image Source="stat_wind.png"
+                                       Grid.RowSpan="2"
+                                       WidthRequest="32"
+                                       HeightRequest="32" />
+                                <Label Text="Wind Speed"
+                                       Grid.Column="1"
+                                       Style="{StaticResource StatCaption}" />
+                                <Label Text="{Binding Wind.Speed, StringFormat='{0} mph'}"
+                                       Grid.Row="1" Grid.Column="1"
+                                       Style="{StaticResource StatValue}" />
+                            </Grid>
+                        </Border>
+                        <Border Grid.Column="1"
+                                Style="{StaticResource Glass}">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="12">
+                                <Image Source="stat_humidity.png"
+                                       Grid.RowSpan="2"
+                                       WidthRequest="32"
+                                       HeightRequest="32" />
+                                <Label Text="Humidity"
+                                       Grid.Column="1"
+                                       Style="{StaticResource StatCaption}" />
+                                <Label Text="{Binding Main.Humidity, StringFormat='{0}%'}"
+                                       Grid.Row="1" Grid.Column="1"
+                                       Style="{StaticResource StatValue}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <Border Style="{StaticResource Glass}">
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="12">
+                            <Image Source="stat_sunrise.png"
+                                   WidthRequest="32"
+                                   HeightRequest="32" />
+                            <Label Text="Sunrise"
+                                   Grid.Column="1"
+                                   Style="{StaticResource StatCaption}"
+                                   VerticalOptions="Center" />
+                            <Label Text="{Binding Sys.Sunrise, Converter={StaticResource longToDateTimeConverter}, ConverterParameter='t'}"
+                                   Grid.Column="2"
+                                   Style="{StaticResource StatValue}"
+                                   VerticalOptions="Center" />
+
+                            <Image Source="stat_sunset.png"
+                                   Grid.Row="1"
+                                   WidthRequest="32"
+                                   HeightRequest="32" />
+                            <Label Text="Sunset"
+                                   Grid.Row="1" Grid.Column="1"
+                                   Style="{StaticResource StatCaption}"
+                                   VerticalOptions="Center" />
+                            <Label Text="{Binding Sys.Sunset, Converter={StaticResource longToDateTimeConverter}, ConverterParameter='t'}"
+                                   Grid.Row="1" Grid.Column="2"
+                                   Style="{StaticResource StatValue}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <HorizontalStackLayout Grid.Row="1"
+                               Spacing="8"
+                               Padding="20,8,20,16"
+                               HorizontalOptions="Center">
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="24"
+                   SemanticProperties.Description="The .NET bot on a rocket" />
+            <Label Text="Made with .NET MAUI · Data from OpenWeatherMap"
+                   Style="{StaticResource StatCaption}"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

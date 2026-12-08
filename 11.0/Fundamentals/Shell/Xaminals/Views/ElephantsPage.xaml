@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Xaminals.Controls"
+             xmlns:data="clr-namespace:Xaminals.Data"
+             xmlns:views="clr-namespace:Xaminals.Views"
+             x:Class="Xaminals.Views.ElephantsPage"
+             Title="Elephants">
+    <Shell.SearchHandler>
+        <controls:AnimalSearchHandler Placeholder="Search elephants"
+                                      ShowsResults="true"
+                                      ItemTemplate="{StaticResource AnimalSearchTemplate}"
+                                      Animals="{x:Static data:ElephantData.Elephants}"
+                                      SelectedItemNavigationTarget="{x:Type views:ElephantDetailPage}" />
+    </Shell.SearchHandler>
+
+    <CollectionView ItemsSource="{x:Static data:ElephantData.Elephants}"
+                    ItemTemplate="{StaticResource AnimalTemplate}"
+                    SelectionMode="Single"
+                    SelectionChanged="OnCollectionViewSelectionChanged">
+        <CollectionView.Header>
+            <Label Text="Giants of Africa and Asia, plus a few extinct relatives."
+                   Style="{StaticResource ListIntro}" />
+        </CollectionView.Header>
+        <CollectionView.Footer>
+            <ContentView Style="{StaticResource ListFooter}" />
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

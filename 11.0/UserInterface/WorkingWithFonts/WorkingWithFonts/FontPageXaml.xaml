@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkingWithFonts.FontPageXaml"
+             Title="Fonts">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Label fonts · XAML" Style="{StaticResource Eyebrow}" />
+                <Label Text="Fonts" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="FontFamily uses the bundled Lobster font, and FontAttributes and FontSize style the text. Each Span in a FormattedString has its own." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Grid VerticalOptions="Center"
+                      HorizontalOptions="Start"
+                      RowSpacing="8">
+                    <Grid.Resources>
+                        <!-- The demo labels use the platform's default font (see Styles.xaml). -->
+                        <Style TargetType="Label" BasedOn="{StaticResource PlatformFontLabel}" />
+                    </Grid.Resources>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label Text="Hello MAUI from XAML"
+                           FontFamily="Lobster"
+                           Grid.Row="0" />
+                    <StackLayout Orientation="Horizontal" Grid.Row="1" Spacing="12">
+                        <Label Text="Italics"
+                               FontAttributes="Italic" />
+                        <Label Text="Bold"
+                               FontAttributes="Bold" />
+                    </StackLayout>
+                    <Label Text="Use size 22"
+                           FontSize="22"
+                           Grid.Row="2" />
+                    <Label Text="Use size 72"
+                           FontSize="72"
+                           FontAttributes="Italic"
+                           Grid.Row="3" />
+                    <Label Text="Specify Bold Attribute and Size 10"
+                           Grid.Row="4">
+                        <Label.FontAttributes>Bold</Label.FontAttributes>
+                        <Label.FontSize>10</Label.FontSize>
+                    </Label>
+                    <Label Text="Multiple FontAttributes"
+                           FontAttributes="Bold, Italic"
+                           Grid.Row="5" />
+                    <Label Grid.Row="6">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <FormattedString.Spans>
+                                    <Span Text="Red, "
+                                          TextColor="{AppThemeBinding Light={StaticResource DeepRose}, Dark={StaticResource Rose}}"
+                                          FontAttributes="Italic"
+                                          FontSize="20" />
+                                    <Span Text=" blue, "
+                                          TextColor="{StaticResource Blue}"
+                                          FontSize="32" />
+                                    <Span Text=" and green! "
+                                          TextColor="{AppThemeBinding Light={StaticResource DeepGreen}, Dark={StaticResource Green}}"
+                                          FontSize="12"/>
+                                </FormattedString.Spans>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Lobster-Regular.ttf is registered in MauiProgram.cs with the alias &quot;Lobster&quot;. The other labels use the platform's default font."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

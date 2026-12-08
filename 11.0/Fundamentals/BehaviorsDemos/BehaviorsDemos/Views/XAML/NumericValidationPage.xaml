@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BehaviorsDemos"
+             x:Class="BehaviorsDemos.NumericValidationPage"
+             Title="Numeric validation">
+    <Grid RowDefinitions="Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Behavior&lt;T&gt; · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Numeric validation" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="A NumericValidationBehavior in the Entry's Behaviors collection checks every change. Type a number, then a letter: the text turns red." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Red when the number isn't valid"
+                       Style="{StaticResource Caption}" />
+                <Entry Placeholder="Enter a System.Double">
+                    <Entry.Behaviors>
+                        <local:NumericValidationBehavior />
+                    </Entry.Behaviors>
+                </Entry>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

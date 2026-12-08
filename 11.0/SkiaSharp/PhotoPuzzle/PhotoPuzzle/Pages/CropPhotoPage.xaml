@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:PhotoPuzzle.Controls"
+             x:Class="PhotoPuzzle.CropPhotoPage"
+             Title="Crop Photo">
+    <NavigationPage.TitleView>
+        <controls:StepBar Step="3" />
+    </NavigationPage.TitleView>
+    <Grid Style="{StaticResource StepLayout}">
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="2">
+            <Label Text="Crop"
+                   Style="{StaticResource PageTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Crop the photo to a square. Drag the corners to choose the part you want."
+                   Style="{StaticResource Hint}" />
+        </VerticalStackLayout>
+
+        <!-- Gray, like the background that PhotoCropperCanvasView draws around the photo -->
+        <Border Grid.Row="1"
+                Style="{StaticResource Card}"
+                Background="Gray"
+                Padding="5">
+            <Grid x:Name="canvasViewHost" />
+        </Border>
+
+        <Button Text="Done"
+                Grid.Row="2"
+                Clicked="OnDoneButtonClicked" />
+    </Grid>
+</ContentPage>

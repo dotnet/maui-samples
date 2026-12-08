@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AbsoluteLayoutDemos.Views.XAML.BouncingTextDemoPage"
+             Title="Bouncing text">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="AbsoluteLayout · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Bouncing text" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="A timer calls AbsoluteLayout.SetLayoutBounds with a proportional X or Y between 0 and 1, so the text bounces between the edges of the layout." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <AbsoluteLayout>
+                <Label x:Name="label1"
+                       Text="Bouncing text"
+                       FontSize="20"
+                       FontFamily="InterSemiBold"
+                       AbsoluteLayout.LayoutFlags="PositionProportional" />
+                <Label x:Name="label2"
+                       Text="Bouncing text"
+                       FontSize="20"
+                       FontFamily="InterSemiBold"
+                       AbsoluteLayout.LayoutFlags="PositionProportional" />
+            </AbsoluteLayout>
+        </Border>
+    </Grid>
+</ContentPage>

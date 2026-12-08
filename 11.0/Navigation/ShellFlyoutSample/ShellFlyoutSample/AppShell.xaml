@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ShellFlyoutSample.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ShellFlyoutSample"
+    xmlns:controls="clr-namespace:ShellFlyoutSample.Controls"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"
+    FlyoutBackdrop="#66000000">
+
+    <Shell.FlyoutHeader>
+        <controls:FlyoutHeader />
+    </Shell.FlyoutHeader>
+
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Grid ColumnDefinitions="24,*" Style="{StaticResource FlyoutItemLayout}">
+                <Label Text="{Binding FlyoutIcon, Converter={StaticResource FontImageSourceGlyph}}" Style="{StaticResource FlyoutItemIcon}" />
+                <Label Grid.Column="1" Text="{Binding Title}" Style="{StaticResource FlyoutItemLabel}" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <FlyoutItem Title="One" FlyoutIcon="{StaticResource IconOne}">
+        <ShellContent
+            Title="One"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="OnePage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Two" FlyoutIcon="{StaticResource IconTwo}">
+        <ShellContent
+            Title="Two"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="TwoPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Three" FlyoutIcon="{StaticResource IconThree}">
+        <ShellContent
+            Title="Three"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="ThreePage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Four" FlyoutIcon="{StaticResource IconFour}">
+        <ShellContent
+            Title="Four"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="FourPage" />
+    </FlyoutItem>
+
+</Shell>

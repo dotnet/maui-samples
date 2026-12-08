@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TabbedPageSample"
+             x:Class="TabbedPageSample.MainPage">
+
+    <ContentPage.Resources>
+        <Style x:Key="HierarchyIcon" TargetType="Label" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+        </Style>
+        <Style x:Key="HierarchyType" TargetType="Label">
+            <Setter Property="FontFamily" Value="InterSemiBold" />
+            <Setter Property="FontSize" Value="15" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="TabbedPage · NavigationPage"
+                       Style="{StaticResource Eyebrow}" />
+                <Label x:Name="TitleLabel"
+                       Text="TabbedPage"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="AppTabbedPage has four tabs. Each tab is a NavigationPage with its own MainPage. Tap a tab to switch pages."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource IconTile}"
+                                WidthRequest="56"
+                                HeightRequest="56"
+                                StrokeShape="RoundRectangle 16"
+                                Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                            <Label x:Name="TabGlyph"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="28"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Selected tab"
+                                   Style="{StaticResource Headline}" />
+                            <Label x:Name="PositionLabel"
+                                   Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+
+                    <Label Text="Page hierarchy"
+                           Style="{StaticResource SectionHeader}" />
+
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+                            <Label Text="{x:Static local:MaterialIcons.Tab}"
+                                   Style="{StaticResource HierarchyIcon}" />
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="TabbedPage"
+                                       Style="{StaticResource HierarchyType}" />
+                                <Label Text="AppTabbedPage, the app's root page"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Grid Margin="24,0,0,0"
+                              ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12">
+                            <Label Text="{x:Static local:MaterialIcons.Layers}"
+                                   Style="{StaticResource HierarchyIcon}" />
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="NavigationPage"
+                                       Style="{StaticResource HierarchyType}" />
+                                <Label x:Name="NavigationPageLabel"
+                                       Text="One of the tabs"
+                                       Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Border Margin="48,0,0,0"
+                                Padding="10,8"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                            <Grid ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="12">
+                                <Label Text="{x:Static local:MaterialIcons.Article}"
+                                       Style="{StaticResource HierarchyIcon}" />
+                                <VerticalStackLayout Grid.Column="1">
+                                    <Label Text="MainPage"
+                                           Style="{StaticResource HierarchyType}" />
+                                    <Label x:Name="MainPageLabel"
+                                           Text="This page"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}">
+                <Grid RowDefinitions="Auto,Auto"
+                      RowSpacing="12">
+                    <Label Text="Each tab keeps its own MainPage, so each tab counts its own clicks."
+                           Style="{StaticResource BodySecondary}" />
+                    <Button Grid.Row="1"
+                            x:Name="CounterBtn"
+                            Text="Click me"
+                            SemanticProperties.Hint="Counts the number of times you click"
+                            Clicked="OnCounterClicked" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

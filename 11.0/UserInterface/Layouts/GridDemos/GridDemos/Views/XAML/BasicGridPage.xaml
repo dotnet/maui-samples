@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GridDemos.Views.XAML.BasicGridPage"
+             Title="Rows and columns">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Grid · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Rows and columns" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Height=&quot;2*&quot; makes the first row twice as tall as the second, the last row is 100 tall, and Grid.ColumnSpan=&quot;2&quot; spans both columns." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*" />
+                    <RowDefinition />
+                    <RowDefinition Height="100" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <BoxView Color="{StaticResource DeepGreen}" />
+                <Label Text="Row 0, Column 0"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Style="{StaticResource CellLabel}" />
+                <BoxView Grid.Column="1"
+                         Color="{StaticResource DeepBlue}" />
+                <Label Grid.Column="1"
+                       Text="Row 0, Column 1"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Style="{StaticResource CellLabel}" />
+                <BoxView Grid.Row="1"
+                         Color="{StaticResource DeepTeal}" />
+                <Label Grid.Row="1"
+                       Text="Row 1, Column 0"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Style="{StaticResource CellLabel}" />
+                <BoxView Grid.Row="1"
+                         Grid.Column="1"
+                         Color="{StaticResource DeepViolet}" />
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       Text="Row 1, Column 1"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Style="{StaticResource CellLabel}" />
+                <BoxView Grid.Row="2"
+                         Grid.ColumnSpan="2"
+                         Color="{StaticResource DeepRose}" />
+                <Label Grid.Row="2"
+                       Grid.ColumnSpan="2"
+                       Text="Row 2, Columns 0 and 1"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Style="{StaticResource CellLabel}" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

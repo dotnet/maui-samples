@@ -1,0 +1,138 @@
+@page "/"
+@using SampleBlazorHybridApp.Services
+@inject IWeatherService WeatherService
+
+<div class="weather-container">
+    <header class="hero">
+        <p class="eyebrow">Blazor Hybrid · Aspire</p>
+        <h1>Weather forecast</h1>
+        <p class="lead">Live data from SampleWebApi</p>
+        <img src="dotnet_bot.png" alt="The .NET bot riding a rocket" class="hero-art" />
+
+        @* The service this app talks to, as registered in MauiProgram.cs and AppHost.cs *@
+        <span class="service-chip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4,18.2C8.78,18.7,9,19.32,9,20c0,1.66-1.34,3-3,3s-3-1.34-3-3s1.34-3,3-3c0.44,0,0.85,0.09,1.23,0.26l1.41-1.77 c-0.92-1.03-1.29-2.39-1.09-3.69l-2.03-0.68C4.98,11.95,4.06,12.5,3,12.5c-1.66,0-3-1.34-3-3s1.34-3,3-3s3,1.34,3,3 c0,0.07,0,0.14-0.01,0.21l2.03,0.68c0.64-1.21,1.82-2.09,3.22-2.32l0-2.16C9.96,5.57,9,4.4,9,3c0-1.66,1.34-3,3-3s3,1.34,3,3 c0,1.4-0.96,2.57-2.25,2.91v2.16c1.4,0.23,2.58,1.11,3.22,2.32l2.03-0.68C18,9.64,18,9.57,18,9.5c0-1.66,1.34-3,3-3s3,1.34,3,3 s-1.34,3-3,3c-1.06,0-1.98-0.55-2.52-1.37l-2.03,0.68c0.2,1.29-0.16,2.65-1.09,3.69l1.41,1.77C17.15,17.09,17.56,17,18,17 c1.66,0,3,1.34,3,3s-1.34,3-3,3s-3-1.34-3-3c0-0.68,0.22-1.3,0.6-1.8l-1.41-1.77c-1.35,0.75-3.01,0.76-4.37,0L8.4,18.2z" /></svg>
+            <span><strong>https+http://webapi</strong> · service discovery</span>
+        </span>
+    </header>
+
+    <div class="actions">
+        <button class="primary" @onclick="LoadWeatherData" disabled="@isLoading">
+            @if (isLoading)
+            {
+                <span>Loading...</span>
+            }
+            else
+            {
+                <span>Load weather</span>
+            }
+        </button>
+
+        <p class="status" role="status">
+            @if (isLoading)
+            {
+                <span class="spinner" aria-hidden="true"></span>
+            }
+            <span>@(statusMessage ?? "Tap Load weather to get the forecast")</span>
+        </p>
+    </div>
+
+    @if (forecasts != null && forecasts.Length > 0)
+    {
+        <div class="weather-grid @(isLoading ? "busy" : null)">
+            @foreach (var forecast in forecasts)
+            {
+                <article class="weather-card">
+                    <div class="icon-tile">
+                        <img src="@GetWeatherIcon(forecast)" alt="" />
+                    </div>
+                    <div>
+                        <h2>@forecast.Date.ToString("dddd")</h2>
+                        <p class="caption">@forecast.Date.ToString("MMMM d") · @forecast.Summary</p>
+                    </div>
+                    <div class="temperature">
+                        <span class="temp-c">@forecast.TemperatureC°C</span>
+                        <span class="temp-f">@forecast.TemperatureF°F</span>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else if (LoadFailed)
+    {
+        <div class="state-card">
+            <img src="images/weather/cloud_with_lightning_and_rain.png" alt="" />
+            <h2>Couldn't reach webapi</h2>
+            <p>Start the AppHost with <code>aspire run</code>, then launch this app from the Aspire dashboard so service discovery can find the API.</p>
+        </div>
+    }
+    else
+    {
+        <div class="state-card @(isLoading ? "busy" : null)">
+            <img src="images/weather/satellite_antenna.png" alt="" />
+            <h2>Ready to call webapi</h2>
+            <p>The app asks for <code>https+http://webapi</code>, and Aspire service discovery resolves that name to SampleWebApi.</p>
+        </div>
+    }
+</div>
+
+@code {
+    private WeatherForecast[]? forecasts;
+    private bool isLoading = false;
+    private string? statusMessage;
+
+    // WeatherService returns no forecasts when the API can't be reached.
+    private bool LoadFailed => !isLoading && statusMessage != null && (forecasts == null || forecasts.Length == 0);
+
+    private async Task LoadWeatherData()
+    {
+        try
+        {
+            isLoading = true;
+            statusMessage = "Loading weather data...";
+            StateHasChanged();
+
+            forecasts = await WeatherService.GetWeatherForecastAsync();
+
+            statusMessage = forecasts.Length > 0
+                ? $"Loaded {forecasts.Length} weather forecasts"
+                : "No weather data available";
+        }
+        catch (Exception ex)
+        {
+            statusMessage = $"Error: {ex.Message}";
+            forecasts = null;
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    // Picks one of the bundled Fluent Emoji images (wwwroot/images/weather) for a forecast.
+    // SampleWebApi returns one of ten summaries; other summaries fall back to the temperature.
+    private static string GetWeatherIcon(WeatherForecast forecast)
+    {
+        var icon = forecast.Summary switch
+        {
+            "Freezing" => "snowflake",
+            "Bracing" => "wind_face",
+            "Chilly" => "cloud_with_rain",
+            "Cool" => "cloud",
+            "Mild" => "sun_behind_cloud",
+            "Warm" => "sun_behind_small_cloud",
+            "Balmy" => "sun",
+            "Hot" => "sun_with_face",
+            "Sweltering" => "hot_face",
+            "Scorching" => "fire",
+            _ when forecast.TemperatureC < 0 => "snowflake",
+            _ when forecast.TemperatureC < 10 => "cloud",
+            _ when forecast.TemperatureC < 20 => "sun_behind_cloud",
+            _ when forecast.TemperatureC < 30 => "sun",
+            _ => "hot_face",
+        };
+
+        return $"images/weather/{icon}.png";
+    }
+}

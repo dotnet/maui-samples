@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithTriggers"
+             x:Class="WorkingWithTriggers.StateTriggerDemoPage"
+             Title="State trigger"
+             x:DataType="local:TriggerViewModel">
+    <ContentPage.BindingContext>
+        <local:TriggerViewModel />
+    </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <local:InverseBooleanConverter x:Key="inverseBooleanConverter" />
+        <!-- Keyed and set on the demo Grid only, so the page's root Grid keeps its colors.
+             Checked: deep violet (black in the docs). Unchecked: gray (white in the docs). -->
+        <Style x:Key="DemoGridStyle"
+               TargetType="Grid">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup>
+                        <VisualState x:Name="Checked">
+                            <VisualState.StateTriggers>
+                                <StateTrigger IsActive="{Binding IsToggled}"
+                                              IsActiveChanged="OnCheckedStateIsActiveChanged" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor"
+                                        Value="{StaticResource DeepViolet}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Unchecked">
+                            <VisualState.StateTriggers>
+                                <StateTrigger IsActive="{Binding IsToggled, Converter={StaticResource inverseBooleanConverter}}"
+                                              IsActiveChanged="OnUncheckedStateIsActiveChanged" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor"
+                                        Value="{AppThemeBinding Light={StaticResource OutlineStrongLight}, Dark={StaticResource OutlineStrongDark}}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="StateTrigger" Style="{StaticResource Eyebrow}" />
+            <Label Text="State trigger" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Toggle the CheckBox: two StateTriggers bound to IsToggled pick the Grid's visual state." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <Grid Style="{StaticResource DemoGridStyle}">
+                <Border Style="{StaticResource Card}"
+                        StrokeShape="RoundRectangle 12"
+                        Margin="24"
+                        Padding="24"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <StackLayout Orientation="Horizontal">
+                        <CheckBox IsChecked="{Binding IsToggled, Mode=TwoWay}"
+                                  VerticalOptions="Center" />
+                        <!-- A horizontal StackLayout doesn't limit its children's width, so cap it to let the text wrap -->
+                        <Label Text="Check the CheckBox to modify the Grid background color."
+                               MaximumWidthRequest="220"
+                               VerticalOptions="Center" />
+                    </StackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Each StateTrigger's IsActiveChanged handler writes whether its state is active to the console."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

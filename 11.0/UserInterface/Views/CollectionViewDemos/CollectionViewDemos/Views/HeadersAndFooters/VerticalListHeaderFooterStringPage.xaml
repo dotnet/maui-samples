@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CollectionViewDemos.Models"
+             xmlns:viewmodels="clr-namespace:CollectionViewDemos.ViewModels"
+             x:Class="CollectionViewDemos.Views.VerticalListHeaderFooterStringPage"
+             Title="String header and footer"
+             x:DataType="viewmodels:MonkeysViewModel">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Headers and footers" Style="{StaticResource Eyebrow}" />
+            <Label Text="String header and footer" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Header=&quot;Monkeys&quot; and Footer=&quot;2019&quot; are plain strings, shown above and below the items. Scroll to the end to see the footer." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}"
+                Padding="16,8">
+            <!-- String headers and footers are shown as plain labels, so the surface
+                 supplies the horizontal padding for them and for the items. -->
+            <CollectionView ItemsSource="{Binding Monkeys}"
+                            Header="Monkeys"
+                            Footer="2019">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Monkey">
+                        <Grid Padding="0,10"
+                              RowDefinitions="Auto,Auto"
+                              ColumnDefinitions="Auto,*"
+                              ColumnSpacing="14">
+                            <Image Grid.RowSpan="2"
+                                   Source="{Binding ImageUrl}"
+                                   HeightRequest="48"
+                                   WidthRequest="48" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Name}"
+                                   Style="{StaticResource Headline}"
+                                   VerticalOptions="End" />
+                            <Label Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="{Binding Location}"
+                                   Style="{StaticResource Caption}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</ContentPage>

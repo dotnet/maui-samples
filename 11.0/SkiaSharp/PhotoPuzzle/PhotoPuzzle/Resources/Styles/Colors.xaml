@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Photo Puzzle colors: a toy sliding puzzle with an orange plastic frame.
+    Styles.xaml combines each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="BackgroundLight">#FFF6E8</Color>
+    <Color x:Key="BackgroundDark">#17131F</Color>
+    <Color x:Key="CardLight">#FFFFFF</Color>
+    <Color x:Key="CardDark">#241E2E</Color>
+    <Color x:Key="CardStrokeLight">#F1E2CB</Color>
+    <Color x:Key="CardStrokeDark">#352C42</Color>
+
+    <Color x:Key="InkLight">#2B1D12</Color>
+    <Color x:Key="InkDark">#FBF1E4</Color>
+    <Color x:Key="InkSecondaryLight">#6E5844</Color>
+    <Color x:Key="InkSecondaryDark">#C2B4A6</Color>
+
+    <!-- Toy plastic -->
+    <Color x:Key="Orange">#FF7A2F</Color>
+    <Color x:Key="OrangeDeep">#C2410C</Color>
+    <Color x:Key="OnOrange">#2B1205</Color>
+    <Color x:Key="Teal">#0F766E</Color>
+    <Color x:Key="TealBright">#5EEAD4</Color>
+
+    <!-- The empty slot under the tiles -->
+    <Color x:Key="Slot">#3A2A1E</Color>
+
+    <Color x:Key="StepOffLight">#F3E4CE</Color>
+    <Color x:Key="StepOffDark">#2F2739</Color>
+
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+
+</ResourceDictionary>

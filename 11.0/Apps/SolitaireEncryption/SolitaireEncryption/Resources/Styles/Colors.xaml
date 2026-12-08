@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Solitaire colors: a cipher kit from Cryptonomicon. Typewritten cards on a
+    paper dossier by day, on a midnight desk in dark mode, with playing-card red.
+    Styles.xaml combines each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Desk -->
+    <Color x:Key="DeskTopLight">#F6F0E1</Color>
+    <Color x:Key="DeskBottomLight">#ECE2CA</Color>
+    <Color x:Key="DeskTopDark">#141821</Color>
+    <Color x:Key="DeskBottomDark">#0B0D12</Color>
+
+    <!-- Cards -->
+    <Color x:Key="CardLight">#FFFCF4</Color>
+    <Color x:Key="CardDark">#1C212B</Color>
+    <Color x:Key="CardEdgeLight">#E0D3B6</Color>
+    <Color x:Key="CardEdgeDark">#2D3443</Color>
+
+    <!-- Ink -->
+    <Color x:Key="InkLight">#2A2118</Color>
+    <Color x:Key="InkDark">#EEE6D4</Color>
+    <Color x:Key="InkSecondaryLight">#7A6A55</Color>
+    <Color x:Key="InkSecondaryDark">#9D9483</Color>
+    <Color x:Key="PlaceholderLight">#B3A68F</Color>
+    <Color x:Key="PlaceholderDark">#7C8496</Color>
+
+    <!-- Hearts and diamonds -->
+    <Color x:Key="RedLight">#B3261E</Color>
+    <Color x:Key="RedDark">#FF6E61</Color>
+
+</ResourceDictionary>

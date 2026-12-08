@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Weather colors: a pale morning sky by day and a starry navy sky in dark mode.
+    Styles.xaml combines each Light/Dark pair with AppThemeBinding.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Sky -->
+    <Color x:Key="SkyTopLight">#BFDFFF</Color>
+    <Color x:Key="SkyBottomLight">#F2F8FF</Color>
+    <Color x:Key="SkyTopDark">#0A1430</Color>
+    <Color x:Key="SkyBottomDark">#1C2B57</Color>
+
+    <!-- Text -->
+    <Color x:Key="InkLight">#0E2A4A</Color>
+    <Color x:Key="InkDark">#F3F6FF</Color>
+    <Color x:Key="InkSecondaryLight">#4D6787</Color>
+    <Color x:Key="InkSecondaryDark">#A9B6D8</Color>
+
+    <!-- Frosted glass cards -->
+    <Color x:Key="GlassLight">#B8FFFFFF</Color>
+    <Color x:Key="GlassDark">#17FFFFFF</Color>
+    <Color x:Key="GlassEdgeLight">#E6FFFFFF</Color>
+    <Color x:Key="GlassEdgeDark">#26FFFFFF</Color>
+
+    <!-- Button -->
+    <Color x:Key="ButtonLight">#0E2A4A</Color>
+    <Color x:Key="ButtonDark">#FFD27A</Color>
+    <Color x:Key="ButtonTextLight">#FFFFFF</Color>
+    <Color x:Key="ButtonTextDark">#0A1430</Color>
+
+</ResourceDictionary>

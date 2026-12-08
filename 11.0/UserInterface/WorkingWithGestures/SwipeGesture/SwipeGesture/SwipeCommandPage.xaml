@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SwipeGesture"
+             x:Class="SwipeGesture.SwipeCommandPage"
+             x:DataType="local:SwipeCommandPageViewModel"
+             Title="Swipe commands">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="SwipeGestureRecognizer · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Swipe commands" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Swipe inside the tile with a single finger. Each SwipeGestureRecognizer runs the view model's SwipeCommand, passing its direction as the CommandParameter." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid RowSpacing="16"
+                  RowDefinitions="*,Auto">
+                <BoxView Color="{StaticResource Teal}"
+                         CornerRadius="24"
+                         WidthRequest="300"
+                         HeightRequest="300"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center">
+                    <BoxView.GestureRecognizers>
+                        <!-- Can also set a swipe threshold on each gesture recognizer -->
+                        <SwipeGestureRecognizer Direction="Left" Command="{Binding SwipeCommand}" CommandParameter="Left"/>
+                        <SwipeGestureRecognizer Direction="Right" Command="{Binding SwipeCommand}" CommandParameter="Right"/>
+                        <SwipeGestureRecognizer Direction="Up" Command="{Binding SwipeCommand}" CommandParameter="Up"/>
+                        <SwipeGestureRecognizer Direction="Down" Command="{Binding SwipeCommand}" CommandParameter="Down"/>
+                    </BoxView.GestureRecognizers>
+                </BoxView>
+                <!-- Decorative icon. InputTransparent lets swipes reach the BoxView underneath. -->
+                <Label Text="{x:Static local:MaterialIcons.OpenWith}"
+                       Style="{StaticResource Icon}"
+                       FontSize="72"
+                       TextColor="White"
+                       Opacity="0.9"
+                       InputTransparent="True"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+                <Label Grid.Row="1"
+                       Text="{Binding SwipeDirection}"
+                       Style="{StaticResource Value}" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="On iOS 26 and later, a swipe right can start the system back gesture. Let go early to stay on this page."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

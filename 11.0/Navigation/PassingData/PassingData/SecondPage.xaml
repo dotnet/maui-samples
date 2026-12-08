@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PassingData"
+             x:Class="PassingData.SecondPage"
+             x:DataType="local:Contact"
+             Title="Second Page">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Pass data · BindingContext" Style="{StaticResource Eyebrow}" />
+                <Label Text="Second Page" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Main Page set this page's BindingContext to a Contact before pushing it. The labels below bind to its properties." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="12">
+                        <Border Style="{StaticResource IconTile}"
+                                Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                            <Label Text="{x:Static local:MaterialIcons.DataObject}"
+                                   Style="{StaticResource Icon}"
+                                   TextColor="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                        </Border>
+                        <Label Grid.Column="1"
+                               Text="Passed as BindingContext"
+                               Style="{StaticResource Headline}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Style="{StaticResource CodeChip}">
+                            <Label Text="secondPage.BindingContext = contact" Style="{StaticResource CodeLabel}" />
+                        </Border>
+                    </Grid>
+
+                    <BoxView Style="{StaticResource Divider}" />
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="14">
+                        <Border Style="{StaticResource Avatar}">
+                            <Label Text="{Binding Initials}" Style="{StaticResource AvatarLabel}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Name" Style="{StaticResource Caption}" />
+                            <Label Text="{Binding Name}" Style="{StaticResource Title2}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="16"
+                          RowDefinitions="44,1,44,1,44">
+                        <Label Text="Age" Style="{StaticResource BodySecondary}" LineHeight="1" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="{Binding Age}" FontFamily="InterSemiBold" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        <BoxView Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
+
+                        <Label Grid.Row="2" Text="Occupation" Style="{StaticResource BodySecondary}" LineHeight="1" VerticalOptions="Center" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Occupation}" FontFamily="InterSemiBold" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        <BoxView Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource Divider}" />
+
+                        <Label Grid.Row="4" Text="Country" Style="{StaticResource BodySecondary}" LineHeight="1" VerticalOptions="Center" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding Country}" FontFamily="InterSemiBold" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Grid.Row="2"
+                    x:Name="navigateButton"
+                    Text="Previous Page"
+                    Clicked="OnNavigateButtonClicked"
+                    Style="{StaticResource TonalButton}" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MarkupExtensions.FontImageDemoPage"
+             Title="Font icons">
+    <Grid RowDefinitions="Auto,Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="FontImageSource" Style="{StaticResource Eyebrow}" />
+            <Label Text="Font icons" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="A FontImageSource draws a font glyph as an image, so any view with an ImageSource can show it. This Image shows glyph U+F30C from the Ionicons font." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <StackLayout>
+                <Border StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24"
+                        HorizontalOptions="Center">
+                    <Image BackgroundColor="#D1D1D1"
+                           WidthRequest="120"
+                           HeightRequest="120"
+                           Aspect="Center">
+                        <Image.Source>
+                            <FontImageSource Glyph="&#xf30c;"
+                                             FontFamily="Ionicons"
+                                             Size="44"
+                                             Color="{StaticResource DeepViolet}" />
+                        </Image.Source>
+                    </Image>
+                </Border>
+            </StackLayout>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="The Ionicons font is bundled in Resources/Fonts and registered as &quot;Ionicons&quot; in MauiProgram.cs. Without a Color, the glyph is drawn in white."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

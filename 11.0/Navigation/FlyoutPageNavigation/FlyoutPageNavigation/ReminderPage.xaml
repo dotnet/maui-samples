@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FlyoutPageNavigation"
+             x:Class="FlyoutPageNavigation.ReminderPage"
+             Title="Reminder Page">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="FlyoutPage · Detail"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Reminders"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Selecting Reminders in the flyout sets the Detail to a NavigationPage that shows this page."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource ListSurface}">
+                <VerticalStackLayout Padding="0,8"
+                                     BindableLayout.ItemsSource="{x:Static local:SampleData.Reminders}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="local:Reminder">
+                            <Grid Padding="20,10"
+                                  ColumnDefinitions="Auto,*"
+                                  ColumnSpacing="14">
+                                <Border Style="{StaticResource IconTile}"
+                                        Background="{Binding Accent}">
+                                    <Label Text="{Binding Glyph}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="22"
+                                           TextColor="White" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Title}"
+                                           Style="{StaticResource Headline}" />
+                                    <Label Text="{Binding When}"
+                                           Style="{StaticResource Caption}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

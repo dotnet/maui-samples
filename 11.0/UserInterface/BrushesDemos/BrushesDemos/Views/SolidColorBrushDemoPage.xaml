@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BrushesDemos.Views.SolidColorBrushDemoPage"
+             Title="SolidColorBrush">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource DemoStack}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Brush types" Style="{StaticResource Eyebrow}" />
+                <Label Text="SolidColorBrush" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="A SolidColorBrush paints an area with one color. Use a predefined brush, a named color, a hexadecimal value, or a SolidColorBrush element." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Background="{x:Static Brush.Indigo}"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120" />
+                    <Label Grid.Column="1"
+                           Text="Predefined brush"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="Background=&quot;{x:Static Brush.Indigo}&quot;"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Background="DarkBlue"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120" />
+                    <Label Grid.Column="1"
+                           Text="Predefined color"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="Background=&quot;DarkBlue&quot;"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Background="#FF9988"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120" />
+                    <Label Grid.Column="1"
+                           Text="Hexadecimal color"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="Background=&quot;#FF9988&quot;"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="18"
+                      RowSpacing="12">
+                    <Border Stroke="LightGray"
+                            StrokeShape="RoundRectangle 12"
+                            HeightRequest="120"
+                            WidthRequest="120">
+                        <Border.Background>
+                            <SolidColorBrush Color="LightSteelBlue" />
+                        </Border.Background>
+                    </Border>
+                    <Label Grid.Column="1"
+                           Text="Property element syntax"
+                           Style="{StaticResource Title2}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Grid.ColumnSpan="2"
+                           Text="&lt;SolidColorBrush Color=&quot;LightSteelBlue&quot; /&gt;"
+                           Style="{StaticResource CodeCaption}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

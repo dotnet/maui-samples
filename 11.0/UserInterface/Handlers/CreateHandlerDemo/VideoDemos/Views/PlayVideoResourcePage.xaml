@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:VideoDemos.Controls"
+             x:Class="VideoDemos.Views.PlayVideoResourcePage"
+             Title="Play video resource">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Video · ResourceVideoSource" Style="{StaticResource Eyebrow}" />
+            <Label Text="Play video resource" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The video is a MauiAsset in Resources/Raw, so it plays right away. IsLooping restarts it at the end." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource LayoutSurface}">
+            <controls:Video x:Name="video"
+                            IsLooping="true">
+                <controls:Video.Source>
+                    <controls:ResourceVideoSource>
+                        <controls:ResourceVideoSource.Path>
+                            <OnPlatform x:TypeArguments="x:String">
+                                <On Platform="Android"
+                                    Value="AndroidVideo.mp4" />
+                                <On Platform="iOS"
+                                    Value="AppleVideo.mp4" />
+                                <On Platform="MacCatalyst"
+                                    Value="AppleVideo.mp4" />
+                                <On Platform="WinUI"
+                                    Value="WindowsVideo.mp4" />
+                            </OnPlatform>
+                        </controls:ResourceVideoSource.Path>
+                    </controls:ResourceVideoSource>
+                </controls:Video.Source>
+            </controls:Video>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Each platform plays its own file: AndroidVideo.mp4, AppleVideo.mp4, or WindowsVideo.mp4."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
+</ContentPage>

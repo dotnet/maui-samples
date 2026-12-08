@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:WorkingWithPopups"
+             x:Class="WorkingWithPopups.ActionSheetPage"
+             SafeAreaEdges="Container">
+    <ScrollView>
+        <Grid Style="{StaticResource DemoLayout}"
+              RowDefinitions="Auto,Auto,Auto">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Page · DisplayActionSheetAsync" Style="{StaticResource Eyebrow}" />
+                <Label Text="Action sheets" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="An action sheet offers a set of choices. Tap a button to display one." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="20">
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}">
+                            <Label Text="{x:Static local:MaterialIcons.Share}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                            <Label Text="Choose an option" Style="{StaticResource Headline}" />
+                            <Border Style="{StaticResource CodeChip}">
+                                <Label Text="DisplayActionSheetAsync(title, cancel, null, buttons)" Style="{StaticResource Code}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Text="ActionSheet Simple"
+                                Clicked="OnActionSheetSimpleClicked" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             Color="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="14"
+                          RowSpacing="14">
+                        <Border Style="{StaticResource TonalIconTile}">
+                            <Label Text="{x:Static local:MaterialIcons.Delete}" Style="{StaticResource TonalIcon}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                            <Label Text="With a destructive option" Style="{StaticResource Headline}" />
+                            <Border Style="{StaticResource CodeChip}">
+                                <Label Text="DisplayActionSheetAsync(title, cancel, destruction, buttons)" Style="{StaticResource Code}" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <Button Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Text="ActionSheet Cancel/Delete"
+                                Clicked="OnActionSheetCancelDeleteClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}"
+                    Padding="20,16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Result" Style="{StaticResource SectionHeader}" SemanticProperties.HeadingLevel="Level2" />
+                    <Label x:Name="resultLabel" Text="No action sheet shown yet." Style="{StaticResource Headline}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

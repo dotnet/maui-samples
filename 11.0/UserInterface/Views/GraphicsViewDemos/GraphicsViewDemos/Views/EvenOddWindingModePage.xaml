@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:drawables="clr-namespace:GraphicsViewDemos.Drawables"
+             x:Class="GraphicsViewDemos.Views.EvenOddWindingModePage"
+             Title="Even odd">
+    <ContentPage.Resources>
+        <drawables:EvenOddWindingModeDrawable x:Key="drawable" />
+    </ContentPage.Resources>
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,24"
+                             Spacing="16">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Winding modes" Style="{StaticResource Eyebrow}" />
+                <Label Text="Even odd" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="With WindingMode.EvenOdd, areas that the path encloses an even number of times stay empty, so the center of the star isn&#x27;t filled." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Artboard}">
+                <GraphicsView Drawable="{StaticResource drawable}"
+                              HeightRequest="500" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:NativeEmbeddingDemo"
+             x:Class="NativeEmbeddingDemo.MyMauiContent">
+    <Border Style="{StaticResource DemoSurface}"
+            Padding="16">
+        <VerticalStackLayout Spacing="14">
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="10"
+                    Background="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}">
+                <Image x:Name="image"
+                       Source="dotnet_bot.png"
+                       HeightRequest="110"
+                       Aspect="AspectFit"
+                       SemanticProperties.Description="The .NET bot riding a rocket">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCounterClicked" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Native embedding"
+                       Style="{StaticResource Eyebrow}" />
+
+                <Label Text="Hello, World!"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Label Text="Welcome to .NET Multi-platform App UI. Tap the button or the rocket to count your clicks."
+                       Style="{StaticResource Lead}"
+                       SemanticProperties.Description="Welcome to dot net Multi platform App U I. Tap the button or the rocket to count your clicks." />
+            </VerticalStackLayout>
+
+            <Button x:Name="CounterBtn"
+                    Text="Click me"
+                    SemanticProperties.Hint="Counts the number of times you click"
+                    Clicked="OnCounterClicked"
+                    HorizontalOptions="Fill" />
+
+            <!-- MainAppOnlyStyle and TestAppOnlyStyle only set IsVisible, so they go on a wrapper
+                 and the content inside keeps the design-system styles. -->
+            <Grid Style="{StaticResource MainAppOnlyStyle}">
+                <Border Style="{StaticResource Hint}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <Label Text="{x:Static local:MaterialIcons.Devices}"
+                               Style="{StaticResource Icon}"
+                               TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2">
+                            <Label Text="This is a MAIN app only feature!"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="14"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Style="{StaticResource HintLabel}">
+                                <Label.Text>
+                                    <OnPlatform x:TypeArguments="x:String">
+                                        <On Platform="Android" Value="This view is .NET MAUI, hosted inside a native Android app." />
+                                        <On Platform="iOS" Value="This view is .NET MAUI, hosted inside a native iOS app." />
+                                        <On Platform="MacCatalyst" Value="This view is .NET MAUI, hosted inside a native Mac Catalyst app." />
+                                        <On Platform="WinUI" Value="This view is .NET MAUI, hosted inside a native WinUI app." />
+                                    </OnPlatform>
+                                </Label.Text>
+                            </Label>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid Style="{StaticResource TestAppOnlyStyle}">
+                <Border Style="{StaticResource Hint}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+                        <Label Text="{x:Static local:MaterialIcons.Science}"
+                               Style="{StaticResource Icon}"
+                               TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2">
+                            <Label Text="This is a TEST app only feature!"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="14"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="This view is .NET MAUI, hosted inside the TestHarnessApp so you can iterate on it with XAML Hot Reload."
+                                   Style="{StaticResource HintLabel}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

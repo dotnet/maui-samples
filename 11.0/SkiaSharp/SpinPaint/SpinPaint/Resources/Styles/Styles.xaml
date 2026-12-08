@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    SpinPaint styles. Fonts (registered in MauiProgram.cs):
+      Righteous                              - SIL Open Font License 1.1
+      InterRegular, InterSemiBold, InterBold - Inter, SIL Open Font License 1.1
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Style TargetType="Page" ApplyToDerivedTypes="True">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkLight}, Dark={StaticResource InkDark}}" />
+        <!-- Inter ships one file per weight, and iOS doesn't synthesize bold for a custom font,
+             so FontAttributes="Bold" switches to the bold file. -->
+        <Style.Triggers>
+            <Trigger TargetType="Label" Property="FontAttributes" Value="Bold">
+                <Setter Property="FontFamily" Value="InterBold" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- The app title. MainPage.xaml.cs sets its color to the current paint color. -->
+    <Style x:Key="AppTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="Righteous" />
+        <Setter Property="FontSize" Value="54" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="Hint" TargetType="Label">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="1.2" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource InkSecondaryLight}, Dark={StaticResource InkSecondaryDark}}" />
+    </Style>
+
+    <!-- The deck the disc spins on -->
+    <Style x:Key="Deck" TargetType="Border">
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource DeckLight}, Dark={StaticResource DeckDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource DeckStrokeLight}, Dark={StaticResource DeckStrokeDark}}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 32" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black"
+                    Offset="0,12"
+                    Radius="26"
+                    Opacity="0.22" />
+        </Setter>
+    </Style>
+
+    <!-- Clips the canvas to the disc, so the white the canvas clears to doesn't show -->
+    <Style x:Key="Platter" TargetType="Border">
+        <Setter Property="StrokeShape" Value="Ellipse" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{StaticResource Black}" />
+        <Setter Property="Shadow">
+            <Shadow Brush="Black"
+                    Offset="0,4"
+                    Radius="10"
+                    Opacity="0.35" />
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="MinimumWidthRequest" Value="140" />
+        <Setter Property="Padding" Value="28,0" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource ButtonLight}, Dark={StaticResource ButtonDark}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnButtonLight}, Dark={StaticResource OnButtonDark}}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.8" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

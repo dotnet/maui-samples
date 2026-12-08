@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!--
+    Chat styles, shared by the SimpleChatClient and ChatClientWithTools samples:
+    message bubbles, the assistant avatar, suggestion cards, and the message composer.
+    The last section styles the tool calls and tool result cards of this sample.
+    They build on the colors in Colors.xaml and the base styles in Styles.xaml.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Width of the conversation column on wide windows (desktop, tablets). -->
+    <x:Double x:Key="ChatMaxWidth">760</x:Double>
+
+    <Color x:Key="ErrorContainerLight">#FFE4E8</Color>
+    <Color x:Key="ErrorContainerDark">#3A1521</Color>
+    <Color x:Key="ErrorOutlineLight">#FECDD3</Color>
+    <Color x:Key="ErrorOutlineDark">#5B2333</Color>
+    <Color x:Key="OnErrorContainerLight">#9F1239</Color>
+    <Color x:Key="OnErrorContainerDark">#FDA4AF</Color>
+    <Color x:Key="OnUserBubbleSecondary">#EEE9FF</Color>
+    <Color x:Key="WarningContainerLight">#FEF3C7</Color>
+    <Color x:Key="WarningContainerDark">#3B2F0C</Color>
+    <Color x:Key="OnWarningContainerLight">#78350F</Color>
+    <Color x:Key="OnWarningContainerDark">#FDE68A</Color>
+
+    <LinearGradientBrush x:Key="UserBubbleBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource HeroMiddle}" Offset="0" />
+        <GradientStop Color="{StaticResource HeroStart}" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeroAvatarBrushLight" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#ECE7FF" Offset="0" />
+        <GradientStop Color="#DBEAFE" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeroAvatarBrushDark" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2D2363" Offset="0" />
+        <GradientStop Color="#172554" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Header -->
+
+    <Style x:Key="ChatTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="17" />
+    </Style>
+
+    <Style x:Key="ChatSubtitle" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="StatusDot" TargetType="Ellipse">
+        <Setter Property="WidthRequest" Value="8" />
+        <Setter Property="HeightRequest" Value="8" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Fill" Value="{StaticResource Green}" />
+    </Style>
+
+    <Style x:Key="HeaderDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+    </Style>
+
+    <!-- Setup note, shown below the header when no chat client is configured -->
+
+    <Style x:Key="SetupBanner" TargetType="Border">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource WarningContainerLight}, Dark={StaticResource WarningContainerDark}}" />
+    </Style>
+
+    <Style x:Key="SetupBannerText" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnWarningContainerLight}, Dark={StaticResource OnWarningContainerDark}}" />
+    </Style>
+
+    <!-- Assistant avatar -->
+
+    <Style x:Key="Avatar" TargetType="Border">
+        <Setter Property="WidthRequest" Value="36" />
+        <Setter Property="HeightRequest" Value="36" />
+        <Setter Property="Padding" Value="6" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource HeroAvatarBrushLight}, Dark={StaticResource HeroAvatarBrushDark}}" />
+    </Style>
+
+    <Style x:Key="HeroAvatar" TargetType="Border" BasedOn="{StaticResource Avatar}">
+        <Setter Property="WidthRequest" Value="80" />
+        <Setter Property="HeightRequest" Value="80" />
+        <Setter Property="Padding" Value="14" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 40" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!-- Message bubbles -->
+
+    <Style x:Key="BubbleBase" TargetType="Border">
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="MaximumWidthRequest" Value="560" />
+    </Style>
+
+    <Style x:Key="AssistantBubble" TargetType="Border" BasedOn="{StaticResource BubbleBase}">
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 6,20,20,20" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+    </Style>
+
+    <Style x:Key="UserBubble" TargetType="Border" BasedOn="{StaticResource BubbleBase}">
+        <Setter Property="HorizontalOptions" Value="End" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20,20,20,6" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Background" Value="{StaticResource UserBubbleBrush}" />
+    </Style>
+
+    <Style x:Key="ErrorBubble" TargetType="Border" BasedOn="{StaticResource AssistantBubble}">
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource ErrorOutlineLight}, Dark={StaticResource ErrorOutlineDark}}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource ErrorContainerLight}, Dark={StaticResource ErrorContainerDark}}" />
+    </Style>
+
+    <Style x:Key="MessageText" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="LineHeight" Value="1.2" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="UserMessageText" TargetType="Label" BasedOn="{StaticResource MessageText}">
+        <Setter Property="TextColor" Value="{StaticResource White}" />
+    </Style>
+
+    <Style x:Key="ErrorMessageText" TargetType="Label" BasedOn="{StaticResource MessageText}">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnErrorContainerLight}, Dark={StaticResource OnErrorContainerDark}}" />
+    </Style>
+
+    <Style x:Key="Timestamp" TargetType="Label">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+    </Style>
+
+    <Style x:Key="UserTimestamp" TargetType="Label" BasedOn="{StaticResource Timestamp}">
+        <Setter Property="TextColor" Value="{StaticResource OnUserBubbleSecondary}" />
+    </Style>
+
+    <!-- Empty state -->
+
+    <Style x:Key="SuggestionCard" TargetType="Border" BasedOn="{StaticResource Card}">
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Transparent button laid over a suggestion card, so the card works with a keyboard and screen readers -->
+    <Style x:Key="CardButton" TargetType="Button">
+        <Setter Property="Text" Value="" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="Background" Value="#14512BD4" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Background" Value="#26512BD4" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="EmojiTile" TargetType="Border">
+        <Setter Property="WidthRequest" Value="44" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="Padding" Value="7" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+    </Style>
+
+    <Style x:Key="SuggestionText" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterMedium" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Composer -->
+
+    <Style x:Key="Composer" TargetType="Border">
+        <Setter Property="Padding" Value="16,5,5,5" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 27" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+    </Style>
+
+    <Style x:Key="SendButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="FontFamily" Value="MaterialIcons" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="WidthRequest" Value="44" />
+        <Setter Property="HeightRequest" Value="44" />
+        <Setter Property="MinimumWidthRequest" Value="44" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="VerticalOptions" Value="End" />
+    </Style>
+
+    <Style x:Key="ComposerCaption" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextTertiaryLight}, Dark={StaticResource TextTertiaryDark}}" />
+    </Style>
+
+    <!-- Tools (ChatClientWithTools only) -->
+
+    <Style x:Key="PromptChip" TargetType="Button" BasedOn="{StaticResource TonalButton}">
+        <Setter Property="FontFamily" Value="InterMedium" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="MinimumHeightRequest" Value="40" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="ToolChip" TargetType="Border">
+        <Setter Property="Padding" Value="10,6,12,6" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+    </Style>
+
+    <Style x:Key="ToolCard" TargetType="Border" BasedOn="{StaticResource Card}">
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="MaximumWidthRequest" Value="440" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <Style x:Key="StatTile" TargetType="Border">
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+    </Style>
+
+    <!-- "Sample data" badge on a weather card that shows WeatherTool's fallback data -->
+    <Style x:Key="SampleBadge" TargetType="Border">
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource WarningContainerLight}, Dark={StaticResource WarningContainerDark}}" />
+    </Style>
+
+    <Style x:Key="SampleBadgeText" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnWarningContainerLight}, Dark={StaticResource OnWarningContainerDark}}" />
+    </Style>
+
+    <Style x:Key="StatValue" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="ToolValue" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterBold" />
+        <Setter Property="FontSize" Value="34" />
+    </Style>
+
+</ResourceDictionary>

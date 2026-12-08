@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <!-- .NET MAUI 11 Preview 3 versions — update these when a new preview drops -->
-    <MauiVersion>11.0.0-preview.3.26203.7</MauiVersion>
-    <DotNetVersion>11.0.0-preview.3.26207.106</DotNetVersion>
+    <!-- Stable releases, managed centrally for all .NET 11 samples. -->
+    <MauiVersion>11.0.10</MauiVersion>
+    <DotNetVersion>11.0.0</DotNetVersion>
   </PropertyGroup>
 </Project>
