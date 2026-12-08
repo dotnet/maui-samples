@@ -18,13 +18,13 @@ public partial class MainPage : ContentPage
         if (!_styleToggled)
         {
             // Mutate existing setter values
-            style.Setters[0].Value = Colors.OrangeRed;   // BackgroundColor
-            style.Setters[2].Value = 24d;                 // FontSize
+            style.Setters[0].Value = Color.FromArgb("#EA580C");   // BackgroundColor
+            style.Setters[2].Value = 24d;                         // FontSize
         }
         else
         {
             // Revert to original values
-            style.Setters[0].Value = Colors.DodgerBlue;
+            style.Setters[0].Value = Color.FromArgb("#1D4ED8");
             style.Setters[2].Value = 18d;
         }
 
@@ -33,8 +33,8 @@ public partial class MainPage : ContentPage
 
         _styleToggled = !_styleToggled;
         StyleStatusLabel.Text = _styleToggled
-            ? "Current: OrangeRed background, FontSize 24"
-            : "Current: DodgerBlue background, FontSize 18";
+            ? "Current: orange background, FontSize 24"
+            : "Current: blue background, FontSize 18";
     }
     // </docregion:invalidate-style>
 
@@ -53,21 +53,21 @@ public partial class MainPage : ContentPage
         if (!_visualStateToggled)
         {
             // Mutate the Normal state background
-            normalState.Setters[0].Value = Colors.MistyRose;
-            normalState.Setters[1].Value = Colors.DarkRed;
+            normalState.Setters[0].Value = Color.FromArgb("#F59E0B");
+            normalState.Setters[1].Value = Color.FromArgb("#17151F");
 
             // Mutate the PointerOver state background
-            pointerOverState.Setters[0].Value = Colors.LightGreen;
-            pointerOverState.Setters[1].Value = Colors.DarkGreen;
+            pointerOverState.Setters[0].Value = Color.FromArgb("#16A34A");
+            pointerOverState.Setters[1].Value = Color.FromArgb("#17151F");
         }
         else
         {
             // Revert to original values
-            normalState.Setters[0].Value = Colors.LightGray;
-            normalState.Setters[1].Value = Colors.Black;
+            normalState.Setters[0].Value = Color.FromArgb("#5B21B6");
+            normalState.Setters[1].Value = Colors.White;
 
-            pointerOverState.Setters[0].Value = Colors.LightBlue;
-            pointerOverState.Setters[1].Value = Colors.DarkBlue;
+            pointerOverState.Setters[0].Value = Color.FromArgb("#1D4ED8");
+            pointerOverState.Setters[1].Value = Colors.White;
         }
 
         // Reapply the mutated visual states
@@ -75,8 +75,8 @@ public partial class MainPage : ContentPage
 
         _visualStateToggled = !_visualStateToggled;
         VisualStateStatusLabel.Text = _visualStateToggled
-            ? "Normal: MistyRose bg / PointerOver: LightGreen bg"
-            : "Normal: LightGray bg / PointerOver: LightBlue bg";
+            ? "Normal: amber bg / PointerOver: green bg"
+            : "Normal: violet bg / PointerOver: blue bg";
     }
     // </docregion:invalidate-visual-states>
 }
