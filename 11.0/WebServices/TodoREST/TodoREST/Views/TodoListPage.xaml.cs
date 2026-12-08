@@ -30,9 +30,15 @@ namespace TodoREST.Views
 
         async void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (e.CurrentSelection.FirstOrDefault() is not TodoItem todoItem)
+                return;
+
+            // Clear the selection, so the same item can be selected again after coming back.
+            collectionView.SelectedItem = null;
+
             var navigationParameter = new Dictionary<string, object>
             {
-                { nameof(TodoItem), e.CurrentSelection.FirstOrDefault() as TodoItem }
+                { nameof(TodoItem), todoItem }
             };
             await Shell.Current.GoToAsync(nameof(TodoItemPage), navigationParameter);
         }
