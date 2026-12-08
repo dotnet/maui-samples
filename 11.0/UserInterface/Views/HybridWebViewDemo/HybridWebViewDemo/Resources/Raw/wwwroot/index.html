@@ -3,6 +3,8 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title></title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="styles/app.css">
@@ -11,6 +13,7 @@
         function LogMessage(msg) {
             var messageLog = document.getElementById("messageLog");
             messageLog.value += '\r\n' + msg;
+            messageLog.scrollTop = messageLog.scrollHeight;
         }
 
         window.addEventListener(
@@ -95,33 +98,47 @@
     </script>
 </head>
 <body>
-    <div>
-        Hybrid sample!
-    </div>
-    <div>
-        <button onclick="window.HybridWebView.SendRawMessage('Message from JS! ' + (count++))">Send message to C#</button>
-    </div>
-    <div>
-        <button onclick="InvokeDoSyncWork()">Call C# sync method (no params)</button>
-        <button onclick="InvokeDoSyncWorkParams()">Call C# sync method (params)</button>
-        <button onclick="InvokeDoSyncWorkReturn()">Call C# method (no params) and get simple return value</button>
-        <button onclick="InvokeDoSyncWorkParamsReturn()">Call C# method (params) and get complex return value</button>
-    </div>
-    <div>
-        <button onclick="InvokeDoAsyncWork()">Call C# async method (no params)</button>
-        <button onclick="InvokeDoAsyncWorkParams()">Call C# async method (params)</button>
-        <button onclick="InvokeDoAsyncWorkReturn()">Call C# async method (no params) and get simple return value</button>
-        <button onclick="InvokeDoAsyncWorkParamsReturn()">Call C# async method (params) and get complex return value</button>
-    </div>
-    <div>
-        Log: <textarea readonly id="messageLog" style="width: 80%; height: 10em;"></textarea>
-    </div>
-    <div>
-        Consider checking out this PDF: <a href="docs/sample.pdf">sample.pdf</a>
-    </div>
-    <p>Example intercepting web requests:</p>
-    <div>        
-        <img width="150" src="nowhere/sample.png" />
-    </div>
+    <header>
+        <p class="eyebrow">JS → C# · Web content</p>
+        <h1>Hybrid sample!</h1>
+    </header>
+    <section class="card">
+        <h2>Send a raw message</h2>
+        <p class="caption"><code>window.HybridWebView.SendRawMessage</code></p>
+        <button class="primary" onclick="window.HybridWebView.SendRawMessage('Message from JS! ' + (count++))">Send message to C#</button>
+    </section>
+    <section class="card">
+        <h2>Call C# sync methods</h2>
+        <p class="caption"><code>window.HybridWebView.InvokeDotNet</code></p>
+        <div class="actions">
+            <button onclick="InvokeDoSyncWork()">Call C# sync method (no params)</button>
+            <button onclick="InvokeDoSyncWorkParams()">Call C# sync method (params)</button>
+            <button onclick="InvokeDoSyncWorkReturn()">Call C# method (no params) and get simple return value</button>
+            <button onclick="InvokeDoSyncWorkParamsReturn()">Call C# method (params) and get complex return value</button>
+        </div>
+    </section>
+    <section class="card">
+        <h2>Call C# async methods</h2>
+        <p class="caption"><code>window.HybridWebView.InvokeDotNet</code></p>
+        <div class="actions">
+            <button onclick="InvokeDoAsyncWork()">Call C# async method (no params)</button>
+            <button onclick="InvokeDoAsyncWorkParams()">Call C# async method (params)</button>
+            <button onclick="InvokeDoAsyncWorkReturn()">Call C# async method (no params) and get simple return value</button>
+            <button onclick="InvokeDoAsyncWorkParamsReturn()">Call C# async method (params) and get complex return value</button>
+        </div>
+    </section>
+    <section class="card">
+        <label class="card-title" for="messageLog">Log</label>
+        <textarea readonly id="messageLog" placeholder="Raw messages from C# and InvokeDotNet results appear here."></textarea>
+    </section>
+    <section class="card">
+        <h2>Open a bundled file</h2>
+        <p>Consider checking out this PDF: <a href="docs/sample.pdf">sample.pdf</a></p>
+    </section>
+    <section class="card">
+        <h2>Intercept web requests</h2>
+        <p class="caption">There's no file at <code>nowhere/sample.png</code>. The <code>WebResourceRequested</code> handler in C# returns this image instead.</p>
+        <img width="150" src="nowhere/sample.png" alt="The .NET rocket, returned by C#" />
+    </section>
 </body>
 </html>

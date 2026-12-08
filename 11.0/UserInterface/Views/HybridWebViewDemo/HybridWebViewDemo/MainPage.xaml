@@ -1,29 +1,102 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HybridWebViewDemo.MainPage"
-             Title="HybridWebView demo">
-    <Grid ColumnDefinitions="2*,1*"
-          RowDefinitions="Auto, 1*">
-        <Editor x:Name="editor"
-                Text="Hello from HybridWebView"
-                IsReadOnly="True"
-                MinimumHeightRequest="200" />
-        <VerticalStackLayout Grid.Column="1"
-                             Margin="20"
-                             Spacing="10">
-            <Button Text="Send message to JS"
-                    Clicked="OnSendMessageButtonClicked" />
-            <Button Text="Invoke synchronous JavaScript"
-                    Clicked="OnInvokeJSMethodButtonClicked" />
-            <Button Text="Invoke asynchronous JavaScript"
-                    Clicked="OnInvokeAsyncJSMethodButtonClicked" />
-        </VerticalStackLayout>
-        <HybridWebView x:Name="hybridWebView"
-                       Grid.Row="1"
-                       Grid.ColumnSpan="2"
-                       RawMessageReceived="hybridWebView_RawMessageReceived"
-                       WebResourceRequested="hybridWebView_WebResourceRequested"/>
+             Title="HybridWebView">
+    <ContentPage.Resources>
+        <!-- Equal-width buttons in three columns: smaller text so the labels fit on a phone -->
+        <Style x:Key="NativeActionButton" TargetType="Button" BasedOn="{StaticResource ChipButton}">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="MinimumWidthRequest" Value="0" />
+        </Style>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto,Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <!-- In short windows (such as a phone in landscape) the header is hidden,
+             the log gets shorter, and the HybridWebView keeps most of the height. -->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="WindowHeightStates">
+                <VisualState x:Name="Short">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowHeight="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Property="Padding" Value="20,4,20,12" />
+                        <Setter Property="RowSpacing" Value="10" />
+                        <Setter TargetName="header" Property="IsVisible" Value="False" />
+                        <Setter TargetName="editor" Property="HeightRequest" Value="48" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Tall">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowHeight="560" />
+                    </VisualState.StateTriggers>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
 
+        <VerticalStackLayout x:Name="header"
+                             Style="{StaticResource DemoHeader}">
+            <Label Text="HybridWebView"
+                   Style="{StaticResource Eyebrow}" />
+            <Label Text="HybridWebView"
+                   Style="{StaticResource Title1}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Buttons call JavaScript with InvokeJavaScriptAsync. The web page calls C# with InvokeDotNet."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <!-- Native .NET MAUI controls that call into the web content -->
+        <Border Grid.Row="1"
+                Style="{StaticResource Card}">
+            <Grid ColumnDefinitions="*,*,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="8"
+                  RowSpacing="8">
+                <Label Grid.ColumnSpan="3"
+                       Text="C# → JS"
+                       Style="{StaticResource SectionHeader}" />
+                <Button Grid.Row="1"
+                        Text="Send message"
+                        Style="{StaticResource NativeActionButton}"
+                        Clicked="OnSendMessageButtonClicked" />
+                <Button Grid.Row="1"
+                        Grid.Column="1"
+                        Text="Sync JS"
+                        Style="{StaticResource NativeActionButton}"
+                        Clicked="OnInvokeJSMethodButtonClicked" />
+                <Button Grid.Row="1"
+                        Grid.Column="2"
+                        Text="Async JS"
+                        Style="{StaticResource NativeActionButton}"
+                        Clicked="OnInvokeAsyncJSMethodButtonClicked" />
+                <Editor x:Name="editor"
+                        Grid.Row="2"
+                        Grid.ColumnSpan="3"
+                        Text="Hello from HybridWebView"
+                        IsReadOnly="True"
+                        HeightRequest="64"
+                        FontSize="13"
+                        SemanticProperties.Description="Message log">
+                    <Editor.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String">
+                            <On Platform="iOS, MacCatalyst" Value="Menlo" />
+                            <On Platform="Android" Value="monospace" />
+                            <On Platform="WinUI" Value="Consolas" />
+                        </OnPlatform>
+                    </Editor.FontFamily>
+                </Editor>
+            </Grid>
+        </Border>
+
+        <!-- The web content from Resources/Raw/wwwroot -->
+        <Border Grid.Row="2"
+                Style="{StaticResource LayoutSurface}">
+            <HybridWebView x:Name="hybridWebView"
+                           MinimumHeightRequest="140"
+                           RawMessageReceived="hybridWebView_RawMessageReceived"
+                           WebResourceRequested="hybridWebView_WebResourceRequested" />
+        </Border>
     </Grid>
 </ContentPage>
