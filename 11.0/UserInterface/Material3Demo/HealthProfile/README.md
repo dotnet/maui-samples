@@ -12,17 +12,34 @@ urlFragment: userinterface-material3
 
 # Material3
 
-| Material3 Light Theme Output | Material3 Dark Theme Output |
-| --- | --- |
-| ![Material3 light theme output](Screenshots/LightTheme.png) | ![Material3 dark theme output](Screenshots/DarkTheme.png) |
+.NET Multi-platform App UI (.NET MAUI) apps can enable Material 3 styling on Android by setting the `UseMaterial3` build property to `true` in the project file. This sample is a health profile app that enables Material 3 and shows how common controls render in light and dark themes.
 
-.NET Multi-platform App UI (.NET MAUI) apps can enable Material 3 styling on Android by setting the `UseMaterial3` build property to `true` in the project file.
+![The Profile page of the Material3 sample on Android in the light theme](Screenshots/LightTheme.png)
 
-This sample demonstrates a .NET MAUI app that enables Material 3 and shows how common controls render in light and dark themes, including SearchBar, Entry, DatePicker, Picker, Slider, ProgressBar, RadioButton, CheckBox, Switch, Button, and ImageButton.
+## What's in the sample
 
-For more details about Material 3, see:
+The app is a `TabbedPage` with two tabs:
 
+- **Dashboard**: A health summary for today, with `ProgressBar` controls for steps taken and a health score.
+- **Profile**: A health profile form that shows how common controls render with Material 3, including `SearchBar`, `Entry`, `DatePicker`, `Picker`, `Slider`, `ProgressBar`, `RadioButton`, `CheckBox`, `Switch`, `Button`, and `ImageButton`.
+
+![The Profile page of the Material3 sample on Android in the dark theme](Screenshots/DarkTheme.png)
+
+## Run the sample
+
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and an Android emulator or device.
+1. Open `HealthProfile.slnx` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
+
+   ```bash
+   dotnet build HealthProfile/HealthProfile.csproj -t:Run -f net11.0-android
+   ```
+
+## Notes
+
+- The project targets Android only (`net11.0-android`), because Material 3 styling with `UseMaterial3` applies to Android.
+
+## Learn more
+
+- [.NET MAUI Material 3](https://learn.microsoft.com/dotnet/maui/user-interface/material-design)
 - [Material Design 3 Components](https://m3.material.io/components)
 - [Google Material Android API Reference (com.google.android.material)](https://developer.android.com/reference/com/google/android/material/classes)
-
-For more information about this sample, see [.NET MAUI Material 3](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/material-design?view=net-maui-10.0).
