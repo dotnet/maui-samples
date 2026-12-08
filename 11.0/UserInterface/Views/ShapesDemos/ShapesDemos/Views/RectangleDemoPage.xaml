@@ -1,52 +1,75 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ShapesDemos.Views.RectangleDemoPage"
-             Title="Rectangle demos">
+             Title="Rectangle">
     <ScrollView>
-        <StackLayout Margin="20">
-            <Label Text="Filled rectangle" />
-            <Rectangle Fill="Red"
-                       WidthRequest="150"
-                       HeightRequest="50"
-                       HorizontalOptions="Start" />
-            <Label Text="Square" />
-            <Rectangle Stroke="Red"
-                       StrokeThickness="4"
-                       WidthRequest="150"
-                       HeightRequest="150"
-                       HorizontalOptions="Start" />
-            <Label Text="Rectangle with stroke" />
-            <Rectangle Stroke="Red"
-                       StrokeThickness="4"
-                       WidthRequest="150"
-                       HeightRequest="50"
-                       HorizontalOptions="Start" />
-            <Label Text="Filled rectangle with stroke" />
-            <Rectangle Fill="DarkBlue"
-                       Stroke="Red"
-                       StrokeThickness="4"
-                       WidthRequest="150"
-                       HeightRequest="50"
-                       HorizontalOptions="Start" />
-            <Label Text="Filled rectangle with dashed stroke" />
-            <Rectangle Fill="DarkBlue"
-                       Stroke="Red"
-                       StrokeThickness="4"
-                       StrokeDashArray="1,1"
-                       StrokeDashOffset="6"
-                       WidthRequest="150"
-                       HeightRequest="50"
-                       HorizontalOptions="Start" />
-            <Label Text="Rectangle with rounded corners" />
-            <Rectangle Fill="Blue"
-                       Stroke="Black"
-                       StrokeThickness="3"
-                       RadiusX="50"
-                       RadiusY="10"
-                       WidthRequest="200"
-                       HeightRequest="100"
-                       HorizontalOptions="Start" />
-        </StackLayout>
+        <VerticalStackLayout Style="{StaticResource DemoStack}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Shapes" Style="{StaticResource Eyebrow}" />
+                <Label Text="Rectangle" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Fill paints the inside of a Rectangle, Stroke and StrokeThickness draw its outline, and RadiusX and RadiusY round its corners." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Label Text="Filled rectangle" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Rectangle Fill="Red"
+                           WidthRequest="150"
+                           HeightRequest="50"
+                           HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Square" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Rectangle Stroke="Red"
+                           StrokeThickness="4"
+                           WidthRequest="150"
+                           HeightRequest="150"
+                           HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Rectangle with stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Rectangle Stroke="Red"
+                           StrokeThickness="4"
+                           WidthRequest="150"
+                           HeightRequest="50"
+                           HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Filled rectangle with stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Rectangle Fill="DarkBlue"
+                           Stroke="Red"
+                           StrokeThickness="4"
+                           WidthRequest="150"
+                           HeightRequest="50"
+                           HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Filled rectangle with dashed stroke" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Rectangle Fill="DarkBlue"
+                           Stroke="Red"
+                           StrokeThickness="4"
+                           StrokeDashArray="1,1"
+                           StrokeDashOffset="6"
+                           WidthRequest="150"
+                           HeightRequest="50"
+                           HorizontalOptions="Start" />
+            </Border>
+
+            <Label Text="Rectangle with rounded corners" Style="{StaticResource ExampleTitle}" />
+            <Border Style="{StaticResource Artboard}">
+                <Rectangle Fill="Blue"
+                           Stroke="Black"
+                           StrokeThickness="3"
+                           RadiusX="50"
+                           RadiusY="10"
+                           WidthRequest="200"
+                           HeightRequest="100"
+                           HorizontalOptions="Start" />
+            </Border>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
