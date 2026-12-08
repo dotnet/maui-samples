@@ -1,25 +1,52 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WordPuzzle.MainPage"
-             Title="Solve the puzzle to win!">
+             SafeAreaEdges="Container"
+             Title="Word Puzzle">
     <StackLayout x:Name="stackLayout"
-                 Spacing="6"
-                 Margin="5"
+                 Spacing="20"
+                 Margin="16,8,16,16"
                  SizeChanged="OnStackSizeChanged">
-        <VerticalStackLayout VerticalOptions="Fill"
+        <VerticalStackLayout Spacing="12"
+                             VerticalOptions="Center"
                              HorizontalOptions="Fill">
+            <Label Text="Word Puzzle"
+                   Style="{StaticResource AppTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Solve the puzzle to win!"
+                   Style="{StaticResource Subtitle}" />
             <Button x:Name="randomizeButton"
                     Text="Randomize"
-                    Clicked="OnRandomizeButtonClicked"
+                    Style="{StaticResource RandomizeButton}"
                     HorizontalOptions="Center"
-                    VerticalOptions="Center" />
-            <Label x:Name="timeLabel"
-                   FontSize="26"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   VerticalOptions="Center" />
+                    Clicked="OnRandomizeButtonClicked" />
+            <Border Style="{StaticResource TimePill}"
+                    HorizontalOptions="Center">
+                <HorizontalStackLayout Spacing="8">
+                    <Image Source="stopwatch.png"
+                           WidthRequest="22"
+                           HeightRequest="22" />
+                    <Label x:Name="timeLabel"
+                           Text="00:00:00"
+                           Style="{StaticResource TimeText}" />
+                </HorizontalStackLayout>
+            </Border>
+            <HorizontalStackLayout Spacing="8"
+                                   HorizontalOptions="Center">
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="22"
+                       SemanticProperties.Description="The .NET bot on a rocket" />
+                <Label Text="Made with .NET MAUI"
+                       Style="{StaticResource Subtitle}"
+                       FontSize="13"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
-        <AbsoluteLayout x:Name="absoluteLayout" />
+
+        <!-- The tiles sit in a wooden tray. MainPage.xaml.cs sizes the AbsoluteLayout. -->
+        <Border Style="{StaticResource Tray}">
+            <AbsoluteLayout x:Name="absoluteLayout" />
+        </Border>
     </StackLayout>
 </ContentPage>
