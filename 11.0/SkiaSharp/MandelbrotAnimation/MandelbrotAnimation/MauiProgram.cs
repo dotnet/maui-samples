@@ -13,8 +13,11 @@ public static class MauiProgram
 			.UseSkiaSharp()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				fonts.AddFont("Inter-Regular.ttf", "InterRegular");
+				fonts.AddFont("Inter-SemiBold.ttf", "InterSemiBold");
+				fonts.AddFont("Inter-Bold.ttf", "InterBold");
+				fonts.AddFont("SpaceMono-Regular.ttf", "SpaceMono");
+				fonts.AddFont("SpaceMono-Bold.ttf", "SpaceMonoBold");
 			});
 
 #if DEBUG
