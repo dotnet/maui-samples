@@ -1,24 +1,130 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:LocalNotificationsDemo"
              x:Class="LocalNotificationsDemo.MainPage"
              Title="Local notifications"
-             Padding="10">
-    <VerticalStackLayout x:Name="verticalStackLayout"
-                         Spacing="6">
-        <Label Text="Click the button below to create a local notification."
-               HorizontalOptions="Center"
-               VerticalOptions="Start" />
-        <Button Text="Create Notification"
-                HorizontalOptions="Center"
-                VerticalOptions="Start"
-                Clicked="OnSendClick" />
-        <Label Text="Click the button below to schedule a local notification for in 10 seconds time."
-               HorizontalOptions="Center"
-               VerticalOptions="Start" />
-        <Button Text="Create Notification"
-                HorizontalOptions="Center"
-                VerticalOptions="Start"
-                Clicked="OnScheduleClick" />
-    </VerticalStackLayout>
+             NavigationPage.HasNavigationBar="False"
+             SafeAreaEdges="Container">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}"
+                                 Margin="0,12,0,0">
+                <Label Text="Platform integration"
+                       Style="{StaticResource Eyebrow}" />
+                <Label Text="Local notifications"
+                       Style="{StaticResource Title1}"
+                       SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Use INotificationManagerService to send a notification right away, or schedule one for 10 seconds from now and leave the app to watch it arrive."
+                       Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Violet}"
+                            VerticalOptions="Start">
+                        <Label Text="{x:Static local:MaterialIcons.NotificationsActive}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Send now"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="Shows a notification immediately."
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Text="Create notification"
+                            Clicked="OnSendClick" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Card}">
+                <Grid ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
+                    <Border Style="{StaticResource IconTile}"
+                            Background="{StaticResource Teal}"
+                            VerticalOptions="Start">
+                        <Label Text="{x:Static local:MaterialIcons.Schedule}"
+                               Style="{StaticResource Icon}"
+                               FontSize="22"
+                               TextColor="White" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Schedule in 10 seconds"
+                               Style="{StaticResource Headline}" />
+                        <Label Text="Go to the home screen after you tap the button to see it arrive."
+                               Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Text="Schedule notification"
+                            Style="{StaticResource TonalButton}"
+                            Clicked="OnScheduleClick" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="10">
+                        <Label Text="{x:Static local:MaterialIcons.Inbox}"
+                               Style="{StaticResource Icon}"
+                               TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        <Label Grid.Column="1"
+                               Text="Received"
+                               Style="{StaticResource Title2}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                    </Grid>
+                    <Label Text="Received notifications appear here. On Android, tap the notification first."
+                           Style="{StaticResource Caption}" />
+
+                    <!-- MainPage.xaml.cs adds a Label to this layout for each received notification. -->
+                    <VerticalStackLayout x:Name="verticalStackLayout"
+                                         Spacing="8">
+                        <VerticalStackLayout.Resources>
+                            <Style TargetType="Label"
+                                   BasedOn="{StaticResource Body}">
+                                <Setter Property="FontSize" Value="15" />
+                                <Setter Property="Padding" Value="14,12" />
+                                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryContainerLight}, Dark={StaticResource OnPrimaryContainerDark}}" />
+                                <Setter Property="Background" Value="{AppThemeBinding Light={StaticResource PrimaryContainerLight}, Dark={StaticResource PrimaryContainerDark}}" />
+                            </Style>
+                        </VerticalStackLayout.Resources>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="4"
+                    Style="{StaticResource Hint}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="10">
+                    <Label Text="{x:Static local:MaterialIcons.Info}"
+                           Style="{StaticResource Icon}"
+                           FontSize="20"
+                           VerticalOptions="Start"
+                           TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}" />
+                    <Label Grid.Column="1"
+                           Text="The app asks for permission to show notifications (iOS, Mac Catalyst, and Android 13 or later). If you don't allow it, nothing appears. Turn notifications on in Settings."
+                           Style="{StaticResource HintLabel}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

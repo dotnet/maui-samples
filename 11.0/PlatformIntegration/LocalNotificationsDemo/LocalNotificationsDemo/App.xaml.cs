@@ -9,7 +9,9 @@
 
       protected override Window CreateWindow(IActivationState activationState)
       {
-          return new Window(new AppShell());
+          // Resolve the page after App.xaml has loaded, so the page can use the app's styles.
+          var mainPage = activationState.Context.Services.GetRequiredService<MainPage>();
+          return new Window(new NavigationPage(mainPage));
       }
   }
 }
