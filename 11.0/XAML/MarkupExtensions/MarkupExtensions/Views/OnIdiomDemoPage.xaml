@@ -1,32 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:MarkupExtensions"
              x:Class="MarkupExtensions.OnIdiomDemoPage"
-             Title="OnIdiom Demo">
-    <StackLayout Margin="20">
-        <BoxView x:Name="boxView"
-                 Color="{OnIdiom Phone=Red, Tablet=Green, Desktop=Blue}"
-                 WidthRequest="{OnIdiom Phone=200, Tablet=300, Desktop=400}"
-                 HeightRequest="{OnIdiom Phone=200, Tablet=300, Desktop=400}"
-                 HorizontalOptions="Center" />
-        <Label x:DataType="BoxView"
-               BindingContext="{x:Reference boxView}" HorizontalTextAlignment="Center">
-            <Label.FormattedText>
-                <FormattedString>
-                    <Span Text="{Binding WidthRequest}" />
-                    <Span Text=" x " />
-                    <Span Text="{Binding HeightRequest}" />
-                </FormattedString>
-            </Label.FormattedText>
-        </Label>
-        <Label HorizontalTextAlignment="Center">
-            <Label.FormattedText>
-                <FormattedString>
-                    <Span Text="Idiom: " />
-                    <Span Text="{x:Static local:AppConstants.Idiom}" />
-                </FormattedString>
-            </Label.FormattedText>
-        </Label>
-    </StackLayout>
+             Title="Per-idiom values">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="OnIdiom" Style="{StaticResource Eyebrow}" />
+                <Label Text="Per-idiom values" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="OnIdiom sets the BoxView's Color, WidthRequest, and HeightRequest based on the device idiom: phone, tablet, or desktop." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <StackLayout Spacing="12">
+                    <BoxView x:Name="boxView"
+                             Color="{OnIdiom Yellow, Phone=Red, Tablet=Green, Desktop=Blue}"
+                             WidthRequest="{OnIdiom 100, Phone=200, Tablet=300, Desktop=400}"
+                             HeightRequest="{OnIdiom 100, Phone=200, Tablet=300, Desktop=400}"
+                             HorizontalOptions="Center" />
+                    <Label x:DataType="BoxView"
+                           BindingContext="{x:Reference boxView}"
+                           Style="{StaticResource Value}"
+                           HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding WidthRequest}" />
+                                <Span Text=" x " />
+                                <Span Text="{Binding HeightRequest}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Idiom: " />
+                                <Span Text="{x:Static local:AppConstants.Idiom}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </StackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Phone: red, 200 x 200. Tablet: green, 300 x 300. Desktop: blue, 400 x 400. Other idioms use the default: yellow, 100 x 100."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

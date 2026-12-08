@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:MarkupExtensions"
              x:Class="MarkupExtensions.HslColorDemoPage"
-             Title="HSL Color Demo">
+             Title="HSL colors">
     <ContentPage.Resources>
         <Style TargetType="BoxView">
             <Setter Property="WidthRequest" Value="80" />
@@ -11,21 +11,76 @@
             <Setter Property="HorizontalOptions" Value="Center" />
             <Setter Property="VerticalOptions" Value="Center" />
         </Style>
+
+        <Style x:Key="SwatchCaption" TargetType="VerticalStackLayout">
+            <Setter Property="Spacing" Value="2" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
     </ContentPage.Resources>
-    
-    <StackLayout>
-        <BoxView>
-            <BoxView.Color>
-                <local:HslColorExtension H="0" S="1" L="0.5" A="1" />
-            </BoxView.Color>
-        </BoxView>
-        <BoxView>
-            <BoxView.Color>
-                <local:HslColor H="0.33" S="1" L="0.5" />
-            </BoxView.Color>
-        </BoxView>
-        <BoxView Color="{local:HslColorExtension H=0.67, S=1, L=0.5}" />
-        <BoxView Color="{local:HslColor H=0, S=0, L=0.5}" />
-        <BoxView Color="{local:HslColor A=0.5}" />
-    </StackLayout>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="IMarkupExtension&lt;Color&gt;" Style="{StaticResource Eyebrow}" />
+                <Label Text="HSL colors" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="HslColorExtension builds each color from hue, saturation, luminosity, and alpha. The strip behind the swatches only shows through the half-transparent one." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="20">
+                    <!-- Opaque swatches hide this strip; the half-transparent one lets it show through. -->
+                    <Border WidthRequest="28"
+                            HorizontalOptions="Center"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 14"
+                            Background="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+
+                    <StackLayout Spacing="8">
+                        <BoxView>
+                            <BoxView.Color>
+                                <local:HslColorExtension H="0" S="1" L="0.5" A="1" />
+                            </BoxView.Color>
+                        </BoxView>
+                        <BoxView>
+                            <BoxView.Color>
+                                <local:HslColor H="0.33" S="1" L="0.5" />
+                            </BoxView.Color>
+                        </BoxView>
+                        <BoxView Color="{local:HslColorExtension H=0.67, S=1, L=0.5}" />
+                        <BoxView Color="{local:HslColor H=0, S=0, L=0.5}" />
+                        <BoxView Color="{local:HslColor A=0.5}" />
+                    </StackLayout>
+
+                    <!-- One 80-high row per swatch, so each caption lines up with its swatch. -->
+                    <Grid Grid.Column="1"
+                          RowDefinitions="80,80,80,80,80"
+                          RowSpacing="8">
+                        <VerticalStackLayout Style="{StaticResource SwatchCaption}">
+                            <Label Text="Red" Style="{StaticResource Headline}" />
+                            <Label Text="H=0, S=1, L=0.5, A=1" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Style="{StaticResource SwatchCaption}">
+                            <Label Text="Green" Style="{StaticResource Headline}" />
+                            <Label Text="H=0.33, S=1, L=0.5" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="2" Style="{StaticResource SwatchCaption}">
+                            <Label Text="Blue" Style="{StaticResource Headline}" />
+                            <Label Text="H=0.67, S=1, L=0.5" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="3" Style="{StaticResource SwatchCaption}">
+                            <Label Text="Gray" Style="{StaticResource Headline}" />
+                            <Label Text="H=0, S=0, L=0.5" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="4" Style="{StaticResource SwatchCaption}">
+                            <Label Text="Half-transparent black" Style="{StaticResource Headline}" />
+                            <Label Text="A=0.5 (H, S, and L default to 0)" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

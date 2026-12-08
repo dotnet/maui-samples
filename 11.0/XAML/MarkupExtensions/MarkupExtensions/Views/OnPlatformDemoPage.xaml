@@ -1,24 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MarkupExtensions.OnPlatformDemoPage"
-             Title="OnPlatform Demo">
-    <StackLayout Margin="20">
-        <BoxView x:Name="boxView"
-                 Color="{OnPlatform iOS=Red, Android=Green, WinUI=Blue}" 
-                 WidthRequest="{OnPlatform iOS=200, Android=300, WinUI=400}"  
-                 HeightRequest="{OnPlatform iOS=200, Android=300, WinUI=400}" 
-                 HorizontalOptions="Center" />
-        <Label x:DataType="BoxView"
-               BindingContext="{x:Reference boxView}" 
-               HorizontalTextAlignment="Center">
-            <Label.FormattedText>
-                <FormattedString>
-                    <Span Text="{Binding WidthRequest}" />
-                    <Span Text=" x " />
-                    <Span Text="{Binding HeightRequest}" />
-                </FormattedString>
-            </Label.FormattedText>
-        </Label>
-    </StackLayout>
+             Title="Per-platform values">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="OnPlatform" Style="{StaticResource Eyebrow}" />
+                <Label Text="Per-platform values" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="OnPlatform sets the BoxView's Color, WidthRequest, and HeightRequest to a different value on each platform." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <!-- No horizontal padding, so Android's 300 x 300 box fits on a 360 dp wide phone. -->
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}"
+                    Padding="0,20">
+                <StackLayout Spacing="12">
+                    <BoxView x:Name="boxView"
+                             Color="{OnPlatform Yellow, iOS=Red, Android=Green, WinUI=Blue}"
+                             WidthRequest="{OnPlatform 250, iOS=200, Android=300, WinUI=400}"
+                             HeightRequest="{OnPlatform 250, iOS=200, Android=300, WinUI=400}"
+                             HorizontalOptions="Center" />
+                    <Label x:DataType="BoxView"
+                           BindingContext="{x:Reference boxView}"
+                           Style="{StaticResource Value}"
+                           HorizontalTextAlignment="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding WidthRequest}" />
+                                <Span Text=" x " />
+                                <Span Text="{Binding HeightRequest}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </StackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="iOS: red, 200 x 200. Android: green, 300 x 300. Windows: blue, 400 x 400. Other platforms, such as Mac Catalyst, use the default: yellow, 250 x 250."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

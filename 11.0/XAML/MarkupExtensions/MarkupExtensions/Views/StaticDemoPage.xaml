@@ -1,31 +1,45 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:sys="clr-namespace:System;assembly=netstandard"
              xmlns:local="clr-namespace:MarkupExtensions"
              xmlns:device="clr-namespace:Microsoft.Maui.Devices;assembly=Microsoft.Maui.Essentials"
              x:Class="MarkupExtensions.StaticDemoPage"
-             Title="x:Static Demo">
-    <StackLayout Margin="10, 0">
-        <Label Text="Label No. 1">
-            <Label.FontSize>
-                <x:StaticExtension Member="local:AppConstants.NormalFontSize" />
-            </Label.FontSize>
-        </Label>
-        <Label Text="Label No. 2">
-            <Label.FontSize>
-                <x:Static Member="local:AppConstants.NormalFontSize" />
-            </Label.FontSize>
-        </Label>
-        <Label Text="Label No. 3"
-               FontSize="{x:StaticExtension Member=local:AppConstants.NormalFontSize}" />
-        <Label Text="Label No. 4"
-               FontSize="{x:Static Member=local:AppConstants.NormalFontSize}" />        
-        <Label Text="Label No. 5"
-               FontSize="{x:Static local:AppConstants.NormalFontSize}" />
-        <Label Text="&#x03C0; &#x00D7; E sized text"
-               FontSize="{x:Static sys:Math.PI}"
-               Scale="{x:Static sys:Math.E}" 
-               HorizontalOptions="Center" />
-    </StackLayout>
+             Title="Static members">
+    <Grid RowDefinitions="Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="x:Static" Style="{StaticResource Eyebrow}" />
+            <Label Text="Static members" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Labels 1 to 5 get their FontSize from AppConstants.NormalFontSize, each with a different x:Static syntax. The last label uses Math.PI and Math.E." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <StackLayout Margin="10, 0"
+                         Spacing="12">
+                <Label Text="Label No. 1">
+                    <Label.FontSize>
+                        <x:StaticExtension Member="local:AppConstants.NormalFontSize" />
+                    </Label.FontSize>
+                </Label>
+                <Label Text="Label No. 2">
+                    <Label.FontSize>
+                        <x:Static Member="local:AppConstants.NormalFontSize" />
+                    </Label.FontSize>
+                </Label>
+                <Label Text="Label No. 3"
+                       FontSize="{x:StaticExtension Member=local:AppConstants.NormalFontSize}" />
+                <Label Text="Label No. 4"
+                       FontSize="{x:Static Member=local:AppConstants.NormalFontSize}" />
+                <Label Text="Label No. 5"
+                       FontSize="{x:Static local:AppConstants.NormalFontSize}" />
+                <Label Text="&#x03C0; &#x00D7; E sized text"
+                       FontSize="{x:Static sys:Math.PI}"
+                       Scale="{x:Static sys:Math.E}"
+                       HorizontalOptions="Center"
+                       Margin="0,12" />
+            </StackLayout>
+        </Border>
+    </Grid>
 </ContentPage>
