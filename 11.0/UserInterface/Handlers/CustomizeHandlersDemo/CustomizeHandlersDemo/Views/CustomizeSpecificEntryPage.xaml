@@ -3,12 +3,38 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:CustomizeHandlersDemo.Controls"
              x:Class="CustomizeHandlersDemo.Views.CustomizeSpecificEntryPage"
-             Title="Customize specific Entry">
-    <VerticalStackLayout Margin="20"
-                         Spacing="10">
-        <Label Text="The first Entry has its text selected on focus." />
-        <controls:MyEntry Text="The quick brown fox jumped over the lazy dog." />
-        <Entry Text=".NET MAUI is a cross-platform framework for creating mobile and desktop apps." />
-        <Entry Text="Handlers can be custoized to augment the appearance and behavior of cross-platform controls." />
-    </VerticalStackLayout>
+             Title="Customize one Entry">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="EntryHandler.Mapper · MyEntry" Style="{StaticResource Eyebrow}" />
+                <Label Text="Customize one Entry" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="The mapper customization only applies when the view is a MyEntry. Tap each Entry: only the first one selects all of its text." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="MyEntry · selects all on focus"
+                           Style="{StaticResource Caption}" />
+                    <controls:MyEntry Text="The quick brown fox jumped over the lazy dog." />
+                    <Label Text="Entry"
+                           Style="{StaticResource Caption}"
+                           Margin="0,10,0,0" />
+                    <Entry Text=".NET MAUI is a cross-platform framework for creating mobile and desktop apps." />
+                    <Label Text="Entry"
+                           Style="{StaticResource Caption}"
+                           Margin="0,10,0,0" />
+                    <Entry Text="Handlers can be customized to augment the appearance and behavior of cross-platform controls." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Handler customizations are global and last until the app restarts. If you opened Customize every Entry first, every Entry already selects its text."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

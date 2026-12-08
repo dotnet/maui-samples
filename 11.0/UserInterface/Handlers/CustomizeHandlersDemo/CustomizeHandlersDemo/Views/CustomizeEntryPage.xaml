@@ -2,14 +2,30 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CustomizeHandlersDemo.Views.CustomizeEntryPage"
-             Title="Customize Entry">
-    <VerticalStackLayout Margin="20"
-                         Spacing="10">
-        <Label Text="The Entry's below have their text selected on focus." />
-        <Entry Text="The quick brown fox jumped over the lazy dog." />
-        <Entry Text=".NET MAUI is a cross-platform framework for creating mobile and desktop apps." />
-        <Entry Text="Handlers can be custoized to augment the appearance and behavior of cross-platform controls." />
-    </VerticalStackLayout>
+             Title="Customize every Entry">
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="EntryHandler.Mapper" Style="{StaticResource Eyebrow}" />
+                <Label Text="Customize every Entry" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="AppendToMapping customizes the native view of every Entry. Tap an Entry: all of its text is selected." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="12">
+                    <Entry Text="The quick brown fox jumped over the lazy dog." />
+                    <Entry Text=".NET MAUI is a cross-platform framework for creating mobile and desktop apps." />
+                    <Entry Text="Handlers can be customized to augment the appearance and behavior of cross-platform controls." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Style="{StaticResource Hint}">
+                <Label Text="Handler customizations are global. This page's constructor modifies the EntryHandler mapper, so from now on every Entry in the app selects its text on focus."
+                       Style="{StaticResource HintLabel}" />
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>
-    
-    

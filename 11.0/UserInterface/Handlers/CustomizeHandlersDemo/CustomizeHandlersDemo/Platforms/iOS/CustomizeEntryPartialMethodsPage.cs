@@ -7,12 +7,15 @@ namespace CustomizeHandlersDemo.Views
         partial void ChangedHandler(object sender, EventArgs e)
         {
             Entry entry = sender as Entry;
+            if (entry.Handler is null)
+                return;
+
             (entry.Handler.PlatformView as UITextField).EditingDidBegin += OnEditingDidBegin;
         }
 
         partial void ChangingHandler(object sender, HandlerChangingEventArgs e)
         {
-            if (e.OldHandler != null)
+            if (e.OldHandler?.PlatformView != null)
             {
                 (e.OldHandler.PlatformView as UITextField).EditingDidBegin -= OnEditingDidBegin;
             }
