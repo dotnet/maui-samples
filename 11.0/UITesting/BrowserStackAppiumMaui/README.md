@@ -12,94 +12,91 @@ urlFragment: uitest-browserstack
 
 # Use BrowserStack App Automate with Appium NUnit UI tests for .NET MAUI Apps
 
-This is a continuation of the sample [.NET MAUI - UI testing with Appium and NUnit](/samples/dotnet/maui-samples/uitest-appium-nunit/) created as part of Gerald's Blog [Getting started with UI testing .NET MAUI apps using Appium](https://devblogs.microsoft.com/dotnet/dotnet-maui-ui-testing-appium/). 
+This sample shows how to add [BrowserStack App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) to your existing Appium NUnit UI tests for a .NET Multi-platform App UI (.NET MAUI) app, so that they run on real iOS and Android devices. It also explains the GitHub Actions workflow that runs the tests on BrowserStack.
 
-This repository code shows how to add [BrowserStack App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) to your existing Appium Tests for .NET MAUI. This README provides a guide on setting up BrowserStack with your existing UITests and explains the GitHub Actions workflow used in this repository.
+![The BrowserStack App Automate dashboard for a passed test session of the sample app on an iPhone 14 Pro Max](imgs/OverallDashboard.png)
 
-> **Note:** This copy targets .NET 11 and uses BrowserStack.TestAdapter 0.53.0 instead of 0.13.3, whose MonoMod dependency rejects .NET 11. Compiling the tests does not establish BrowserStack cloud compatibility; running them requires your BrowserStack account, uploaded apps, and a supported device configuration.
-[BrowerserStack App Automate Appium + NUnit Prerequisite](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#prerequisites)
+It's a continuation of the sample [.NET MAUI - UI testing with Appium and NUnit](../BasicAppiumNunitSample), created as part of Gerald's blog post [Getting started with UI testing .NET MAUI apps using Appium](https://devblogs.microsoft.com/dotnet/dotnet-maui-ui-testing-appium/).
 
-> **Note:** BrowserStack App Automate Device Cloud supports only iOS and Android devices at the moment, so that is the focus of this sample.
-[BrowerserStack App Automate Device List](https://www.browserstack.com/list-of-browsers-and-platforms/app_automate)
+## What's in the sample
+
+- **BasicAppiumNunitSample**: A copy of the Appium and NUnit sample. The `UITests.Android` and `UITests.iOS` projects add the `BrowserStack.TestAdapter` package and a `browserstack.yml` configuration file. For details about the projects, see its [README](BasicAppiumNunitSample/README.md).
+- **GitHub Actions workflow**: [`.github/workflows/browserStackTests.yml`](.github/workflows/browserStackTests.yml) builds the .NET MAUI app and runs the UI tests on BrowserStack, for both iOS and Android.
+
+## Requirements
+
+- A BrowserStack account, and the [BrowserStack App Automate Appium + NUnit prerequisites](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#prerequisites).
+- BrowserStack App Automate Device Cloud supports only iOS and Android devices at the moment, so that's the focus of this sample. See the [BrowserStack App Automate device list](https://www.browserstack.com/list-of-browsers-and-platforms/app_automate).
+
+> **Note:** This copy targets .NET 11 and uses BrowserStack.TestAdapter 0.53.0 instead of 0.13.3, whose MonoMod dependency rejects .NET 11. Compiling the tests doesn't establish BrowserStack cloud compatibility; running them requires your BrowserStack account, uploaded apps, and a supported device configuration.
 
 ## BrowserStack App Automate
 
-BrowserStack’s [App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) lets you test your native and hybrid apps on a variety of mobile and tablet devices. Devices you access are all real devices housed in our data centers.
+BrowserStack's [App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) lets you test your native and hybrid apps on a variety of mobile and tablet devices. The devices you access are all real devices housed in BrowserStack's data centers.
 
-- **Run tests on 2000+ real iOS and Android devices** 
+- **Run tests on 2000+ real iOS and Android devices**: App Automate gives you instant access to 2000+ real iOS and Android devices, OS versions, and form factors in the cloud, which reduces the cost of building and managing an in-house lab. You can test your app under real-world conditions and identify issues that might not appear in emulators or simulators.
+- **Run test suites on BrowserStack in minutes**: The BrowserStack SDK integrates your test suites with App Automate in minutes. Install the SDK, set up a YAML file, and trigger your tests to get started. The SDK also makes it easy to use features like parallel orchestration and local testing, with no code changes.
+- **Test apps in real-world user conditions**: BrowserStack lets you test the behavior of your app on different devices under different network conditions. App Automate offers several presets, and also lets you define your own custom network conditions to check your app's behavior. You can also change the network conditions midway through the test run, just like in the real world, where the end user's network varies.
 
-   App Automate gives you instant access to 2000+ real iOS and Android devices, OS versions and form factors in the cloud, thereby reducing the cost of building and managing an in-house lab. You can test your app under real-world conditions and identify issues that might not appear in emulators or simulators.
+## Add BrowserStack to existing UI tests
 
-- **Run test suites on BrowserStack in minutes**
-
-   Use the BrowserStack SDK that allows you to integrate your test suites with App Automate in minutes. Simply install the SDK, set up a YAML file, and trigger your tests to get started. You can also leverage features like parallel orchestration and local testing with ease using the SDK. All this, with no code changes!
-
-- **Test apps in real-world user conditions**
-
-   BrowserStack lets you test the behaviour of your app on different devices under different network conditions. App Automate offers several presets also lets you define your own custom network conditions to check your app’s behaviour. You can also change the network conditions mid-way during the test run, just like in real world where the end-user’s network varies.
-
-## Steps to Add BrowserStack to Existing UITests
-
-1. **Sign Up for BrowserStack**:
+1. **Sign up for BrowserStack**:
    - Create an account on [BrowserStack](https://www.browserstack.com/) for a free trial.
-   - Pricing details can be found [here](https://www.browserstack.com/accounts/subscriptions).
+   - You can find the pricing details on the [BrowserStack subscriptions page](https://www.browserstack.com/accounts/subscriptions).
 
-2. **Create BrowserStack Credentials**:
-   - Obtain your `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` from the BrowserStack account settings.
+1. **Create BrowserStack credentials**:
+   - Get your `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` from the BrowserStack account settings.
 
-3. **Store Credentials as GitHub Secrets**:
+1. **Store the credentials as GitHub secrets**:
    - Go to your GitHub repository.
    - Navigate to `Settings` > `Secrets` > `Actions`.
    - Add two new secrets: `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY`.
 
-4. **Android and iOS BrowserStack Configuration Files**:
-   
-   - The repository includes BrowserStack configuration files for both Android and iOS projects. These files define the specific settings and capabilities required to run the tests on BrowserStack.
+1. **Configure BrowserStack for Android and iOS**:
 
-   The `browserstack.yml` file for the Android project can be found at [`BasicAppiumNunitSample/UITests.Android/browserstack.yml`](BasicAppiumNunitSample/UITests.Android/browserstack.yml) and
-   the `browserstack.yml` file for the iOS project can be found at [`BasicAppiumNunitSample/UITests.iOS/browserstack.yml`](BasicAppiumNunitSample/UITests.iOS/browserstack.yml). 
+   The repository includes BrowserStack configuration files for both the Android and iOS projects. These files define the settings and capabilities required to run the tests on BrowserStack. The `browserstack.yml` file for the Android project is [`BasicAppiumNunitSample/UITests.Android/browserstack.yml`](BasicAppiumNunitSample/UITests.Android/browserstack.yml), and the one for the iOS project is [`BasicAppiumNunitSample/UITests.iOS/browserstack.yml`](BasicAppiumNunitSample/UITests.iOS/browserstack.yml).
 
-   A few key parts of this configuration file are: 
+   A few key parts of this configuration file are:
 
-   - **userName & accessKey**: These are your BrowserStack credentials. They can be hardcoded or set as environment variables.
-   - **automationName**: Specifies the automation engine to be used. For iOS, `XCUITest` is commonly used and for Android `UIAutomator2` is commonly used.
-   - **appiumVersion**: Specifies the version of Appium to use.
-   - **app**: Path to the iOS app (IPA) or Android app (APK) to be tested. For .NET MAUI Apps, if the app is built part of the DevOps pipeline, you can add the path to the publish folder here. 
-   - **browserstackLocal**: Set to `false` to run on BrowserStack App Automate Service, which runs the tests on the selected Devices on the Device Cloud.
+   - **userName & accessKey**: Your BrowserStack credentials. They can be hardcoded or set as environment variables.
+   - **automationName**: The automation engine to use. iOS commonly uses `XCUITest`, and Android commonly uses `UIAutomator2`.
+   - **appiumVersion**: The version of Appium to use.
+   - **app**: The path to the iOS app (IPA) or Android app (APK) to test. For .NET MAUI apps, if the app is built as part of the DevOps pipeline, you can add the path to the publish folder here.
+   - **browserstackLocal**: Set to `false` to run on the BrowserStack App Automate service, which runs the tests on the selected devices in the device cloud.
 
-   BrowserStack also has a really great [Capability Generator Tool](https://www.browserstack.com/docs/app-automate/capabilities) that walks through generating this `browerstack.yml` and you can copy paste the generated file from the tool into your repo. 
+   BrowserStack also has a really great [Capability Generator tool](https://www.browserstack.com/docs/app-automate/capabilities) that walks you through generating this `browserstack.yml` file. You can copy the generated file from the tool into your repo.
 
-   ![Capability Tool Image](imgs/BSCapabilityTool.png)
+   ![The BrowserStack Capability Generator, with a generated browserstack.yml file for three Android devices](imgs/BSCapabilityTool.png)
 
-   > For more details on configuring BrowserStack for Android and iOS for Appium + NUnit Tests, plrease refer to the [BrowserStack Documentation](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests).
+   > For more details on configuring BrowserStack for Android and iOS for Appium + NUnit tests, see the [BrowserStack documentation](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests).
 
+1. **Update the UI tests to use BrowserStack**:
 
-5. **Update UI Tests to Use BrowserStack**:
+   - Add the `browserstack.yml` files generated in the previous step to the respective `UITests.Android` and `UITests.iOS` folders.
 
-   - To the respective `UITests.Android` and `UITests.iOS` folder, add the `browserstack.yml` files generated from Step 4. 
+     > You need a separate `browserstack.yml` file for each platform.
 
-   > You will need to use separate `browserstack.yml` files for each platform.
-   
-   - To the respective `UITests.Android` and `UITests.iOS` projects, add the [BrowserStack.TestAdapter](https://www.nuget.org/packages/BrowserStack.TestAdapter) nuget package.
-     ```
-      <PackageReference Include="BrowserStack.TestAdapter" Version="0.13.3" />
+   - Add the [BrowserStack.TestAdapter](https://www.nuget.org/packages/BrowserStack.TestAdapter) NuGet package to the respective `UITests.Android` and `UITests.iOS` projects:
+
+     ```xml
+     <PackageReference Include="BrowserStack.TestAdapter" Version="0.53.0" />
      ```
 
-5. **Run BrowserStack App Automate Tests**: 
-    - Follow the informative [documentation](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests) provided by BrowserStack to run the tests from your local machine. The tests can be run from [Visual Studio](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#Visual_Studio) on **Windows** or by [BrowserStack CLI](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#CLI) for **Mac**.
+1. **Run the BrowserStack App Automate tests**:
+   - Follow the [documentation](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests) provided by BrowserStack to run the tests from your local machine. You can run the tests from [Visual Studio](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#Visual_Studio) on **Windows**, or with the [BrowserStack CLI](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#CLI) on **Mac**.
 
-6. **Run BrowserStack App Automate Tests in GitHub Actions Workflow**:
-   - Setup the GitHub Actions Workflow to run the BrowserStack App Automate Test as part of your CI/CD Automation. For Azure DevOps Pipelines, the steps can be found in the BrowserStack Documentation [here](https://www.browserstack.com/docs/app-automate/appium/integrations/azure).
+1. **Run the BrowserStack App Automate tests in a GitHub Actions workflow**:
+   - Set up the GitHub Actions workflow to run the BrowserStack App Automate tests as part of your CI/CD automation. For Azure DevOps Pipelines, you can find the steps in the [BrowserStack documentation](https://www.browserstack.com/docs/app-automate/appium/integrations/azure).
 
-## GitHub Actions Workflow
+## GitHub Actions workflow
 
-The GitHub Actions workflow file [`.github/workflows/browserStackTests.yml`](.github/workflows/browserStackTests.yml) is set up to run the UI Tests on BrowserStack for both iOS and Android platforms. For details on the steps that build the .NET MAUI App for testing, you can read this blog [Getting Started with DevOps and .NET MAUI](https://devblogs.microsoft.com/dotnet/devops-for-dotnet-maui/), this section will focus specifically on the steps for BrowserStack App Automate Tasks. 
+The GitHub Actions workflow file [`.github/workflows/browserStackTests.yml`](.github/workflows/browserStackTests.yml) runs the UI tests on BrowserStack for both the iOS and Android platforms. For details on the steps that build the .NET MAUI app for testing, read the blog post [Getting Started with DevOps and .NET MAUI](https://devblogs.microsoft.com/dotnet/devops-for-dotnet-maui/). This section focuses on the steps for the BrowserStack App Automate tasks.
 
-#### Prerequisites for GitHub Actions
+### Prerequisites for GitHub Actions
 
-> You should set your BrowserStack Username and Access Key as GitHub Secrets, i.e. `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` respectively, as pointed out above.
+> Set your BrowserStack username and access key as the GitHub secrets `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY`, as described earlier.
 
-- **Install Appium**: Installs Appium and the `XCUITest` or `UIAutomator2` driver respectively per platform. This is needed to build the `Tests.dll` used for running the tests. 
+- **Install Appium**: Installs Appium and the `XCUITest` or `UIAutomator2` driver for each platform. This is needed to build the `Tests.dll` used for running the tests.
 
   ```bash
   npm install -g appium
@@ -111,61 +108,57 @@ The GitHub Actions workflow file [`.github/workflows/browserStackTests.yml`](.gi
   appium driver install xcuitest
   ```
 
- - **For VM Runner Macs with Apple Silicon Chips Only**:  
- 
-    When using a **Mac VM Runner with Apple Silicon**, we need the following extra step that installs the BrowserStack .NET tool and sets it up.
-    ```bash
-    dotnet tool install browserstack-sdk --version 1.16.3 --create-manifest-if-needed
-    dotnet browserstack-sdk setup-dotnet --dotnet-path "." --dotnet-version "8.0.403" --yes
-    ```
-    [BrowserStack CLI Docs Step 3: [Only for Macs with Apple Silicon] Install dotnet x64 on MacOS](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#CLI)
+- **For VM runner Macs with Apple silicon only**: When you use a **Mac VM runner with Apple silicon**, you need this extra step, which installs the BrowserStack .NET tool and sets it up. For more information, see [BrowserStack CLI docs, step 3: [Only for Macs with Apple Silicon] Install dotnet x64 on MacOS](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests#CLI).
 
+  ```bash
+  cd BasicAppiumNunitSample/UITests.iOS
+  dotnet tool install browserstack-sdk --version 1.16.3 --create-manifest-if-needed
+  dotnet browserstack-sdk setup-dotnet --dotnet-path "." --dotnet-version "8.0.403" --yes
+  ```
 
-- **Build Appium BrowserStack Tests**: Builds the Appium tests for Android or iOS 
+- **Build Appium BrowserStack tests**: Builds the Appium tests for Android or iOS.
+
   ```bash
   # For Android
-  dotnet build BasicAppiumNunitSample/UITests.Android/UITests.Android.csproj
+  dotnet build BasicAppiumNunitSample/UITests.Android/UITests.Android.csproj -c Release
 
   # For iOS
-  dotnet build BasicAppiumNunitSample/UITests.iOS/UITests.iOS.csproj
+  dotnet build BasicAppiumNunitSample/UITests.iOS/UITests.iOS.csproj -c Release
   ```
-  
-- **Run Appium BrowserStack Tests**: Runs the Appium tests on BrowserStack.
-   ```bash
-   # For Android
-   dotnet test BasicAppiumNunitSample/UITests.Android/UITests.Android.csproj
 
-   # For iOS
-   ./dotnet test BasicAppiumNunitSample/UITests.iOS/UITests.iOS.csproj
-   ```
+- **Run Appium BrowserStack tests**: Runs the Appium tests on BrowserStack.
 
-## BrowserStack Test Reports and Dashboard
+  ```bash
+  # For Android
+  dotnet test BasicAppiumNunitSample/UITests.Android/UITests.Android.csproj -c Release
 
-When you run your tests on BrowserStack, detailed test reports are generated. These reports include information such as test execution logs, screenshots, and videos of the test runs. You can access these reports through the [BrowserStack Dashboard](https://www.browserstack.com/users/sign_in).
+  # For iOS, with the dotnet x64 set up by the BrowserStack tool
+  cd BasicAppiumNunitSample/UITests.iOS
+  ./dotnet test
+  ```
 
-### BrowserStack App Automate Dashboard
+## BrowserStack test reports and dashboard
 
-The [BrowserStack App Automate Dashboard](https://www.browserstack.com/docs/app-automate/appium/set-up-tests/view-test-results) provides detailed and comprehensive overview of the text execution. Alternatively, if you need to integrate with your own custom dashboard, you can use the [REST API](https://www.browserstack.com/docs/app-automate/api-reference/appium/overview).  
+When you run your tests on BrowserStack, it generates detailed test reports. These reports include information such as test execution logs, screenshots, and videos of the test runs. You can access these reports through the [BrowserStack dashboard](https://www.browserstack.com/users/sign_in).
 
-![ Overall Dashboard Image](imgs/OverallDashboard.png)
+### BrowserStack App Automate dashboard
 
-Some highlights of the App Automate Test Report Includes : 
+The [BrowserStack App Automate dashboard](https://www.browserstack.com/docs/app-automate/appium/set-up-tests/view-test-results) provides a detailed and comprehensive overview of the test execution, as shown at the top of this page. Alternatively, if you need to integrate with your own custom dashboard, you can use the [REST API](https://www.browserstack.com/docs/app-automate/api-reference/appium/overview).
 
-- **Session Video**: Captures the recording of the test as it happens in the session. Use this recording to go at a precise point in time when an error occurred and debug.
+Some highlights of the App Automate test report:
 
-<video width="380" height="824" controls>
-  <source src="imgs/TestRunVideo.mp4" type="video/mp4">
-</video>
+- **Session video**: A recording of the test as it happens in the session. Use this recording to go to the precise point in time when an error occurred, and debug. [Watch a session video of a test run](imgs/TestRunVideo.mp4).
+- **Logs tab**: Select the Text Logs, Console Logs, or Screenshots tab to view detailed logs. The logs also include Appium logs and network logs.
 
-- **Logs tab**: Select Text Logs, Console Logs, or Screenshots tab to view detailed logs. The Logs also include Appium Logs and Network Logs! 
+  ![The Appium logs of a test session in the BrowserStack App Automate dashboard](imgs/AppiumLogs.png)
 
-![Appium Logs Image](imgs/AppiumLogs.png)
+## Why test on real devices
 
-## Summary
+UI testing and running tests on real devices are crucial for making sure that your application behaves as expected from the user's perspective. Running tests on real devices, as opposed to emulators or simulators, helps identify issues that might only appear under real-world conditions, such as different network environments, device-specific quirks, and actual user interactions. [BrowserStack App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) is a great service that makes it easy to run your existing Appium NUnit tests on their App Automate Device Cloud.
 
-This repository demonstrates how to integrate [BrowserStack App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) with Appium NUnit tests for .NET MAUI applications. It provides a comprehensive guide on setting up BrowserStack with your existing UITests and explains the GitHub Actions workflow used in this repository.
+## Learn more
 
-Importance of UI testing and tunning tests on real devices
-is crucial for ensuring that your application behaves as expected from the user's perspective. Running tests on real devices, as opposed to emulators or simulators, helps identify issues that might only appear under real-world conditions, such as different network environments, device-specific quirks, and actual user interactions. [BrowserStack App Automate](https://www.browserstack.com/docs/app-automate/appium/overview) is a great service that makes it easy to run your existing Appium NUnit tests on their App Automate Device Cloud. 
-
-Check out more .NET MAUI samples at [dotnet/maui-samples](https://github.com/dotnet/maui-samples). Please let us know if anything is unclear or what you would like to see in future samples!
+- [Getting started with UI testing .NET MAUI apps using Appium](https://devblogs.microsoft.com/dotnet/dotnet-maui-ui-testing-appium/)
+- [Getting Started with DevOps and .NET MAUI](https://devblogs.microsoft.com/dotnet/devops-for-dotnet-maui/)
+- [BrowserStack App Automate with Appium and NUnit](https://www.browserstack.com/docs/app-automate/appium/getting-started/c-sharp/nunit/integrate-your-tests)
+- More .NET MAUI samples in [dotnet/maui-samples](https://github.com/dotnet/maui-samples). Let us know if anything is unclear, or what you'd like to see in future samples.
