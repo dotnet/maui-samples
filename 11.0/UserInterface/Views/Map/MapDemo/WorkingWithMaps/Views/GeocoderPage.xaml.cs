@@ -16,8 +16,11 @@ public partial class GeocoderPage : ContentPage
         {
             string address = geocodeEntry.Text;
             IEnumerable<Location> approximateLocations = await Geocoding.Default.GetLocationsAsync(address);
-            Location location = approximateLocations.FirstOrDefault();
-            geocodedOutputLabel.Text = $"{location.Latitude}, {location.Longitude}";
+            Location location = approximateLocations?.FirstOrDefault();
+            if (location != null)
+                geocodedOutputLabel.Text = $"{location.Latitude}, {location.Longitude}";
+            else
+                geocodedOutputLabel.Text = string.Empty;
         }
     }
 

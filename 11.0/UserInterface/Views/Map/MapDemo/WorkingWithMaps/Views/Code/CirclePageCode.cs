@@ -30,8 +30,12 @@ namespace WorkingWithMaps.Views.Code
             };
             map.MapElements.Add(circle);
 
-            Title = "Circle demo";
-            Content = map;
+            Title = "Circle";
+            Content = DemoChrome.Create(
+                "Circle",
+                "Circle",
+                "A Circle in Map.MapElements highlights the area within 250 meters of Microsoft San Francisco.",
+                map);
 
             map.MoveToRegion(new MapSpan(location, 0.01, 0.01));
         }

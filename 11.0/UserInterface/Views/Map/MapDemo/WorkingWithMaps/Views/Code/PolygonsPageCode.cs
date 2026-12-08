@@ -13,7 +13,7 @@ public class PolygonsPageCode : ContentPage
 
     public PolygonsPageCode()
     {
-        Title = "Polygon/Polyline Code demo";
+        Title = "Polygons and polylines";
 
         map = new Map();
 
@@ -25,13 +25,15 @@ public class PolygonsPageCode : ContentPage
 
         Button polylineButton = new Button
         {
-            Text = "Show Access Road (Polyline)"
+            Text = "Show Access Road (Polyline)",
+            Style = AppResources.Style("TonalButton")
         };
         polylineButton.Clicked += AddPolylineClicked;
 
         Button clearButton = new Button
         {
-            Text = "Clear All"
+            Text = "Clear All",
+            Style = AppResources.Style("TonalButton")
         };
         clearButton.Clicked += ClearClicked;
 
@@ -75,7 +77,7 @@ public class PolygonsPageCode : ContentPage
 
         interstateBridge = new Polyline
         {
-            StrokeColor = Colors.Black,
+            StrokeColor = AppResources.Color("Violet"),
             StrokeWidth = 12,
             Geopath =
             {
@@ -92,16 +94,20 @@ public class PolygonsPageCode : ContentPage
             }
         };
 
-        StackLayout sl = new StackLayout();
-        sl.Add(map);
-        sl.Add(polygonButton);
-        sl.Add(polylineButton);
-        sl.Add(clearButton);
-        Content = sl;
+        VerticalStackLayout buttons = new VerticalStackLayout { Spacing = 8 };
+        buttons.Add(polygonButton);
+        buttons.Add(polylineButton);
+        buttons.Add(clearButton);
+        Content = DemoChrome.Create(
+            "Polygon and Polyline",
+            "Polygons and polylines",
+            "The buttons add Polygon and Polyline objects to Map.MapElements to outline the Microsoft campus and its access road.",
+            map,
+            buttons);
 
         map.MoveToRegion(
             MapSpan.FromCenterAndRadius(
-                new Location(47.640663, -122.1376177), Distance.FromMiles(1)));
+                new Location(47.640663, -122.1376177), Distance.FromMiles(0.5)));
     }
 
     void AddPolylineClicked(object sender, EventArgs e)
