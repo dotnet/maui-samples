@@ -32,6 +32,9 @@ public partial class MainPage : ContentPage
 	{
 		InitializeComponent();
 
+        // Show the point that the animation zooms in on
+        centerLabel.Text = $"{center.Real:F6} {(center.Imaginary < 0 ? '−' : '+')} {Math.Abs(center.Imaginary):F6}i";
+
         LoadAndStartAnimation();
     }
 
@@ -213,6 +216,19 @@ public partial class MainPage : ContentPage
             fileSize += new FileInfo(filename).Length;
         }
         storageLabel.Text = $"Total storage: {fileSize:N0} bytes";
+    }
+
+    // Keep the viewport square, and as large as the space between the title and the panel
+    void OnViewportHostSizeChanged(object sender, EventArgs args)
+    {
+        View host = (View)sender;
+        double size = Math.Min(host.Width, host.Height);
+
+        if (size > 0)
+        {
+            viewport.WidthRequest = size;
+            viewport.HeightRequest = size;
+        }
     }
 
     void OnDeleteButtonClicked(object sender, EventArgs args)

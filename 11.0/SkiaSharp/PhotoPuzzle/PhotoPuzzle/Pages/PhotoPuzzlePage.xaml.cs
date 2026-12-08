@@ -12,6 +12,8 @@ public partial class PhotoPuzzlePage : ContentPage
 
     double tileSize;
     bool isBusy;
+    bool isShuffled;
+    int moves;
 
     public PhotoPuzzlePage(ImageSource[] imageSources)
 	{
@@ -29,7 +31,7 @@ public partial class PhotoPuzzlePage : ContentPage
                 // Get the bitmap for each tile and instantiate it.
                 ImageSource imageSource = imageSources[NUM * row + col];
 
-                PhotoPuzzleTile tile = new PhotoPuzzleTile(row, col, imageSource);
+                PhotoPuzzleTile tile = new PhotoPuzzleTile(row, col, NUM * row + col + 1, imageSource);
 
                 // Add tap recognition.
                 TapGestureRecognizer tapGestureRecognizer = new TapGestureRecognizer
@@ -55,12 +57,15 @@ public partial class PhotoPuzzlePage : ContentPage
         if (width <= 0 || height <= 0)
             return;
 
-        // Orient StackLayout based on portrait/landscape mode.
-        stackLayout.Orientation = (width < height) ? StackOrientation.Vertical :
-                                                     StackOrientation.Horizontal;
+        // Calculate tile size and position based on ContentView size,
+        // leaving room for the frame around the board.
+        double frameSize = 2 * (boardFrame.StrokeThickness + boardFrame.Padding.Left);
+        double boardSize = Math.Min(width, height) - frameSize;
 
-        // Calculate tile size and position based on ContentView size.
-        tileSize = Math.Min(width, height) / NUM;
+        if (boardSize <= 0)
+            return;
+
+        tileSize = boardSize / NUM;
         absoluteLayout.WidthRequest = NUM * tileSize;
         absoluteLayout.HeightRequest = NUM * tileSize;
 
@@ -83,7 +88,23 @@ public partial class PhotoPuzzlePage : ContentPage
 
         isBusy = true;
         PhotoPuzzleTile tappedTile = (PhotoPuzzleTile)parameter;
+        int oldEmptyRow = emptyRow;
+        int oldEmptyCol = emptyCol;
         await ShiftIntoEmpty(tappedTile.Row, tappedTile.Col);
+
+        // Count the move, and check whether every tile is back in place.
+        if (emptyRow != oldEmptyRow || emptyCol != oldEmptyCol)
+        {
+            moves++;
+            movesLabel.Text = moves == 1 ? "1 move" : $"{moves} moves";
+
+            if (isShuffled)
+            {
+                bool isSolved = IsSolved();
+                statusLabel.Text = isSolved ? $"Solved in {moves} moves!" : "Put the picture back together.";
+                ShowNumbers(!isSolved);
+            }
+        }
         isBusy = false;
     }
 
@@ -143,6 +164,24 @@ public partial class PhotoPuzzlePage : ContentPage
         emptyCol = col;
     }
 
+    void ShowNumbers(bool show)
+    {
+        foreach (PhotoPuzzleTile tile in absoluteLayout.Children)
+        {
+            tile.ShowNumber = show;
+        }
+    }
+
+    bool IsSolved()
+    {
+        foreach (PhotoPuzzleTile tile in absoluteLayout.Children)
+        {
+            if (tile.Number != NUM * tile.Row + tile.Col + 1)
+                return false;
+        }
+        return true;
+    }
+
     async void OnRandomizeButtonClicked(object sender, EventArgs args)
     {
         Button button = (Button)sender;
@@ -159,6 +198,11 @@ public partial class PhotoPuzzlePage : ContentPage
         }
         button.IsEnabled = true;
 
+        moves = 0;
+        movesLabel.Text = "0 moves";
+        statusLabel.Text = "Put the picture back together.";
+        ShowNumbers(true);
+        isShuffled = true;
         isBusy = false;
     }
 }

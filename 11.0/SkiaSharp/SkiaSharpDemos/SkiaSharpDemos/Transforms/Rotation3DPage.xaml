@@ -7,10 +7,10 @@
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
         <Grid.Resources>
             <ResourceDictionary>
-                <Style TargetType="Label">
+                <Style TargetType="Label" BasedOn="{StaticResource BaseLabel}">
                     <Setter Property="HorizontalTextAlignment" Value="Center" />
                 </Style>
-                <Style TargetType="Slider">
+                <Style TargetType="Slider" BasedOn="{StaticResource BaseSlider}">
                     <Setter Property="Margin" Value="20,0" />
                     <Setter Property="Maximum" Value="360" />
                 </Style>

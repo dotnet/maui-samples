@@ -11,11 +11,11 @@
                            PaintSurface="OnCanvasViewPaintSurface" />
         <Button Text="Flip Vertical"
                 Grid.Row="1" Grid.Column="0"
-                Margin="20"
+                Margin="4,12,4,0"
                 Clicked="OnFlipVerticalClicked" />
         <Button Text="Flip Horizontal"
                 Grid.Row="1" Grid.Column="1"
-                Margin="20"
+                Margin="4,12,4,0"
                 Clicked="OnFlipHorizontalClicked" />
     </Grid>
 </ContentPage>
