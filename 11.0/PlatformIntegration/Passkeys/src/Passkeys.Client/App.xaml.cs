@@ -2,14 +2,15 @@ namespace Passkeys.Client;
 
 public partial class App : Application
 {
-    readonly MainPage mainPage;
-
-    public App(MainPage mainPage)
+    public App()
     {
         InitializeComponent();
-        this.mainPage = mainPage;
     }
 
-    protected override Window CreateWindow(IActivationState? activationState) =>
-        new(mainPage) { Title = "Passkeys" };
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        // Resolve the page after App.xaml has loaded, so the page can use the app's styles.
+        var mainPage = activationState!.Context.Services.GetRequiredService<MainPage>();
+        return new Window(mainPage) { Title = "Passkeys" };
+    }
 }
