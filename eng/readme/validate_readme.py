@@ -110,7 +110,8 @@ def request(url):
             with urllib.request.urlopen(urllib.request.Request(url, method=method, headers=headers), timeout=20) as response:
                 return response.status
         except urllib.error.HTTPError as error:
-            if method == "GET" or error.code not in (403, 405):
+            # Some sites, such as nuget.org, reject HEAD requests, so retry with GET.
+            if method == "GET":
                 return error.code
         except Exception as error:  # noqa: BLE001 - report any network failure
             if method == "GET":
