@@ -29,11 +29,14 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>de</string>
+		<string>de-CH</string>
 		<string>es</string>
 		<string>fr</string>
+		<string>id</string>
 		<string>ja</string>
+		<string>ms</string>
 		<string>pt</string>
-		<string>pt-PT</string>
+		<string>pt-BR</string>
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
 	</array>
