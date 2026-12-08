@@ -29,10 +29,10 @@ The app has one page, where you add a comment:
 1. Open `ContextMenuSample.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
 
    ```bash
-   dotnet build ContextMenuSample/ContextMenuSample.csproj -t:Run -f net11.0-android
+   dotnet build ContextMenuSample/ContextMenuSample.csproj -t:Run -f net11.0-maccatalyst
    ```
 
-   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
+   On Windows, use `net11.0-windows10.0.19041.0`. The app also runs on Android and iOS, but context menus only appear on Windows and Mac Catalyst.
 
 ## Notes
 
