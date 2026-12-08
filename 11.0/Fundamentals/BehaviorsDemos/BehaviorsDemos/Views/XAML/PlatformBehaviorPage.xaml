@@ -3,17 +3,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:BehaviorsDemos"
              x:Class="BehaviorsDemos.PlatformBehaviorPage"
-             Title="PlatformBehavior demo">
-    <VerticalStackLayout Margin="20"
-                         Spacing="6">
-        <Label Text="The image below is tinted red with a PlatformBehaviour on Android, iOS, and MacCatalyst." />
-        <Image Source="dotnet_bot.png"
-               SemanticProperties.Description="Cute dot net bot waving hi to you!"
-               HeightRequest="200"
-               HorizontalOptions="Center">
-            <Image.Behaviors>
-                <local:TintColorBehavior TintColor="Red" />
-            </Image.Behaviors>
-        </Image>
-    </VerticalStackLayout>
+             Title="Platform behavior">
+    <Grid RowDefinitions="Auto,Auto,Auto"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="PlatformBehavior" Style="{StaticResource Eyebrow}" />
+            <Label Text="Platform behavior" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="TintColorBehavior tints the native image view on Android, iOS, and Mac Catalyst, so the whole image turns rose." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Image Source="dotnet_bot.png"
+                   SemanticProperties.Description="The .NET bots riding a rocket, tinted rose"
+                   HeightRequest="200"
+                   HorizontalOptions="Center">
+                <Image.Behaviors>
+                    <local:TintColorBehavior TintColor="{StaticResource Rose}" />
+                </Image.Behaviors>
+            </Image>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="14">
+                <Image Source="dotnet_bot.png"
+                       HeightRequest="40"
+                       VerticalOptions="Center"
+                       SemanticProperties.Description="The same image without the behavior" />
+                <Label Grid.Column="1"
+                       Text="Without the behavior, the image keeps its colors. On Windows the behavior does nothing."
+                       Style="{StaticResource HintLabel}"
+                       VerticalOptions="Center" />
+            </Grid>
+        </Border>
+    </Grid>
 </ContentPage>

@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:BehaviorsDemos"
              x:Class="BehaviorsDemos.EventToCommandBehaviorPage"
-             Title="EventToCommand demo"
+             Title="Event to command"
              x:DataType="local:HomePageViewModel">
     <ContentPage.BindingContext>
         <local:HomePageViewModel />
@@ -13,19 +13,37 @@
             <local:SelectedItemEventArgsToSelectedItemConverter x:Key="SelectedItemConverter" />
         </ResourceDictionary>
     </ContentPage.Resources>
-    <Grid Margin="20" RowDefinitions="*,Auto">
-        <CollectionView SelectionMode="Single" ItemsSource="{Binding People}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="local:Person">
-                    <Label Text="{Binding Name}" Padding="10" />
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-            <CollectionView.Behaviors>
-                <local:EventToCommandBehavior EventName="SelectionChanged"
-                                              Command="{Binding OutputAgeCommand}"
-                                              Converter="{StaticResource SelectedItemConverter}" />
-            </CollectionView.Behaviors>
-        </CollectionView>
-        <Label Grid.Row="1" Text="{Binding SelectedItemText}" />
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="EventToCommandBehavior · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="Event to command" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="The behavior turns the CollectionView's SelectionChanged event into a call to OutputAgeCommand. Select a person." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource ListSurface}">
+            <Grid RowDefinitions="*,Auto">
+                <CollectionView SelectionMode="Single" ItemsSource="{Binding People}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Person">
+                            <Grid Style="{StaticResource SelectableItem}">
+                                <Label Text="{Binding Name}" Padding="20,14" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.Behaviors>
+                        <local:EventToCommandBehavior EventName="SelectionChanged"
+                                                      Command="{Binding OutputAgeCommand}"
+                                                      Converter="{StaticResource SelectedItemConverter}" />
+                    </CollectionView.Behaviors>
+                </CollectionView>
+                <Label Grid.Row="1"
+                       Text="{Binding SelectedItemText, TargetNullValue='Nobody selected yet'}"
+                       Style="{StaticResource Headline}"
+                       Padding="20,16"
+                       Background="{AppThemeBinding Light={StaticResource SurfaceVariantLight}, Dark={StaticResource SurfaceVariantDark}}" />
+            </Grid>
+        </Border>
     </Grid>
 </ContentPage>
