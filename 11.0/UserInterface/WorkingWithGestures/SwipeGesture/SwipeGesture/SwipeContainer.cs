@@ -18,12 +18,12 @@ namespace SwipeGesture
 
         private void CreateUI()
         {
+            // Transparent until a swipe flashes it in the direction's color.
             containerFrame = new Border
             {
-                BackgroundColor = Colors.White,
-                StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 20 },
+                BackgroundColor = Colors.Transparent,
+                StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 28 },
                 StrokeThickness = 0,
-                Shadow = new Shadow { Brush = Brush.Black, Opacity = 0.2f, Offset = new Point(0, 4), Radius = 8 },
                 Padding = 0,
                 Stroke = Brush.Transparent
             };
@@ -88,11 +88,11 @@ namespace SwipeGesture
         {
             return direction switch
             {
-                SwipeDirection.Up => Color.FromArgb("#4CAF50"),    // Green
-                SwipeDirection.Down => Color.FromArgb("#f44336"),  // Red
-                SwipeDirection.Left => Color.FromArgb("#2196F3"),  // Blue
-                SwipeDirection.Right => Color.FromArgb("#FF9800"), // Orange
-                _ => Colors.Gray
+                SwipeDirection.Up => AppResources.Color("Green"),
+                SwipeDirection.Down => AppResources.Color("Rose"),
+                SwipeDirection.Left => AppResources.Color("Blue"),
+                SwipeDirection.Right => AppResources.Color("Orange"),
+                _ => AppResources.Color("OutlineStrongLight")
             };
         }
     }
