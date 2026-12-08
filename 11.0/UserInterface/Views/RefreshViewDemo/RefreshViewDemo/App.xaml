@@ -9,15 +9,6 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-            <Style TargetType="StackLayout">
-                <Setter Property="Spacing" Value="6" />
-            </Style>
-            <Style TargetType="Grid">
-                <Setter Property="RowSpacing" Value="6" />
-                <Setter Property="ColumnSpacing" Value="6" />
-            </Style>
-            
         </ResourceDictionary>
     </Application.Resources>
 </Application>
