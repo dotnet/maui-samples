@@ -1,132 +1,72 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
-			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-			 x:Class="TapGesture.TapInsideFrameXaml"
-			 BackgroundColor="#F0F2F5">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TapGesture"
+             x:Class="TapGesture.TapInsideFrameXaml"
+             x:DataType="local:TapViewModel">
 
-	<ScrollView>
-		<StackLayout Padding="20,50" Spacing="25">
-			
-			<!-- Title -->
-			<Label Text="XAML Tap Demo" 
-				   FontSize="28" 
-				   FontAttributes="Bold" 
-				   TextColor="#512BD4" 
-				   HorizontalOptions="Center" 
-				   Margin="0,20,0,10"/>
-			
-			<!-- Instructions -->
-			<Label Text="This demonstrates XAML binding with commands and data binding" 
-				   FontSize="16" 
-				   TextColor="#666666" 
-				   HorizontalOptions="Center" 
-				   HorizontalTextAlignment="Center" 
-				   Margin="0,0,0,20"/>
+    <!-- The tabs have no navigation bar, so the header gets a little more room at the top. -->
+    <Grid RowDefinitions="Auto,Auto,Auto"
+          Style="{StaticResource DemoLayout}"
+          Padding="20,16,20,24">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="TapGestureRecognizer · XAML" Style="{StaticResource Eyebrow}" />
+            <Label Text="XAML binding" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Tap the monkey or the border: both TapGestureRecognizers bind their Command to the view model."
+                   Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
-			<!-- Image with enhanced styling -->
-			<Border StrokeThickness="0" 
-					BackgroundColor="White" 
-					HorizontalOptions="Center"
-					VerticalOptions="Center">
-				<Border.StrokeShape>
-					<RoundRectangle CornerRadius="15"/>
-				</Border.StrokeShape>
-				<Border.Shadow>
-					<Shadow Brush="Black" 
-							Opacity="0.2" 
-							Radius="12" 
-							Offset="0,6"/>
-				</Border.Shadow>
-				
-				<Image Source="tapped.jpg" 
-					   HeightRequest="180" 
-					   WidthRequest="180"
-					   Margin="15">
-					<Image.GestureRecognizers>
-						<TapGestureRecognizer 
-							Command="{Binding TapCommand}" 
-							CommandParameter="Image1" />
-					</Image.GestureRecognizers>
-				</Image>
-			</Border>
+        <Border Grid.Row="1"
+                Style="{StaticResource TapDemoSurface}">
+            <VerticalStackLayout Spacing="20"
+                                 VerticalOptions="Center">
 
-			<!-- Interactive Border replacing Frame -->
-			<Border Stroke="#512BD4"
-					StrokeThickness="3"
-					BackgroundColor="#E8F4FD"
-					Padding="25,35"
-					HorizontalOptions="Center"
-					VerticalOptions="Center">
-				<Border.StrokeShape>
-					<RoundRectangle CornerRadius="20"/>
-				</Border.StrokeShape>
-				<Border.Shadow>
-					<Shadow Brush="Gray" 
-							Opacity="0.3" 
-							Radius="10" 
-							Offset="0,5"/>
-				</Border.Shadow>
-				<Border.GestureRecognizers>
-					<TapGestureRecognizer 
-						Command="{Binding TapCommand}" 
-						CommandParameter="Border1" />
-				</Border.GestureRecognizers>
-				
-				<Label Text="Tap this stylish border! 🎨" 
-					   FontSize="18" 
-					   FontAttributes="Bold"
-					   TextColor="#512BD4"
-					   HorizontalTextAlignment="Center"/>
-			</Border>
+                <!-- Image -->
+                <Border Style="{StaticResource TapTarget}"
+                        HorizontalOptions="Center">
+                    <Image Source="monkey_face.png"
+                           HeightRequest="160"
+                           WidthRequest="160">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding TapCommand}"
+                                CommandParameter="Image1" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Border>
 
-			<!-- Status Label with enhanced styling -->
-			<Border BackgroundColor="White"
-					Padding="20,15"
-					HorizontalOptions="Center"
-					StrokeThickness="0">
-				<Border.StrokeShape>
-					<RoundRectangle CornerRadius="25"/>
-				</Border.StrokeShape>
-				<Border.Shadow>
-					<Shadow Brush="Black" 
-							Opacity="0.1" 
-							Radius="8" 
-							Offset="0,3"/>
-				</Border.Shadow>
-				
-				<Label x:Name="label"
-					   Text="{Binding NumberOfTapsTapped}"
-					   FontSize="20"
-					   FontAttributes="Bold"
-					   TextColor="#2E2E2E"
-					   HorizontalOptions="Center"
-					   VerticalOptions="Center"
-					   HorizontalTextAlignment="Center"/>
-			</Border>
+                <!-- Border -->
+                <Border Style="{StaticResource TapTarget}"
+                        Stroke="{StaticResource Violet}"
+                        StrokeThickness="3"
+                        Padding="25,35"
+                        HorizontalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding TapCommand}"
+                            CommandParameter="Border1" />
+                    </Border.GestureRecognizers>
 
-			<!-- Info section -->
-			<Border BackgroundColor="#FFF9E6"
-					Stroke="#FFE066"
-					StrokeThickness="1"
-					Padding="20"
-					Margin="0,20,0,0">
-				<Border.StrokeShape>
-					<RoundRectangle CornerRadius="10"/>
-				</Border.StrokeShape>
-				
-				<StackLayout Spacing="10">
-					<Label Text="💡 Pro Tip" 
-						   FontSize="16" 
-						   FontAttributes="Bold"
-						   TextColor="#B8860B"/>
-					<Label Text="This page demonstrates XAML data binding with Commands - a powerful pattern for MVVM architecture!"
-						   FontSize="14"
-						   TextColor="#8B7355"
-						   LineBreakMode="WordWrap"/>
-				</StackLayout>
-			</Border>
+                    <Label Text="Tap this border 🎨"
+                           Style="{StaticResource TapTargetLabel}" />
+                </Border>
 
-		</StackLayout>
-	</ScrollView>
+                <!-- Status -->
+                <Label x:Name="label"
+                       Text="{Binding NumberOfTapsTapped}"
+                       Style="{StaticResource Value}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource Hint}">
+            <Label Text="Both recognizers run the same TapCommand on TapViewModel. CommandParameter (Image1 or Border1) tells it which view was tapped."
+                   Style="{StaticResource HintLabel}" />
+        </Border>
+    </Grid>
 
 </ContentPage>
