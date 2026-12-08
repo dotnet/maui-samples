@@ -14,13 +14,9 @@ urlFragment: fundamentals-controltemplates
 
 .NET Multi-platform App UI (.NET MAUI) control templates enable you to define the visual structure of `ContentView` derived custom controls, and `ContentPage` derived pages. Control templates separate the user interface (UI) for a custom control, or page, from the logic that implements the control or page.
 
-This sample shows `TemplateBinding` and `RelativeSource` bindings to a templated parent, applying a template with a style, and replacing a control's UI. It also binds a template to a view model, and templates whole pages with a `ContentPresenter`, including swapping templates at runtime and using `GetTemplateChild`. The screenshots below follow your GitHub theme.
+This sample shows `TemplateBinding` and `RelativeSource` bindings to a templated parent, applying a template with a style, and replacing a control's UI. It also binds a template to a view model, and templates whole pages with a `ContentPresenter`, including swapping templates at runtime and using `GetTemplateChild`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/controltemplates-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/controltemplates-light.png">
-  <img alt="The home page, TemplateBinding cards, compact template, and teal templated page on iOS and Android" src="images/controltemplates-light.png">
-</picture>
+![The home page, TemplateBinding cards, compact template, and teal templated page on iOS and Android, in the light theme on the left and the dark theme on the right](images/controltemplates.png)
 
 For more information about this sample, see [.NET MAUI control templates](https://learn.microsoft.com/dotnet/maui/fundamentals/controltemplate).
 

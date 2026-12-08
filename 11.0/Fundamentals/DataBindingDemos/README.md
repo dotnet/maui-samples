@@ -19,19 +19,11 @@ A .NET Multi-platform App UI (.NET MAUI) data binding links a pair of properties
 
 This sample demonstrates the data binding techniques that are available in .NET MAUI: basic bindings, binding modes, string formatting, binding paths, value converters, relative bindings, binding fallbacks, multi-bindings, commanding, and compiled bindings.
 
-The home page groups the demos by topic, and you can search or filter them. Each demo page names the API it uses, then shows the demo in a card, in light and dark themes. The screenshots below follow your GitHub theme.
+The home page groups the demos by topic, and you can search or filter them. Each demo page names the API it uses, then shows the demo in a card, in light and dark themes.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/home-light.png">
-  <img alt="The home page, the better color selector, and the binding fallbacks list on iOS and Android" src="images/home-light.png">
-</picture>
+![The home page, the better color selector, and the binding fallbacks list on iOS and Android, in the light theme on the left and the dark theme on the right](images/home.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/demo-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/demo-pages-light.png">
-  <img alt="The RGB color selector, switch indicators, decimal keypad, and person entry pages" src="images/demo-pages-light.png">
-</picture>
+![The RGB color selector, switch indicators, decimal keypad, and person entry pages, in the light theme on the left and the dark theme on the right](images/demo-pages.png)
 
 For more information about this sample, see [.NET MAUI data binding](https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/).
 

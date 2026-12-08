@@ -12,13 +12,9 @@ urlFragment: fundamentals-tooltips
 
 # Tooltips
 
-This sample shows how to add tooltips to .NET Multi-platform App UI (.NET MAUI) views by setting the `ToolTipProperties.Text` attached property. An image, two labels, and a button each have a tooltip, and the text of each one is shown beneath it. Hover over a view on Windows or Mac Catalyst, or long-press it on Android, to see its tooltip. The screenshots below follow your GitHub theme.
+This sample shows how to add tooltips to .NET Multi-platform App UI (.NET MAUI) views by setting the `ToolTipProperties.Text` attached property. An image, two labels, and a button each have a tooltip, and the text of each one is shown beneath it. Hover over a view on Windows or Mac Catalyst, or long-press it on Android, to see its tooltip.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tooltips-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tooltips-light.png">
-  <img alt="The tooltips page on iOS and Android" src="images/tooltips-light.png">
-</picture>
+![The tooltips page on iOS and Android, in the light theme on the left and the dark theme on the right](images/tooltips.png)
 
 For more information, see [Display tooltips](https://learn.microsoft.com/dotnet/maui/user-interface/tooltips).
 

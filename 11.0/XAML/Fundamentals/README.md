@@ -24,19 +24,11 @@ This sample contains the pages from the [XAML fundamentals](https://learn.micros
 
 A **New in .NET 11** section adds pages for implicit XAML namespace declarations, C# expressions in XAML, compiled `RelativeSource` ancestor bindings in data templates, and `ConverterCulture`.
 
-The screenshots below follow your GitHub theme.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/tutorial-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/tutorial-pages-light.png">
-  <img alt="The home page and the Shared resources page on iOS, and the Grid and Keypad pages on Android" src="images/tutorial-pages-light.png">
-</picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/dotnet-11-pages-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/dotnet-11-pages-light.png">
-  <img alt="The Implicit namespaces and Ancestor bindings pages on iOS, and the C# expressions and ConverterCulture pages on Android" src="images/dotnet-11-pages-light.png">
-</picture>
+![The home page and the Shared resources page on iOS, and the Grid and Keypad pages on Android, in the light theme on the left and the dark theme on the right](images/tutorial-pages.png)
+
+![The Implicit namespaces and Ancestor bindings pages on iOS, and the C# expressions and ConverterCulture pages on Android, in the light theme on the left and the dark theme on the right](images/dotnet-11-pages.png)
 
 ## Styling and assets
 

@@ -28,13 +28,9 @@ This sample, Xaminals, is a small animal field guide built with Shell. It demons
 - A `SearchHandler` with templated suggestions on every list page (`Controls/AnimalSearchHandler.cs`).
 - A `BackButtonBehavior` with a custom icon and command on the monkey details page.
 
-The screenshots below follow your GitHub theme.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/xaminals-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/xaminals-light.png">
-  <img alt="The Cats page and monkey details on iOS, and the flyout and search suggestions on Android" src="images/xaminals-light.png">
-</picture>
+
+![The Cats page and monkey details on iOS, and the flyout and search suggestions on Android, in the light theme on the left and the dark theme on the right](images/xaminals.png)
 
 For more information about this sample, see [.NET MAUI Shell](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/).
 

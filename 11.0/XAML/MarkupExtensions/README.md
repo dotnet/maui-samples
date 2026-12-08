@@ -14,13 +14,9 @@ urlFragment: xaml-markupextensions
 
 .NET Multi-platform App UI (.NET MAUI) XAML markup extensions help enhance the power and flexibility of XAML by allowing element attributes to be set from a variety of sources.
 
-This sample covers the XAML extensions `x:Static`, `x:Reference`, `x:Type`, `x:Array`, and `x:Null`, and the .NET MAUI extensions `OnPlatform`, `OnIdiom`, and `AppThemeBinding`, plus `FontImageSource`. A custom `HslColorExtension` shows how to write your own markup extension. The screenshots below follow your GitHub theme.
+This sample covers the XAML extensions `x:Static`, `x:Reference`, `x:Type`, `x:Array`, and `x:Null`, and the .NET MAUI extensions `OnPlatform`, `OnIdiom`, and `AppThemeBinding`, plus `FontImageSource`. A custom `HslColorExtension` shows how to write your own markup extension.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/markupextensions-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/markupextensions-light.png">
-  <img alt="The home page, x:Reference, x:Type, and AppThemeBinding pages on iOS and Android" src="images/markupextensions-light.png">
-</picture>
+![The home page, x:Reference, x:Type, and AppThemeBinding pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/markupextensions.png)
 
 For more information about this sample, see:
 

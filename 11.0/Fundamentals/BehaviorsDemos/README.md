@@ -14,13 +14,9 @@ urlFragment: fundamentals-behaviors
 
 .NET Multi-platform App UI (.NET MAUI) behaviors let you add functionality to user interface controls without having to subclass them. Instead, the functionality is implemented in a behavior class and attached to the control as if it was part of the control itself.
 
-This sample shows the three kinds of behaviors. An attached behavior and a `Behavior<Entry>` validate numeric input, including one that a style adds. An `EventToCommandBehavior` turns a `CollectionView`'s `SelectionChanged` event into a command, and a `PlatformBehavior` tints an image with native APIs. Most demos have a XAML page and an equivalent C# page. The screenshots below follow your GitHub theme.
+This sample shows the three kinds of behaviors. An attached behavior and a `Behavior<Entry>` validate numeric input, including one that a style adds. An `EventToCommandBehavior` turns a `CollectionView`'s `SelectionChanged` event into a command, and a `PlatformBehavior` tints an image with native APIs. Most demos have a XAML page and an equivalent C# page.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/behaviors-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/behaviors-light.png">
-  <img alt="The home page, numeric validation, event to command, and platform behavior pages on iOS and Android" src="images/behaviors-light.png">
-</picture>
+![The home page, numeric validation, event to command, and platform behavior pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/behaviors.png)
 
 For more information about this sample, see [.NET MAUI behaviors](https://learn.microsoft.com/dotnet/maui/fundamentals/behaviors).
 

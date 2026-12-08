@@ -12,13 +12,9 @@ urlFragment: fundamentals-contextmenu
 
 # Context menus
 
-This sample shows how to add a context menu to a .NET Multi-platform App UI (.NET MAUI) control with `FlyoutBase.ContextFlyout`. Right-click the comment editor on Windows or Mac Catalyst to open a `MenuFlyout` whose items increase or decrease the font size, or clear the text. The Save button also shows a tooltip when you hover over it. The screenshots below follow your GitHub theme.
+This sample shows how to add a context menu to a .NET Multi-platform App UI (.NET MAUI) control with `FlyoutBase.ContextFlyout`. Right-click the comment editor on Windows or Mac Catalyst to open a `MenuFlyout` whose items increase or decrease the font size, or clear the text. The Save button also shows a tooltip when you hover over it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/contextmenu-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/contextmenu-light.png">
-  <img alt="The comment page on iOS and Android" src="images/contextmenu-light.png">
-</picture>
+![The comment page on iOS and Android, in the light theme on the left and the dark theme on the right](images/contextmenu.png)
 
 For more information, see [Display a context menu in a .NET MAUI desktop app](https://learn.microsoft.com/dotnet/maui/user-interface/context-menu).
 

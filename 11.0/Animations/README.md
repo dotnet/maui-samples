@@ -14,13 +14,9 @@ urlFragment: animations
 
 This sample shows how to animate any view in .NET Multi-platform App UI (.NET MAUI). Fade, rotate, scale, and move views with the built-in `FadeToAsync`, `RotateToAsync`, `ScaleToAsync`, and `TranslateToAsync` extension methods, and build your own `ColorTo` animation with `Animate`.
 
-The easings page shows every built-in and custom easing curve: tap a curve to play it, or double-tap it to try it in an editor that commits an `Animation` with child animations. The screenshots below follow your GitHub theme.
+The easings page shows every built-in and custom easing curve: tap a curve to play it, or double-tap it to try it in an editor that commits an `Animation` with child animations.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/animations-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/animations-light.png">
-  <img alt="The home page and demo pages on iOS" src="images/animations-light.png">
-</picture>
+![The home page and demo pages on iOS, in the light theme on the left and the dark theme on the right](images/animations.png)
 
 For more information about this sample, see [Basic animation](https://learn.microsoft.com/dotnet/maui/user-interface/animation/basic), [Easing functions](https://learn.microsoft.com/dotnet/maui/user-interface/animation/easing), and [Custom animation](https://learn.microsoft.com/dotnet/maui/user-interface/animation/custom).
 

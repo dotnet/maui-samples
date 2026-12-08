@@ -13,13 +13,9 @@ urlFragment: fundamentals-classhierarchy
 
 This sample uses .NET reflection to list the public top-level types in `Microsoft.Maui.Controls`, each indented under its base class. Abstract and static classes, which you can't create, are highlighted.
 
-ClassHierarchy is a handy reference for the .NET Multi-platform App UI (.NET MAUI) type system, and shows how to build a `StackLayout` inside a `ScrollView` from code. The screenshots below follow your GitHub theme.
+ClassHierarchy is a handy reference for the .NET Multi-platform App UI (.NET MAUI) type system, and shows how to build a `StackLayout` inside a `ScrollView` from code.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/classhierarchy-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/classhierarchy-light.png">
-  <img alt="The class hierarchy at the top and further down, on iOS and Android" src="images/classhierarchy-light.png">
-</picture>
+![The class hierarchy at the top and further down, on iOS and Android, in the light theme on the left and the dark theme on the right](images/classhierarchy.png)
 
 ## Styling and assets
 

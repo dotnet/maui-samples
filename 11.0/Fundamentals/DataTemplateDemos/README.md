@@ -14,13 +14,9 @@ urlFragment: fundamentals-datatemplates
 
 .NET Multi-platform App UI (.NET MAUI) data templates define how each item in a `CollectionView` looks. A `DataTemplateSelector` can choose a `DataTemplate` at runtime based on the value of a data-bound property.
 
-This sample starts with a list that has no template and shows only `ToString()`. It then defines a `DataTemplate` inline and as a custom `ContentView`, and finishes with a `DataTemplateSelector` that shows people born in 1980 or later in green and everyone else in red. The screenshots below follow your GitHub theme.
+This sample starts with a list that has no template and shows only `ToString()`. It then defines a `DataTemplate` inline and as a custom `ContentView`, and finishes with a `DataTemplateSelector` that shows people born in 1980 or later in green and everyone else in red.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/datatemplates-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/datatemplates-light.png">
-  <img alt="The home page, inline template, data template selector, and no-template pages on iOS and Android" src="images/datatemplates-light.png">
-</picture>
+![The home page, inline template, data template selector, and no-template pages on iOS and Android, in the light theme on the left and the dark theme on the right](images/datatemplates.png)
 
 For more information about this sample, see [.NET MAUI data templates](https://learn.microsoft.com/dotnet/maui/fundamentals/datatemplate).
 
