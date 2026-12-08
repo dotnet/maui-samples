@@ -8,7 +8,7 @@ The `Directory.Build.props` at the root of this folder defines:
 
 ```xml
 <MauiVersion>11.0.20</MauiVersion>    <!-- Microsoft.Maui.Controls -->
-<DotNetVersion>11.0.0</DotNetVersion>  <!-- Microsoft.Extensions.* packages -->
+<DotNetVersion>11.0.1</DotNetVersion>  <!-- Microsoft.Extensions.* packages -->
 ```
 
 Each project then references these:
@@ -24,7 +24,7 @@ Each project then references these:
 
 ```xml
 <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
-<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
 ```
 
 You can find the latest versions on [NuGet.org](https://www.nuget.org/packages/Microsoft.Maui.Controls).
