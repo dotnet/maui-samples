@@ -89,3 +89,17 @@ public class InverseBoolConverter : IValueConverter
         return value is bool boolValue && !boolValue;
     }
 }
+
+// True while loading and no products are shown yet, so the shimmer only covers the first catalog load
+public class InitialLoadConverter : IMultiValueConverter
+{
+    public object Convert(object?[] values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        return values.Length == 2 && values[0] is true && values[1] is 0;
+    }
+
+    public object[] ConvertBack(object? value, Type[] targetTypes, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
