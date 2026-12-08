@@ -5,6 +5,7 @@
              xmlns:viewmodels="clr-namespace:WorkingWithMaps.ViewModels"
              xmlns:models="clr-namespace:WorkingWithMaps.Models"
              xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:views="clr-namespace:WorkingWithMaps.Views"
              x:Class="WorkingWithMaps.Views.PinItemsSourcePage"
              Title="Pin collection"
              x:DataType="viewmodels:PinItemsSourcePageViewModel">
@@ -59,6 +60,9 @@
                 </maps:Map.ItemTemplate>
             </maps:Map>
         </Border>
+
+        <!-- Shows only when this platform needs a map API key that isn't set. -->
+        <views:MapKeyNotice Grid.Row="1" />
 
         <Grid Grid.Row="2"
               ColumnDefinitions="*,*,*,*,*"
