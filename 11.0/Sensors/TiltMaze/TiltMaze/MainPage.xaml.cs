@@ -71,20 +71,8 @@ namespace TiltMaze
             }
             catch
             {
-                Label label = new Label
-                {
-                    Text = "Sorry, an accelerometer is not available on this device",
-                    FontSize = 20,
-                    FontFamily = "InterSemiBold",
-                    TextColor = Colors.White,
-                    Background = Color.FromArgb("#D92E1F12"),
-                    Padding = new Thickness(16),
-                    HorizontalTextAlignment = TextAlignment.Center,
-                    Margin = new Thickness(32, 0)
-                };
-                absoluteLayout.Children.Add(label);
-                AbsoluteLayout.SetLayoutBounds(label, new Rect(0.5, 0.5, AbsoluteLayout.AutoSize, AbsoluteLayout.AutoSize));
-                AbsoluteLayout.SetLayoutFlags(label, AbsoluteLayoutFlags.PositionProportional);
+                // The label sits outside absoluteLayout, because NewGame clears that layout's children.
+                notSupportedLabel.IsVisible = true;
             }
             stopwatch.Start();
         }
