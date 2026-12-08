@@ -80,10 +80,23 @@ The MAUI layer never talks directly to the Widget extension—communication occu
 
 ### 3.1 Build the Swift Bridge (XCFramework)
 
-1. Open `native/LiveActivityBridge` (Swift Package) in Xcode.
-2. Product → Build (for both a simulator and a device destination at least once so Xcode caches slices).
-3. (Optional universal XCFramework) Archive with: Product → Archive (for Any iOS Device) if you plan to distribute. For a local sample, the simple build output is usually enough; the committed `LiveActivityBridge.xcframework` already lives under `Platforms/iOS/`.
-4. Copy the resulting `LiveActivityBridge.xcframework` into: `LiveActivityDemo/Platforms/iOS/` (replacing the existing one if updating).
+Build the package for devices and for the simulator, and combine the results into an XCFramework. From `native/LiveActivityBridge`, run:
+
+```bash
+xcodebuild archive -scheme LiveActivityBridge -destination "generic/platform=iOS" \
+  -archivePath build/ios.xcarchive SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
+
+xcodebuild archive -scheme LiveActivityBridge -destination "generic/platform=iOS Simulator" \
+  -archivePath build/sim.xcarchive SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
+
+rm -rf build/LiveActivityBridge.xcframework
+xcodebuild -create-xcframework \
+  -framework build/ios.xcarchive/Products/usr/local/lib/LiveActivityBridge.framework \
+  -framework build/sim.xcarchive/Products/usr/local/lib/LiveActivityBridge.framework \
+  -output build/LiveActivityBridge.xcframework
+```
+
+Copy `build/LiveActivityBridge.xcframework` into `LiveActivityDemo/Platforms/iOS/`, replacing the existing one. When you change `DemoAttributes.swift`, rebuild the widget extension too, because both use the attributes type.
 
 The project file already contains:
 
@@ -120,12 +133,13 @@ Build the extension in the Release configuration. From `native/LiveActivityAppHo
 xcodebuild build -project LiveActivityAppHost.xcodeproj -scheme LiveActivityWidgetExtension \
   -configuration Release -destination "generic/platform=iOS Simulator" -derivedDataPath build/DerivedData
 
-# Device: first select your team on the extension target's Signing & Capabilities tab in Xcode
+# Device: first select your team for both targets (see below)
 xcodebuild build -project LiveActivityAppHost.xcodeproj -scheme LiveActivityWidgetExtension \
-  -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/DerivedData
+  -configuration Release -destination "generic/platform=iOS" -derivedDataPath build/DerivedData \
+  -allowProvisioningUpdates
 ```
 
-The extensions are in `build/DerivedData/Build/Products/Release-iphonesimulator/` and `Release-iphoneos/`. A device build must be signed with your team, and the bundle identifiers must start with an app ID that your team owns, so change `com.simplyprofound.maui.liveactivity` in the Xcode project and in `ApplicationId` in the project file. The .NET build copies the extension as it is and doesn't sign it again.
+The extensions are in `build/DerivedData/Build/Products/Release-iphonesimulator/` and `Release-iphoneos/`. A device build must be signed with your team. The `LiveActivityWidgetExtension` scheme also builds the `LiveActivityAppHost` target, so in Xcode, select your team on the **Signing & Capabilities** tab of both targets. The bundle identifiers must start with an app ID that your team owns, so change `com.simplyprofound.maui.liveactivity` in both targets and in `ApplicationId` in the project file. `-allowProvisioningUpdates` lets Xcode create the provisioning profiles with the account you're signed in with. The .NET build copies the extension as it is and doesn't sign it again.
 
 ### 3.5 Place the `.appex` Into the MAUI Project
 
@@ -155,7 +169,7 @@ Push-based Live Activity updates (via APNs) require additional entitlements not 
 
 ## 4. Building & Running the MAUI App
 
-From the repository root or the sample folder, build with the appropriate TFM and runtime:
+From the `LiveActivityDemo` project folder, build with the appropriate TFM and runtime:
 
 ```bash
 dotnet build -t:Run -f net11.0-ios -r iossimulator-arm64  # Simulator
