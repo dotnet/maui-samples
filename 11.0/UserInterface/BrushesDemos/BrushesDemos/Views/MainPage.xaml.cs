@@ -1,22 +1,26 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
+using BrushesDemos.Models;
 
 namespace BrushesDemos;
 
 public partial class MainPage : ContentPage
 {
-    public ICommand NavigateCommand { get; private set; }
-
     public MainPage()
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
 
-        NavigateCommand = new Command<Type>(
-            async (Type pageType) =>
-            {
-                Page page = (Page)Activator.CreateInstance(pageType);
-                await Navigation.PushAsync(page);
-            });
+        NavigateCommand = new Command<DemoInfo>(async demo =>
+        {
+            var page = (Page)Activator.CreateInstance(demo.PageType)!;
+            await Navigation.PushAsync(page);
+        });
 
         BindingContext = this;
     }
+
+    public IReadOnlyList<DemoGroup> Groups => DemoCatalog.Groups;
+
+    public int DemoCount => DemoCatalog.DemoCount;
+
+    public ICommand NavigateCommand { get; }
 }
