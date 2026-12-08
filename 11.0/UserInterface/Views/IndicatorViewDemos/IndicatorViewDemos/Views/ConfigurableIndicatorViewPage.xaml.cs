@@ -1,4 +1,4 @@
-﻿using IndicatorViewDemos.Controls;
+using IndicatorViewDemos.Controls;
 using System.Reflection;
 
 namespace IndicatorViewDemos.Views
@@ -20,23 +20,25 @@ namespace IndicatorViewDemos.Views
                 if (field != null && !String.IsNullOrEmpty(field.Name))
                     colors.Add(field.Name);
             }
+            // Start with colors that stand out against the page in the current theme.
+            bool isDark = Application.Current?.RequestedTheme == AppTheme.Dark;
             indicatorColorPicker.ItemsSource = colors;
-            indicatorColorPicker.SelectedIndex = 1;
+            indicatorColorPicker.SelectedItem = isDark ? nameof(Colors.DimGray) : nameof(Colors.Gray);
             selectedIndicatorColorPicker.ItemsSource = colors;
-            selectedIndicatorColorPicker.SelectedIndex = 2;
-            maximumVisbilePicker.SelectedIndex = 0;
+            selectedIndicatorColorPicker.SelectedItem = isDark ? nameof(Colors.Lavender) : nameof(Colors.DarkSlateBlue);
+            maximumVisiblePicker.SelectedIndex = 0;
             indicatorSizePicker.SelectedIndex = 0;
         }
 
         void OnIndicatorColorChanged(object sender, EventArgs e)
         {
             Picker picker = (Picker)sender;
-            
+
             string colorName = (string)picker.SelectedItem;
             FieldInfo colorField = typeof(Colors).GetRuntimeField(colorName);
             Color selectedColor = (Color)colorField.GetValue(null);
 
-            if (picker.StyleId.Equals("indicatorColorPicker"))
+            if (picker == indicatorColorPicker)
             {
                 indicatorView.IndicatorColor = selectedColor;
             }
@@ -48,7 +50,7 @@ namespace IndicatorViewDemos.Views
 
         void OnIndicatorShapeChanged(object sender, EventArgs e)
         {
-            indicatorView.IndicatorsShape = (IndicatorShape)(sender as EnumPicker).SelectedItem;          
+            indicatorView.IndicatorsShape = (IndicatorShape)(sender as EnumPicker).SelectedItem;
         }
 
         void OnMaximumVisibleChanged(object sender, EventArgs e)

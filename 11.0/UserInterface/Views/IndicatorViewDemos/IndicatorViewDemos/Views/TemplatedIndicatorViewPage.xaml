@@ -1,16 +1,18 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:IndicatorViewDemos"
              xmlns:models="clr-namespace:IndicatorViewDemos.Models"
              xmlns:viewmodels="clr-namespace:IndicatorViewDemos.ViewModels"
              x:Class="IndicatorViewDemos.Views.TemplatedIndicatorViewPage"
-             Title="Templated IndicatorView demo"
+             Title="Templated"
              x:DataType="viewmodels:MonkeysViewModel">
     <ContentPage.BindingContext>
         <viewmodels:MonkeysViewModel />
     </ContentPage.BindingContext>
 
     <ContentPage.Resources>
+        <!-- The Selected visual state colors the indicator for the current item. -->
         <Style x:Key="IndicatorLabelStyle"
                TargetType="Label">
             <Setter Property="VisualStateManager.VisualStateGroups">
@@ -19,13 +21,13 @@
                         <VisualState x:Name="Normal">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="LightGray" />
+                                        Value="{AppThemeBinding Light=Gray, Dark=DimGray}" />
                             </VisualState.Setters>
                         </VisualState>
                         <VisualState x:Name="Selected">
                             <VisualState.Setters>
                                 <Setter Property="TextColor"
-                                        Value="Black" />
+                                        Value="{AppThemeBinding Light=DarkSlateBlue, Dark=Lavender}" />
                             </VisualState.Setters>
                         </VisualState>
                     </VisualStateGroup>
@@ -34,60 +36,65 @@
         </Style>
     </ContentPage.Resources>
 
-    <Grid Margin="10"
-          RowDefinitions="*,Auto">
-        <CarouselView ItemsSource="{Binding Monkeys}"
-                      IndicatorView="indicatorView">
-            <CarouselView.ItemTemplate>
-                <DataTemplate x:DataType="models:Monkey">
-                    <StackLayout>
-                        <Border Stroke="DarkGrey"
-                                StrokeShape="RoundRectangle 5"
-                                Margin="50"
-                                Padding="20"
-                                HeightRequest="340"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center">
-                            <StackLayout>
-                                <Label Text="{Binding Name}" 
-                                       FontAttributes="Bold"
-                                       FontSize="20"
-                                       HorizontalOptions="Center"
-                                       VerticalOptions="Center" />
-                                <Image Source="{Binding ImageUrl}" 
-                                       Aspect="AspectFill"
-                                       HeightRequest="150"
-                                       WidthRequest="150"
-                                       HorizontalOptions="Center" />
-                                <Label Text="{Binding Location}"
-                                       HorizontalOptions="Center" />
-                                <Label Text="{Binding Details}"
-                                       FontAttributes="Italic"
-                                       HorizontalOptions="Center"
-                                       MaxLines="5"
-                                       LineBreakMode="TailTruncation" />
-                            </StackLayout>
-                        </Border>
-                    </StackLayout>
-                </DataTemplate>
-            </CarouselView.ItemTemplate>
-        </CarouselView>
+    <Grid Style="{StaticResource DemoLayout}"
+          RowDefinitions="Auto,*">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="Appearance" Style="{StaticResource Eyebrow}" />
+            <Label Text="Templated IndicatorView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="IndicatorTemplate draws each indicator as a Label with a font icon. The Selected visual state colors the icon for the current card." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
 
-        <IndicatorView x:Name="indicatorView"
-                       Grid.Row="1"
-                       Margin="0,0,0,40"
-                       MaximumVisible="12"
-                       IndicatorColor="Transparent"
-                       SelectedIndicatorColor="Transparent"
-                       HorizontalOptions="Center">
-            <IndicatorView.IndicatorTemplate>
-                <DataTemplate>
-                    <Label Text="&#xf30c;"
-                           FontFamily="ionicons"
-                           FontSize="12"
-                           Style="{StaticResource IndicatorLabelStyle}" />
-                </DataTemplate>
-            </IndicatorView.IndicatorTemplate>
-        </IndicatorView>
+        <Grid Grid.Row="1"
+              RowDefinitions="*,Auto"
+              RowSpacing="16">
+            <CarouselView ItemsSource="{Binding Monkeys}"
+                          IndicatorView="indicatorView">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Monkey">
+                        <Border Style="{StaticResource ItemCard}">
+                            <VerticalStackLayout Spacing="10"
+                                                 VerticalOptions="Center">
+                                <Image Source="{Binding ImageUrl}"
+                                       HeightRequest="150"
+                                       WidthRequest="150" />
+                                <Label Text="{Binding Name}"
+                                       Style="{StaticResource Title2}"
+                                       HorizontalTextAlignment="Center" />
+                                <HorizontalStackLayout Spacing="4"
+                                                       HorizontalOptions="Center">
+                                    <Label Text="{x:Static local:MaterialIcons.Place}"
+                                           Style="{StaticResource Icon}"
+                                           FontSize="16"
+                                           TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                                    <Label Text="{Binding Location}"
+                                           Style="{StaticResource Caption}"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Details}"
+                                       Style="{StaticResource BodySecondary}"
+                                       HorizontalTextAlignment="Center"
+                                       MaxLines="4"
+                                       LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+
+            <IndicatorView x:Name="indicatorView"
+                           Grid.Row="1"
+                           IndicatorColor="Transparent"
+                           SelectedIndicatorColor="Transparent"
+                           HorizontalOptions="Center">
+                <IndicatorView.IndicatorTemplate>
+                    <DataTemplate>
+                        <Label Text="&#xf30c;"
+                               FontFamily="ionicons"
+                               FontSize="12"
+                               Style="{StaticResource IndicatorLabelStyle}" />
+                    </DataTemplate>
+                </IndicatorView.IndicatorTemplate>
+            </IndicatorView>
+        </Grid>
     </Grid>
 </ContentPage>
