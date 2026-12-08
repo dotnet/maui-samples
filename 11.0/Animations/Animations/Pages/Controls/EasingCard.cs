@@ -43,11 +43,7 @@ public class EasingCard : ContentView
     {
         _cancelTapToken.Cancel();
         Debug.WriteLine("You DOUBLE tapped");
-        var navigationParameter = new Dictionary<string, object>
-            {
-                { "card", this }
-            };
-        //await Shell.Current.GoToAsync($"{nameof(EasingEditorPage)}", navigationParameter);
+        await Navigation.PushAsync(new EasingEditorPage { Card = this });
     }
 
     private async void OnTap(object obj)

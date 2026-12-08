@@ -1,29 +1,43 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Animations.CustomAnimationPage"
-             Title="Custom Extension">
-			 
-    <ScrollView>
-        <VerticalStackLayout 
-            Spacing="25" 
-            Padding="30,0" 
-            VerticalOptions="Center">
+             Title="Custom animation"
+             Background="{x:Null}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+    <!-- The ColorTo animation changes the page's BackgroundColor, so this page sets BackgroundColor
+         and clears the Background brush that the app style gives every page. The header card keeps
+         the text readable on any color, and the transparent stage shows the color behind the rocket. -->
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <Border Style="{StaticResource Card}"
+                Padding="18,14">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Animate · Custom extension" Style="{StaticResource Eyebrow}" />
+                <Label Text="Custom animation" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="ColorTo is an extension method built on Animate. Tap the button to blend the page's BackgroundColor to a random color." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
+        </Border>
 
-            <Image
-                x:Name="BotImg"
-                Source="dotnet_bot.png"
-                SemanticProperties.Description="Cute dot net bot waving hi to you!"
-                HeightRequest="200"
-                HorizontalOptions="Center" />
-                
-            <Button 
-                Text="Change The Mood"
-                SemanticProperties.Hint="Fades out the dot net bot"
-                Clicked="OnClickedAsync"
-                HorizontalOptions="Center" />
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}"
+                Background="Transparent">
+            <Grid RowDefinitions="*,Auto"
+                  RowSpacing="16">
+                <Image
+                    x:Name="BotImg"
+                    Source="dotnet_bot.png"
+                    SemanticProperties.Description="The .NET bots riding a rocket"
+                    HeightRequest="140"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center" />
 
-        </VerticalStackLayout>
-    </ScrollView>
- 
+                <Button
+                    Grid.Row="1"
+                    Text="Change the mood"
+                    SemanticProperties.Hint="Animates the page background to a random color"
+                    Clicked="OnClickedAsync" />
+            </Grid>
+        </Border>
+    </Grid>
 </ContentPage>
