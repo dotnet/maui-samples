@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 
 namespace Weather;
 
@@ -8,8 +8,9 @@ public class LongToDateTimeConverter : IValueConverter
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
+        // An optional format string as the parameter, such as "t" for the time only.
         if (value is long dateTime)
-            return $"{_time.AddSeconds(dateTime).ToString()} UTC";
+            return $"{_time.AddSeconds(dateTime).ToString(parameter as string)} UTC";
         return null;
     }
 
