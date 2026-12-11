@@ -24,6 +24,19 @@
                             SizeChanged="OnAbsoluteLayoutSizeChanged" />
         </Border>
 
+        <Label x:Name="notSupportedLabel"
+               Grid.Row="1"
+               IsVisible="False"
+               Text="Sorry, an accelerometer is not available on this device"
+               FontSize="20"
+               FontFamily="InterSemiBold"
+               TextColor="White"
+               Background="#D92E1F12"
+               Padding="16"
+               Margin="32,0"
+               HorizontalTextAlignment="Center"
+               VerticalOptions="Center" />
+
         <HorizontalStackLayout Grid.Row="2"
                                Spacing="8"
                                HorizontalOptions="Center">

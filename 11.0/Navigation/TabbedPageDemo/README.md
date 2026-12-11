@@ -1,12 +1,13 @@
 ---
-name: .NET MAUI - TabbedPage
-description: "How to use a TabbedPage to navigate through a collection of pages (navigation)"
+name: .NET MAUI - TabbedPage with ItemsSource
+description: "How to create the pages of a TabbedPage from a collection, with ItemsSource and ItemTemplate (navigation)"
 page_type: sample
 languages:
 - csharp
+- xaml
 products:
 - dotnet-maui
-urlFragment: navigation-tabbedpage
+urlFragment: navigation-tabbedpagedemo
 ---
 # TabbedPage
 

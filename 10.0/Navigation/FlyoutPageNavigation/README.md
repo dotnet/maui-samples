@@ -1,14 +1,3 @@
----
-name: .NET MAUI - FlyoutPageNavigation
-description: "This sample demonstrates how to use a FlyoutPage and navigate between its pages of information in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: navigation-flyoutpagenavigation
----
 # FlyoutPageNavigation
 
 This sample demonstrates how to use a `FlyoutPage` and navigate between its pages of information in .NET MAUI.

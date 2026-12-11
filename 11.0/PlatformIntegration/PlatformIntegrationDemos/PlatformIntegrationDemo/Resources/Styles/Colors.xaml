@@ -30,11 +30,15 @@
     <Color x:Key="SurfaceLight">#FFFFFF</Color>
     <Color x:Key="SurfaceDark">#1D1B27</Color>
     <Color x:Key="SurfaceVariantLight">#EFEDF6</Color>
-    <Color x:Key="SurfaceVariantDark">#24222F</Color>
+    <Color x:Key="SurfaceVariantDark">#2A2737</Color>
     <Color x:Key="OutlineLight">#E3E0EC</Color>
     <Color x:Key="OutlineDark">#353146</Color>
     <Color x:Key="OutlineStrongLight">#948EA8</Color>
     <Color x:Key="OutlineStrongDark">#6E6982</Color>
+
+    <!-- Fill for text inputs, visible on both Background and Surface -->
+    <Color x:Key="FieldLight">#EAE7F3</Color>
+    <Color x:Key="FieldDark">#2A2737</Color>
 
     <!-- Text -->
     <Color x:Key="TextPrimaryLight">#17151F</Color>

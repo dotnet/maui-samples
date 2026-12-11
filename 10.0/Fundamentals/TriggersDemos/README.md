@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Triggers
-description: This sample demonstrates the different triggers that are available in .NET MAUI.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: fundamentals-triggers
----
-
 # Triggers
 
 .NET Multi-platform App UI (.NET MAUI) triggers allow you to express actions declaratively in XAML that change the appearance of controls based on events or data changes.

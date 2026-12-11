@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Game of Life
-description: This is an implementation of the Game of Life for .NET MAUI. Life is a cellular automaton invented by mathematician John Conway in 1970.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: apps-gameoflife
----
-
 # Game of Life
 
 This is an implementation of the Game of Life for .NET Multi-platform App UI (.NET MAUI). Life is a cellular automaton invented by mathematician John Conway in 1970 and popularized in *Scientfic American*.

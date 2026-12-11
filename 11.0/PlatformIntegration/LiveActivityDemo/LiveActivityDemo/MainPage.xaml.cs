@@ -14,6 +14,10 @@ public partial class MainPage : ContentPage
 	private void StartBtn_Clicked(object sender, EventArgs e)
 	{
 #if IOS
+		// End the Live Activity from the last Start, so tapping Start again doesn't add a second one.
+		ActivityKitBridge.End();
+		// Start shows 10%, so the first Update moves to 20%.
+		_tick = 1;
 		bool ok = ActivityKitBridge.Start("#1", "Preparing order…", 0.1);
 		StatusTxt.Text = ok ? "Started" : "Start failed";
 #else

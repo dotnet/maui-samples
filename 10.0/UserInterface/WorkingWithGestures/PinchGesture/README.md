@@ -1,14 +1,3 @@
----
-name: .NET MAUI - PinchGesture
-description: "This sample demonstrates using the PinchGestureRecognizer class to implement interactive zoom functionality in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: gestures-pinchgesture
----
 # PinchGesture
 
 This sample demonstrates using the `PinchGestureRecognizer` class to implement interactive zoom functionality in .NET MAUI.
