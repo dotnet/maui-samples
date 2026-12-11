@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Animations.CancelPage"
+             Title="Cancel">
+    <Grid RowDefinitions="Auto,*"
+          Style="{StaticResource DemoLayout}">
+        <VerticalStackLayout Style="{StaticResource DemoHeader}">
+            <Label Text="CancellationToken" Style="{StaticResource Eyebrow}" />
+            <Label Text="Cancel" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Pass a CancellationToken to FadeToAsync to stop an animation early. The returned Task&lt;bool&gt; is true when the animation was canceled." Style="{StaticResource Lead}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource DemoSurface}">
+            <Grid RowDefinitions="*,Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+                <Ellipse Grid.ColumnSpan="2"
+                         Fill="{StaticResource StageGlow}"
+                         WidthRequest="260"
+                         HeightRequest="260"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center" />
+
+                <Image x:Name="GhostImg"
+                       Grid.ColumnSpan="2"
+                       Source="ghost.png"
+                       SemanticProperties.Description="A friendly ghost"
+                       HeightRequest="160"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+
+                <Label x:Name="StatusLabel"
+                       Grid.Row="1"
+                       Grid.ColumnSpan="2"
+                       Text="Ready"
+                       Style="{StaticResource Value}" />
+
+                <Button x:Name="FadeButton"
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Text="Fade out over 5 seconds"
+                        SemanticProperties.Hint="Starts a slow fade that you can cancel"
+                        Clicked="OnFadeClicked" />
+
+                <Button x:Name="CancelButton"
+                        Grid.Row="3"
+                        Text="Cancel"
+                        Style="{StaticResource TonalButton}"
+                        IsEnabled="False"
+                        SemanticProperties.Hint="Cancels the fade"
+                        Clicked="OnCancelClicked" />
+
+                <Button Grid.Row="3"
+                        Grid.Column="1"
+                        Text="Reset"
+                        Style="{StaticResource TonalButton}"
+                        SemanticProperties.Hint="Cancels any fade and shows the ghost again"
+                        Clicked="OnResetClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
