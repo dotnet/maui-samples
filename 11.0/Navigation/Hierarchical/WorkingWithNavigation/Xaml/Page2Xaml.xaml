@@ -3,14 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:WorkingWithNavigation"
              x:Class="WorkingWithNavigation.Page2Xaml"
-             Title="Page 2">
+             Title="Page 2"
+             NavigationPage.BackButtonAccessibilityLabel="Back to Page 1">
     <ScrollView>
         <Grid Style="{StaticResource DemoLayout}"
               RowDefinitions="Auto,Auto,Auto">
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="NavigationPage · PushAsync · PopAsync" Style="{StaticResource Eyebrow}" />
                 <Label Text="Page 2" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="Tap Next Page to push Page 3, or Previous Page to pop this page and return to Page 1." Style="{StaticResource Lead}" />
+                <Label Text="Tap Next Page to push Page 3, or Previous Page to pop this page and return to Page 1. This page sets NavigationPage.BackButtonAccessibilityLabel, so screen readers announce its back button as &quot;Back to Page 1&quot;." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
