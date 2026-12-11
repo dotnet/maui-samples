@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Cat Clock
-description: "This sample demonstrates various features of SkiaSharp graphics in a .NET MAUI app."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: skiasharpmaui-catclock
----
-
 # Cat Clock
 
 This sample demonstrates various features of SkiaSharp graphics in a .NET Multi-platform App UI (.NET MAUI app).

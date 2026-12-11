@@ -119,7 +119,12 @@ namespace XamlSamples
                     "Pick the culture a converter uses",
                     "Every row binds to the same values with the same converter. Each binding's ConverterCulture sets the culture that the converter formats them in. Drag the slider.",
                     MaterialIcons.Language,
-                    "https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/converters")),
+                    "https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/converters"),
+                new PageDataViewModel(typeof(XCodePage), "Inline C# with x:Code",
+                    "Put a page's C# in its XAML file",
+                    "This page has no code-behind file. An x:Code block holds its constructor and its Clicked handler. x:Code is a preview feature, so the project sets EnablePreviewFeatures, and it needs .NET MAUI 11.0.20 or later.",
+                    MaterialIcons.Terminal,
+                    "https://learn.microsoft.com/dotnet/maui/xaml/xamlc#inline-c-with-the-xcode-directive")),
         };
     }
 }

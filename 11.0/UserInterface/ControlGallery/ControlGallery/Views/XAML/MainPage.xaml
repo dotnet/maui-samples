@@ -182,7 +182,7 @@
                             SelectionMode="Single"
                             SelectedItem="{Binding SelectedFilter}"
                             SelectionChanged="OnFilterSelectionChanged"
-                            HeightRequest="40"
+                            HeightRequest="{StaticResource ChipHeight}"
                             Margin="-20,0"
                             HorizontalScrollBarVisibility="Never">
                 <!-- Spacers keep the first and last chip aligned with the page margins. -->
@@ -198,12 +198,7 @@
                 </CollectionView.ItemsLayout>
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:ControlCategory">
-                        <Border Padding="16,0"
-                                HeightRequest="36"
-                                StrokeShape="RoundRectangle 18"
-                                StrokeThickness="1"
-                                Stroke="{AppThemeBinding Light={StaticResource OutlineLight}, Dark={StaticResource OutlineDark}}"
-                                Background="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}">
+                        <Border Style="{StaticResource Chip}">
                             <VisualStateManager.VisualStateGroups>
                                 <VisualStateGroup x:Name="CommonStates">
                                     <VisualState x:Name="Normal" />
@@ -218,9 +213,7 @@
                             </VisualStateManager.VisualStateGroups>
                             <Label x:Name="chipLabel"
                                    Text="{Binding Name}"
-                                   FontFamily="InterMedium"
-                                   FontSize="14"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource ChipLabel}" />
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>

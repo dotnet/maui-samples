@@ -1,16 +1,3 @@
----
-name: .NET MAUI - NuGet Package with MSBuild files sample
-description: Sample solution that demonstrates how to use MSBuild files in NuGet packages and distribute via GitHub Actions.
-page_type: sample
-languages:
-- csharp
-- xaml
-- yaml
-products:
-- dotnet-maui
-urlFragment: nuget-msbuild-packaging
----
-
 # .NET MAUI NuGet Package with MSBuild files sample
 
 A basic example of how to use MSBuild files in NuGet packages. This sample is geared toward use by .NET MAUI developers specifically but the overall concepts are applicable to .NET in general.

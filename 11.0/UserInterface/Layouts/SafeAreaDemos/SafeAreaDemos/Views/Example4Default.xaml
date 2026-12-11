@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SafeAreaDemos"
+             x:Class="SafeAreaDemos.Views.Example4Default"
+             SafeAreaEdges="Default"
+             Shell.NavBarIsVisible="False"
+             Title="Platform default"
+             Style="{StaticResource InsetPage}">
+    <Grid RowDefinitions="Auto,*"
+          SafeAreaEdges="None"
+          Style="{StaticResource ContentArea}">
+        <Grid Padding="10"
+              Grid.Row="0"
+              RowDefinitions="50,*">
+            <Button Text="{x:Static local:MaterialIcons.ArrowBack}"
+                    Style="{StaticResource BackButton}"
+                    HorizontalOptions="Start"
+                    Clicked="Button_Clicked">
+                <Button.IsVisible>
+                    <OnPlatform x:TypeArguments="x:Boolean">
+                        <On Platform="Windows"
+                            Value="False" />
+                        <On Platform="Android, iOS, MacCatalyst"
+                            Value="True" />
+                    </OnPlatform>
+                </Button.IsVisible>
+            </Button>
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,10,20,20"
+                                 Spacing="16">
+                <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                    <Label Text="Platform default"
+                           Style="{StaticResource Eyebrow}" />
+                    <Label Text="Default"
+                           Style="{StaticResource Title1}"
+                           SemanticProperties.HeadingLevel="Level1" />
+                    <Label Text="The page uses SafeAreaEdges=Default and its Grid uses None. On a ContentPage, Default keeps the content clear of the system bars and notch, so the inset color shows around it."
+                           Style="{StaticResource Lead}" />
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="Auto,*"
+                      ColumnSpacing="8">
+                    <Border Style="{StaticResource InsetSwatch}" />
+                    <Label Grid.Column="1"
+                           Text="Safe area inset"
+                           Style="{StaticResource Caption}"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Behavior"
+                               Style="{StaticResource SectionHeader}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="• Uses platform-specific default safe area behavior"
+                               Style="{StaticResource Bullet}" />
+                        <Label Text="• ContentPage: avoids the system bars and notch, but not the keyboard. A ContentPage that doesn't set SafeAreaEdges uses None instead"
+                               Style="{StaticResource Bullet}" />
+                        <Label Text="• Layouts such as Grid: same as Container. ContentView and Border: same as None"
+                               Style="{StaticResource Bullet}" />
+                        <Label Text="• ScrollView: adjusts its content insets automatically on iOS, and avoids the system bars and notch on Android"
+                               Style="{StaticResource Bullet}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Use cases"
+                               Style="{StaticResource SectionHeader}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Text="• Standard content pages with expected platform behavior"
+                               Style="{StaticResource Bullet}" />
+                        <Label Text="• Migrating existing apps without breaking layouts"
+                               Style="{StaticResource Bullet}" />
+                        <Label Text="• When you want the system to handle safe areas automatically"
+                               Style="{StaticResource Bullet}" />
+                        <Label Text="• General-purpose UIs that don't require custom safe area handling"
+                               Style="{StaticResource Bullet}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Hint}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="10">
+                        <Label Text="{x:Static local:MaterialIcons.Info}"
+                               Style="{StaticResource Icon}"
+                               FontSize="20"
+                               VerticalOptions="Start"
+                               TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="4">
+                            <Label Text="Important note"
+                                   FontFamily="InterSemiBold"
+                                   FontSize="14"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="Default behavior varies by control type. Use explicit values (None, All, SoftInput, Container) when you need consistent, predictable behavior across different controls."
+                                   Style="{StaticResource HintLabel}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Entry Placeholder="Enter text here" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

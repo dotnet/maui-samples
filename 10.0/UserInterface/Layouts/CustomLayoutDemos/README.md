@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Custom layouts
-description: This sample demonstrates how to create custom layouts in .NET MAUI.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: userinterface-customlayouts
----
-
 # Custom layouts
 
 A .NET Multi-platform App UI (.NET MAUI) layout is a list of views with rules and properties that define how to arrange those views within a container. Examples of layouts include `Grid`, `AbsoluteLayout`, and `VerticalStackLayout`.

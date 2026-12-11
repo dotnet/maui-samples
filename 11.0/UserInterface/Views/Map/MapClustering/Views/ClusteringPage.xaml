@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
              xmlns:local="clr-namespace:MapClustering"
+             xmlns:views="clr-namespace:MapClustering.Views"
              x:Class="MapClustering.Views.ClusteringPage"
              Title="Map features"
              NavigationPage.HasNavigationBar="False"
@@ -52,6 +53,9 @@
                       MapLongClicked="OnMapLongClicked" />
             <!-- #enddocregion clustering_xaml -->
         </Border>
+
+        <!-- Shows only when this platform needs a map API key that isn't set. -->
+        <views:MapKeyNotice Grid.Row="1" />
 
         <!-- The event handlers report what happened in statusLabel. -->
         <Border Grid.Row="2"

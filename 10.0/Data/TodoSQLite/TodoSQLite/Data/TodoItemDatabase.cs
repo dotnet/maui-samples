@@ -25,7 +25,7 @@ public class TodoItemDatabase
     public async Task<List<TodoItem>> GetItemsNotDoneAsync()
     {
         await Init();
-        return await database.Table<TodoItem>().Where(t => t.Done).ToListAsync();
+        return await database.Table<TodoItem>().Where(t => !t.Done).ToListAsync();
         
         // SQL queries are also possible
         //return await database.QueryAsync<TodoItem>("SELECT * FROM [TodoItem] WHERE [Done] = 0");

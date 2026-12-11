@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SafeAreaDemos"
+             x:Class="SafeAreaDemos.Views.Example2RespectAll"
+             SafeAreaEdges="All"
+             Shell.NavBarIsVisible="False"
+             Title="Respect all safe areas"
+             Style="{StaticResource InsetPage}">
+
+    <!-- No background here: if this Grid pads for a safe area, the padding shows the page's inset color. -->
+    <Grid>
+
+        <Grid RowDefinitions="50,75,*,75,30"
+              Style="{StaticResource ContentArea}">
+            <!-- Top band: the first row of the content -->
+            <Grid Style="{StaticResource EdgeBand}">
+                <Label Text="Top of content"
+                       Style="{StaticResource EdgeBandLabel}" />
+            </Grid>
+
+            <Grid Padding="15,10"
+                  Grid.Row="1"
+                  HorizontalOptions="Start">
+                <Button Text="{x:Static local:MaterialIcons.ArrowBack}"
+                        Style="{StaticResource BackButton}"
+                        Clicked="Button_Clicked">
+                    <Button.IsVisible>
+                        <OnPlatform x:TypeArguments="x:Boolean">
+                            <On Platform="Windows"
+                                Value="False" />
+                            <On Platform="Android, iOS, MacCatalyst"
+                                Value="True" />
+                        </OnPlatform>
+                    </Button.IsVisible>
+                </Button>
+            </Grid>
+
+            <ScrollView Grid.Row="2">
+                <VerticalStackLayout Padding="20,10,20,20"
+                                     Spacing="16">
+                    <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                        <Label Text="Respect all safe areas"
+                               Style="{StaticResource Eyebrow}" />
+                        <Label Text="All"
+                               Style="{StaticResource Title1}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="The page sets SafeAreaEdges to All. The inset color shows wherever a system bar or notch would cover the content, and the content moves up above the keyboard."
+                               Style="{StaticResource Lead}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                          ColumnSpacing="8">
+                        <Border Style="{StaticResource InsetSwatch}" />
+                        <Label Grid.Column="1"
+                               Text="Safe area inset"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Column="2"
+                                Style="{StaticResource EdgeBandSwatch}" />
+                        <Label Grid.Column="3"
+                               Text="Content edge"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Behavior"
+                                   Style="{StaticResource SectionHeader}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="• Respects all safe area insets"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Content avoids system bars, notches, and the keyboard"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Ensures content is never obscured by any system UI element"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Maximum safety for critical content"
+                                   Style="{StaticResource Bullet}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Use cases"
+                                   Style="{StaticResource SectionHeader}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="• Forms with critical input fields"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Login screens"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Settings pages"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Any UI where visibility of all content is essential"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Contact lists and data entry screens"
+                                   Style="{StaticResource Bullet}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Grid Padding="15,10"
+                  Grid.Row="3">
+                <Entry Placeholder="Enter text here" />
+            </Grid>
+
+            <!-- Bottom band: the last row of the content -->
+            <Grid Style="{StaticResource EdgeBand}"
+                  Grid.Row="4">
+                <Label Text="Bottom of content"
+                       Style="{StaticResource EdgeBandLabel}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

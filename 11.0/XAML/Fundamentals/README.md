@@ -27,7 +27,10 @@ The home page groups the pages by the part of the tutorial that explains them:
 - **Markup extensions**: `StaticResource`, `OnPlatform`, and `x:Static`.
 - **Data binding basics**: `x:Reference`, binding modes, and a `CollectionView` with a value converter.
 - **Data binding and MVVM**: View models, `INotifyPropertyChanged`, and commands.
-- **New in .NET 11**: Implicit XAML namespace declarations, C# expressions in XAML, compiled `RelativeSource` ancestor bindings in data templates, and `ConverterCulture`.
+- **New in .NET 11**: Implicit XAML namespace declarations, C# expressions in XAML, compiled `RelativeSource` ancestor bindings in data templates, `ConverterCulture`, and inline C# with `x:Code`.
+
+> [!NOTE]
+> `x:Code` is a preview feature in .NET 11, so `XamlSamples.csproj` sets `EnablePreviewFeatures` to `true`. It also needs .NET MAUI 11.0.20 or later, because earlier versions fail to build any page that uses it (MAUIG1001). The other pages don't need preview features. For details, see [Inline C# with the x:Code directive](https://learn.microsoft.com/dotnet/maui/xaml/xamlc#inline-c-with-the-xcode-directive).
 
 ![The Implicit namespaces and Ancestor bindings pages on iOS, and the C# expressions and ConverterCulture pages on Android, in the light theme on the left and the dark theme on the right](images/dotnet-11-pages.png)
 

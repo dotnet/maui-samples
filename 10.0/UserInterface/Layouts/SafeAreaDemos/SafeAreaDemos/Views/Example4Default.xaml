@@ -71,11 +71,11 @@
                                    FontSize="16"
                                    Margin="10,0,0,5"/>
 
-                            <Label Text="• ContentPage returns 'All' when value is Default"
+                            <Label Text="• ContentPage: avoids the system bars and notch, but not the keyboard. A ContentPage that doesn't set SafeAreaEdges uses None instead"
                                    FontSize="16"
                                    Margin="10,0,0,5"/>
 
-                            <Label Text="• Layout/ContentView/Border: Returns None when value is Default"
+                            <Label Text="• Layouts such as Grid: same as Container. ContentView and Border: same as None"
                                    FontSize="16"
                                    Margin="10,0,0,5"/>
 

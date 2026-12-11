@@ -12,31 +12,25 @@ urlFragment: navigation-shell-route-templates
 
 # Shell route templates
 
-This .NET MAUI 11 sample is a small trip-planning route lab. Its route matrix runs every route-template form introduced by [dotnet/maui#35110](https://github.com/dotnet/maui/pull/35110), navigates to a result page, and compares the delivered parameter with the expected value.
+This .NET Multi-platform App UI (.NET MAUI) 11 sample is a small trip-planning route lab for Shell route templates. Its route matrix runs every route-template form introduced by [dotnet/maui#35110](https://github.com/dotnet/maui/pull/35110), navigates to a result page, and compares the delivered parameter with the expected value.
 
-The route matrix lists one card per route-template form, with its registered template and the absolute URI that **Run** navigates to. Each result page shows the value that the destination page received, the expected value, and a **PASS** or **FAIL** badge. The screenshots below follow your GitHub theme.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/shellroutetemplates-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/shellroutetemplates-light.png">
-  <img alt="The route matrix and a route result page with a PASS badge on iOS and Android" src="images/shellroutetemplates-light.png">
-</picture>
+![The route matrix and a route result page with a PASS badge on iOS and Android, in the light theme on the left and the dark theme on the right](images/shellroutetemplates.png)
 
 > [!IMPORTANT]
 > Route templates support **absolute navigation only** in this release. Every example uses a URI beginning with `//routes`. Do not use these templates with relative navigation.
 
-## What you'll learn
+## What's in the sample
 
-- How to register required, optional, defaulted, constrained, catch-all, and mixed route templates.
-- Which constraints are implemented by the shipping parser.
-- How path parameters flow through both `[QueryProperty]` and `IQueryAttributable`.
-- How to verify the resolved value on the destination page.
+- **Route matrix**: `MainPage` lists one card per route-template form, with its registered template and the absolute URI that **Run** navigates to with `Shell.Current.GoToAsync`.
+- **Route templates**: `AppShell.xaml.cs` registers required, optional, defaulted, constrained, catch-all, and mixed route templates with `Routing.RegisterRoute`. The constraints are the ones that the shipping parser implements: `int`, `long`, `double`, `bool`, `guid`, and `alpha`.
+- **Path parameters**: Path parameters flow through both `[QueryProperty]` and `IQueryAttributable`. The required and mixed-segment result pages use `[QueryProperty]`, and the other result pages use `IQueryAttributable`.
+- **Result pages**: Each result page verifies the resolved value. It shows the value that the destination page received, the expected value, and a **PASS** or **FAIL** badge.
 
 ## Requirements
 
 - .NET SDK `11.0.100`
 - .NET MAUI workload
-- .NET MAUI `11.0.10`, supplied by `11.0/Directory.Build.props`
+- .NET MAUI `11.0.20`, supplied by `11.0/Directory.Build.props`
 - Android, iOS, or Mac Catalyst tooling for the target you run
 
 ## Route matrix
@@ -72,14 +66,15 @@ The app appends a `caseId` query string solely to select the expected matrix row
 
 ## Run the sample
 
-From this directory:
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Open `src/ShellRouteTemplates.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
 
-```bash
-dotnet build src/ShellRouteTemplates.sln
-dotnet build -t:Run -f net11.0-maccatalyst src/ShellRouteTemplates.csproj
-```
+   ```bash
+   dotnet build src/ShellRouteTemplates.csproj -t:Run -f net11.0-maccatalyst
+   ```
 
-You can also select the `net11.0-ios` target and an iOS simulator in Visual Studio Code or Visual Studio. On the route matrix, choose **Run** for each row. The destination page displays `PASS` when the actual path parameter matches the expected value.
+   For other platforms, use `net11.0-android`, `net11.0-ios`, or `net11.0-windows10.0.19041.0`. In Visual Studio Code or Visual Studio, you can also select the `net11.0-ios` target and an iOS simulator.
+1. On the route matrix, choose **Run** for each row. The destination page displays `PASS` when the actual path parameter matches the expected value.
 
 ## Styling and assets
 
@@ -89,9 +84,10 @@ All styling lives in resource dictionaries, so the pages contain little more tha
 - `src/Resources/Styles/Styles.xaml` defines implicit styles that theme every control, including the Shell navigation bar, and explicit styles such as `Title1`, `Card`, `Hint`, and `StatusPill` that pages opt into. `RouteResultView` colors the PASS and FAIL badge with the `DeepGreen` and `DeepRose` tokens.
 - The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `src/Resources/Fonts`.
 
-## Resources
+## Learn more
 
+- [Shell navigation](https://learn.microsoft.com/dotnet/maui/fundamentals/shell/navigation)
+- [.NET MAUI for .NET 11 release notes](https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11?view=net-maui-11.0)
 - [Feature PR: Shell route templates with path parameters](https://github.com/dotnet/maui/pull/35110)
 - [Shipping route-template parser](https://github.com/dotnet/maui/blob/e45600b065c6636c73fefdc8406bf8881f65e9d4/src/Controls/src/Core/Shell/RouteTemplate.cs)
 - [Shipping route-template tests](https://github.com/dotnet/maui/blob/e45600b065c6636c73fefdc8406bf8881f65e9d4/src/Controls/tests/Core.UnitTests/ShellRouteTemplatesTests.cs)
-- [.NET MAUI for .NET 11 release notes](https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11?view=net-maui-11.0)

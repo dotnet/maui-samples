@@ -6,56 +6,11 @@
 	<dict>
 		<key>Info.plist</key>
 		<data>
-		2LaZESjcgxHdjjpOla9NGcPVzTw=
-		</data>
-		<key>LiveActivityWidgetExtension.debug.dylib</key>
-		<data>
-		ksqD3805i5BOhdVdVQ5di+pw+Bs=
-		</data>
-		<key>Metadata.appintents/extract.actionsdata</key>
-		<data>
-		BT/alKcFoxxiVz0huElFW2PBrr4=
-		</data>
-		<key>Metadata.appintents/version.json</key>
-		<data>
-		Tz1Yc5zITIFJpwZKZQ10LxZoQjA=
-		</data>
-		<key>__preview.dylib</key>
-		<data>
-		Mg2mRHbAWNsYk8Mbl5s/ELbt+X8=
+		+nuGFsK2qRYA9VmM9YNi3/WUntE=
 		</data>
 	</dict>
 	<key>files2</key>
-	<dict>
-		<key>LiveActivityWidgetExtension.debug.dylib</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			5amG9zH5UWzxd/zhfrWp2T9qMNJm5I/TdiA6opimdB4=
-			</data>
-		</dict>
-		<key>Metadata.appintents/extract.actionsdata</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			xov2BzcDbHhRa7PhCvTpoyq68YUtk5IOTp9mSU2J5ac=
-			</data>
-		</dict>
-		<key>Metadata.appintents/version.json</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			iZYp/t1J1/iHg+oKSCxBjxAdyh4IKHXCZvnuMQ+R9YU=
-			</data>
-		</dict>
-		<key>__preview.dylib</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			M1Eq6LWQiOhK/G0NDOj/dWxqYUDhBjt2yUEK/vKVa4U=
-			</data>
-		</dict>
-	</dict>
+	<dict/>
 	<key>rules</key>
 	<dict>
 		<key>^.*</key>

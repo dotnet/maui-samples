@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Material3
-description: This sample demonstrates how Material 3 controls render in a .NET MAUI app with light and dark themes.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: userinterface-material3
----
-
 # Material3
 
 | Material3 Light Theme Output | Material3 Dark Theme Output |

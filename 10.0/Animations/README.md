@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Animations
-description: "This sample demonstrates various animations you can do in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: animations
----
-
 # Animations
 
 This sample demonstrates how to use animations on any view in .NET MAUI.

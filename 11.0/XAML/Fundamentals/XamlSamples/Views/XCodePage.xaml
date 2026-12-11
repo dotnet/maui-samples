@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- This page has no code-behind file. The x:Code block below holds its constructor,
+     a field, and the Clicked handler, and the XAML source generator adds them to the
+     XCodePage class. x:Code is a preview feature, so XamlSamples.csproj sets
+     EnablePreviewFeatures to true. -->
+<ContentPage x:Class="XamlSamples.XCodePage"
+             Title="Inline C# with x:Code">
+    <x:Code><![CDATA[
+        int rolls;
+
+        public XCodePage()
+        {
+            InitializeComponent();
+        }
+
+        void OnRollClicked(object sender, EventArgs e)
+        {
+            int first = Random.Shared.Next(1, 7);
+            int second = Random.Shared.Next(1, 7);
+            rolls++;
+
+            firstDie.Text = first.ToString();
+            secondDie.Text = second.ToString();
+            totalLabel.Text = $"Total: {first + second}";
+            rollsLabel.Text = rolls == 1 ? "1 roll" : $"{rolls} rolls";
+        }
+    ]]></x:Code>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12">
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="12">
+                <Border Style="{StaticResource CodeBlock}"
+                        HeightRequest="96">
+                    <Label x:Name="firstDie"
+                           Text="–"
+                           Style="{StaticResource Display}"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"
+                           SemanticProperties.Description="{Binding Text, Source={RelativeSource Self}, x:DataType=Label, StringFormat='First die: {0}'}" />
+                </Border>
+                <Border Grid.Column="1"
+                        Style="{StaticResource CodeBlock}"
+                        HeightRequest="96">
+                    <Label x:Name="secondDie"
+                           Text="–"
+                           Style="{StaticResource Display}"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"
+                           SemanticProperties.Description="{Binding Text, Source={RelativeSource Self}, x:DataType=Label, StringFormat='Second die: {0}'}" />
+                </Border>
+            </Grid>
+
+            <Label x:Name="totalLabel"
+                   Text="Roll the dice"
+                   Style="{StaticResource Headline}"
+                   HorizontalTextAlignment="Center" />
+            <Label x:Name="rollsLabel"
+                   Text="0 rolls"
+                   Style="{StaticResource Caption}"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="Roll"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnRollClicked" />
+
+            <Label Text="This page's x:Code block"
+                   Style="{StaticResource SectionHeader}"
+                   Margin="0,8,0,0" />
+            <Border Style="{StaticResource CodeBlock}">
+                <Label Style="{StaticResource CodeText}"
+                       Text="&lt;x:Code&gt;&lt;![CDATA[&#10;  int rolls;&#10;&#10;  public XCodePage()&#10;  {&#10;    InitializeComponent();&#10;  }&#10;&#10;  void OnRollClicked(object sender,&#10;                    EventArgs e)&#10;  {&#10;    int first = Random.Shared.Next(1, 7);&#10;    int second = Random.Shared.Next(1, 7);&#10;    rolls++;&#10;    ...&#10;  }&#10;]]&gt;&lt;/x:Code&gt;" />
+            </Border>
+
+            <Border Style="{StaticResource Hint}">
+                <Label Style="{StaticResource HintLabel}"
+                       Text="x:Code is a preview feature in .NET 11, so this project sets EnablePreviewFeatures to true. It needs .NET MAUI 11.0.20 or later, and XAML source generation. Use it for short, page-local code, and keep longer code in a code-behind file." />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
