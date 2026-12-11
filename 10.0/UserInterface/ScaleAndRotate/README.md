@@ -1,13 +1,3 @@
----
-name: .NET MAUI - ScaleAndRotate
-description: The .NET MAUI Scale and Rotation properties allow a program to scale and rotate .NET MAUI visual elements. In addition, the ScaleX and...
-page_type: sample
-languages:
-- csharp
-products:
-- dotnet-maui
-urlFragment: scaleandrotate
----
 # ScaleAndRotate
 
 The .NET MAUI *Scale* and *Rotation* properties allow a program to scale and rotate .NET MAUI visual elements. In addition, the *ScaleX* and *ScaleY* properties perform scaling on the X and Y axes, and the *RotationX* and *RotationY* properties perform 3D-like rotations around the X and Y axes.

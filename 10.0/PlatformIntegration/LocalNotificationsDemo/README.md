@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Local notifications
-description: "This sample demonstrates how to implement local notifications in a .NET MAUI app."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: platformintegration-local-notifications
----
-
 # Local notifications
 
 Local notifications are alerts sent by apps installed on a device. Local notifications are often used for features such as:

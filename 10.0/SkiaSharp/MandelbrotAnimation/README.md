@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Mandelbrot Animation
-description: "This sample demonstrates bitmap animation using SkiaSharp in a .NET MAUI app."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: skiasharpmaui-mandelbrotanimation
----
-
 # Mandelbrot Animation
 
 This sample demonstrates the use of SkiaSharp bitmap animations in a .NET Multi-platform App UI (.NET MAUI) app. Running the sample requires some patience because it first needs to create up to 50 bitmaps of various zoom levels of the famous Mandelbrot Set. After that's finished, however, the program animates those bitmaps to simulate a continuous zoom.

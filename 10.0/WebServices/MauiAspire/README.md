@@ -1,16 +1,3 @@
----
-name: .NET MAUI - Aspire Integration
-description: "This sample demonstrates how to integrate .NET MAUI applications with Aspire for simplified service orchestration, discovery, and development. It showcases connecting a MAUI app to a web API using Aspire's App Host and service defaults."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-- dotnet-aspire
-urlFragment: maui-aspire-integration
----
-
 # .NET MAUI with Aspire Integration
 
 This sample demonstrates the integration between .NET MAUI and Aspire, showcasing how Aspire simplifies connecting mobile and desktop applications to local web services during development.

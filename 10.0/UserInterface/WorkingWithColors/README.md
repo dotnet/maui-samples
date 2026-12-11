@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Working with Colors
-description: "Working with the Colors enumeration in .NET MAUI (UI)"
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- maui
-urlFragment: workingwithcolors
----
-
 # Working with Colors in .NET MAUI
 
 These samples relate to the [Working with Colors in .NET MAUI](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/graphics/colors) documentation.

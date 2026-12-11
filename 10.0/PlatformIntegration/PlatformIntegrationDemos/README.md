@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Platform integration
-description: This sample demonstrates how to use cross-platform APIs for common device features.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: platformintegration-essentials
----
-
 # Platform integration
 
 Each platform that .NET Multi-platform App UI (.NET MAUI) supports offers unique operating system and platform APIs that you can access from C#. .NET MAUI provides cross-platform APIs to access much of this platform functionality, which includes access to sensors, accessing information about the device an app is running on, checking network connectivity, storing data securely, and initiating browser-based authentication flows.

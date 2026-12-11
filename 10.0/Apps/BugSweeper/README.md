@@ -1,14 +1,3 @@
----
-name: .NET MAUI - BugSweeper
-description: An implementation of BugSweeper for .NET MAUI.
-page_type: sample
-languages:
-- csharp
-products:
-- dotnet-maui
-urlFragment: apps-bugsweeper
----
-
 # BugSweeper
 
 This is a familiar game with a new twist. Ten bugs are hidden in a 9-by-9 grid of tiles. To win, you must find and flag all ten bugs.
