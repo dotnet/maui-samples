@@ -17,7 +17,7 @@ namespace GridDemos.Views.Code
                 RowDefinitions =
                 {
                     new RowDefinition { Height = 250 },
-                    new RowDefinition()
+                    new RowDefinition { Height = GridLength.Auto }
                 }
             };
 
@@ -82,7 +82,7 @@ namespace GridDemos.Views.Code
             Title = "Nested grids";
             Content = DemoChrome.Create(
                 "Nested grids",
-                "A child Grid of sliders sits in the second row of the root Grid, below a BoxView in a row that is 250 tall.",
+                "A child Grid of sliders sits in the Auto row of the root Grid, below a BoxView in a row that is 250 tall.",
                 rootGrid);
         }
 
