@@ -1,3 +1,15 @@
+---
+name: .NET MAUI - Picker dialog customization
+description: This sample shows how to customize the Picker dialog colors on each platform with a custom handler and AppThemeBinding.
+page_type: sample
+languages:
+- csharp
+- xaml
+products:
+- dotnet-maui
+urlFragment: userinterface-pickerdemo
+---
+
 # Picker dialog customization
 
 This .NET Multi-platform App UI (.NET MAUI) sample shows how to extend the `Picker` with a custom handler. `CustomPicker` adds `DialogBackgroundColor`, `DialogTextColor`, and `SelectedTextColor` properties, and `CustomPickerHandler` applies them to the native list on each platform.

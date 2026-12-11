@@ -5,7 +5,7 @@ page_type: sample
 languages:
 - csharp
 products:
-- maui
+- dotnet-maui
 urlFragment: workingwithfiles
 ---
 
