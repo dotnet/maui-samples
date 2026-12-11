@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>WebView demo</title>
+    <style>
+        :root {
+            --background: #FFFFFF;
+            --text: #17151F;
+            --text-secondary: #5B5670;
+            --primary: #512BD4;
+            --on-primary: #FFFFFF;
+            --container: #ECE7FF;
+            --on-container: #2A1077;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #1D1B27;
+                --text: #F4F2FA;
+                --text-secondary: #ADA8BF;
+                --primary: #A893FF;
+                --on-primary: #1B0C52;
+                --container: #2D2363;
+                --on-container: #E5DEFF;
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--background);
+            color: var(--text);
+            font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+
+        p {
+            margin: 0 0 16px;
+            color: var(--text-secondary);
+        }
+
+        .card {
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--container);
+            color: var(--on-container);
+        }
+
+        button {
+            min-height: 44px;
+            padding: 0 20px;
+            border: none;
+            border-radius: 22px;
+            background: var(--primary);
+            color: var(--on-primary);
+            font: inherit;
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello from HTML</h1>
+    <p>This page ships with the app in Resources/Raw, so the WebView loads it without a network connection.</p>
+
+    <div class="card">
+        <p style="color: inherit">JavaScript runs in the WebView too.</p>
+        <button type="button" onclick="count()">Tap me</button>
+        <span id="taps" aria-live="polite"></span>
+    </div>
+
+    <p>Set the WebView's Source to a URL to show a web page instead, such as the <a href="https://learn.microsoft.com/dotnet/maui/user-interface/controls/webview">WebView docs</a>.</p>
+
+    <script>
+        let taps = 0;
+        function count() {
+            taps++;
+            document.getElementById("taps").textContent = " Tapped " + taps + (taps === 1 ? " time" : " times");
+        }
+    </script>
+</body>
+</html>
