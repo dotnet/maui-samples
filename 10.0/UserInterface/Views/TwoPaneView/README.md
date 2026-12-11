@@ -1,15 +1,3 @@
----
-name: .NET MAUI - TwoPaneView
-description: This sample contains a TwoPaneView playground to experiment
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: userinterface-controls-twopaneview
----
-
 # .NET MAUI TwoPaneView playground
 
 This sample demonstrates the different properties of the TwoPaneView layout control and how they affect its child views. TwoPaneView adapts to foldable and dual-screen Android devices (like [Surface Duo](https://learn.microsoft.com/dual-screen)) - on all other platforms it behaves as a proportional splitview layout.

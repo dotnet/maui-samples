@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:views="clr-namespace:WorkingWithMaps.Views"
              x:Class="WorkingWithMaps.Views.MapPropertiesPage"
              Title="Map properties">
     <Grid RowDefinitions="Auto,*,Auto"
@@ -17,6 +18,9 @@
             <maps:Map x:Name="map"
                       MapClicked="OnMapClicked" />
         </Border>
+
+        <!-- Shows only when this platform needs a map API key that isn't set. -->
+        <views:MapKeyNotice Grid.Row="1" />
 
         <Border Grid.Row="2"
                 Style="{StaticResource Card}"

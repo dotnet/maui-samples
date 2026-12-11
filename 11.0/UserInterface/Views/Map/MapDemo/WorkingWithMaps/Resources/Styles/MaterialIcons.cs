@@ -5,6 +5,7 @@ namespace WorkingWithMaps;
 public static class MaterialIcons
 {
     public const string Directions = "\ue52e";
+    public const string Key = "\ue73c";
     public const string Layers = "\ue53b";
     public const string PinDrop = "\ue55e";
     public const string Polyline = "\uebbb";

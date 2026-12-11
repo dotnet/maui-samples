@@ -1,15 +1,3 @@
----
-name: .NET MAUI - ContentView
-description: This sample demonstrates how to create a custom, reusable CardView control using the .NET MAUI ContentView.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: userinterface-contentview
----
-
 # ContentView
 
 The .NET Multi-platform App UI (.NET MAUI) `ContentView` is a control that enables the creation of custom, reusable controls.

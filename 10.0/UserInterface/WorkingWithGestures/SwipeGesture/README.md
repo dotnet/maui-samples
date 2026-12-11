@@ -1,14 +1,3 @@
----
-name: .NET MAUI - SwipeGesture
-description: "This sample demonstrates how to use the SwipeGestureRecognizer class to recognize swipe gestures in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: gestures-swipegesture
----
 # SwipeGesture
 
 This sample demonstrates how to use the `SwipeGestureRecognizer` class to recognize swipe gestures in .NET MAUI.

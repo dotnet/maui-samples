@@ -36,7 +36,7 @@ The route matrix lists one card per route-template form, with its registered tem
 
 - .NET SDK `11.0.100`
 - .NET MAUI workload
-- .NET MAUI `11.0.10`, supplied by `11.0/Directory.Build.props`
+- .NET MAUI `11.0.20`, supplied by `11.0/Directory.Build.props`
 - Android, iOS, or Mac Catalyst tooling for the target you run
 
 ## Route matrix

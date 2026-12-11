@@ -6,7 +6,7 @@ languages:
 - csharp
 - xaml
 products:
-- maui
+- dotnet-maui
 urlFragment: workingwithfonts
 ---
 

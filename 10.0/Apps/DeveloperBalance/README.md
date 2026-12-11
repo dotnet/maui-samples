@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Developer Balance
-description: Bringing balance to the .NET developer's life one "to do" at a time.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: developer-balance
----
-
 # Developer Balance
 
 *Developer Balance* is a sample app and the inspiration for a new optional project template in .NET 9. The app first appeared at [.NET Conf 2024](https://youtu.be/ikSNL-lxolc?si=6STz-dR9WFMvCigu&t=2089).

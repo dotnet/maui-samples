@@ -22,6 +22,9 @@ static class DemoChrome
         grid.Add(CreateHeader(api, title, description));
         grid.Add(surface, 0, 1);
 
+        // Shows only when this platform needs a map API key that isn't set.
+        grid.Add(new MapKeyNotice(), 0, 1);
+
         if (controls is not null)
         {
             grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));

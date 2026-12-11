@@ -1,14 +1,3 @@
----
-name: .NET MAUI - Live Activity
-description: "A .NET MAUI sample demonstrating an iOS Live Activity implemented with a Swift bridge (ActivityKit) and a WidgetKit extension."
-page_type: sample
-languages:
-- csharp
-products:
-- dotnet-maui
-urlFragment: platformintegration-live-activity
----
-
 .NET MAUI + iOS Live Activity (Manual Xcode Integration)
 ================================================================
 
