@@ -37,7 +37,7 @@
                            Style="{StaticResource Display}"
                            HorizontalTextAlignment="Center"
                            VerticalTextAlignment="Center"
-                           SemanticProperties.Description="First die" />
+                           SemanticProperties.Description="{Binding Text, Source={RelativeSource Self}, x:DataType=Label, StringFormat='First die: {0}'}" />
                 </Border>
                 <Border Grid.Column="1"
                         Style="{StaticResource CodeBlock}"
@@ -47,7 +47,7 @@
                            Style="{StaticResource Display}"
                            HorizontalTextAlignment="Center"
                            VerticalTextAlignment="Center"
-                           SemanticProperties.Description="Second die" />
+                           SemanticProperties.Description="{Binding Text, Source={RelativeSource Self}, x:DataType=Label, StringFormat='Second die: {0}'}" />
                 </Border>
             </Grid>
 
