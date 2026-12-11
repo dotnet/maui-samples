@@ -89,6 +89,12 @@ Each method has a `[Test]` attribute, which marks it as a test that can be disco
 
 ## Run the sample
 
+For Android and iOS, follow the parent sample's [Run the sample](../README.md#run-the-sample) instructions to configure BrowserStack credentials, publish the app, and run the cloud tests. This copy's Android and iOS projects include the BrowserStack adapter; deploying a Debug app locally does not create the published app that their configuration requires.
+
+### Local testing
+
+For local testing, use the [standalone Appium and NUnit sample](../../BasicAppiumNunitSample/README.md), which does not include the BrowserStack adapter. The following steps and notes describe local testing; run these commands from that standalone sample's folder.
+
 1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
 1. Install Appium and the drivers you need, as described in [Prerequisites](#prerequisites).
 1. Open `BasicAppiumNunitSample.sln` in Visual Studio or Visual Studio Code, or deploy the app from the sample folder:

@@ -49,7 +49,7 @@ BrowserStack's [App Automate](https://www.browserstack.com/docs/app-automate/app
    dotnet test BasicAppiumNunitSample/UITests.Android/UITests.Android.csproj -c Release
    ```
 
-   For iOS, publish with `-f net11.0-ios -p:BuildIpa=true`, and run `UITests.iOS`. On a Mac with Apple silicon, use the x64 .NET that the BrowserStack tool sets up, as described in [GitHub Actions workflow](#github-actions-workflow).
+   For iOS, publish with `-f net11.0-ios -c Debug -r ios-arm64 -p:BuildIpa=true`, and run `UITests.iOS`. On a Mac with Apple silicon, use the x64 .NET that the BrowserStack tool sets up, as described in [GitHub Actions workflow](#github-actions-workflow).
 
 > **Note:** The sample's `.github/workflows/browserStackTests.yml` still uses .NET 8. Update its `DOTNETVERSION` and target frameworks to .NET 11 before you use it.
 
