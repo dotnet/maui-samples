@@ -14,7 +14,9 @@
         <Border Grid.Row="1"
                 Style="{StaticResource DemoSurface}"
                 Padding="0">
-            <WebView Source="https://www.microsoft.com" />
+            <!-- webview-demo.html is in Resources/Raw. A bundled page loads offline and has no
+                 cookie banner. Set Source to a URL, such as https://learn.microsoft.com, to show a web page. -->
+            <WebView Source="webview-demo.html" />
         </Border>
     </Grid>
 </ContentPage>

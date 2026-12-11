@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Consume a REST-based web service
-description: This sample demonstrates a Todo list application where the data is stored and accessed from a REST-based web service.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: webservices-rest
----
-
 # Consume a REST-based web service
 
 This sample demonstrates a Todo list application where the data is stored and accessed from a REST-based web service. The web service code is in the TodoAPI project.

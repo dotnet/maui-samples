@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Control gallery
-description: This sample displays all of the controls available in .NET MAUI.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: userinterface-controlgallery
----
-
 # Control gallery
 
 The user interface of a .NET Multi-platform App UI (.NET MAUI) app is constructed of objects that map to the native controls of each target platform.

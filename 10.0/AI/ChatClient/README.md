@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Simple Chat Client
-description: Minimal chat UI using Microsoft.Extensions.AI and Azure AI Foundry (OpenAI-compatible) with .NET MAUI and MVVM.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: simple-chat-client
----
-
 # SimpleChatClient (MAUI + Microsoft.Extensions.AI)
 
 A minimal .NET MAUI sample that wires Microsoft.Extensions.AI into a chat UI. It registers an IChatClient via a Host Builder extension using Azure AI Foundry (OpenAI-compatible) and demonstrates MVVM command binding, a CollectionView EmptyView, and a simple "typing" placeholder while awaiting responses.

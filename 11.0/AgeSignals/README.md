@@ -1,3 +1,15 @@
+---
+name: .NET MAUI - Age signals
+description: This sample shows how to request a user's age range with Google Play Age Signals, Declared Age Range, and the Windows age consent API.
+page_type: sample
+languages:
+- csharp
+- xaml
+products:
+- dotnet-maui
+urlFragment: platformintegration-agesignals
+---
+
 # Age Signals
 
 This .NET Multi-platform App UI (.NET MAUI) sample shows how to ask the platform for a user's age range with one interface and a native implementation per platform: Google Play Age Signals on Android, Declared Age Range on iOS, and the age consent API on Windows.

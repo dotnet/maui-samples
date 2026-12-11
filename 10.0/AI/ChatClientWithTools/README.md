@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Chat Client with Tools
-description: Chat UI demonstrating Microsoft.Extensions.AI function calling (tools) with weather (geocode + current), calculator, file listing, system info, and timers.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: chat-client-with-tools
----
-
 # ChatClientWithTools (MAUI + Microsoft.Extensions.AI Tools)
 
 A .NET MAUI sample showing how to enhance using an LLM via `Microsoft.Extensions.AI` with function calling. This can improve reliability and repeatability of responses, as well as enable the LLM to answer queries it otherwise could not.

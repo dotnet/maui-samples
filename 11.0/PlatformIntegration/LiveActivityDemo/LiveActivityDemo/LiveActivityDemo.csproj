@@ -57,15 +57,17 @@
 
 		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
 
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
 		<!-- Bundle the .appex widget -->
 		<!-- Use the simulator-specific PlugIns directory when targeting an iOS simulator runtime -->
 		<BundleResource Include="Platforms/iOS/PlugIns/iphonesimulator/**" Condition="$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('iossimulator'))" LogicalName="PlugIns/%(RecursiveDir)%(Filename)%(Extension)" />
 		<!-- For device (or unspecified) iOS builds fall back to the generic PlugIns directory -->
-		<BundleResource Include="Platforms/iOS/PlugIns/**" Condition="!$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('iossimulator'))" LogicalName="PlugIns/%(RecursiveDir)%(Filename)%(Extension)" />
+		<BundleResource Include="Platforms/iOS/PlugIns/**" Exclude="Platforms/iOS/PlugIns/iphonesimulator/**" Condition="!$([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('iossimulator'))" LogicalName="PlugIns/%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
-	<!-- Link the Swift XCFramework (created by scripts/build-bridge.sh) -->
+	<!-- Link the Swift XCFramework. To rebuild it, follow "Build the Swift Bridge" in the README. -->
 	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-ios' AND Exists('Platforms/iOS/LiveActivityBridge.xcframework')">
 
 

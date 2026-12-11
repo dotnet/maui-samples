@@ -1,14 +1,3 @@
----
-name: .NET MAUI - Drag and Drop Gesture Recognizer
-description: "This sample demonstrates how to perform drag and drop gesture recognition in .NET MAUI."
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: gestures-draganddropgesture
----
 # Drag and Drop Gesture Recognition
 
 This sample demonstrates how to perform drag and drop gesture recognition in .NET MAUI applications, with the `DragGestureRecognizer` and `DropGestureRecognizer` classes.

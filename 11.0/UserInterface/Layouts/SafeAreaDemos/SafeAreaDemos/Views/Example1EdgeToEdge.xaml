@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SafeAreaDemos"
+             x:Class="SafeAreaDemos.Views.Example1EdgeToEdge"
+             SafeAreaEdges="None"
+             Shell.NavBarIsVisible="False"
+             Title="Edge to edge"
+             Style="{StaticResource InsetPage}">
+
+    <!-- Main Grid with edge-to-edge content -->
+    <!-- No background here: if this Grid pads for a safe area, the padding shows the page's inset color. -->
+    <Grid SafeAreaEdges="None">
+
+        <Grid SafeAreaEdges="None"
+              RowDefinitions="50,75,*,75,30"
+              Style="{StaticResource ContentArea}">
+            <!-- Top band: the first row of the content -->
+            <Grid Style="{StaticResource EdgeBand}">
+                <Label Text="Top of content"
+                       Style="{StaticResource EdgeBandLabel}" />
+            </Grid>
+
+            <Grid Padding="15,10"
+                  Grid.Row="1"
+                  HorizontalOptions="Start">
+                <Button Text="{x:Static local:MaterialIcons.ArrowBack}"
+                        Style="{StaticResource BackButton}"
+                        Clicked="Button_Clicked">
+                    <Button.IsVisible>
+                        <OnPlatform x:TypeArguments="x:Boolean">
+                            <On Platform="Windows"
+                                Value="False" />
+                            <On Platform="Android, iOS, MacCatalyst"
+                                Value="True" />
+                        </OnPlatform>
+                    </Button.IsVisible>
+                </Button>
+            </Grid>
+
+            <ScrollView Grid.Row="2">
+                <VerticalStackLayout Padding="20,10,20,20"
+                                     Spacing="16">
+                    <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                        <Label Text="Edge to edge"
+                               Style="{StaticResource Eyebrow}" />
+                        <Label Text="None"
+                               Style="{StaticResource Title1}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="The page and both Grids set SafeAreaEdges to None. The blue bands run behind the system bars, and no inset color shows anywhere."
+                               Style="{StaticResource Lead}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                          ColumnSpacing="8">
+                        <Border Style="{StaticResource InsetSwatch}" />
+                        <Label Grid.Column="1"
+                               Text="Safe area inset"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Column="2"
+                                Style="{StaticResource EdgeBandSwatch}" />
+                        <Label Grid.Column="3"
+                               Text="Content edge"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Behavior"
+                                   Style="{StaticResource SectionHeader}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="• Content extends completely edge-to-edge with no safe area padding"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Content can extend behind system bars, notches, and the keyboard"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Provides fully immersive experiences"
+                                   Style="{StaticResource Bullet}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Use cases"
+                                   Style="{StaticResource SectionHeader}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="• Photo viewers and galleries"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Video players"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Games with immersive UI"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Splash screens"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Background images that should span the entire screen"
+                                   Style="{StaticResource Bullet}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Grid Padding="15,10"
+                  Grid.Row="3">
+                <Entry Placeholder="Enter text here" />
+            </Grid>
+
+            <!-- Bottom band: the last row of the content -->
+            <Grid Style="{StaticResource EdgeBand}"
+                  Grid.Row="4">
+                <Label Text="Bottom of content"
+                       Style="{StaticResource EdgeBandLabel}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
