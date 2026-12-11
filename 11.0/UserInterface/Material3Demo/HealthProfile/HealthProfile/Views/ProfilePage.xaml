@@ -504,7 +504,7 @@
                                Margin="0,6,0,0"/>
                         <Border StrokeShape="RoundRectangle 8"
                             Stroke="{StaticResource Gray200}"
-                                BackgroundColor="Transparent"
+                                Background="Transparent"
                                 Padding="10,4">
                             <!-- On Android, this Editor uses a custom MauiMaterialEditText. See Platforms/Android/MaterialEditorSetup.cs. -->
                             <controls:AllergiesEditor x:Name="AllergiesEditor"
