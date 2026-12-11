@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SafeAreaDemos"
+             x:Class="SafeAreaDemos.Views.Example5Container"
+             SafeAreaEdges="Container"
+             Shell.NavBarIsVisible="False"
+             Title="Container"
+             Style="{StaticResource InsetPage}">
+
+    <!-- No background here: if this Grid pads for a safe area, the padding shows the page's inset color. -->
+    <Grid>
+
+        <Grid RowDefinitions="50,75,*,75,30"
+              Style="{StaticResource ContentArea}">
+            <!-- Top band: the first row of the content -->
+            <Grid Style="{StaticResource EdgeBand}">
+                <Label Text="Top of content"
+                       Style="{StaticResource EdgeBandLabel}" />
+            </Grid>
+
+            <Grid Padding="15,10"
+                  Grid.Row="1"
+                  HorizontalOptions="Start">
+                <Button Text="{x:Static local:MaterialIcons.ArrowBack}"
+                        Style="{StaticResource BackButton}"
+                        Clicked="Button_Clicked">
+                    <Button.IsVisible>
+                        <OnPlatform x:TypeArguments="x:Boolean">
+                            <On Platform="Windows"
+                                Value="False" />
+                            <On Platform="Android, iOS, MacCatalyst"
+                                Value="True" />
+                        </OnPlatform>
+                    </Button.IsVisible>
+                </Button>
+            </Grid>
+
+            <ScrollView Grid.Row="2">
+                <VerticalStackLayout Padding="20,10,20,20"
+                                     Spacing="16">
+                    <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                        <Label Text="Container"
+                               Style="{StaticResource Eyebrow}" />
+                        <Label Text="Container"
+                               Style="{StaticResource Title1}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="The page sets SafeAreaEdges to Container. The inset color shows wherever a system bar or notch would cover the content, but no space is kept for the keyboard."
+                               Style="{StaticResource Lead}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto,*"
+                          ColumnSpacing="8">
+                        <Border Style="{StaticResource InsetSwatch}" />
+                        <Label Grid.Column="1"
+                               Text="Safe area inset"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                        <Border Grid.Column="2"
+                                Style="{StaticResource EdgeBandSwatch}" />
+                        <Label Grid.Column="3"
+                               Text="Content edge"
+                               Style="{StaticResource Caption}"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Behavior"
+                                   Style="{StaticResource SectionHeader}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="• Content avoids status bars, notches, and home indicators"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Content flows under the keyboard (no keyboard padding)"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Balances immersive design with visibility of system UI elements"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Lets the keyboard overlay content, while the content stays clear of the system bars"
+                                   Style="{StaticResource Bullet}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Use cases"
+                                   Style="{StaticResource SectionHeader}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Text="• Scrollable content where keyboard overlay is acceptable"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Social media feeds with bottom input bars"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Content viewers with comments at bottom"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• Apps that need edge-to-edge content but must avoid notches and system bars"
+                                   Style="{StaticResource Bullet}" />
+                            <Label Text="• UIs where manual scroll adjustment is preferred over automatic keyboard avoidance"
+                                   Style="{StaticResource Bullet}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Hint}">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="10">
+                            <Label Text="{x:Static local:MaterialIcons.Info}"
+                                   Style="{StaticResource Icon}"
+                                   FontSize="20"
+                                   VerticalOptions="Start"
+                                   TextColor="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4">
+                                <Label Text="Important note"
+                                       FontFamily="InterSemiBold"
+                                       FontSize="14"
+                                       SemanticProperties.HeadingLevel="Level2" />
+                                <Label Text="Container is ideal when you want a hybrid approach: respect safe areas for system UI elements but let the keyboard overlay content. This is useful for scrollable interfaces where users can manually scroll to see content behind the keyboard."
+                                       Style="{StaticResource HintLabel}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Grid Padding="15,10"
+                  Grid.Row="3">
+                <Entry Placeholder="Enter text here" />
+            </Grid>
+
+            <!-- Bottom band: the last row of the content -->
+            <Grid Style="{StaticResource EdgeBand}"
+                  Grid.Row="4">
+                <Label Text="Bottom of content"
+                       Style="{StaticResource EdgeBandLabel}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
