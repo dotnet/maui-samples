@@ -4,6 +4,7 @@ namespace Animations;
 // Find more names and code points at https://fonts.google.com/icons?icon.style=Rounded
 public static class MaterialIcons
 {
+    public const string Cancel = "\ue5c9";
     public const string ChevronRight = "\ue5cc";
     public const string Opacity = "\ue91c";
     public const string OpenWith = "\ue89f";

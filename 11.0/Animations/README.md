@@ -12,13 +12,14 @@ urlFragment: animations
 
 # Animations
 
-This sample shows how to animate any view in .NET Multi-platform App UI (.NET MAUI). Fade, rotate, scale, and move views with the built-in `FadeToAsync`, `RotateToAsync`, `ScaleToAsync`, and `TranslateToAsync` extension methods, and build your own `ColorTo` animation with `Animate`.
+This sample shows how to animate any view in .NET Multi-platform App UI (.NET MAUI). Fade, rotate, scale, and move views with the built-in `FadeToAsync`, `RotateToAsync`, `ScaleToAsync`, and `TranslateToAsync` extension methods, cancel them with a `CancellationToken`, and build your own `ColorTo` animation with `Animate`.
 
 ![The home page and demo pages on iOS, in the light theme on the left and the dark theme on the right](images/animations.png)
 
 ## What's in the sample
 
 - **Fade**: `FadeToAsync` animates an image's `Opacity` out and back in.
+- **Cancel**: Passing a `CancellationToken` to `FadeToAsync` stops the fade early. The returned `Task<bool>` is `true` when the animation was canceled and `false` when it completed.
 - **Rotate**: `RotateToAsync` and `TranslateToAsync` run together with `Easing.CubicInOut`.
 - **Scale**: `ScaleToAsync` shrinks and grows an image with `Easing.SpringIn` and `Easing.SpringOut`.
 - **Translate**: `TranslateToAsync` and `ScaleToAsync` move and shrink an image at the same time.

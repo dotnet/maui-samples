@@ -21,6 +21,7 @@ public partial class MainPage : ContentPage
     public IReadOnlyList<DemoInfo> Demos { get; } =
     [
         new("Fade", "FadeToAsync animates Opacity", MaterialIcons.Opacity, typeof(FadePage)),
+        new("Cancel", "Stop FadeToAsync early with a CancellationToken", MaterialIcons.Cancel, typeof(CancelPage)),
         new("Rotate", "RotateToAsync combined with TranslateToAsync", MaterialIcons.RotateRight, typeof(RotatePage)),
         new("Scale", "ScaleToAsync with spring easing", MaterialIcons.ZoomOutMap, typeof(ScalePage)),
         new("Translate", "TranslateToAsync and ScaleToAsync together", MaterialIcons.OpenWith, typeof(TranslatePage)),
