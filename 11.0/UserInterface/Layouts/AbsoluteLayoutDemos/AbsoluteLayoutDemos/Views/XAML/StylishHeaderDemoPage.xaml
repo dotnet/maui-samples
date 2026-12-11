@@ -8,7 +8,7 @@
         <VerticalStackLayout Style="{StaticResource DemoHeader}">
             <Label Text="AbsoluteLayout · XAML" Style="{StaticResource Eyebrow}" />
             <Label Text="Stylish header" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-            <Label Text="Each child's AbsoluteLayout.LayoutBounds sets an absolute position and size in device-independent units. The Labels set only a position, so they size themselves." Style="{StaticResource Lead}" />
+            <Label Text="Each child's AbsoluteLayout.LayoutBounds sets an absolute position and size in device-independent units. The header Label sets only a position, so it sizes itself. The paragraph also gets the full width, so its text wraps." Style="{StaticResource Lead}" />
         </VerticalStackLayout>
 
         <Border Grid.Row="1"
@@ -27,7 +27,9 @@
                        FontFamily="InterBold"
                        AbsoluteLayout.LayoutBounds="30, 25" />
 
-                <Label AbsoluteLayout.LayoutBounds="0, 80">
+                <!-- A width of 1 with WidthProportional makes the Label as wide as the layout, so its text wraps. -->
+                <Label AbsoluteLayout.LayoutBounds="0, 80, 1, AutoSize"
+                       AbsoluteLayout.LayoutFlags="WidthProportional">
                     <Label.FormattedText>
                         <FormattedString>
                             <Span Text="Although " />

@@ -1,4 +1,6 @@
-﻿namespace AbsoluteLayoutDemos.Views.Code
+﻿using Microsoft.Maui.Layouts;
+
+namespace AbsoluteLayoutDemos.Views.Code
 {
     public class StylishHeaderDemoPage : ContentPage
     {
@@ -33,7 +35,7 @@
                 FontFamily = "InterBold"
             }, new Point(30,25));
 
-            absoluteLayout.Add(new Label
+            Label paragraph = new Label
             {
                 FormattedText = new FormattedString
                 {
@@ -46,12 +48,16 @@
                         new Span { Text = ", obviously it can be used in that way. The text continues to wrap nicely within the bounds of the container and any margin that might be applied." }
                     }
                 }
-            }, new Point(0, 80));                        
+            };
+            absoluteLayout.Add(paragraph);
+            // A width of 1 with WidthProportional makes the Label as wide as the layout, so its text wraps.
+            absoluteLayout.SetLayoutBounds(paragraph, new Rect(0, 80, 1, AbsoluteLayout.AutoSize));
+            absoluteLayout.SetLayoutFlags(paragraph, AbsoluteLayoutFlags.WidthProportional);
 
             Title = "Stylish header";
             Content = DemoChrome.Create(
                 "Stylish header",
-                "Each BoxView's Rect sets an absolute position and size in device-independent units. The labels get only a Point, so they size themselves.",
+                "Each BoxView's Rect sets an absolute position and size in device-independent units. The header label gets only a Point, so it sizes itself. The paragraph also gets the full width, so its text wraps.",
                 absoluteLayout);
         }
     }
