@@ -22,7 +22,7 @@ The user interface of a .NET MAUI app is built from pages, layouts, and views, w
 
 - **Layouts**: `AbsoluteLayout`, `Border`, `ContentView`, `FlexLayout`, `Grid`, `HorizontalStackLayout`, `RelativeLayout`, `ScrollView`, `StackLayout`, and `VerticalStackLayout`.
 - **Input**: `Button`, `CheckBox`, `DatePicker`, `Editor`, `Entry`, `ImageButton`, `Picker`, `RadioButton`, `SearchBar`, `Slider`, `Stepper`, `Switch`, and `TimePicker`.
-- **Display**: `ActivityIndicator`, `BoxView`, `Image`, `Label`, and `ProgressBar`.
+- **Display**: `ActivityIndicator`, `BoxView`, `Image`, `Label`, and `ProgressBar`. The `BoxView` page paints with `Color` and with the `Fill` property, which takes any `Brush`, such as a `LinearGradientBrush` or `RadialGradientBrush`.
 - **Collections**: `CarouselView`, `CollectionView`, `IndicatorView`, `RefreshView`, and `SwipeView`.
 - **Shapes and graphics**: `Ellipse`, `GraphicsView`, `Line`, `Path`, `Polygon`, `Polyline`, and `Rectangle`.
 - **Pages**: `ContentPage`, `FlyoutPage`, `NavigationPage`, and `TabbedPage`.
@@ -56,3 +56,4 @@ All styling lives in resource dictionaries, so the demo pages contain little mor
 
 - [.NET MAUI controls](https://learn.microsoft.com/dotnet/maui/user-interface/controls/)
 - [.NET MAUI layouts](https://learn.microsoft.com/dotnet/maui/user-interface/layouts/)
+- [BoxView](https://learn.microsoft.com/dotnet/maui/user-interface/controls/boxview)
