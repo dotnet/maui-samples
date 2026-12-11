@@ -13,21 +13,29 @@ urlFragment: nuget-msbuild-packaging
 
 # .NET MAUI NuGet Package with MSBuild files sample
 
-A basic example of how to use MSBuild files in NuGet packages. This sample is geared toward use by .NET MAUI developers specifically but the overall concepts are applicable to .NET in general.
+A basic example of how to use MSBuild files in NuGet packages. This sample is geared toward use by .NET Multi-platform App UI (.NET MAUI) developers specifically but the overall concepts are applicable to .NET in general.
 
-See [DevOps read me](/README_DevOps.md) for details on the building and publishing with GitHub Actions.
+![PackageConsumerApp on Android and iOS, showing the packaged bot image, the Font Awesome glyph, and the brand color](illustrations/package_consumer_app.png)
 
-## The Problem
+See [DevOps read me](README_DevOps.md) for details on the building and publishing with GitHub Actions.
+
+## What's in the sample
+
+- **SamplePackage**: The [SamplePackage](src/SamplePackage/) .NET MAUI class library, which gets packed into a NuGet package with a `.targets` file, fonts, images, and resources.
+- **PackageConsumerApp**: The [PackageConsumerApp](src/PackageConsumerApp/) .NET MAUI test app, which references the generated NuGet package rather than the class library project.
+- **GitHub Actions workflow**: [build_publish_nuget.yml](.github/workflows/build_publish_nuget.yml) builds and publishes the package.
+
+## The problem
 
 There are situations where, as a .NET MAUI NuGet package author, you may want to automate project configuration or perform custom build logic to simplify the setup process for users and reduce opportunity for errors and inconsistencies. For example, configuring some project settings, including package files with the requisite build actions, or performing other necessary operations through [MSBuild tasks](https://learn.microsoft.com/visualstudio/msbuild/msbuild-tasks?view=vs-2022#task-logic).
 
-## The Approach
+## The approach
 
-The [MSBuild system](https://learn.microsoft.com/visualstudio/msbuild/msbuild-concepts?view=vs-2022) is highly customizable and extensible. It enables us to [split build configuration](https://learn.microsoft.com/aspnet/web-forms/overview/deployment/web-deployment-in-the-enterprise/understanding-the-project-file#splitting-project-files-to-support-multiple-environments) across multiple standalone [project files](https://learn.microsoft.com/aspnet/web-forms/overview/deployment/web-deployment-in-the-enterprise/understanding-the-project-file#msbuild-and-the-project-file), typically with [.props and .targets](https://learn.microsoft.com/en-us/nuget/concepts/msbuild-props-and-targets) extensions, for [use in multiple projects](https://learn.microsoft.com/visualstudio/msbuild/how-to-use-the-same-target-in-multiple-project-files?view=vs-2022).
+The [MSBuild system](https://learn.microsoft.com/visualstudio/msbuild/msbuild-concepts?view=vs-2022) is highly customizable and extensible. It enables us to [split build configuration](https://learn.microsoft.com/aspnet/web-forms/overview/deployment/web-deployment-in-the-enterprise/understanding-the-project-file#splitting-project-files-to-support-multiple-environments) across multiple standalone [project files](https://learn.microsoft.com/aspnet/web-forms/overview/deployment/web-deployment-in-the-enterprise/understanding-the-project-file#msbuild-and-the-project-file), typically with [.props and .targets](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets) extensions, for [use in multiple projects](https://learn.microsoft.com/visualstudio/msbuild/how-to-use-the-same-target-in-multiple-project-files?view=vs-2022).
 
-In MSBuild,  [.props and .targets](https://learn.microsoft.com/en-us/nuget/concepts/msbuild-props-and-targets) files serve different purposes and are used at different stages of the build process. Typically, ```.props``` files are used to define properties for use throughout the build process and are imported early on. The ```.targets``` files, on the other hand, can contain item definitions, properties, targets, and tasks which get imported later in the build process.
+In MSBuild,  [.props and .targets](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets) files serve different purposes and are used at different stages of the build process. Typically, ```.props``` files are used to define properties for use throughout the build process and are imported early on. The ```.targets``` files, on the other hand, can contain item definitions, properties, targets, and tasks which get imported later in the build process.
 
-NuGet packages can optionally include MSBuild [.props and .targets](https://learn.microsoft.com/en-us/nuget/concepts/msbuild-props-and-targets) files within its [build folders](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets#build-folders). When projects [consume packages containing build files](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets#projects-consuming-packages-with-build-files) in the form of ```<package_id>.<extension>```, those files effectively get imported automatically. Files in the root build folders are considered suitable for all frameworks whereas [framework specific build folders](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets#framework-specific-build-folder) are used where applicable.
+NuGet packages can optionally include MSBuild [.props and .targets](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets) files within its [build folders](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets#build-folders). When projects [consume packages containing build files](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets#projects-consuming-packages-with-build-files) in the form of ```<package_id>.<extension>```, those files effectively get imported automatically. Files in the root build folders are considered suitable for all frameworks whereas [framework specific build folders](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets#framework-specific-build-folder) are used where applicable.
 
 Packages like [Microsoft.Maui.Controls.Build.Tasks](https://nuget.info/packages/Microsoft.Maui.Controls.Build.Tasks/9.0.22) use this technique to apply TFM (target framework moniker) specific settings. For example, the ```Microsoft.Maui.Controls.Build.Tasks.targets``` file (within the buildTransitive > net6.0-ios10.0 folder) defines a ```PropertyGroup``` that conditionally sets ```MtouchLink``` to ```None```.
 
@@ -39,26 +47,36 @@ Packages like [Microsoft.Maui.Controls.Build.Tasks](https://nuget.info/packages/
 </Project>
 ```
 
-## The Sample
+## The sample
 
-This first-principles example shows how to add a ```.targets``` file to a package, created from a .NET MAUI class library project, alongside the resulting assembly and other sample content via [csproj configuration](src/SamplePackage/SamplePackage.csproj#L44). In this case, the example [SamplePackage.targets](/pkg_content/SamplePackage.targets) file just includes some assets from the package with the [MauiFont](https://learn.microsoft.com/dotnet/maui/user-interface/fonts?view=net-maui-9.0#register-fonts) and [MauiImage](https://learn.microsoft.com/dotnet/maui/user-interface/images/images?view=net-maui-9.0) build actions as a means to demonstrate the concept.
+This first-principles example shows how to add a ```.targets``` file to a package, created from a .NET MAUI class library project, alongside the resulting assembly and other sample content via [csproj configuration](src/SamplePackage/SamplePackage.csproj#L44). In this case, the example [SamplePackage.targets](src/SamplePackage/Content/SamplePackage.targets) file includes some assets from the package with the [MauiFont](https://learn.microsoft.com/dotnet/maui/user-interface/fonts#register-fonts) and [MauiImage](https://learn.microsoft.com/dotnet/maui/user-interface/images/images) build actions, and the `BrandColors` resource dictionary, as a means to demonstrate the concept.
 
 ```xml
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory)..\fonts\LICENSE.txt" Visible="False">
+            <Link>%(Filename)%(Extension)</Link>
+        </None>
         <MauiFont Include="$(MSBuildThisFileDirectory)..\fonts\Font Awesome 6 Free-Regular-400.otf" Visible="False">
             <Link>%(Filename)%(Extension)</Link>
         </MauiFont>
         <MauiImage Include="$(MSBuildThisFileDirectory)..\images\sample_bot.svg" Visible="False">
             <Link>%(Filename)%(Extension)</Link>
         </MauiImage>
+        <MauiXaml Include="$(MSBuildThisFileDirectory)..\resources\BrandColors.xaml">
+            <Link>Resources/Styles/%(Filename)%(Extension)</Link>
+            <SubType></SubType>
+        </MauiXaml>
+        <Compile Include="$(MSBuildThisFileDirectory)..\resources\BrandColors.xaml.cs">
+            <Link>Resources/Styles/%(Filename)%(Extension)</Link>
+        </Compile>
     </ItemGroup>
 </Project>
 ```
 
 The package is then consumed by a .NET MAUI application within the same solution  to demonstrate the ```.targets``` configuration has been imported successfully.
 
-The [MauiImage](https://learn.microsoft.com/dotnet/maui/user-interface/images/images?view=net-maui-9.0) items can be used in [MainPage.xaml](src/PackageConsumerApp/MainPage.xaml) with no additional setup.
+The [MauiImage](https://learn.microsoft.com/dotnet/maui/user-interface/images/images) items can be used in [MainPage.xaml](src/PackageConsumerApp/MainPage.xaml) with no additional setup.
 
 ```xaml
 <Image
@@ -67,7 +85,7 @@ The [MauiImage](https://learn.microsoft.com/dotnet/maui/user-interface/images/im
     Aspect="AspectFit" />
 ```
 
-The [MauiFont](https://learn.microsoft.com/dotnet/maui/user-interface/fonts?view=net-maui-9.0#register-fonts) must get registered in [MauiProgram.cs](src/PackageConsumerApp/MauiProgram.cs) as an additional step.
+The [MauiFont](https://learn.microsoft.com/dotnet/maui/user-interface/fonts#register-fonts) must get registered in [MauiProgram.cs](src/PackageConsumerApp/MauiProgram.cs) as an additional step.
 
 ```cs
 builder.ConfigureFonts(fonts =>
@@ -87,7 +105,7 @@ Once registered, the font alias and glyphs can be used by [MainPage.xaml](src/Pa
 To embellish the sample a little, the [SamplePackage](src/SamplePackage/) project includes some additional components:
 
 - [AppBuilderExtensions.cs](src/SamplePackage/AppBuilderExtensions.cs): Extension method for use with ```MauiAppBuilder``` encapsulating the font registration
-- [BrandColors.xaml](src/SamplePackage/BrandColors.xaml): ResourceDictionary defining some color resources for use by the test app
+- [BrandColors.xaml](src/SamplePackage/Content/resources/BrandColors.xaml): ResourceDictionary defining some color resources for use by the test app
 - [FontAwesomeGlyphs.cs](src/SamplePackage/FontAwesomeGlyphs.cs): Constant strings for the ```FontAlias``` and ```Code``` glyph
 - [PackageImages.cs](src/SamplePackage/PackageImages.cs): Constant strings for resolving the images
 
@@ -131,9 +149,9 @@ The [FontAwesomeGlyphs](src/SamplePackage/FontAwesomeGlyphs.cs) and [PackageImag
     TextColor="{StaticResource PrimaryBrandColor}" /> 
 ```
 
-![PackageConsumerApp Sample](illustrations/package_consumer_app.png)
+## Run the sample
 
-## Running the sample
+Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
 
 ### Initial setup
 
@@ -146,20 +164,28 @@ If you have freshly cloned the repository, you must perform the following steps 
     mkdir -p src/artifacts
     ```
 
-1. Use ```dotnet build``` to create the initial NuGet package for the [SamplePackage project](/SamplePackage/SamplePackage.csproj).
+1. Use ```dotnet build``` to create the initial NuGet package for the [SamplePackage project](src/SamplePackage/SamplePackage.csproj).
 
     ```cli
     dotnet build src/SamplePackage/SamplePackage.csproj
     ```
 
 > [!IMPORTANT]
-> Building the [SamplePackage project](/SamplePackage/) results in the NuGet package getting created automatically. The package gets output to a local git ignored ```artifacts``` folder under ```src```. The .NET MAUI test app resolves the package from this directory instead of using a project reference. See [notable details](#notable-details) for more information.
+> Building the [SamplePackage project](src/SamplePackage/) results in the NuGet package getting created automatically. The package gets output to a local git ignored ```artifacts``` folder under ```src```. The .NET MAUI test app resolves the package from this directory instead of using a project reference. See [notable details](#notable-details) for more information.
 
 ### Building and running
 
 1. Open the [SamplePackage solution](src/SamplePackage.sln) in Visual Studio / Visual Studio Code
 1. Set the [PackageConsumerApp](src/PackageConsumerApp/PackageConsumerApp.csproj) as the startup project
 1. Build and run the app.
+
+Or run the app from the sample folder:
+
+```bash
+dotnet build src/PackageConsumerApp/PackageConsumerApp.csproj -t:Run -f net11.0-android
+```
+
+For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
 
 > [!IMPORTANT]
 > After making changes to the [SamplePackage](src/SamplePackage/SamplePackage.csproj) project, to test it using the [PackageConsumerApp](src/PackageConsumerApp/) project:
@@ -199,7 +225,7 @@ In addition to the standard packaging properties, an ```<ItemGroup>``` includes 
 </ItemGroup>
 ```
 
-The ```None``` build action is used so these files are not included in the build process. The ```Pack``` attribute determines that the items should be packed. Their paths within the package have been specififed using the ```PackagePath``` attribute.
+The ```None``` build action is used so these files are not included in the build process. The ```Pack``` attribute determines that the items should be packed. Their paths within the package have been specified using the ```PackagePath``` attribute.
 
 Lastly, the ```Microsoft.SourceLink.GitHub``` and ```System.Management``` packages are referenced. The former links the source code to the corresponding files in the repo for easier debugging and the latter is specific to Windows builds providing access to system management information.
 
@@ -225,3 +251,9 @@ The [PackageConsumerApp](src/PackageConsumerApp/PackageConsumerApp.csproj) test 
 This sample uses the ```Font Awesome 6 Free-Regular-400``` otf provided under MIT license by [Font Awesome](https://fontawesome.com/download).
 
 Original sample: [msbuild-nuget-sample](https://github.com/mikeparker104/msbuild-nuget-sample/tree/main?tab=readme-ov-file).
+
+## Learn more
+
+- [MSBuild props and targets in a package](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets)
+- [Fonts in .NET MAUI](https://learn.microsoft.com/dotnet/maui/user-interface/fonts)
+- [Add images to a .NET MAUI app project](https://learn.microsoft.com/dotnet/maui/user-interface/images/images)

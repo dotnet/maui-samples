@@ -12,67 +12,59 @@ urlFragment: uitest-appium-nunit
 
 # .NET MAUI UI testing with Appium and NUnit
 
-This project serves as a bare bones project structure that can be used as an example on how to get started with UI tests using Appium and .NET Multi-platform App UI (.NET MAUI).
+This sample is a bare-bones project structure that shows how to get started with UI tests for a .NET Multi-platform App UI (.NET MAUI) app, using Appium and NUnit.
 
-As a test framework [NUnit](https://nunit.org/) has been chosen for this example. The tests are run through Appium. This code uses the release candidate of the Appium v5 NuGet. During development this has proven to be very stable and the code has become significantly cleaner.
+The tests use [NUnit](https://nunit.org/) as the test framework and run through Appium. This code uses the release candidate of the Appium v5 NuGet package, `Appium.WebDriver`. During development, it proved very stable, and the code has become significantly cleaner.
 
-## Project Structure
+## What's in the sample
 
-Below you will find an overview of all the projects found in this solution and a brief description of what they contain and how they fit together.
+The solution, `BasicAppiumNunitSample.sln`, contains these projects:
 
-* BasicAppiumSample: a File > New .NET MAUI project, meaning, a .NET MAUI project as you would start a new one from Visual Studio or the command-line. The only change is that the `Button` in the `MainPage.xaml` received an additional attribute: `AutomationId`. This is the identifier used to locate the button in our UI tests.
+- **MauiApp**: `BasicAppiumNunitSample.csproj`, a File > New .NET MAUI project, as you'd create it from Visual Studio or the command line. The only change is that the `Button` in `MainPage.xaml` has an `AutomationId` attribute, `CounterBtn`. The UI tests use this identifier to find the button.
+- **UITests.Shared**: Code that's shared across all the platforms, and tests that run on all of them. For example, the tests in `MainPageTests.cs` are platform agnostic and run on Android, iOS, macOS, and Windows. `AppiumServerHelper.cs` starts and stops the Appium server as part of the test run.
+- **UITests.Android**: Code that bootstraps the UI tests on Android, and Android-specific tests.
+- **UITests.iOS**: Code that bootstraps the UI tests on iOS, and iOS-specific tests.
+- **UITests.macOS**: Code that bootstraps the UI tests on macOS, and macOS-specific tests.
+- **UITests.Windows**: Code that bootstraps the UI tests on Windows, and Windows-specific tests.
 
-* UITests.Shared: contains code that is shared across all the platforms as well as tests that will run on all the platforms targeted. For example, this project contains the `MainPageTests.cs`. The tests in this class are platform agnostic and will run for Android, iOS, macOS and Windows.
+If you don't need a platform, you can safely remove its platform-specific project.
 
-  This shared project also includes `AppiumServerHelper.cs` which contains code to start and stop the Appium server as part of running the tests.
-
-* UITests.Android: contains code to bootstrap the UI tests for running on Android as well as Android-specific tests.
-* UITests.iOS: contains code to bootstrap the UI tests for running on iOS as well as iOS-specific tests.
-* UITests.macOS: contains code to bootstrap the UI tests for running on macOS as well as macOS-specific tests.
-* UITests.Windows: contains code to bootstrap the UI tests for running on Windows as well as Windows-specific tests.
-
-If you do not need a certain platform, you can safely remove one or more of the platform-specific projects according to your needs.
-
-Each of the platform-specific projects contains a `AppiumSetup.cs` file. This file contains the details for each platform and configures the values accordingly. Each class contains inline comments to describe what they are.
+Each platform-specific project contains an `AppiumSetup.cs` file. This file contains the details for each platform and configures the values accordingly. Each class contains inline comments that describe the values.
 
 > [!IMPORTANT]
-> You must change the unique app identifier to your own. This can be either the path to the app executable or the app unique identifier  (for example: com.mycompany.myapp).
+> You must change the unique app identifier to your own. This can be either the path to the app executable or the app's unique identifier, for example `com.mycompany.myapp`.
 
 ### Code share considerations
 
-While .NET MAUI by default uses the single-project approach, this is not always desired for UI testing. Therefore, there is a project for each platform you want to target. However, the tests run most smoothly if they are bundled into one assembly.
+While .NET MAUI uses the single-project approach by default, that isn't always what you want for UI testing. Therefore, there's a project for each platform you want to target. However, the tests run most smoothly if they're bundled into one assembly.
 
-To make this possible we are using a so-called [NoTargets project](https://github.com/microsoft/MSBuildSdks/blob/main/src/NoTargets/). This type of project produces no assembly of its own. Instead, it acts as a collection of files that are easily accessible from within Visual Studio, including adding, removing and editing capabilities.
+To make this possible, `UITests.Shared` is a so-called [NoTargets project](https://github.com/microsoft/MSBuildSdks/blob/main/src/NoTargets/). This type of project produces no assembly of its own. Instead, it acts as a collection of files that are easily accessible from within Visual Studio, where you can add, remove, and edit them.
 
-In each of the platform-specific projects, there are (invisible) links to the files of this project and these are compiled together with the platform-specific tests. There is no project reference between the shared project and the platform projects. The link is created through the .csproj file for each of the platform projects. This way, all the code ends up in one assembly making it easier to run the UI tests.
+Each platform-specific project has invisible links to the files of the shared project, and compiles them together with the platform-specific tests. There's no project reference between the shared project and the platform projects. The `.csproj` file of each platform project creates the links. This way, all the code ends up in one assembly, which makes it easier to run the UI tests.
 
-Typically, you should not notice any of this or have to worry about it.
+Typically, you won't notice any of this or have to worry about it.
 
-## Getting started
+## Prerequisites
 
-Tests are executed through [Appium](https://appium.io/). Appium works by having a server execute the tests on a client application that runs on the target device. This means that running the tests will require an Appium server to run. In this example, code is provided to automatically start and stop the Appium server as part of the test run. However, you will still need to install Appium and its pre-requisites on the machine that you want to run the tests on.
+Tests are executed through [Appium](https://appium.io/). Appium works by having a server execute the tests on a client application that runs on the target device, so running the tests requires an Appium server. This sample includes code that automatically starts and stops the Appium server as part of the test run. However, you still need to install Appium and its prerequisites on the machine that you want to run the tests on:
 
-These prerequisites are:
-
-* [Node.js](https://nodejs.org/): needed to run Appium
-* Appium version 2.0+
-* Appium Drivers
-  * UIAutomator2 for testing your Android app (can be used on both macOS and Windows)
-  * XCUITest for testing your iOS app (only available on macOS)
-  * Mac2 for testing your macOS app (only available on macOS)
-    * For macOS also [Carthage](https://github.com/Carthage/Carthage) is needed
-  * Windows for testing your Windows app (only available on Windows)
-* For Windows install [WinAppDriver](https://github.com/microsoft/WinAppDriver) make sure to use version 1.2.1. Other versions might not work.
-
-<!-- TODO: Link to instructions -->
+- [Node.js](https://nodejs.org/): needed to run Appium.
+- Appium version 2.0 or later.
+- Appium drivers:
+  - UIAutomator2 for testing your Android app. You can use it on both macOS and Windows.
+  - XCUITest for testing your iOS app. It's only available on macOS.
+  - Mac2 for testing your macOS app. It's only available on macOS.
+    - For macOS, you also need [Carthage](https://github.com/Carthage/Carthage).
+  - Windows for testing your Windows app. It's only available on Windows.
+- For Windows, install [WinAppDriver](https://github.com/microsoft/WinAppDriver). Make sure to use version 1.2.1. Other versions might not work.
 
 ## Writing tests
 
-Ideally the majority of your tests will be under the `UITests.Shared` project. The goal of .NET MAUI is to write your code once and deploy to all the different platforms. As a result, the tests should also be able to run from a single codebase and still test your app on all targeted platforms.
+Ideally, the majority of your tests are in the `UITests.Shared` project. The goal of .NET MAUI is to write your code once and deploy it to all the different platforms. As a result, the tests should also be able to run from a single codebase and still test your app on all targeted platforms.
 
-However, there might be scenarios where you need platform specific tests. These can be placed under each respective platform project.
+However, there might be scenarios where you need platform-specific tests. Put these in the respective platform project.
 
-The NUnit framework is used in this solution, so writing tests will use all the features that NUnit has to offer. For example, consider `MainPageTests.cs` under `UITests.Shared`:
+This solution uses the NUnit framework, so your tests can use all the features that NUnit has to offer. For example, consider `MainPageTests.cs` in `UITests.Shared`:
 
 ```csharp
 public class MainPageTests : BaseTest
@@ -101,29 +93,48 @@ public class MainPageTests : BaseTest
 }
 ```
 
-This class inherits from `BaseTest`. This base class contains the `App` field, which you can use to interact with your app. This field is used to call the `GetScreenshot` method to capture a screenshot of your app while running the test. This is (purposely) similar to how Xamarin.UITest interacts with the app under test.
+This class inherits from `BaseTest`. This base class contains the `App` property, which you use to interact with your app. For example, the test calls its `GetScreenshot` method to capture a screenshot of your app while the test runs. This is purposely similar to how Xamarin.UITest interacts with the app under test.
 
-The `App` field can also be used to find user interface elements. You can use multiple approaches to identify an element, but where possible make sure to add the `AutomationId` property to your .NET MAUI element and identify your element through that in your test. The `BaseTest` class also includes a `FindUIElement` helper method. Because Windows uses a different way of identifying UI elements, this helper method is there to unify the API and ensure that tests run without any issue on all platforms. Under the hood this code executes: `App.FindElement(MobileBy.Id(id));` where `id` is the value for `AutomationId` in your .NET MAUI app.
+You can also use `App` to find user interface elements. There are multiple ways to identify an element, but where possible, add the `AutomationId` property to your .NET MAUI element and identify the element through it in your test. The `BaseTest` class also includes a `FindUIElement` helper method. Because Windows identifies UI elements differently, this helper method unifies the API so that tests run on all platforms. Under the hood, it calls `App.FindElement(MobileBy.Id(id))`, or `App.FindElement(MobileBy.AccessibilityId(id))` on Windows, where `id` is the value of `AutomationId` in your .NET MAUI app.
 
-Each method is adorned with a `[Test]` attribute. This marks the method as a test that can be discovered and run. Then inside the test methods you can write your test code. Use the `App` object to interact with your .NET MAUI app and use the NUnit assert statements to verify the outcome.
+Each method has a `[Test]` attribute, which marks it as a test that can be discovered and run. Inside the test methods, you write your test code. Use the `App` object to interact with your .NET MAUI app, and use NUnit assertions to verify the outcome.
 
-## Running tests locally
+## Run the sample
 
-Tests can be run from the Visual Studio Test Explorer or by running `dotnet test` from the command-line.
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Install Appium and the drivers you need, as described in [Prerequisites](#prerequisites).
+1. Open `BasicAppiumNunitSample.sln` in Visual Studio or Visual Studio Code, or deploy the app from the sample folder:
 
-To run the tests, an Appium server needs to be available and running, and that in turn should be able to reach the emulators, Simulator or physical devices as needed. For Android, make sure to either specify the emulator to be used in the configuration, or have an emulator already running/device already connected. If no emulator/device is detected, the tests will not run and throw an exception specifying that no connected Android device could be found.
+   ```bash
+   dotnet build MauiApp/BasicAppiumNunitSample.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
+1. Run the tests from the Visual Studio Test Explorer, or run `dotnet test` from the command line, for example:
+
+   ```bash
+   dotnet test UITests.Android/UITests.Android.csproj
+   ```
+
+To run the tests, an Appium server must be available and running, and it must be able to reach the emulators, simulators, or physical devices as needed. For Android, either specify the emulator to use in the configuration, or have an emulator running or a device connected. If no emulator or device is detected, the tests don't run, and they throw an exception that says no connected Android device could be found.
 
 > [!NOTE]
-> For all platforms apart from macOS, you typically want to have your app deployed on the device that you want to test on. Make sure you have the latest app version is deployed to your device. Tests will be run against that app. The way this sample is set up, it will **not** deploy the app for you as part of the test run.
+> For all platforms apart from macOS, you typically want to have your app deployed on the device that you want to test on. Make sure the latest version of your app is deployed to your device. The tests run against that app. The way this sample is set up, it does **not** deploy the app for you as part of the test run.
 
-This sample does automatically start and stop the Appium server for you as part of the test run. This assumes that all of the pre-requisites are installed correctly.
+This sample automatically starts and stops the Appium server for you as part of the test run. This assumes that all of the prerequisites are installed correctly.
 
-If you want to start the Appium server manually, go into each `AppiumSetup.cs` file in each of the platform projects and comment out the lines that call `AppiumServerHelper`. There are two: one to start the server and one to stop it.
+If you want to start the Appium server manually, go into the `AppiumSetup.cs` file in each of the platform projects and comment out the lines that call `AppiumServerHelper`. There are two: one to start the server and one to stop it.
 
-You will have to make sure the Appium server is started before running the tests and optionally configure the Appium drivers used in code to be able to reach your own server.
+Then make sure the Appium server is started before you run the tests, and optionally configure the Appium drivers in code so that they can reach your own server.
 
-### Android Debug vs Release Build
+### Android Debug vs Release builds
 
-On Android there is the concept of [Fast Deployment](https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-process#fast-deployment) and because of that needs some special configuration when running with Appium.
+Android has the concept of [Fast Deployment](https://learn.microsoft.com/xamarin/android/deploy-test/building-apps/build-process#fast-deployment), which needs some special configuration when you run with Appium.
 
-In the `AppiumSetup.cs` of the `UITest.Android` project there are inline comments with instructions. However, this part of the configuration is very much dependent on how you setup your testing. If you use a Debug configuration build, evertyhing is setup as it should. When you want to test your resulting apk/aab binary file (or the Release configuration build), you will want to comment out the Debug configuration code and uncomment the Release configuration code and make sure the path to your app binary is correct.
+The `AppiumSetup.cs` file in the `UITests.Android` project has inline comments with instructions. However, this part of the configuration depends heavily on how you set up your testing. If you use a Debug configuration build, everything is set up as it should be. When you want to test your resulting APK or AAB file, or the Release configuration build, comment out the Debug configuration code, uncomment the Release configuration code, and make sure the path to your app binary is correct.
+
+## Learn more
+
+- [Getting started with UI testing .NET MAUI apps using Appium](https://devblogs.microsoft.com/dotnet/dotnet-maui-ui-testing-appium/)
+- [`Element.AutomationId`](https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.element.automationid)
+- [Appium documentation](https://appium.io/docs/en/latest/)

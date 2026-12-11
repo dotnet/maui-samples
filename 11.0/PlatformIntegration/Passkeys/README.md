@@ -13,25 +13,30 @@ urlFragment: platformintegration-passkeys
 
 # Passkeys
 
-This sample demonstrates passkey registration and passwordless sign-in with the .NET MAUI 11
-`Microsoft.Maui.Authentication.Passkeys` API. It includes:
+This sample demonstrates passkey registration and passwordless sign-in with the .NET Multi-platform App UI (.NET MAUI) 11
+`Microsoft.Maui.Authentication.Passkeys` API, backed by an ASP.NET Core WebAuthn relying-party (RP) server.
 
-- `src/Passkeys.Client`, a native MAUI app for Android, iOS, Mac Catalyst, and Windows.
-- `src/Passkeys.Server`, a minimal ASP.NET Core Identity relying-party (RP) server.
-- `Configure-Passkeys.ps1`, deterministic dev tunnel and platform-association setup.
+![The passkeys sign-in page on iOS and Android, in the light theme on the left and the dark theme on the right](images/passkeys.png)
 
-The server uses an in-memory SQLite database. Accounts and passkeys are sample data and disappear when
-the server stops.
+## What's in the sample
 
-The app is a single page, in light and dark themes. Sign in with a test account, create a passkey, then
-sign out and sign back in with only the passkey. A status bar at the bottom shows each step of the
-ceremony and any error, and the relying-party card shows which server URL the app was built with.
+- **Passkeys.Client** (`src/Passkeys.Client`): A native MAUI app for Android, iOS, Mac Catalyst, and Windows. The app
+  is a single page, in light and dark themes. Sign in with a test account, create a passkey, then sign out and sign
+  back in with only the passkey. A status bar at the bottom shows each step of the ceremony and any error, and the
+  relying-party card shows which server URL the app was built with.
+- **Passkeys.Server** (`src/Passkeys.Server`): A minimal ASP.NET Core Identity relying-party server. The server uses an
+  in-memory SQLite database. Accounts and passkeys are sample data and disappear when the server stops.
+- **Configure-Passkeys.ps1**: Deterministic dev tunnel and platform-association setup.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/passkeys-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/passkeys-light.png">
-  <img alt="The passkeys sign-in page on iOS and Android" src="images/passkeys-light.png">
-</picture>
+### Key files
+
+| File | Purpose |
+| --- | --- |
+| `src/Passkeys.Client/ViewModels/PasskeysViewModel.cs` | Calls the native Passkeys API and transports WebAuthn JSON. |
+| `src/Passkeys.Server/PasskeyEndpoints.cs` | Creates options and verifies/stores attestation and assertions. |
+| `src/Passkeys.Server/Program.cs` | Configures Identity, in-memory storage, RP ID, and allowed origins. |
+| `Configure-Passkeys.ps1` | Creates/reuses the tunnel and writes local-only trust configuration. |
+| `src/Passkeys.Client/Passkeys.Local.in.props` | Template for generated URL, application ID, entitlements, and signing settings. |
 
 ## Security boundary
 
@@ -43,7 +48,7 @@ assertion before it stores a credential or establishes an authenticated session.
 This is a development sample, not a production identity service. It intentionally disables email
 confirmation, uses an in-memory database, and accepts only origins configured in user-secrets.
 
-## Prerequisites
+## Requirements
 
 - The stable .NET 11 SDK from [`11.0/global.json`](../../global.json).
 - The MAUI Android, iOS, and Mac Catalyst workloads needed by your host.
@@ -129,7 +134,7 @@ Passkeys require all three of these values to match:
 3. The app is signed by that Apple Developer team with a provisioning profile that has the Associated
    Domains capability.
 
-### Requirements
+### Apple requirements
 
 - iOS 16+ or Mac Catalyst 17+. The native passkey API exists on Mac Catalyst 16+, but the .NET 11
   Mac Catalyst toolchain has a minimum deployment target of 17.0.
@@ -165,7 +170,7 @@ curl -i https://<tunnel-host>/.well-known/apple-app-site-association
 
 ## Android setup
 
-### Requirements
+### Android requirements
 
 - Android 14 / API 34 or newer.
 - A Google Play system image, not an AOSP-only image.
@@ -200,16 +205,18 @@ Use Windows 10 version 1903 or newer with:
 
 Windows trusts the HTTPS RP origin directly, so it does not use AASA or Digital Asset Links.
 
-## Run
+## Run the sample
 
-Keep the server and tunnel running, then use the target appropriate for your host:
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Meet the [requirements](#requirements), [configure the relying party](#configure-the-relying-party), and keep the server and tunnel running.
+1. Open `Passkeys.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder with the target appropriate for your host:
 
-```bash
-dotnet build -t:Run src/Passkeys.Client/Passkeys.Client.csproj -f net11.0-android
-dotnet build -t:Run src/Passkeys.Client/Passkeys.Client.csproj -f net11.0-ios
-dotnet build -t:Run src/Passkeys.Client/Passkeys.Client.csproj -f net11.0-maccatalyst
-dotnet build -t:Run src/Passkeys.Client/Passkeys.Client.csproj -f net11.0-windows10.0.19041.0
-```
+   ```bash
+   dotnet build src/Passkeys.Client/Passkeys.Client.csproj -t:Run -f net11.0-android
+   dotnet build src/Passkeys.Client/Passkeys.Client.csproj -t:Run -f net11.0-ios
+   dotnet build src/Passkeys.Client/Passkeys.Client.csproj -t:Run -f net11.0-maccatalyst
+   dotnet build src/Passkeys.Client/Passkeys.Client.csproj -t:Run -f net11.0-windows10.0.19041.0
+   ```
 
 In the app:
 
@@ -220,29 +227,6 @@ In the app:
 
 Without a running, reachable server, every action ends with a network or server error in the status
 bar. That's expected: the app has no offline or fake signed-in mode.
-
-## Key files
-
-| File | Purpose |
-| --- | --- |
-| `src/Passkeys.Client/ViewModels/PasskeysViewModel.cs` | Calls the native Passkeys API and transports WebAuthn JSON. |
-| `src/Passkeys.Server/PasskeyEndpoints.cs` | Creates options and verifies/stores attestation and assertions. |
-| `src/Passkeys.Server/Program.cs` | Configures Identity, in-memory storage, RP ID, and allowed origins. |
-| `Configure-Passkeys.ps1` | Creates/reuses the tunnel and writes local-only trust configuration. |
-| `src/Passkeys.Client/Passkeys.Local.in.props` | Template for generated URL, application ID, entitlements, and signing settings. |
-
-## Styling and assets
-
-The client uses the same design system as the other .NET MAUI gallery samples:
-
-- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the light and dark color
-  tokens, typography, and implicit control styles.
-- [Inter](https://rsms.me/inter/) (SIL Open Font License 1.1) and
-  [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0) are in `Resources/Fonts`.
-- The padlock and key images are 3D [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by
-  Microsoft (MIT License), in `Resources/Images/Emoji`.
-
-The license files ship with the app under `Licenses/`.
 
 ## Troubleshooting
 
@@ -257,9 +241,21 @@ The license files ship with the app under `Licenses/`.
 | `/finish` reports no ceremony in progress | Preserve the cookie from `/begin`; the sample uses one `HttpClient` with a `CookieContainer`. |
 | Windows reports unsupported | Use Windows 10 1903+ and configure Windows Hello or a FIDO2 authenticator. |
 
-## Source and release references
+## Styling and assets
 
-This sample uses the implementation introduced in
-[dotnet/maui#36837](https://github.com/dotnet/maui/pull/36837).
-See the [.NET MAUI 11 release notes](https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11?view=net-maui-11.0)
-and [.NET MAUI releases](https://github.com/dotnet/maui/releases).
+The client uses the same design system as the other .NET MAUI gallery samples:
+
+- `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the light and dark color
+  tokens, typography, and implicit control styles.
+- [Inter](https://rsms.me/inter/) (SIL Open Font License 1.1) and
+  [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0) are in `Resources/Fonts`.
+- The padlock and key images are 3D [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by
+  Microsoft (MIT License), in `Resources/Images/Emoji`.
+
+The license files ship with the app under `Licenses/`.
+
+## Learn more
+
+- This sample uses the implementation introduced in [dotnet/maui#36837](https://github.com/dotnet/maui/pull/36837).
+- [.NET MAUI 11 release notes](https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11?view=net-maui-11.0)
+- [.NET MAUI releases](https://github.com/dotnet/maui/releases)

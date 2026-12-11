@@ -12,21 +12,18 @@ urlFragment: webservices-rest
 
 # Consume a REST-based web service
 
-This sample demonstrates a Todo list application where the data is stored and accessed from a REST-based web service. The web service code is in the TodoAPI project.
+This .NET Multi-platform App UI (.NET MAUI) sample is a Todo list application where the data is stored and accessed from a REST-based web service, with `HttpClient` and `System.Text.Json`. The web service code is in the TodoAPI project.
 
-The app functionality is:
+![The todo list and item editor on iOS, and the list on Android, in the light theme on the left and the dark theme on the right](images/todorest.png)
 
-- View a list of tasks.
-- Add, edit, and delete tasks.
-- Set a task's status to 'done'.
+## What's in the sample
 
-In all cases the tasks are stored in an in-memory collection that's accessed through a REST-based web service. The [TodoSQLite](../../Data/TodoSQLite) sample is the same app, with a local SQLite database as its data layer. The screenshots below follow your GitHub theme.
+- **Todo list**: `TodoListPage` shows the list of tasks.
+- **Todo item**: `TodoItemPage` adds, edits, and deletes a task, and sets its status to done.
+- **REST client**: `RestService` calls the web service with `HttpClient` (`GetAsync`, `PostAsync`, `PutAsync`, and `DeleteAsync`) and serializes the tasks with `JsonSerializer`. `Constants.cs` holds the web service address.
+- **Web service**: The TodoAPI project is an ASP.NET Core web API. Its `TodoItemsController` stores the tasks in an in-memory collection.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/todorest-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="images/todorest-light.png">
-  <img alt="The todo list and item editor on iOS, and the list on Android" src="images/todorest-light.png">
-</picture>
+The [TodoSQLite](../../Data/TodoSQLite) sample is the same app, with a local SQLite database as its data layer.
 
 ## Run the web service
 
@@ -34,13 +31,25 @@ Start the TodoAPI project before you run the app, for example with `dotnet run -
 
 If the app can't reach the web service, the list stays empty and explains that the service might not be running.
 
-For more information about the sample see:
+## Run the sample
 
-- [Consume a REST-based web service](https://learn.microsoft.com/dotnet/maui/data-cloud/rest)
-- [Connect to local web services from iOS simulators and Android emulators](https://learn.microsoft.com/dotnet/maui/data-cloud/local-web-services)
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Start the web service, as described in [Run the web service](#run-the-web-service).
+1. Open `TodoREST.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
+
+   ```bash
+   dotnet build TodoREST/TodoREST.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
 
 ## Styling and assets
 
 - `Resources/Styles/Colors.xaml` and `Resources/Styles/Styles.xaml` define the colors and styles, in light and dark themes.
 - The app uses the [Young Serif](https://fonts.google.com/specimen/Young+Serif) and [Inter](https://rsms.me/inter/) typefaces (SIL Open Font License), and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
 - The empty list illustration is a 3D [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License), bundled in `Resources/Images/Emoji` with its license file.
+
+## Learn more
+
+- [Consume a REST-based web service](https://learn.microsoft.com/dotnet/maui/data-cloud/rest)
+- [Connect to local web services from iOS simulators and Android emulators](https://learn.microsoft.com/dotnet/maui/data-cloud/local-web-services)
