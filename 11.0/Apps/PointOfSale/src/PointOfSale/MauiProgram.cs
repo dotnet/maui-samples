@@ -4,7 +4,7 @@ using Microsoft.Maui.Platform;
 using MonkeyCache;
 using MonkeyCache.FileStore;
 using Plugin.Maui.KeyListener;
-using SkiaSharp.Views.Maui.Controls.Hosting;
+using Microcharts.Maui;
 using ZXing.Net.Maui;
 
 #if WINDOWS
@@ -28,7 +28,7 @@ public static class MauiProgram
 			.UseMauiApp<App>()
             .UseBarcodeReader()
 			.UseMauiCommunityToolkit()
-            .UseSkiaSharp()
+            .UseMicrocharts() // Also sets up SkiaSharp.
             .UseKeyListener()
             .ConfigureFonts(fonts =>
 			{
