@@ -24,7 +24,7 @@ Each page names the navigation API it demonstrates and shows its buttons in a ca
 - **Page 2**: **Next Page** pushes Page 3, and **Previous Page** calls `PopAsync`.
 - **Page 3**: **Previous Page** calls `PopAsync`, **Return to Root Page** calls `PopToRootAsync`, **Insert Page 2a Before Page 3** calls `InsertPageBefore`, and **Remove Page 2** calls `RemovePage`.
 - **Page 2a**: The page that `InsertPageBefore` adds. Its **Next Page** and **Previous Page** buttons work like the ones on Page 2.
-- **Back button accessibility**: Page 2 sets `NavigationPage.BackButtonAccessibilityLabel` in XAML, so screen readers such as TalkBack announce its back button as "Back to Page 1" instead of the platform default. Page 2a sets the label in code from the page before it on the navigation stack.
+- **Back button accessibility**: Page 2 sets `NavigationPage.BackButtonAccessibilityLabel` in XAML, so TalkBack on Android announces its back button as "Back to Page 1" instead of the platform default. Page 2a sets the label in code from the page before it on the navigation stack.
 - **XAML and C# pages**: The app uses the XAML pages in the `Xaml` folder. The `CSharp` folder builds the same pages in C#, to show both approaches to creating the user interface.
 
 ## Run the sample
@@ -37,6 +37,10 @@ Each page names the navigation API it demonstrates and shows its buttons in a ca
    ```
 
    For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
+
+## Notes
+
+- On iOS, VoiceOver currently announces the previous page's title for the back button, not the `NavigationPage.BackButtonAccessibilityLabel` value.
 
 ## Styling and assets
 

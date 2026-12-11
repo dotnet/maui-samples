@@ -11,7 +11,7 @@
             <VerticalStackLayout Style="{StaticResource DemoHeader}">
                 <Label Text="NavigationPage · PushAsync · PopAsync" Style="{StaticResource Eyebrow}" />
                 <Label Text="Page 2" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-                <Label Text="Tap Next Page to push Page 3, or Previous Page to pop this page and return to Page 1. This page sets NavigationPage.BackButtonAccessibilityLabel, so screen readers announce its back button as &quot;Back to Page 1&quot;." Style="{StaticResource Lead}" />
+                <Label Text="Tap Next Page to push Page 3, or Previous Page to pop this page and return to Page 1. This page sets NavigationPage.BackButtonAccessibilityLabel, so TalkBack on Android announces its back button as &quot;Back to Page 1&quot;." Style="{StaticResource Lead}" />
             </VerticalStackLayout>
 
             <Border Grid.Row="1"
