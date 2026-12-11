@@ -85,12 +85,14 @@
                           RowSpacing="6">
                         <BoxView Color="{StaticResource Teal}"
                                  CornerRadius="12"
-                                 HeightRequest="80" />
+                                 HeightRequest="80"
+                                 SemanticProperties.Description="Solid teal box, painted with Color" />
                         <!-- Color is set too, but Fill takes precedence. -->
                         <BoxView Grid.Column="1"
                                  Color="{StaticResource Teal}"
                                  CornerRadius="12"
-                                 HeightRequest="80">
+                                 HeightRequest="80"
+                                 SemanticProperties.Description="Teal to sky blue gradient box. Color is teal, but Fill wins">
                             <BoxView.Fill>
                                 <LinearGradientBrush StartPoint="0,0"
                                                      EndPoint="1,0">
