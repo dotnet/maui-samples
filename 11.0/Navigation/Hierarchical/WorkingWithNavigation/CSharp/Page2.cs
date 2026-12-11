@@ -13,10 +13,12 @@ public class Page2 : ContentPage
         previousPageButton.Clicked += OnPreviousPageButtonClicked;
 
         Title = "Page 2";
+        // TalkBack on Android announces this page's back button as "Back to Page 1".
+        NavigationPage.SetBackButtonAccessibilityLabel(this, "Back to Page 1");
         Content = DemoChrome.Create(
             "NavigationPage · PushAsync · PopAsync",
             "Page 2",
-            "Tap Next Page to push Page 3, or Previous Page to pop this page and return to Page 1.",
+            "Tap Next Page to push Page 3, or Previous Page to pop this page and return to Page 1. This page sets NavigationPage.BackButtonAccessibilityLabel, so TalkBack on Android announces its back button as \"Back to Page 1\".",
             new VerticalStackLayout
             {
                 Spacing = 12,
