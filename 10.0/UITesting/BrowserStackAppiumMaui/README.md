@@ -1,15 +1,3 @@
----
-name: .NET MAUI - UI testing on BrowsterStack with Appium and NUnit
-description: Sample solution that demonstrates how to run your .NET MAUI app UI tests on BrowserStack with Appium and NUnit.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: uitest-browserstack
----
-
 # Use BrowserStack App Automate with Appium NUnit UI tests for .NET MAUI Apps
 
 This is a continuation of the sample [.NET MAUI - UI testing with Appium and NUnit](/samples/dotnet/maui-samples/uitest-appium-nunit/) created as part of Gerald's Blog [Getting started with UI testing .NET MAUI apps using Appium](https://devblogs.microsoft.com/dotnet/dotnet-maui-ui-testing-appium/). 

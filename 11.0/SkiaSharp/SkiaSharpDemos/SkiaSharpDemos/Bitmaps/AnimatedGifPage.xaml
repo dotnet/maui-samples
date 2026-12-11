@@ -8,7 +8,7 @@
         <skia:SKCanvasView x:Name="canvasView" 
                            Grid.Row="0"
                            PaintSurface="OnCanvasViewPaintSurface" />
-        <Label Text="GIF file by DemonDeLuxe from Wikipedia Newton's Cradle page"
+        <Label Text="A Newton's cradle, drawn for this sample"
                Grid.Row="1"
                Margin="0,5"
                HorizontalTextAlignment="Center" />

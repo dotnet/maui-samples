@@ -43,14 +43,15 @@ public partial class Rotation3DPage : ContentPage
         SKMatrix matrix = SKMatrix.CreateTranslation(-xCenter, -yCenter);
 
         // Use 3D matrix for 3D rotations and perspective
-        SKMatrix44 matrix44 = SKMatrix44.CreateIdentity();
-        matrix44.PostConcat(SKMatrix44.CreateRotationDegrees(1, 0, 0, (float)xRotateSlider.Value));
-        matrix44.PostConcat(SKMatrix44.CreateRotationDegrees(0, 1, 0, (float)yRotateSlider.Value));
-        matrix44.PostConcat(SKMatrix44.CreateRotationDegrees(0, 0, 1, (float)zRotateSlider.Value));
+        // Note: PostConcat returns a new matrix, use *= operator
+        SKMatrix44 matrix44 = SKMatrix44.Identity;
+        matrix44 *= SKMatrix44.CreateRotationDegrees(1, 0, 0, (float)xRotateSlider.Value);
+        matrix44 *= SKMatrix44.CreateRotationDegrees(0, 1, 0, (float)yRotateSlider.Value);
+        matrix44 *= SKMatrix44.CreateRotationDegrees(0, 0, 1, (float)zRotateSlider.Value);
 
-        SKMatrix44 perspectiveMatrix = SKMatrix44.CreateIdentity();
-        perspectiveMatrix[3, 2] = -1 / (float)depthSlider.Value;
-        matrix44.PostConcat(perspectiveMatrix);
+        SKMatrix44 perspectiveMatrix = SKMatrix44.Identity;
+        perspectiveMatrix[2, 3] = -1 / (float)depthSlider.Value;
+        matrix44 *= perspectiveMatrix;
 
         // Concatenate with 2D matrix
         matrix = matrix.PostConcat(matrix44.Matrix);

@@ -1,15 +1,3 @@
----
-name: .NET MAUI - BillingService
-description: Cross-platform billing implementation for Android (Google Play Billing), iOS (StoreKit), Mac Catalyst (StoreKit), and Windows (Microsoft Store) using .NET MAUI with MVVM architecture.
-page_type: sample
-languages:
-  - csharp
-  - xaml
-products:
-  - dotnet-maui
-urlFragment: cross-platform-billing-service
----
-
 # BillingService (MAUI + Cross-Platform Billing)
 
 A comprehensive .NET MAUI sample that demonstrates implementing in-app purchases for Android, iOS, Mac Catalyst, and Windows applications. This sample shows how to integrate platform-specific billing systems (Google Play Billing for Android, StoreKit for iOS/Mac Catalyst, and Microsoft Store for Windows) with a unified interface and clean MVVM architecture.

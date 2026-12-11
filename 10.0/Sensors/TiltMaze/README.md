@@ -1,13 +1,3 @@
----
-name: .NET MAUI - Tilt Maze
-description: Tilt Maze is a game for .NET MAUI that uses the cross-platform Accelerometer included in .NET MAUI Essentials.
-page_type: sample
-languages:
-- csharp
-products:
-- maui
-urlFragment: sensors-tiltmaze
----
 # Tilt Maze
 
 **Tilt Maze** is a game for .NET MAUI that uses the cross-platform [`Accelerometer`](https://learn.microsoft.com/dotnet/maui/platform-integration/device/sensors/accelerometer?view=net-maui-9.0) included in .NET MAUI Essentials.

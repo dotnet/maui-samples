@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Custom Window Buttons Handler
-description: "Creating a custom handler to modify window buttons (maximize, minimize) in .NET MAUI"
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- maui
-urlFragment: windowbuttonshandler
----
-
 # Custom Window Buttons Handler in .NET MAUI
 
 This sample demonstrates how to create a custom handler to modify window buttons (maximize, minimize, close) in .NET MAUI applications across different platforms.

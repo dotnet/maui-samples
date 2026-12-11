@@ -35,6 +35,14 @@ This is the **dotnet/maui-samples** repository containing .NET MAUI sample appli
 - Use `$(MauiVersion)` and `$(DotNetVersion)` for package versions (they are inherited from `Directory.Build.props`)
 - For .NET 11 samples, set `SupportedOSPlatformVersion` to at least `15.0` for iOS, `17.0` for Mac Catalyst, and `24.0` for Android.
 
+## Sample READMEs
+
+Sample READMEs also publish to the [Microsoft Learn samples browser](https://learn.microsoft.com/samples/browse/?products=dotnet-maui), which renders them differently from GitHub. Follow `eng/readme/sample-readme-guide.md`, and check your READMEs with `python3 eng/readme/validate_readme.py <README.md>`.
+
+- Show screenshots as Markdown images (`![alt](images/foo.png)`). Don't use `<picture>`, `<img>`, or other HTML: Learn doesn't copy the images and shows the tags as text.
+- Capture each screenshot in the light and dark themes as `images/<name>-light.png` and `images/<name>-dark.png`, and keep both in the repo. Show one composite of the pair, made with `python3 eng/readme/make_hero.py images/<name>-light.png images/<name>-dark.png images/<name>.png`.
+- Front matter needs `name`, `description`, `page_type: sample`, `languages`, `products`, and `urlFragment`. Use Learn product IDs such as `dotnet-maui`, never `maui` or `dotnet-core`, and keep `urlFragment` unique across the whole repository, including other version folders. Learn's ingestion log is MicrosoftDocs/samples `dotnet/maui-samples/.samples-status.json`.
+
 ## .NET MAUI coding conventions
 
 - Use `Border` instead of `Frame`
@@ -76,6 +84,7 @@ When a new stable .NET version ships, use this playbook (see `.github/agents/ver
 ### Phase 1: Infrastructure
 
 1. Promote the preview folder to the new stable with all samples
+   - Remove the YAML front matter from the previous stable folder's READMEs that share a `urlFragment` with the new stable folder, so Learn publishes the new versions to the same URLs
 2. Create a new preview folder for the next .NET version
 3. Preserve the previous release folder unless its removal is explicitly requested
 4. Update `Directory.Build.props` in each versioned folder with correct versions

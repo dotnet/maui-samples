@@ -1,14 +1,3 @@
----
-name: .NET MAUI - Employee Directory
-description: A comprehensive employee directory application demonstrating .NET MAUI capabilities with dual UI implementations (C# and XAML), platform-specific services, and data management.
-page_type: sample
-languages:
-- csharp
-products:
-- dotnet-maui
-urlFragment: employee-directory
----
-
 # Employee Directory (.NET MAUI)
 
 This employee directory application demonstrates the capabilities of .NET MAUI with a comprehensive contact management system. The app showcases both C# and XAML UI implementations, platform-specific services, and data management features.

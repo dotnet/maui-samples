@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Brushes
-description: This sample demonstrates how to paint an area with a .NET MAUI brush.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: userinterface-brushes
----
-
 # Brushes
 
 A .NET Multi-platform App UI (.NET MAUI) brush enables you to paint an area, such as the background of a control, using different approaches.

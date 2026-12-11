@@ -1,14 +1,3 @@
----
-name: .NET MAUI - TipCalc
-description: TipCalc is based on an existing iOS and Android sample but has been completely rewritten for .NET MAUI using XAML and data-binding.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- maui
-urlFragment: tipcalc
----
 # TipCalc
 
 TipCalc is based on an existing iOS and Android sample but has been completely rewritten for .NET MAUI

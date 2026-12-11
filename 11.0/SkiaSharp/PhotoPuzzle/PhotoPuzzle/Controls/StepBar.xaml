@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PhotoPuzzle.Controls.StepBar">
+    <!-- Shows where the user is: Pick, Rotate, Crop, Play. -->
+    <HorizontalStackLayout x:Name="steps"
+                           Spacing="6"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center">
+        <Border Style="{StaticResource StepChip}">
+            <Label Text="1 Pick" Style="{StaticResource StepText}" />
+        </Border>
+        <Border Style="{StaticResource StepChip}">
+            <Label Text="2 Rotate" Style="{StaticResource StepText}" />
+        </Border>
+        <Border Style="{StaticResource StepChip}">
+            <Label Text="3 Crop" Style="{StaticResource StepText}" />
+        </Border>
+        <Border Style="{StaticResource StepChip}">
+            <Label Text="4 Play" Style="{StaticResource StepText}" />
+        </Border>
+    </HorizontalStackLayout>
+</ContentView>

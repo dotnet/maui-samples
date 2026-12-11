@@ -101,6 +101,20 @@ namespace CatClock
                 canvasView.InvalidateSurface();
                 return true;
             });
+
+            // Show the time as text too, for screen readers and at a glance
+            UpdateTimeLabel();
+            Dispatcher.StartTimer(TimeSpan.FromSeconds(1), () =>
+            {
+                UpdateTimeLabel();
+                return true;
+            });
+        }
+
+        void UpdateTimeLabel()
+        {
+            DateTime now = DateTime.Now;
+            timeLabel.Text = $"{now:dddd} · {now:t}";
         }
 
         private void OnCanvasViewPaintSurface(object sender, SKPaintSurfaceEventArgs e)

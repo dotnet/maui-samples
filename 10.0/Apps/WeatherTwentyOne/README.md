@@ -1,15 +1,3 @@
----
-name: .NET MAUI - Weather '21
-description: Weather '21 application that demonstrates UI techniques for adapting UI to desktop and mobile form factors, integrating with native platform-specific features, and supporting light and dark appearance themes.
-page_type: sample
-languages:
-- csharp
-- xaml
-products:
-- dotnet-maui
-urlFragment: apps-weathertwentyone
----
-
 # Weather '21
 
 This is a [.NET MAUI](https://github.com/dotnet/maui) app showcasing responsive UI that adapts to desktop and mobile, and integrates with native platform features. 
