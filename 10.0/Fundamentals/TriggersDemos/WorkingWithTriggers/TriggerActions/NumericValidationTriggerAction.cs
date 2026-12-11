@@ -6,7 +6,8 @@
 		{
 			double result;
 			bool isValid = Double.TryParse (entry.Text, out result);
-			entry.TextColor = isValid ? Colors.Black : Colors.Red;
+			// null falls back to the platform's default text color, which follows the light or dark theme
+			entry.TextColor = isValid ? null : Colors.Red;
 		}
 	}
 }
