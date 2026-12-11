@@ -184,7 +184,7 @@ public partial class ProfilePage : ContentPage
         NotificationsCard.IsVisible = notificationsMatch;
         AlertsHeader.IsVisible = notificationsMatch;
 
-        bool notesMatch = MatchAny("medical notes", "notes", "history", "medical");
+        bool notesMatch = MatchAny("medical notes", "notes", "history", "medical", "allergies", "allergy");
         NotesCard.IsVisible = notesMatch;
         MedicalNotesHeader.IsVisible = notesMatch;
 

@@ -19,6 +19,11 @@ public static class MauiProgram
 
 		builder.Services.AddSingleton<AppViewModel>();
 
+#if ANDROID
+		// Give AllergiesEditor a custom Material 3 platform view.
+		MaterialEditorSetup.RegisterCustomEditor();
+#endif
+
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif

@@ -21,7 +21,8 @@ urlFragment: userinterface-material3
 The app is a `TabbedPage` with two tabs:
 
 - **Dashboard**: A health summary for today, with `ProgressBar` controls for steps taken and a health score.
-- **Profile**: A health profile form that shows how common controls render with Material 3, including `SearchBar`, `Entry`, `DatePicker`, `Picker`, `Slider`, `ProgressBar`, `RadioButton`, `CheckBox`, `Switch`, `Button`, and `ImageButton`.
+- **Profile**: A health profile form that shows how common controls render with Material 3, including `SearchBar`, `Entry`, `Editor`, `DatePicker`, `Picker`, `Slider`, `ProgressBar`, `RadioButton`, `CheckBox`, `Switch`, `Button`, and `ImageButton`.
+- **Material 3 handler customization**: The **Allergies** editor capitalizes text as you type. `Platforms/Android/MaterialEditorSetup.cs` sets `EditorHandler2.PlatformViewFactory` to create `UppercaseMaterialEditText`, a subclass of the public `MauiMaterialEditText`, for the `AllergiesEditor` control only, with the same Material 3 setup as the default platform view. Every other `Editor` keeps the default platform view.
 
 ## Run the sample
 
@@ -39,5 +40,6 @@ The app is a `TabbedPage` with two tabs:
 ## Learn more
 
 - [.NET MAUI Material 3](https://learn.microsoft.com/dotnet/maui/user-interface/material-design)
+- [Customize .NET MAUI controls with handlers](https://learn.microsoft.com/dotnet/maui/user-interface/handlers/customize)
 - [Material Design 3 Components](https://m3.material.io/components)
 - [Google Material Android API Reference (com.google.android.material)](https://developer.android.com/reference/com/google/android/material/classes)
