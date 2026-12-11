@@ -25,7 +25,7 @@ Shell reduces the complexity of app development by providing the fundamental fea
 - **Shell colors**: Per-section Shell colors, set with styles in `AppShell.xaml`.
 - **Navigation**: Registered routes, and `GoToAsync` navigation that passes a string query parameter (cats and dogs) or an object (monkeys, elephants, and bears) to detail pages.
 - **Search**: A `SearchHandler` with templated suggestions on every list page (`Controls/AnimalSearchHandler.cs`).
-- **Back button**: A `BackButtonBehavior` with a custom icon and command on the monkey details page.
+- **Back button**: A `BackButtonBehavior` with a custom icon and command on the monkey details page. Its `AccessibilityLabel` makes screen readers such as VoiceOver and TalkBack announce the icon-only button as "Back to monkeys".
 
 ## Run the sample
 

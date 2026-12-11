@@ -7,10 +7,12 @@
              Title="Monkey Details"
              x:DataType="viewmodels:MonkeyDetailViewModel">
 
-    <!-- Replaces the back button icon, and runs BackCommand when it's pressed -->
+    <!-- Replaces the back button icon, runs BackCommand when it's pressed, and gives
+         the icon-only button a label that screen readers announce -->
     <Shell.BackButtonBehavior>
         <BackButtonBehavior Command="{Binding BackCommand}"
-                            IconOverride="back.png" />
+                            IconOverride="back.png"
+                            AccessibilityLabel="Back to monkeys" />
     </Shell.BackButtonBehavior>
 
     <controls:AnimalDetailView BindingContext="{Binding Monkey}" />
