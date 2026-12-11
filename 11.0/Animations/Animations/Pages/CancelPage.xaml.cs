@@ -12,8 +12,11 @@ public partial class CancelPage : ContentPage
     // <docregion_fade_with_token>
     async void OnFadeClicked(object sender, EventArgs e)
     {
-        _cts?.Cancel();
+        // Store the new source before canceling the old one. Cancel() can resume the
+        // previous fade inline, and that fade must already see that it was replaced.
+        var previous = _cts;
         var cts = _cts = new CancellationTokenSource();
+        previous?.Cancel();
 
         // Start each fade from fully visible, even after a fade completed or was canceled.
         GhostImg.Opacity = 1;
@@ -45,8 +48,9 @@ public partial class CancelPage : ContentPage
 
     void OnResetClicked(object sender, EventArgs e)
     {
-        _cts?.Cancel();
+        var previous = _cts;
         _cts = null;
+        previous?.Cancel();
 
         GhostImg.Opacity = 1;
         StatusLabel.Text = "Ready";
