@@ -3,22 +3,116 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ControlGallery.Views.XAML.BoxViewDemoPage"
              Title="BoxView">
-    <Grid RowDefinitions="Auto,Auto"
-          Style="{StaticResource DemoLayout}">
-        <VerticalStackLayout Style="{StaticResource DemoHeader}">
-            <Label Text="Display" Style="{StaticResource Eyebrow}" />
-            <Label Text="BoxView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
-            <Label Text="Display a colored rectangle, optionally with rounded corners." Style="{StaticResource Lead}" />
-        </VerticalStackLayout>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto"
+              Style="{StaticResource DemoLayout}">
+            <VerticalStackLayout Style="{StaticResource DemoHeader}">
+                <Label Text="Display" Style="{StaticResource Eyebrow}" />
+                <Label Text="BoxView" Style="{StaticResource Title1}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Display a rectangle, optionally with rounded corners. Paint it with a Color, or with any Brush through Fill." Style="{StaticResource Lead}" />
+            </VerticalStackLayout>
 
-        <Border Grid.Row="1"
-                Style="{StaticResource DemoSurface}">
-            <BoxView Color="{StaticResource Sky}"
-                     CornerRadius="24"
-                     WidthRequest="150"
-                     HeightRequest="150"
-                     HorizontalOptions="Center"
-                     VerticalOptions="Center" />
-        </Border>
-    </Grid>
+            <Border Grid.Row="1"
+                    Style="{StaticResource DemoSurface}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Color"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <BoxView Color="{StaticResource Sky}"
+                             CornerRadius="16"
+                             HeightRequest="80" />
+
+                    <Label Text="Fill with a solid color brush"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Margin="0,10,0,0" />
+                    <!-- <docregion_fill_solid> -->
+                    <BoxView CornerRadius="16"
+                             HeightRequest="80">
+                        <BoxView.Fill>
+                            <SolidColorBrush Color="{StaticResource Violet}" />
+                        </BoxView.Fill>
+                    </BoxView>
+                    <!-- </docregion_fill_solid> -->
+
+                    <Label Text="Fill with a linear gradient brush"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Margin="0,10,0,0" />
+                    <!-- <docregion_fill_linear> -->
+                    <BoxView CornerRadius="16"
+                             HeightRequest="120">
+                        <BoxView.Fill>
+                            <LinearGradientBrush StartPoint="0,0"
+                                                 EndPoint="1,1">
+                                <GradientStop Color="{StaticResource HeroStart}" Offset="0" />
+                                <GradientStop Color="{StaticResource HeroMiddle}" Offset="0.55" />
+                                <GradientStop Color="{StaticResource HeroEnd}" Offset="1" />
+                            </LinearGradientBrush>
+                        </BoxView.Fill>
+                    </BoxView>
+                    <!-- </docregion_fill_linear> -->
+
+                    <Label Text="Fill with a radial gradient brush"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Margin="0,10,0,0" />
+                    <!-- <docregion_fill_radial> -->
+                    <BoxView CornerRadius="80"
+                             WidthRequest="160"
+                             HeightRequest="160"
+                             HorizontalOptions="Center">
+                        <BoxView.Fill>
+                            <RadialGradientBrush Center="0.5,0.5"
+                                                 Radius="0.5">
+                                <GradientStop Color="{StaticResource Amber}" Offset="0" />
+                                <GradientStop Color="{StaticResource Rose}" Offset="0.75" />
+                                <GradientStop Color="{StaticResource DeepViolet}" Offset="1" />
+                            </RadialGradientBrush>
+                        </BoxView.Fill>
+                    </BoxView>
+                    <!-- </docregion_fill_radial> -->
+
+                    <Label Text="Fill and Color"
+                           Style="{StaticResource SectionHeader}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Margin="0,10,0,0" />
+                    <Label Text="Color and BackgroundColor take a solid color. Fill takes any Brush, and wins when you set both Fill and Color."
+                           Style="{StaticResource Caption}" />
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="6">
+                        <BoxView Color="{StaticResource Teal}"
+                                 CornerRadius="12"
+                                 HeightRequest="80"
+                                 SemanticProperties.Description="Solid teal box, painted with Color" />
+                        <!-- Color is set too, but Fill takes precedence. -->
+                        <BoxView Grid.Column="1"
+                                 Color="{StaticResource Teal}"
+                                 CornerRadius="12"
+                                 HeightRequest="80"
+                                 SemanticProperties.Description="Teal to sky blue gradient box. Color is teal, but Fill wins">
+                            <BoxView.Fill>
+                                <LinearGradientBrush StartPoint="0,0"
+                                                     EndPoint="1,0">
+                                    <GradientStop Color="{StaticResource Teal}" Offset="0" />
+                                    <GradientStop Color="{StaticResource Sky}" Offset="1" />
+                                </LinearGradientBrush>
+                            </BoxView.Fill>
+                        </BoxView>
+                        <Label Grid.Row="1"
+                               Text="Color"
+                               Style="{StaticResource Caption}"
+                               HorizontalTextAlignment="Center" />
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               Text="Color + Fill"
+                               Style="{StaticResource Caption}"
+                               HorizontalTextAlignment="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
 </ContentPage>

@@ -48,7 +48,7 @@ public static class ControlCatalog
             new("TimePicker", "Select a time", MaterialIcons.Schedule, typeof(TimePickerDemoPage), input),
 
             new("ActivityIndicator", "Show that the app is busy", MaterialIcons.Autorenew, typeof(ActivityIndicatorDemoPage), display),
-            new("BoxView", "Display a colored rectangle", MaterialIcons.CropSquare, typeof(BoxViewDemoPage), display),
+            new("BoxView", "Display a rectangle filled with a color or brush", MaterialIcons.CropSquare, typeof(BoxViewDemoPage), display),
             new("Image", "Display a bitmap", MaterialIcons.Image, typeof(ImageDemoPage), display),
             new("Label", "Display a text string", MaterialIcons.TextFields, typeof(LabelDemoPage), display),
             new("ProgressBar", "Show the progress of a task", MaterialIcons.LinearScale, typeof(ProgressBarDemoPage), display),
