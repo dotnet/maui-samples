@@ -1,6 +1,6 @@
 ---
 name: .NET MAUI - Control gallery
-description: This sample displays all of the controls available in .NET MAUI.
+description: This sample shows the .NET MAUI controls, one focused demo page each, grouped by category and themed for light and dark mode.
 page_type: sample
 languages:
 - csharp
@@ -12,29 +12,38 @@ urlFragment: userinterface-controlgallery
 
 # Control gallery
 
-The user interface of a .NET Multi-platform App UI (.NET MAUI) app is constructed of objects that map to the native controls of each target platform.
+This .NET Multi-platform App UI (.NET MAUI) sample shows each supported control on its own demo page. Browse the controls by category, or search and filter them, and see how they look in the light and dark themes.
 
-The main control groups used to create the user interface of a .NET MAUI app are pages, layouts, and views. A .NET MAUI page generally occupies the full screen or window. The page usually contains a layout, which contains views and possibly other layouts. Pages, layouts, and views derive from the `VisualElement` class. This class provides a variety of properties, methods, and events that are useful in derived classes.
+![The Control Gallery home page on iOS in the light theme and on Android in the dark theme](images/home.png)
 
-This sample displays supported .NET MAUI controls, one per page. Deprecated ListView, TableView, and cell-only pages are not carried forward; use the CollectionView, Entry, Image, Switch, Label, and layout pages instead.
+## What's in the sample
 
-The home page groups the controls by category, and you can search or filter them. Every demo page uses the same header and card layout, in light and dark themes.
+The user interface of a .NET MAUI app is built from pages, layouts, and views, which map to the native controls of each platform. The gallery groups them into seven categories:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Screenshots/home-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="Screenshots/home-light.png">
-  <img alt="The Control Gallery home page on iOS and Android" src="Screenshots/home-light.png">
-</picture>
+- **Layouts**: `AbsoluteLayout`, `Border`, `ContentView`, `FlexLayout`, `Grid`, `HorizontalStackLayout`, `RelativeLayout`, `ScrollView`, `StackLayout`, and `VerticalStackLayout`.
+- **Input**: `Button`, `CheckBox`, `DatePicker`, `Editor`, `Entry`, `ImageButton`, `Picker`, `RadioButton`, `SearchBar`, `Slider`, `Stepper`, `Switch`, and `TimePicker`.
+- **Display**: `ActivityIndicator`, `BoxView`, `Image`, `Label`, and `ProgressBar`.
+- **Collections**: `CarouselView`, `CollectionView`, `IndicatorView`, `RefreshView`, and `SwipeView`.
+- **Shapes and graphics**: `Ellipse`, `GraphicsView`, `Line`, `Path`, `Polygon`, `Polyline`, and `Rectangle`.
+- **Pages**: `ContentPage`, `FlyoutPage`, `NavigationPage`, and `TabbedPage`.
+- **Web**: `BlazorWebView` and `WebView`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Screenshots/demos-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="Screenshots/demos-light.png">
-  <img alt="The CollectionView, SwipeView, Grid, and Button demo pages" src="Screenshots/demos-light.png">
-</picture>
+Every demo page uses the same header and card layout. Deprecated `ListView`, `TableView`, and cell-only pages aren't included; use the `CollectionView`, `Entry`, `Image`, `Switch`, `Label`, and layout pages instead.
 
-For more information about .NET MAUI controls, see [.NET MAUI controls](https://docs.microsoft.com/dotnet/maui/user-interface/controls/).
+![The CollectionView and SwipeView demo pages on iOS in the light theme, and the Grid and Button demo pages on Android in the dark theme](images/demos.png)
 
-## Styling
+## Run the sample
+
+1. Set up .NET MAUI development as described in [Install .NET MAUI](https://learn.microsoft.com/dotnet/maui/get-started/installation): the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), the .NET MAUI workload, and the tools for your target platform, such as an Android emulator or device, or Xcode on a Mac for iOS and Mac Catalyst.
+1. Open `ControlGallery.sln` in Visual Studio or Visual Studio Code, or run the app from the sample folder:
+
+   ```bash
+   dotnet build ControlGallery/ControlGallery.csproj -t:Run -f net11.0-android
+   ```
+
+   For other platforms, use `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows10.0.19041.0`.
+
+## Styling and assets
 
 All styling lives in resource dictionaries, so the demo pages contain little more than the control they demonstrate:
 
@@ -42,3 +51,8 @@ All styling lives in resource dictionaries, so the demo pages contain little mor
 - `Resources/Styles/Styles.xaml` defines implicit styles that theme every control, and explicit styles such as `Title1`, `Lead`, `Card`, and `DemoSurface` that pages opt into.
 - The app uses the [Inter](https://rsms.me/inter/) typeface (SIL Open Font License) and [Material Icons Round](https://fonts.google.com/icons) (Apache License 2.0). Their license files are in `Resources/Fonts`.
 - The animal images used by the CarouselView, CollectionView, IndicatorView, and SwipeView demos are 3D [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft (MIT License). They're bundled with the app in `Resources/Images/Animals`, with their license file.
+
+## Learn more
+
+- [.NET MAUI controls](https://learn.microsoft.com/dotnet/maui/user-interface/controls/)
+- [.NET MAUI layouts](https://learn.microsoft.com/dotnet/maui/user-interface/layouts/)

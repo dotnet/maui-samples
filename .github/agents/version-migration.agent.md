@@ -24,6 +24,7 @@ When migrating to a new stable .NET version (e.g., N-1 → N, with N+1 as previe
 - Copy samples from the old stable (N-1) into the new stable folder (N)
 - Update `Directory.Build.props` with the GA package versions from NuGet.org
 - Create `PACKAGE-VERSIONS.md` explaining the centralized versioning pattern
+- Remove the YAML front matter from the old stable (N-1) READMEs whose `urlFragment` the new stable folder (N) also uses. Learn requires unique fragments across the repository and keeps the first one it scans, so otherwise the Learn samples browser keeps showing the N-1 READMEs. Slugs don't change
 
 ### 2. Set up new preview folder
 
@@ -90,6 +91,7 @@ Replace `OLD_VERSION` with the deprecated version number.
 - Keep migration decisions, package/advisory tables, validation/coverage reports, and warnings analysis out of version-folder READMEs; put them in the PR description
 - **`.github/copilot-instructions.md`**: Update folder descriptions to reflect current versions
 - **Stable folder `PACKAGE-VERSIONS.md`**: Ensure it's current
+- **Sample READMEs**: Follow `eng/readme/sample-readme-guide.md`: Markdown images only (no `<picture>` or HTML, because Learn breaks them), with light and dark captures combined by `eng/readme/make_hero.py`. Run `eng/readme/validate_readme.py` on every changed README
 - **Preview folder `README.md`**: Document safe testing with `sdk.paths`; keep preview-specific SDK isolation guidance out of stable-folder READMEs
 
 ## Known issues during migration
