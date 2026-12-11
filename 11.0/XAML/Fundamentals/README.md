@@ -22,7 +22,10 @@ This sample contains the pages from the [XAML fundamentals](https://learn.micros
 - **Data binding basics**: `x:Reference`, binding modes, and a `CollectionView` with a value converter.
 - **Data binding and MVVM**: view models, `INotifyPropertyChanged`, and commands.
 
-A **New in .NET 11** section adds pages for implicit XAML namespace declarations, C# expressions in XAML, compiled `RelativeSource` ancestor bindings in data templates, and `ConverterCulture`.
+A **New in .NET 11** section adds pages for implicit XAML namespace declarations, C# expressions in XAML, compiled `RelativeSource` ancestor bindings in data templates, `ConverterCulture`, and inline C# with `x:Code`.
+
+> [!NOTE]
+> `x:Code` is a preview feature in .NET 11, so `XamlSamples.csproj` sets `EnablePreviewFeatures` to `true`. It also needs .NET MAUI 11.0.20 or later, because earlier versions fail to build any page that uses it (MAUIG1001). The other pages don't need preview features. For details, see [Inline C# with the x:Code directive](https://learn.microsoft.com/dotnet/maui/xaml/xamlc#inline-c-with-the-xcode-directive).
 
 The screenshots below follow your GitHub theme.
 

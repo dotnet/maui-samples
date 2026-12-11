@@ -22,6 +22,7 @@ public static class MaterialIcons
     public const string Schedule = "\ue8b5";
     public const string ShoppingBasket = "\ue8cb";
     public const string Style = "\ue41d";
+    public const string Terminal = "\ueb8e";
     public const string Today = "\ue8df";
     public const string Tune = "\ue429";
     public const string ViewQuilt = "\ue8f1";
