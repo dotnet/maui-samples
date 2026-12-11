@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:fonts="clr-namespace:Fonts"
+             xmlns:controls="clr-namespace:HealthProfile.Controls"
              x:Class="HealthProfile.Views.ProfilePage"
              Title="Profile">
     <Grid>
@@ -495,6 +496,25 @@
                                     MinimumHeightRequest="100"
                                     Placeholder="Add notes or medical history..."/>
                         </Border>
+
+                        <Label Text="ALLERGIES"
+                               FontSize="11"
+                               FontAttributes="Bold"
+                               CharacterSpacing="1.1"
+                               Margin="0,6,0,0"/>
+                        <Border StrokeShape="RoundRectangle 8"
+                            Stroke="{StaticResource Gray200}"
+                                Background="Transparent"
+                                Padding="10,4">
+                            <!-- On Android, this Editor uses a custom MauiMaterialEditText. See Platforms/Android/MaterialEditorSetup.cs. -->
+                            <controls:AllergiesEditor x:Name="AllergiesEditor"
+                                                      Text="PENICILLIN"
+                                                      FontSize="14"
+                                                      AutoSize="TextChanges"
+                                                      Placeholder="List allergies, such as penicillin"/>
+                        </Border>
+                        <Label Text="Capitalized as you type, by a custom Material 3 EditText."
+                               FontSize="12"/>
                     </VerticalStackLayout>
                 </Border>
 
